@@ -1393,6 +1393,91 @@ class LocalSQLiteRepository:
             )
         self.log_app_audit(actor_user_id, f"quiz_batch_{decision}", batch_id, "allowed", {"decision": decision})
 
+    # --- Diagnostic Retake Policy & Stopping Prior Plans ---
+    def get_diagnostic_policy(self) -> dict[str, Any]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT value_json FROM system_config WHERE key = 'diagnostic_policy'").fetchone()
+        if not row:
+            return {"max_attempts": 2, "window_days": 7}
+        return json.loads(row["value_json"])
+
+    def update_diagnostic_policy(
+        self, actor_user_id: str, actor_role: str, max_attempts: int, window_days: int
+    ) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id, "update_diagnostic_policy", "diagnostic_policy")
+        policy = {"max_attempts": max(1, int(max_attempts)), "window_days": max(1, int(window_days))}
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO system_config (key, value_json, updated_by, updated_at)
+                VALUES ('diagnostic_policy', ?, ?, ?)
+                ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json, updated_by=excluded.updated_by, updated_at=excluded.updated_at
+                """,
+                (json.dumps(policy), actor_user_id, _utc_now_iso()),
+            )
+        self.log_app_audit(actor_user_id, "update_diagnostic_policy", "diagnostic_policy", "allowed", policy)
+        return policy
+
+    def list_diagnostic_run_timestamps(self, actor_user_id: str, since_iso: str) -> list[str]:
+        """Return timestamps of distinct diagnostic sessions taken by the user since `since_iso`."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT created_at, metadata_json
+                FROM learning_history
+                WHERE user_id = ? AND activity_type = 'diagnostic_completed' AND created_at >= ?
+                ORDER BY created_at ASC
+                """,
+                (actor_user_id, since_iso),
+            ).fetchall()
+        seen_sessions: set[str] = set()
+        timestamps: list[str] = []
+        for r in rows:
+            meta = json.loads(r["metadata_json"] or "{}")
+            sid = meta.get("diagnostic_session_id") or r["created_at"][:16]
+            if sid not in seen_sessions:
+                seen_sessions.add(sid)
+                timestamps.append(r["created_at"])
+        return timestamps
+
+    def archive_all_active_plans(self, actor_user_id: str, reason_note: str) -> int:
+        """Stop all existing non-archived plans for a learner when they retake the diagnostic."""
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM learning_plans WHERE user_id = ? AND status NOT IN ('archived', 'completed')",
+                (actor_user_id,),
+            ).fetchall()
+            if not rows:
+                return 0
+            for plan in rows:
+                next_ver = int(plan["active_version"]) + 1
+                conn.execute(
+                    """
+                    UPDATE learning_plans
+                    SET status = 'archived', active_version = ?, learner_note = ?, updated_at = ?
+                    WHERE id = ? AND user_id = ?
+                    """,
+                    (next_ver, reason_note, now, plan["id"], actor_user_id),
+                )
+                conn.execute(
+                    """
+                    INSERT INTO learning_plan_versions
+                    (id, plan_id, user_id, version_number, status, plan_snapshot_json, learner_note, created_at)
+                    VALUES (?, ?, ?, ?, 'superseded', ?, ?, ?)
+                    """,
+                    (str(uuid.uuid4()), plan["id"], actor_user_id, next_ver, plan["plan_snapshot_json"], reason_note, now),
+                )
+                conn.execute(
+                    """
+                    UPDATE learning_plan_activities
+                    SET status = 'skipped', updated_at = ?
+                    WHERE plan_id = ? AND user_id = ? AND status IN ('pending', 'in_progress')
+                    """,
+                    (now, plan["id"], actor_user_id),
+                )
+        return len(rows)
+
 
 def get_repository(settings: AppSettings, access_token: str = "") -> Any:
     """Return the active repository instance for application services.

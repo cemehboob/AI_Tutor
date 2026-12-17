@@ -996,3 +996,85 @@ class SupabaseRepository:
             payload["published_at"] = now
         c = self._client()
         c.table("generated_quiz_batches").update(payload).eq("id", batch_id).execute()
+
+    # --- Diagnostic Retake Policy & Stopping Prior Plans ---
+    def get_diagnostic_policy(self) -> dict[str, Any]:
+        try:
+            c = self._client()
+            row = c.table("system_config").select("value_json").eq("key", "diagnostic_policy").maybe_single().execute().data
+            if row and row.get("value_json"):
+                return row["value_json"]
+        except Exception:
+            pass
+        return {"max_attempts": 2, "window_days": 7}
+
+    def update_diagnostic_policy(
+        self, actor_user_id: str, actor_role: str, max_attempts: int, window_days: int
+    ) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        policy = {"max_attempts": max(1, int(max_attempts)), "window_days": max(1, int(window_days))}
+        c = self._client()
+        c.table("system_config").upsert(
+            {"key": "diagnostic_policy", "value_json": policy, "updated_by": actor_user_id, "updated_at": _utc_now_iso()}
+        ).execute()
+        return policy
+
+    def list_diagnostic_run_timestamps(self, actor_user_id: str, since_iso: str) -> list[str]:
+        c = self._client()
+        rows = (
+            c.table("learning_history")
+            .select("created_at, metadata_json")
+            .eq("user_id", actor_user_id)
+            .eq("activity_type", "diagnostic_completed")
+            .gte("created_at", since_iso)
+            .order("created_at", desc=False)
+            .execute()
+            .data
+        ) or []
+        seen_sessions: set[str] = set()
+        timestamps: list[str] = []
+        for r in rows:
+            meta = r.get("metadata_json") or {}
+            sid = meta.get("diagnostic_session_id") or str(r["created_at"])[:16]
+            if sid not in seen_sessions:
+                seen_sessions.add(sid)
+                timestamps.append(r["created_at"])
+        return timestamps
+
+    def archive_all_active_plans(self, actor_user_id: str, reason_note: str) -> int:
+        c = self._client()
+        now = _utc_now_iso()
+        plans = (
+            c.table("learning_plans")
+            .select("*")
+            .eq("user_id", actor_user_id)
+            .not_.in_("status", ["archived", "completed"])
+            .execute()
+            .data
+        ) or []
+        if not plans:
+            return 0
+        for plan in plans:
+            next_ver = int(plan["active_version"]) + 1
+            c.table("learning_plans").update(
+                {"status": "archived", "active_version": next_ver, "updated_at": now}
+            ).eq("id", plan["id"]).eq("user_id", actor_user_id).execute()
+            c.table("learning_plan_versions").insert(
+                {
+                    "id": str(uuid.uuid4()),
+                    "plan_id": plan["id"],
+                    "user_id": actor_user_id,
+                    "version_number": next_ver,
+                    "status": "superseded",
+                    "rationale_en": reason_note,
+                    "rationale_ur": reason_note,
+                    "plan_snapshot_json": [],
+                    "learner_note": reason_note,
+                    "created_at": now,
+                }
+            ).execute()
+            c.table("learning_plan_activities").update(
+                {"status": "skipped", "updated_at": now}
+            ).eq("plan_id", plan["id"]).eq("user_id", actor_user_id).in_("status", ["pending", "in_progress"]).execute()
+        return len(plans)

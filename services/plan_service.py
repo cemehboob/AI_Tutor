@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from database.repository import LocalSQLiteRepository
@@ -106,6 +106,7 @@ class LearningPlanService:
         )
 
         existing = self.repo.get_learning_plan(actor_user_id, subject_id)
+        reuse_plan_id = existing["id"] if (existing and existing.get("status") != "archived") else None
         plan = self.repo.save_learning_plan(
             actor_user_id=actor_user_id,
             subject_id=subject_id,
@@ -114,7 +115,7 @@ class LearningPlanService:
             rationale_ur=rationale_ur,
             activities=activities,
             learner_note="Generated from diagnostic assessment.",
-            plan_id=existing["id"] if existing else None,
+            plan_id=reuse_plan_id,
         )
         self.repo.record_history(
             actor_user_id, subject_id, None, "plan_updated", "ai_led", {"action": "proposed", "version": plan["active_version"]}
@@ -157,14 +158,60 @@ class LearningPlanService:
         )
         return plan
 
+    def check_diagnostic_eligibility(self, actor_user_id: str) -> dict[str, Any]:
+        """Check whether a student is within the admin-configured diagnostic retake limit."""
+        policy = self.repo.get_diagnostic_policy()
+        max_attempts = int(policy.get("max_attempts", 2))
+        window_days = int(policy.get("window_days", 7))
+        now = datetime.now(timezone.utc)
+        since = now - timedelta(days=window_days)
+        run_timestamps = self.repo.list_diagnostic_run_timestamps(actor_user_id, since.isoformat())
+        used = len(run_timestamps)
+
+        if used >= max_attempts and run_timestamps:
+            earliest_raw = run_timestamps[0]
+            try:
+                earliest_dt = datetime.fromisoformat(str(earliest_raw).replace("Z", "+00:00"))
+                if earliest_dt.tzinfo is None:
+                    earliest_dt = earliest_dt.replace(tzinfo=timezone.utc)
+            except ValueError:
+                earliest_dt = now
+            next_allowed_dt = earliest_dt + timedelta(days=window_days)
+            return {
+                "allowed": False,
+                "used": used,
+                "max_attempts": max_attempts,
+                "window_days": window_days,
+                "next_allowed_at": next_allowed_dt.strftime("%Y-%m-%d %H:%M UTC"),
+            }
+
+        return {
+            "allowed": True,
+            "used": used,
+            "max_attempts": max_attempts,
+            "window_days": window_days,
+            "next_allowed_at": None,
+        }
+
     def propose_multi_subject_plans(
         self,
         actor_user_id: str,
         subject_ids: list[str],
         per_topic_scores: dict[str, dict[str, float]] | None = None,
         study_days_per_week: int = 5,
+        supersede_existing: bool = True,
     ) -> list[dict[str, Any]]:
-        """Generate personalized learning plans covering ALL selected populated subjects."""
+        """Generate personalized learning plans covering ALL selected populated subjects.
+
+        When `supersede_existing=True` (default on diagnostic retake), stops/archives
+        all prior active/approved plans with an explicit re-evaluation note first.
+        """
+        if supersede_existing:
+            reason_note = (
+                "Stopped automatically because the user ran the diagnostic assessment again to re-evaluate themselves."
+            )
+            self.repo.archive_all_active_plans(actor_user_id, reason_note)
+
         plans: list[dict[str, Any]] = []
         for sid in subject_ids:
             subj = self.curriculum_service.get_subject(sid)

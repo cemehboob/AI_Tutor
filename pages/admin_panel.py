@@ -235,9 +235,42 @@ def render_admin_panel(ctx: dict) -> None:
                     st.error(str(exc))
 
     # =========================================================================
-    # TAB 4: AI MODEL CONFIGURATION & GLOBAL FREE-TIER BUDGETS
+    # TAB 4: AI MODEL CONFIGURATION, GLOBAL FREE-TIER BUDGETS & DIAGNOSTIC LIMIT
     # =========================================================================
     with tab_ai:
+        st.subheader("🧭 Student Diagnostic Retake Limit Policy")
+        diag_pol = repo.get_diagnostic_policy()
+        window_options = [1, 7, 15, 30]
+        cur_win = int(diag_pol.get("window_days", 7))
+        if cur_win not in window_options:
+            window_options.append(cur_win)
+            window_options.sort()
+
+        with st.form("admin_diag_policy_form"):
+            dc1, dc2 = st.columns(2)
+            max_att = dc1.number_input(
+                "Max Diagnostic Attempts per Student",
+                min_value=1,
+                max_value=20,
+                value=int(diag_pol.get("max_attempts", 2)),
+            )
+            win_days = dc2.selectbox(
+                "Time Window",
+                options=window_options,
+                index=window_options.index(cur_win),
+                format_func=lambda d: {
+                    1: "Per Day (1 day)",
+                    7: "Per Week (7 days)",
+                    15: "Per 15 Days",
+                    30: "Per Month (30 days)",
+                }.get(d, f"Per {d} Days"),
+            )
+            if st.form_submit_button("Save Diagnostic Limit Policy", type="primary"):
+                repo.update_diagnostic_policy(session.user_id, session.role, int(max_att), int(win_days))
+                st.success(f"Updated diagnostic limit to {int(max_att)} attempt(s) per {int(win_days)} day(s).")
+                st.rerun()
+
+        st.divider()
         st.info("Paid AI fallbacks are permanently disabled (`allow_paid_fallback = FALSE`).")
         configs = repo.get_provider_configs()
         for cfg in configs:

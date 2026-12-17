@@ -35,13 +35,17 @@ CREATE TABLE IF NOT EXISTS public.generated_quiz_batches (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Seed default nightly job configuration in system_config
+-- Seed default nightly job and diagnostic retake policy in system_config
 INSERT INTO public.system_config (key, value_json)
-VALUES (
-    'nightly_quiz_job',
-    '{"mode": "automatic", "run_hour_utc": 0, "questions_per_subject": 2, "last_run_at": null}'::jsonb
-)
+VALUES
+    ('nightly_quiz_job', '{"mode": "automatic", "run_hour_utc": 0, "questions_per_subject": 2, "last_run_at": null}'::jsonb),
+    ('diagnostic_policy', '{"max_attempts": 2, "window_days": 7}'::jsonb)
 ON CONFLICT (key) DO NOTHING;
+
+DROP POLICY IF EXISTS "system_config_read_diagnostic_policy" ON public.system_config;
+CREATE POLICY "system_config_read_diagnostic_policy" ON public.system_config
+    FOR SELECT TO authenticated
+    USING (key = 'diagnostic_policy' OR public.is_admin());
 
 -- Enable RLS
 ALTER TABLE public.user_ai_quotas ENABLE ROW LEVEL SECURITY;

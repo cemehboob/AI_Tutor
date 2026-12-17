@@ -100,6 +100,8 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
     eval_summary = st.session_state.pop("diag_eval_summary", None)
     if eval_summary:
         st.success(eval_summary["banner"])
+        if eval_summary.get("stopped_notice"):
+            st.warning(eval_summary["stopped_notice"])
         per_subj = eval_summary.get("per_subject", {})
         if per_subj:
             cols = st.columns(len(per_subj))
@@ -114,6 +116,39 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
     # VIEW 1: AGE-ADAPTIVE MULTI-SUBJECT DIAGNOSTIC ASSESSMENT
     # =========================================================================
     if st.session_state["diag_active_view"] == "diagnostic":
+        elig = plan_svc.check_diagnostic_eligibility(session.user_id)
+        window_labels = {
+            1: ("1 day", "1 دن"),
+            7: ("1 week (7 days)", "1 ہفتہ (7 دن)"),
+            15: ("15 days", "15 دن"),
+            30: ("1 month (30 days)", "1 مہینہ (30 دن)"),
+        }
+        w_en, w_ur = window_labels.get(elig["window_days"], (f"{elig['window_days']} days", f"{elig['window_days']} دن"))
+
+        if not elig["allowed"]:
+            st.error(
+                (
+                    f"آپ تشخیصی جائزے کی مقررہ حد پوری کر چکے ہیں "
+                    f"({elig['used']}/{elig['max_attempts']} فی {w_ur})۔ "
+                    f"براہِ کرم ایڈمن کے مقرر کردہ وقت کے بعد دوبارہ کوشش کریں: **{elig['next_allowed_at']}**۔"
+                )
+                if lang == "ur"
+                else (
+                    f"You have already exhausted the diagnostic assessment limit "
+                    f"({elig['used']}/{elig['max_attempts']} allowed per {w_en}). "
+                    f"Please try again after **{elig['next_allowed_at']}** (as configured by the administrator)."
+                )
+            )
+            if st.button("📋 " + ("اپنا تعلیمی منصوبہ دیکھیں" if lang == "ur" else "View Your Learning Plan"), type="primary"):
+                st.session_state["diag_active_view"] = "plan"
+                st.rerun()
+            return
+
+        st.caption(
+            (f"تشخیصی جائزے کی حد: {elig['used']}/{elig['max_attempts']} استعمال شدہ (فی {w_ur})۔")
+            if lang == "ur"
+            else f"Diagnostic allowance: {elig['used']}/{elig['max_attempts']} used in the current {w_en} window."
+        )
         attempt_nonce_key = "diag_attempt_nonce"
         if attempt_nonce_key not in st.session_state:
             st.session_state[attempt_nonce_key] = str(uuid.uuid4())
@@ -228,8 +263,18 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
                         None,
                         "diagnostic_completed",
                         "ai_led",
-                        {"percentage": subj_summary.objective_percentage, "age_range": age_range},
+                        {
+                            "percentage": subj_summary.objective_percentage,
+                            "age_range": age_range,
+                            "diagnostic_session_id": base_token,
+                        },
                     )
+
+                # Stop all prior plans (approved, started, or not) with explicit re-evaluation note
+                stop_note = (
+                    "Stopped automatically because the user ran the diagnostic assessment again to re-evaluate themselves."
+                )
+                stopped_count = repo.archive_all_active_plans(session.user_id, stop_note)
 
                 # Generate complete personalized learning plans across ALL selected subjects
                 plan_svc.propose_multi_subject_plans(
@@ -237,17 +282,26 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
                     subject_ids=selected_subject_ids,
                     per_topic_scores=overall.per_topic_scores,
                     study_days_per_week=study_days,
+                    supersede_existing=False,
                 )
 
                 # Rotate tokens/nonce so any future retake gets brand-new questions
                 st.session_state[token_key] = str(uuid.uuid4())
                 st.session_state[attempt_nonce_key] = str(uuid.uuid4())
+                stopped_notice = None
+                if stopped_count > 0:
+                    stopped_notice = (
+                        f"نوٹ: آپ کے {stopped_count} سابقہ تعلیمی منصوبے روک دیے گئے ہیں کیونکہ آپ نے اپنی سطح کا دوبارہ جائزہ لینے کے لیے تشخیصی جائزہ دوبارہ لیا ہے۔"
+                        if lang == "ur"
+                        else f"Note: {stopped_count} previous learning plan(s) were automatically stopped because you ran the diagnostic again to re-evaluate yourself."
+                    )
                 st.session_state["diag_eval_summary"] = {
                     "banner": (
                         f"مکمل تشخیصی نتیجہ: {overall.objective_earned}/{overall.objective_possible} ({overall.objective_percentage}%) — آپ کے تمام {len(selected_subject_ids)} منتخب مضامین کا ذاتی تعلیمی منصوبہ تیار ہے۔"
                         if lang == "ur"
                         else f"Full Diagnostic Score: {overall.objective_earned}/{overall.objective_possible} ({overall.objective_percentage}%) — Your complete personalized learning plan across all {len(selected_subject_ids)} selected subject(s) is ready below."
                     ),
+                    "stopped_notice": stopped_notice,
                     "per_subject": per_subject_breakdown,
                 }
                 st.session_state["diag_active_view"] = "plan"
