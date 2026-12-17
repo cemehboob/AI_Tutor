@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import uuid
 import streamlit as st
 
@@ -55,20 +56,50 @@ def render_assessments_page(ctx: dict) -> None:
     c_lang = subject_content_lang(topic["subject_id"], lang)
     rtl_cls = "rtl-urdu-block" if is_rtl_subject(topic["subject_id"], lang) else ""
 
+    # Check if arriving from a saved quiz-question bookmark and restore draft answers
+    resumed_bm = st.session_state.pop("resumed_bookmark", None)
+    bookmarked_q_id: str | None = None
+    saved_drafts: dict[str, str] = {}
+    if resumed_bm and resumed_bm.get("section") == "quiz" and resumed_bm.get("topic_id") == active_tid:
+        bookmarked_q_id = resumed_bm.get("question_id")
+        saved_drafts = resumed_bm.get("draft_answers") or {}
+        q_num_res = resumed_bm.get("question_number")
+        st.success(
+            (f"🔖 آپ اپنے محفوظ شدہ سوال (#{q_num_res}) پر واپس آ گئے ہیں؛ پہلے سے منتخب جوابات بحال کر دیے گئے ہیں۔")
+            if lang == "ur"
+            else f"🔖 Resumed directly at your bookmarked quiz question (#{q_num_res})! Any saved answers have been restored."
+        )
+    elif session:
+        # Also auto-load any saved draft bookmark for this topic if present
+        for bm in repo.list_bookmarks(session.user_id):
+            if bm["topic_id"] == active_tid and bm.get("note"):
+                try:
+                    m = json.loads(bm["note"])
+                    if m.get("section") == "quiz":
+                        bookmarked_q_id = m.get("question_id")
+                        saved_drafts = m.get("draft_answers") or {}
+                except Exception:
+                    pass
+
     with st.form(f"quiz_form_{active_tid}"):
         submitted_answers: dict[str, str] = {}
         for idx, q in enumerate(questions, start=1):
+            bm_tag = " 🔖 *(Bookmarked Here)*" if bookmarked_q_id and q["id"] == bookmarked_q_id else ""
             st.markdown(
-                f'<div class="{rtl_cls}"><strong>Q{idx}. {pick_lang(q, "prompt", c_lang)}</strong> <em>(Difficulty: {q["difficulty"]})</em></div>',
+                f'<div class="{rtl_cls}"><strong>Q{idx}. {pick_lang(q, "prompt", c_lang)}</strong> <em>(Difficulty: {q["difficulty"]})</em>{bm_tag}</div>',
                 unsafe_allow_html=True,
             )
             if q["question_type"] in ("mcq", "true_false"):
                 opts = q.get("options", [])
                 opt_keys = [o["key"] for o in opts]
                 opt_labels = {o["key"]: (o["ur"] if c_lang == "ur" else o["en"]) for o in opts}
+                default_idx = 0
+                if q["id"] in saved_drafts and saved_drafts[q["id"]] in opt_keys:
+                    default_idx = opt_keys.index(saved_drafts[q["id"]])
                 ans = st.radio(
                     f"quiz_q_{q['id']}",
                     options=opt_keys,
+                    index=default_idx,
                     format_func=lambda k, m=opt_labels: f"{k}: {m[k]}",
                     label_visibility="collapsed",
                     key=f"quiz_input_{active_tid}_{q['id']}",
@@ -78,16 +109,57 @@ def render_assessments_page(ctx: dict) -> None:
                 st.caption(t("advisory_warning", c_lang))
                 ans = st.text_area(
                     "اپنا جواب لکھیں" if c_lang == "ur" else "Write your answer",
+                    value=saved_drafts.get(q["id"], ""),
                     key=f"quiz_input_{active_tid}_{q['id']}",
                     height=90,
                 )
                 submitted_answers[q["id"]] = ans or ""
             st.divider()
 
-        submit_btn = st.form_submit_button(
-            "جوابات جمع کروائیں اور نتیجہ دیکھیں" if lang == "ur" else "Submit Answers & Check Results",
-            type="primary",
-            use_container_width=True,
+        if session:
+            bm_q_options = {q["id"]: f"Q{i + 1}" for i, q in enumerate(questions)}
+            bm_q_id = st.selectbox(
+                "🔖 " + ("کس سوال پر بک مارک محفوظ کریں؟" if lang == "ur" else "Bookmark at Question (to stop & resume later)"),
+                options=list(bm_q_options.keys()),
+                format_func=lambda qid: bm_q_options[qid],
+                key=f"bm_q_select_{active_tid}",
+            )
+            c_sub, c_bm = st.columns([2, 1.2])
+            submit_btn = c_sub.form_submit_button(
+                "جوابات جمع کروائیں اور نتیجہ دیکھیں" if lang == "ur" else "Submit Answers & Check Results",
+                type="primary",
+                use_container_width=True,
+            )
+            bookmark_quiz_btn = c_bm.form_submit_button(
+                "🔖 " + ("یہاں رکیں اور بک مارک کریں" if lang == "ur" else "Bookmark & Pause Here"),
+                use_container_width=True,
+            )
+        else:
+            submit_btn = st.form_submit_button(
+                "جوابات جمع کروائیں اور نتیجہ دیکھیں" if lang == "ur" else "Submit Answers & Check Results",
+                type="primary",
+                use_container_width=True,
+            )
+            bookmark_quiz_btn = False
+            bm_q_id = None
+
+    if session and bookmark_quiz_btn and bm_q_id:
+        q_idx_num = next((i + 1 for i, q in enumerate(questions) if q["id"] == bm_q_id), 1)
+        note_payload = json.dumps(
+            {
+                "section": "quiz",
+                "subject_id": topic["subject_id"],
+                "topic_id": topic["id"],
+                "question_id": bm_q_id,
+                "question_number": q_idx_num,
+                "draft_answers": submitted_answers,
+            }
+        )
+        repo.upsert_bookmark(session.user_id, topic["id"], note=note_payload)
+        st.success(
+            (f"🔖 سوال #{q_idx_num} اور آپ کے منتخب جوابات محفوظ کر لیے گئے ہیں! آپ ڈیش بورڈ سے براہِ راست یہیں سے جاری رکھ سکتے ہیں۔")
+            if lang == "ur"
+            else f"🔖 Bookmarked at Question #{q_idx_num} with your current answers saved! Click 'Continue Here' on your Dashboard anytime to resume right at this question."
         )
 
     if submit_btn:

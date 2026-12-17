@@ -929,6 +929,22 @@ class LocalSQLiteRepository:
             )
             return True
 
+    def upsert_bookmark(self, actor_user_id: str, topic_id: str, note: str = "") -> None:
+        """Create or update a bookmark with exact resume location (lesson/question/draft)."""
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO bookmarks (id, user_id, topic_id, note, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(user_id, topic_id) DO UPDATE SET note=excluded.note, created_at=excluded.created_at
+                """,
+                (str(uuid.uuid4()), actor_user_id, topic_id, note, _utc_now_iso()),
+            )
+
+    def remove_bookmark(self, actor_user_id: str, topic_id: str) -> None:
+        with self._connect() as conn:
+            conn.execute("DELETE FROM bookmarks WHERE user_id = ? AND topic_id = ?", (actor_user_id, topic_id))
+
     def list_bookmarks(self, actor_user_id: str) -> list[dict[str, Any]]:
         with self._connect() as conn:
             rows = conn.execute(

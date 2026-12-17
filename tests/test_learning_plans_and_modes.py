@@ -71,3 +71,38 @@ def test_plan_lifecycle_versioning_and_mode_switch_preserves_history(tmp_path):
     checkin = mentor_svc.generate_checkin(user.user_id, language="en", use_ai=False)
     assert "math_mult" in checkin["evidence_snapshot"]["needs_revision_topics"]
     assert checkin["provider_used"] == "deterministic"
+
+
+def test_bookmark_upsert_and_resume_metadata(tmp_path):
+    import json
+
+    repo = LocalSQLiteRepository(tmp_path / "bm.db")
+    user = repo.signup("bm@example.com", "StrongPass123", "Areeba")
+
+    lesson_note = json.dumps({"section": "lesson", "subject_id": "math", "topic_id": "math_mult"})
+    repo.upsert_bookmark(user.user_id, "math_mult", note=lesson_note)
+    bms = repo.list_bookmarks(user.user_id)
+    assert len(bms) == 1
+    assert json.loads(bms[0]["note"])["section"] == "lesson"
+
+    # Update same topic bookmark to paused quiz question #2 with draft answers
+    quiz_note = json.dumps(
+        {
+            "section": "quiz",
+            "subject_id": "math",
+            "topic_id": "math_mult",
+            "question_id": "q_math_mult_2",
+            "question_number": 2,
+            "draft_answers": {"q_math_mult_1": "C"},
+        }
+    )
+    repo.upsert_bookmark(user.user_id, "math_mult", note=quiz_note)
+    bms2 = repo.list_bookmarks(user.user_id)
+    assert len(bms2) == 1
+    parsed = json.loads(bms2[0]["note"])
+    assert parsed["section"] == "quiz"
+    assert parsed["question_number"] == 2
+    assert parsed["draft_answers"]["q_math_mult_1"] == "C"
+
+    repo.remove_bookmark(user.user_id, "math_mult")
+    assert repo.list_bookmarks(user.user_id) == []

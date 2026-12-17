@@ -674,6 +674,22 @@ class SupabaseRepository:
         ).execute()
         return True
 
+    def upsert_bookmark(self, actor_user_id: str, topic_id: str, note: str = "") -> None:
+        c = self._client()
+        c.table("bookmarks").upsert(
+            {
+                "user_id": actor_user_id,
+                "topic_id": topic_id,
+                "note": note,
+                "created_at": _utc_now_iso(),
+            },
+            on_conflict="user_id,topic_id",
+        ).execute()
+
+    def remove_bookmark(self, actor_user_id: str, topic_id: str) -> None:
+        c = self._client()
+        c.table("bookmarks").delete().eq("user_id", actor_user_id).eq("topic_id", topic_id).execute()
+
     def list_bookmarks(self, actor_user_id: str) -> list[dict[str, Any]]:
         c = self._client()
         return c.table("bookmarks").select("*").eq("user_id", actor_user_id).order("created_at", desc=True).execute().data or []

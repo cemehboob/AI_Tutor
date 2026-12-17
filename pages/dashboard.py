@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import streamlit as st
 
-from services.i18n import pick_lang, t
+from services.i18n import pick_lang, subject_content_lang, t
 
 
 def render_dashboard(ctx: dict) -> None:
@@ -63,6 +64,44 @@ def render_dashboard(ctx: dict) -> None:
     m4.metric("معروضی اوسط" if lang == "ur" else "Avg Objective Score", avg_disp)
 
     st.divider()
+
+    # Bookmarked Lessons & Paused Quizzes — Direct Resume ("Continue Where You Stopped")
+    bookmarks = repo.list_bookmarks(session.user_id)
+    if bookmarks:
+        st.subheader("🔖 " + ("محفوظ شدہ اسباق اور سوالات (جہاں رکے تھے وہیں سے جاری رکھیں)" if lang == "ur" else "Bookmarked — Continue Where You Stopped"))
+        curriculum = ctx["curriculum"]
+        for bm in bookmarks:
+            tid = bm["topic_id"]
+            topic_obj = curriculum.get_topic(tid, include_unpublished=False)
+            if not topic_obj:
+                continue
+            try:
+                meta = json.loads(bm.get("note") or "{}") if isinstance(bm.get("note"), str) else (bm.get("note") or {})
+            except Exception:
+                meta = {}
+            section = meta.get("section", "lesson")
+            q_num = meta.get("question_number")
+            t_lang = subject_content_lang(topic_obj["subject_id"], lang)
+            t_title = pick_lang(topic_obj, "title", t_lang)
+            place_label = (
+                (f"Practice & Quiz — Question #{q_num}" if q_num else "Practice & Quiz")
+                if section == "quiz"
+                else ("Lesson" if lang == "en" else "سبق")
+            )
+            bc1, bc2, bc3 = st.columns([3.0, 1.2, 0.5])
+            bc1.markdown(
+                f"**{t_title}** (`{topic_obj['subject_id'].upper()}`) — *{place_label}*"
+            )
+            if bc2.button("▶️ " + ("جاری رکھیں" if lang == "ur" else "Continue Here"), key=f"dash_bm_go_{tid}", type="primary", use_container_width=True):
+                st.session_state["selected_subject_id"] = topic_obj["subject_id"]
+                st.session_state["selected_topic_id"] = tid
+                st.session_state["resumed_bookmark"] = meta
+                st.session_state["current_page"] = "assessments" if section == "quiz" else "subjects"
+                st.rerun()
+            if bc3.button("🗑️", key=f"dash_bm_del_{tid}", help="Remove bookmark", use_container_width=True):
+                repo.remove_bookmark(session.user_id, tid)
+                st.rerun()
+        st.divider()
 
     # Recommended Next Lesson
     rec = mastery_svc.recommend_next_topic(session.user_id)

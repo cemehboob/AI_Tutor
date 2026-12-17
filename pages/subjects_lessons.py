@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import streamlit as st
 
 from services.i18n import is_rtl_subject, pick_lang, subject_content_lang, t
@@ -17,6 +18,46 @@ def render_subjects_lessons(ctx: dict) -> None:
         st.info(t("guest_banner", lang))
 
     st.header("📚 " + t("nav_subjects", lang))
+
+    # Show resumed bookmark confirmation if arriving from a lesson bookmark
+    resumed = st.session_state.pop("resumed_bookmark", None)
+    if resumed and resumed.get("section") == "lesson":
+        st.success(
+            "🔖 آپ اپنے محفوظ شدہ سبق پر واپس آ گئے ہیں۔"
+            if lang == "ur"
+            else "🔖 Resumed directly at your bookmarked lesson!"
+        )
+
+    # Quick Bookmarks bar on Subjects & Lessons page
+    if session:
+        user_bookmarks = repo.list_bookmarks(session.user_id)
+        if user_bookmarks:
+            with st.expander("🔖 " + (f"آپ کے محفوظ شدہ اسباق ({len(user_bookmarks)})" if lang == "ur" else f"Your Bookmarks ({len(user_bookmarks)}) — Jump Directly"), expanded=False):
+                for bm in user_bookmarks:
+                    b_tid = bm["topic_id"]
+                    b_topic = curriculum.get_topic(b_tid, include_unpublished=False)
+                    if not b_topic:
+                        continue
+                    try:
+                        b_meta = json.loads(bm.get("note") or "{}") if isinstance(bm.get("note"), str) else {}
+                    except Exception:
+                        b_meta = {}
+                    b_sec = b_meta.get("section", "lesson")
+                    b_qnum = b_meta.get("question_number")
+                    b_lang = subject_content_lang(b_topic["subject_id"], lang)
+                    b_title = pick_lang(b_topic, "title", b_lang)
+                    b_place = f"Quiz Q#{b_qnum}" if (b_sec == "quiz" and b_qnum) else ("Quiz" if b_sec == "quiz" else "Lesson")
+                    c_bm1, c_bm2, c_bm3 = st.columns([3, 1.2, 0.5])
+                    c_bm1.write(f"**{b_title}** (`{b_topic['subject_id'].upper()}`) — *{b_place}*")
+                    if c_bm2.button("▶️ Open", key=f"subj_bm_go_{b_tid}", type="primary", use_container_width=True):
+                        st.session_state["selected_subject_id"] = b_topic["subject_id"]
+                        st.session_state["selected_topic_id"] = b_tid
+                        st.session_state["resumed_bookmark"] = b_meta
+                        st.session_state["current_page"] = "assessments" if b_sec == "quiz" else "subjects"
+                        st.rerun()
+                    if c_bm3.button("🗑️", key=f"subj_bm_del_{b_tid}", use_container_width=True):
+                        repo.remove_bookmark(session.user_id, b_tid)
+                        st.rerun()
 
     subjects = curriculum.list_subjects()
     selected_sid = st.session_state.get("selected_subject_id") or "math"
@@ -140,11 +181,20 @@ def render_subjects_lessons(ctx: dict) -> None:
             st.rerun()
         if session:
             bookmarks = {b["topic_id"] for b in repo.list_bookmarks(session.user_id)}
+            is_bookmarked = topic["id"] in bookmarks
             bm_label = (
-                ("🔖 محفوظ شدہ" if c_lang == "ur" else "🔖 Bookmarked")
-                if topic["id"] in bookmarks
-                else ("🔖 محفوظ کریں" if c_lang == "ur" else "🔖 Bookmark")
+                ("🔖 محفوظ شدہ (ہٹائیں)" if c_lang == "ur" else "🔖 Bookmarked (Remove)")
+                if is_bookmarked
+                else ("🔖 سبق محفوظ کریں" if c_lang == "ur" else "🔖 Bookmark Lesson")
             )
             if b3.button(bm_label, use_container_width=True):
-                repo.toggle_bookmark(session.user_id, topic["id"])
+                if is_bookmarked:
+                    repo.remove_bookmark(session.user_id, topic["id"])
+                    st.toast("Bookmark removed." if lang == "en" else "بک مارک ہٹا دیا گیا۔")
+                else:
+                    note_payload = json.dumps(
+                        {"section": "lesson", "subject_id": selected_sid, "topic_id": topic["id"]}
+                    )
+                    repo.upsert_bookmark(session.user_id, topic["id"], note=note_payload)
+                    st.toast("Lesson bookmarked! Resume anytime from Dashboard." if lang == "en" else "سبق محفوظ کر لیا گیا!")
                 st.rerun()
