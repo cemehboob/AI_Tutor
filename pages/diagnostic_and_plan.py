@@ -455,6 +455,9 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
                 elif act_status == "completed":
                     st.markdown('<span class="plan-btn-completed"></span>', unsafe_allow_html=True)
                     btn_label = "✅ " + ("مکمل" if lang == "ur" else "Completed")
+                elif act_status == "skipped":
+                    st.markdown('<span class="plan-btn-skipped"></span>', unsafe_allow_html=True)
+                    btn_label = "⚠️ " + ("چھوڑا گیا — دوبارہ کھولیں" if lang == "ur" else "Skipped — Re-Open")
                 else:
                     btn_label = "📖 " + ("کھولیں" if lang == "ur" else "Open")
 

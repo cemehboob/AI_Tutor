@@ -5,6 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from database.repository import RepositoryError
+from services.effort_service import resolve_login_landing_target
 from services.i18n import t
 
 
@@ -165,9 +166,24 @@ def render_welcome_auth(ctx: dict) -> None:
                         st.session_state["auth_session"] = session
                         st.session_state["is_guest"] = False
                         st.session_state["lang"] = session.preferred_language
-                        st.session_state["current_page"] = (
-                            "dashboard" if session.onboarding_completed else "onboarding"
-                        )
+                        if not session.onboarding_completed:
+                            st.session_state["current_page"] = "onboarding"
+                        else:
+                            target = resolve_login_landing_target(repo, ctx["curriculum"], session.user_id)
+                            st.session_state["current_page"] = target["page"]
+                            if target.get("subject_id"):
+                                st.session_state["selected_subject_id"] = target["subject_id"]
+                            if target.get("topic_id"):
+                                st.session_state["selected_topic_id"] = target["topic_id"]
+                            if target["reason"] == "bookmark":
+                                st.session_state["resumed_bookmark"] = target.get("bookmark_meta", {})
+                            elif target["reason"] == "pending_plan":
+                                st.session_state["active_plan_activity_id"] = target.get("activity_id")
+                                st.session_state["auto_resume_plan_msg"] = (
+                                    "📌 آپ کے تعلیمی منصوبے کا سب سے پہلا باقی سبق خودکار طور پر کھول دیا گیا ہے۔"
+                                    if session.preferred_language == "ur"
+                                    else "📌 Automatically opened your top pending lesson from your Learning Plan!"
+                                )
                         st.rerun()
                     except RepositoryError as exc:
                         msg_str = str(exc)

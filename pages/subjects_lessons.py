@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+import time
 import streamlit as st
 
 from components.interactive_graph_demo import render_interactive_graphical_demo
 from components.math_solver_widget import render_math_solver_frame
 from components.simulation_studio import render_simulation_studio
+from services.effort_service import evaluate_lesson_effort
 from services.i18n import is_rtl_subject, pick_lang, subject_content_lang, t
 
 
@@ -22,7 +24,7 @@ def render_subjects_lessons(ctx: dict) -> None:
 
     st.header("📚 " + t("nav_subjects", lang))
 
-    # Show resumed bookmark confirmation if arriving from a lesson bookmark
+    # Show resumed bookmark or top pending plan confirmation
     resumed = st.session_state.pop("resumed_bookmark", None)
     if resumed and resumed.get("section") == "lesson":
         st.success(
@@ -30,6 +32,9 @@ def render_subjects_lessons(ctx: dict) -> None:
             if lang == "ur"
             else "🔖 Resumed directly at your bookmarked lesson!"
         )
+    auto_plan_msg = st.session_state.pop("auto_resume_plan_msg", None)
+    if auto_plan_msg:
+        st.info(auto_plan_msg)
 
     # Quick Bookmarks bar
     if session:
@@ -224,19 +229,55 @@ def render_subjects_lessons(ctx: dict) -> None:
                 unsafe_allow_html=True,
             )
 
-    # Plan task completion banner when learner has a pending/in_progress lesson activity for this topic
+    # Plan task effort tracking & completion banner
     plan_svc = ctx.get("plan_service")
     active_plan_act = (
         plan_svc.get_open_activity_for_topic(session.user_id, selected_sid, topic["id"], ("lesson", "revision"))
         if (session and plan_svc)
         else None
     )
+
+    # If learner switched away from a previously tracked lesson to a DIFFERENT topic, evaluate their effort on the old lesson!
+    prev_tracked = st.session_state.get("tracked_lesson_effort")
+    if session and prev_tracked and prev_tracked.get("topic_id") != topic["id"]:
+        if prev_tracked.get("activity_id"):
+            prev_elapsed = max(0, int((time.time() * 1000 - int(prev_tracked.get("opened_at_ms", 0))) / 1000))
+            prev_ev = evaluate_lesson_effort(
+                elapsed_seconds=prev_elapsed,
+                estimated_minutes=int(prev_tracked.get("estimated_minutes", 15)),
+                used_simulation=bool(prev_tracked.get("used_simulation")),
+                used_graph_demo=bool(prev_tracked.get("used_graph_demo")),
+                asked_tutor=bool(prev_tracked.get("asked_tutor")),
+                bookmarked=bool(prev_tracked.get("bookmarked")),
+            )
+            try:
+                repo.update_plan_activity_status(session.user_id, prev_tracked["activity_id"], prev_ev.recommended_status)
+            except Exception:
+                pass
+        st.session_state.pop("tracked_lesson_effort", None)
+
     if active_plan_act:
+        cur_tracked = st.session_state.get("tracked_lesson_effort")
+        if not cur_tracked or cur_tracked.get("topic_id") != topic["id"]:
+            st.session_state["tracked_lesson_effort"] = {
+                "activity_id": active_plan_act["id"],
+                "subject_id": selected_sid,
+                "topic_id": topic["id"],
+                "opened_at_ms": int(time.time() * 1000),
+                "estimated_minutes": int(topic.get("estimated_minutes") or 15),
+                "used_simulation": False,
+                "used_graph_demo": False,
+                "asked_tutor": False,
+                "bookmarked": False,
+            }
+        cur_tracked = st.session_state["tracked_lesson_effort"]
+        elapsed_now = max(0, int((time.time() * 1000 - int(cur_tracked["opened_at_ms"])) / 1000))
+
         pc1, pc2 = st.columns([2.2, 1.2])
         pc1.info(
             "⏳ یہ سبق آپ کے تعلیمی منصوبے میں **جاری (In Progress)** ہے۔ پڑھنے کے بعد مکمل کریں پر کلک کریں۔"
             if lang == "ur"
-            else "⏳ This lesson is **In Progress** in your Learning Plan. Mark it completed once you finish studying!"
+            else f"⏳ This lesson is **In Progress** in your Learning Plan (studied {elapsed_now}s). Finish reading or try the Simulation/Quiz, then mark completed!"
         )
         if pc2.button(
             "✅ " + ("سبق مکمل کریں" if lang == "ur" else "Mark Lesson Completed"),
@@ -244,9 +285,42 @@ def render_subjects_lessons(ctx: dict) -> None:
             type="primary",
             use_container_width=True,
         ):
-            repo.update_plan_activity_status(session.user_id, active_plan_act["id"], "completed")
-            st.toast("✅ Learning Plan task marked as Completed!" if lang == "en" else "✅ تعلیمی منصوبے کا سبق مکمل ہو گیا!")
-            st.rerun()
+            ev = evaluate_lesson_effort(
+                elapsed_seconds=elapsed_now,
+                estimated_minutes=int(topic.get("estimated_minutes") or 15),
+                used_simulation=bool(cur_tracked.get("used_simulation")),
+                used_graph_demo=bool(cur_tracked.get("used_graph_demo")),
+                asked_tutor=bool(cur_tracked.get("asked_tutor")),
+                bookmarked=bool(cur_tracked.get("bookmarked")),
+                explicit_complete=True,
+            )
+            if ev.verdict == "genuine_effort":
+                repo.update_plan_activity_status(session.user_id, active_plan_act["id"], "completed")
+                st.session_state.pop("tracked_lesson_effort", None)
+                st.session_state.pop(f"effort_warn_{active_plan_act['id']}", None)
+                st.toast("✅ Learning Plan task marked as Completed!" if lang == "en" else "✅ تعلیمی منصوبے کا سبق مکمل ہو گیا!")
+                st.rerun()
+            else:
+                st.session_state[f"effort_warn_{active_plan_act['id']}"] = elapsed_now
+
+        warn_sec = st.session_state.get(f"effort_warn_{active_plan_act['id']}")
+        if warn_sec is not None:
+            wc1, wc2 = st.columns([2.3, 1.1])
+            wc1.warning(
+                f"⏱️ آپ نے یہ سبق صرف {warn_sec} سیکنڈ پہلے کھولا ہے۔ براہِ کرم کم از کم 30 سیکنڈ مطالعہ کریں یا سیمولیشن دیکھیں۔"
+                if lang == "ur"
+                else f"⏱️ You opened this lesson only {warn_sec}s ago. Please spend at least 30s reading or exploring the Simulation/Quiz—or confirm below if you already know this topic."
+            )
+            if wc2.button(
+                "✔️ " + ("میں یہ جانتا ہوں — مکمل کریں" if lang == "ur" else "I Already Know This — Complete"),
+                key=f"force_complete_{active_plan_act['id']}",
+                use_container_width=True,
+            ):
+                repo.update_plan_activity_status(session.user_id, active_plan_act["id"], "completed")
+                st.session_state.pop("tracked_lesson_effort", None)
+                st.session_state.pop(f"effort_warn_{active_plan_act['id']}", None)
+                st.toast("✅ Marked as Completed!" if lang == "en" else "✅ مکمل نشان زد کر دیا گیا!")
+                st.rerun()
 
     # Action bar + Previous/Next Topic within Chapter
     b1, b2, b3, b4, b5 = st.columns([1.3, 1.2, 1.3, 0.9, 0.9])

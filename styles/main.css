@@ -274,3 +274,14 @@ div[data-testid="stColumn"]:has(.plan-btn-completed) button:hover {
     border-color: #166534 !important;
     color: #FFFFFF !important;
 }
+div[data-testid="stColumn"]:has(.plan-btn-skipped) button {
+    background-color: #DC2626 !important;
+    border-color: #B91C1C !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+div[data-testid="stColumn"]:has(.plan-btn-skipped) button:hover {
+    background-color: #B91C1C !important;
+    border-color: #991B1B !important;
+    color: #FFFFFF !important;
+}

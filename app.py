@@ -29,6 +29,7 @@ from pages.tutor_page import render_tutor_page
 from pages.welcome_auth import render_password_reset_complete, render_welcome_auth
 from services.ai_orchestrator import AIOrchestrator
 from services.curriculum_service import CurriculumService
+from services.effort_service import evaluate_lesson_effort
 from services.i18n import t
 from services.mastery_service import MasteryService
 from services.mentor_service import MentorService
@@ -396,6 +397,26 @@ def _render_sidebar(ctx: dict) -> None:
         for page_key, label in nav_items:
             btn_type = "primary" if st.session_state["current_page"] == page_key else "secondary"
             if st.button(label, key=f"nav_{page_key}", use_container_width=True, type=btn_type):
+                # Evaluate effort if learner is leaving an active tracked lesson for another interface
+                if session and st.session_state.get("current_page") == "subjects" and page_key != "subjects":
+                    tracked = st.session_state.pop("tracked_lesson_effort", None)
+                    if tracked and tracked.get("activity_id"):
+                        elapsed = max(0, int((time.time() * 1000 - int(tracked.get("opened_at_ms", 0))) / 1000))
+                        ev = evaluate_lesson_effort(
+                            elapsed_seconds=elapsed,
+                            estimated_minutes=int(tracked.get("estimated_minutes", 15)),
+                            used_simulation=bool(tracked.get("used_simulation")),
+                            used_graph_demo=bool(tracked.get("used_graph_demo")),
+                            asked_tutor=bool(tracked.get("asked_tutor") or page_key == "tutor"),
+                            bookmarked=bool(tracked.get("bookmarked")),
+                            quiz_attempted=bool(tracked.get("quiz_attempted") or page_key == "assessments"),
+                        )
+                        try:
+                            ctx["repo"].update_plan_activity_status(
+                                session.user_id, tracked["activity_id"], ev.recommended_status
+                            )
+                        except Exception:
+                            pass
                 st.session_state["current_page"] = page_key
                 st.rerun()
 
