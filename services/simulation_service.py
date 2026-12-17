@@ -79,7 +79,7 @@ def recommend_style_for_topic(subject_id: str, topic: dict[str, Any] | None = No
     if sid == "math":
         return "worked_example"
     if sid in ("biology", "chemistry", "general_science", "computer_fundamentals"):
-        return "visual_lab"
+        return "process_flow"
     if sid in ("english", "urdu", "islamiat", "pakistan_studies", "social_studies"):
         return "concept_cards"
     return "process_flow"
@@ -1854,6 +1854,68 @@ function drawQuickRecallStyle(cardX, cardY, cardW, cardH, t) {{
   ctx.restore();
 }}
 
+function drawSubjectDiagram(cx, cy, t) {{
+  if (SIM.archetype === "cell") drawCellLab(cx, cy, t);
+  else if (SIM.archetype === "chemistry") drawChemistryLab(cx, cy, t);
+  else if (SIM.archetype === "math_bars") drawMathBarsLab(cx, cy, t);
+  else if (SIM.archetype === "math_geo") drawMathGeoLab(cx, cy, t);
+  else if (SIM.archetype === "math_flow") drawMathEqualGroupsLab(cx, cy, t);
+  else if (SIM.archetype === "science_lab") drawScienceSolarLab(cx, cy, t);
+  else if (SIM.archetype === "computer") drawComputerLab(cx, cy, t);
+  else if (SIM.archetype === "language") drawLanguageLab(cx, cy, t);
+  else if (SIM.archetype === "timeline") drawTimelineLab(cx, cy, t);
+  else drawBioCycleLab(cx, cy, t);
+}}
+
+function drawVisualLabInspector(cardX, cardY, cardW, cardH, t) {{
+  // Split Lab View: Left = scaled topic diagram, Right = live Component Inspector & Key Facts panel
+  const sc = SIM.scenes[state.step];
+  const pad = 18;
+  const panelY = cardY + 18;
+  const panelH = cardH - 72;
+  const rightW = Math.min(255, Math.floor(cardW * 0.36));
+  const leftW = cardW - pad * 3 - rightW;
+  const leftCx = cardX + pad + leftW / 2;
+  const leftCy = panelY + panelH / 2 + 4;
+  const rightX = cardX + pad * 2 + leftW;
+
+  // Left: scaled topic-specific model
+  ctx.save();
+  ctx.translate(leftCx, leftCy);
+  ctx.scale(0.76, 0.76);
+  drawSubjectDiagram(0, 0, t);
+  ctx.restore();
+
+  // Right: Component Inspector card
+  ctx.save();
+  ctx.direction = SIM.isUrdu ? "rtl" : "ltr";
+  roundRect(ctx, rightX, panelY, rightW, panelH, 12);
+  ctx.fillStyle = "rgba(12, 31, 56, 0.92)";
+  ctx.fill();
+  ctx.strokeStyle = "#38d9a9";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  roundRect(ctx, rightX + 12, panelY + 12, rightW - 24, 24, 8);
+  ctx.fillStyle = "rgba(56, 217, 169, 0.22)";
+  ctx.fill();
+  ctx.fillStyle = "#68d391";
+  ctx.font = "700 11px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(SIM.isUrdu ? "🔬 اجزاء کا تجزیہ (LAB)" : "🔬 LAB INSPECTOR", rightX + rightW / 2, panelY + 27);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 12.5px sans-serif";
+  wrapText(sc.pill + " — " + SIM.topicTitle, rightX + rightW / 2, panelY + 54, rightW - 24, 18, 2);
+
+  if (state.labels) {{
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "500 11.5px sans-serif";
+    wrapText(sc.subtitle, rightX + rightW / 2, panelY + 96, rightW - 24, 18, 5);
+  }}
+  ctx.restore();
+}}
+
 function renderFrame() {{
   state.t += 0.016 * state.speed;
   const rect = canvas.getBoundingClientRect();
@@ -1895,9 +1957,14 @@ function renderFrame() {{
   const cx = cardX + cardW / 2;
   const cy = cardY + (cardH - 48) / 2;
 
-  // Strictly dispatch by Simulation Style so every style has a completely distinct visual experience!
+  // Dispatch cleanly by Simulation Style:
+  // - process_flow: Full topic-specific animated visual diagram + 1. Goal -> 6. Summary flow strip
+  // - worked_example: Split chalkboard Problem + progressive Steps 1-6
+  // - concept_cards: 3D-stacked Flashcard Deck
+  // - visual_lab: Split Visual Lab + live Component Inspector panel
+  // - quick_recall: Storyboard -> Check-In Challenge -> Model Answer -> Trophy
   if (SIM.style === "process_flow") {{
-    drawProcessFlowStyle(cardX, cardY, cardW, cardH, state.t);
+    drawSubjectDiagram(cx, cy, state.t);
   }} else if (SIM.style === "worked_example") {{
     drawWorkedExampleStyle(cardX, cardY, cardW, cardH, state.t);
   }} else if (SIM.style === "concept_cards") {{
@@ -1905,17 +1972,7 @@ function renderFrame() {{
   }} else if (SIM.style === "quick_recall") {{
     drawQuickRecallStyle(cardX, cardY, cardW, cardH, state.t);
   }} else {{
-    // visual_lab: Subject-tailored animated scientific/math/language/history model
-    if (SIM.archetype === "cell") drawCellLab(cx, cy, state.t);
-    else if (SIM.archetype === "chemistry") drawChemistryLab(cx, cy, state.t);
-    else if (SIM.archetype === "math_bars") drawMathBarsLab(cx, cy, state.t);
-    else if (SIM.archetype === "math_geo") drawMathGeoLab(cx, cy, state.t);
-    else if (SIM.archetype === "math_flow") drawMathEqualGroupsLab(cx, cy, state.t);
-    else if (SIM.archetype === "science_lab") drawScienceSolarLab(cx, cy, state.t);
-    else if (SIM.archetype === "computer") drawComputerLab(cx, cy, state.t);
-    else if (SIM.archetype === "language") drawLanguageLab(cx, cy, state.t);
-    else if (SIM.archetype === "timeline") drawTimelineLab(cx, cy, state.t);
-    else drawBioCycleLab(cx, cy, state.t);
+    drawVisualLabInspector(cardX, cardY, cardW, cardH, state.t);
   }}
 
   drawBottomPills(cardX, cardY, cardW, cardH);

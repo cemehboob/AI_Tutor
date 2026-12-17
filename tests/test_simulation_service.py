@@ -57,7 +57,7 @@ def test_visual_archetype_and_style_recommendations_match_subjects():
     bio_topics = curr.list_all_topics(subject_id="biology")
     cell_topic = next((t for t in bio_topics if "cell" in t["title_en"].lower()), bio_topics[0])
     assert detect_visual_archetype("biology", cell_topic) == "cell"
-    assert recommend_style_for_topic("biology", cell_topic) == "visual_lab"
+    assert recommend_style_for_topic("biology", cell_topic) == "process_flow"
 
     # Math -> worked_example recommended
     math_topics = curr.list_all_topics(subject_id="math")
