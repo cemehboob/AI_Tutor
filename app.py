@@ -107,8 +107,16 @@ SOFT_THEMES: dict[str, dict[str, str]] = {
 }
 
 
-def _inject_styles(lang: str, theme_key: str = "sage") -> None:
+FONT_SCALES: dict[str, dict[str, str]] = {
+    "normal": {"label_en": "A", "label_ur": "A", "size": "16px", "scale": "1.0"},
+    "large": {"label_en": "A+", "label_ur": "A+", "size": "18.5px", "scale": "1.15"},
+    "xlarge": {"label_en": "A++", "label_ur": "A++", "size": "21px", "scale": "1.30"},
+}
+
+
+def _inject_styles(lang: str, theme_key: str = "sage", font_level: str = "normal") -> None:
     theme = SOFT_THEMES.get(theme_key, SOFT_THEMES["sage"])
+    font_cfg = FONT_SCALES.get(font_level, FONT_SCALES["normal"])
     css = (ROOT_DIR / "styles" / "main.css").read_text(encoding="utf-8")
     theme_override = f"""
     :root {{
@@ -121,6 +129,11 @@ def _inject_styles(lang: str, theme_key: str = "sage") -> None:
         --hero-bg: {theme['hero_bg']};
         --hero-border: {theme['hero_border']};
         --hero-text: {theme['hero_text']};
+        --app-font-size: {font_cfg['size']};
+    }}
+    html, body, .stApp, .stMarkdown p, .stMarkdown li, .aitutor-card,
+    .stRadio label, .stCheckbox label, .stSelectbox label, .stTextInput label, .stTextArea label {{
+        font-size: var(--app-font-size) !important;
     }}
     """
     css = css + "\n" + theme_override
@@ -133,6 +146,7 @@ def _init_session_state() -> None:
     defaults = {
         "lang": "en",
         "theme": "sage",
+        "font_level": "normal",
         "auth_session": None,
         "is_guest": False,
         "current_page": "welcome",
@@ -242,6 +256,26 @@ def _render_sidebar(ctx: dict) -> None:
                         st.session_state["lang"] = "ur"
                         st.rerun()
 
+        # 3-Level Display Font Size Control (directly under Language selection)
+        st.caption("🔤 " + ("فونٹ سائز" if lang == "ur" else "Display Font Size"))
+        current_font = st.session_state.get("font_level", "normal")
+        fcol1, fcol2, fcol3 = st.columns(3)
+        for col, level_key, label in (
+            (fcol1, "normal", "A"),
+            (fcol2, "large", "A+"),
+            (fcol3, "xlarge", "A++"),
+        ):
+            with col:
+                if st.button(
+                    label,
+                    key=f"font_btn_{level_key}",
+                    type="primary" if current_font == level_key else "secondary",
+                    use_container_width=True,
+                ):
+                    if current_font != level_key:
+                        st.session_state["font_level"] = level_key
+                        st.rerun()
+
         # Soft Color Theme Selector (clearly positioned in sidebar)
         theme_keys = list(SOFT_THEMES.keys())
         current_theme = st.session_state.get("theme", "sage")
@@ -312,7 +346,11 @@ def _render_sidebar(ctx: dict) -> None:
 
 def main() -> None:
     _init_session_state()
-    _inject_styles(st.session_state["lang"], st.session_state.get("theme", "sage"))
+    _inject_styles(
+        st.session_state["lang"],
+        st.session_state.get("theme", "sage"),
+        st.session_state.get("font_level", "normal"),
+    )
     ctx = _build_services()
     _render_sidebar(ctx)
 

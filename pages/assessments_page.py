@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 import streamlit as st
 
-from database.repository import DuplicateSubmissionError
+from database.repository import DuplicateSubmissionError, RepositoryError
 from services.i18n import pick_lang, t
 from services.scoring_service import ScoringService
 
@@ -136,6 +136,12 @@ def render_assessments_page(ctx: dict) -> None:
             except DuplicateSubmissionError:
                 st.warning("Duplicate submission prevented — this attempt was already saved.")
                 return
+            except RepositoryError as exc:
+                st.warning(
+                    "Quiz scored below, but could not persist to Supabase. Please run "
+                    "`database/migrations/004_seed_curriculum.sql` in Supabase SQL Editor. "
+                    f"(Detail: {exc})"
+                )
 
         st.success(
             f"Objective Score (Deterministic): {summary.objective_earned} / {summary.objective_possible} ({summary.objective_percentage}%)"

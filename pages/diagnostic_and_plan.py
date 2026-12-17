@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 import streamlit as st
 
-from database.repository import DuplicateSubmissionError
+from database.repository import DuplicateSubmissionError, RepositoryError
 from services.i18n import pick_lang
 from services.scoring_service import ScoringService
 
@@ -254,6 +254,15 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
                 st.rerun()
             except DuplicateSubmissionError:
                 st.warning("This diagnostic submission was already recorded.")
+            except RepositoryError as exc:
+                st.error(
+                    "Could not save diagnostic results to Supabase. Please make sure SQL migration "
+                    "`database/migrations/004_seed_curriculum.sql` has been executed in Supabase SQL Editor "
+                    f"so all subjects, topics, and diagnostic rows exist. (Detail: {exc})"
+                )
+                st.info(
+                    f"Your Diagnostic Score (calculated locally): {overall.objective_earned}/{overall.objective_possible} ({overall.objective_percentage}%)"
+                )
         return
 
     # =========================================================================
