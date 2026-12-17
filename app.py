@@ -108,9 +108,9 @@ SOFT_THEMES: dict[str, dict[str, str]] = {
 
 
 FONT_SCALES: dict[str, dict[str, str]] = {
-    "normal": {"label_en": "A", "label_ur": "A", "size": "16px", "scale": "1.0"},
-    "large": {"label_en": "A+", "label_ur": "A+", "size": "18.5px", "scale": "1.15"},
-    "xlarge": {"label_en": "A++", "label_ur": "A++", "size": "21px", "scale": "1.30"},
+    "normal": {"label": "A", "size": "15px"},
+    "large": {"label": "A+", "size": "16.5px"},
+    "xlarge": {"label": "A++", "size": "18px"},
 }
 
 
@@ -129,11 +129,17 @@ def _inject_styles(lang: str, theme_key: str = "sage", font_level: str = "normal
         --hero-bg: {theme['hero_bg']};
         --hero-border: {theme['hero_border']};
         --hero-text: {theme['hero_text']};
-        --app-font-size: {font_cfg['size']};
+        --reading-font-size: {font_cfg['size']};
     }}
-    html, body, .stApp, .stMarkdown p, .stMarkdown li, .aitutor-card,
-    .stRadio label, .stCheckbox label, .stSelectbox label, .stTextInput label, .stTextArea label {{
-        font-size: var(--app-font-size) !important;
+    /* Scale reading content cleanly without distorting root rem layout or sidebar controls */
+    section[data-testid="stMain"] .stMarkdown p,
+    section[data-testid="stMain"] .stMarkdown li,
+    section[data-testid="stMain"] .aitutor-card,
+    section[data-testid="stMain"] .stRadio label p,
+    section[data-testid="stMain"] .stCheckbox label p,
+    section[data-testid="stMain"] textarea,
+    section[data-testid="stMain"] input {{
+        font-size: var(--reading-font-size) !important;
     }}
     """
     css = css + "\n" + theme_override
@@ -256,25 +262,30 @@ def _render_sidebar(ctx: dict) -> None:
                         st.session_state["lang"] = "ur"
                         st.rerun()
 
-        # 3-Level Display Font Size Control (directly under Language selection)
-        st.caption("🔤 " + ("فونٹ سائز" if lang == "ur" else "Display Font Size"))
+        # Compact 3-Level Display Font Size Pill (directly under Language toggle)
+        st.markdown(
+            f'<div style="font-size:0.78rem;color:var(--text-muted);margin:0.15rem 0 0.25rem 0.25rem;font-weight:600;">'
+            f'{"فونٹ سائز" if lang == "ur" else "Text Size"}</div>',
+            unsafe_allow_html=True,
+        )
         current_font = st.session_state.get("font_level", "normal")
-        fcol1, fcol2, fcol3 = st.columns(3)
-        for col, level_key, label in (
-            (fcol1, "normal", "A"),
-            (fcol2, "large", "A+"),
-            (fcol3, "xlarge", "A++"),
-        ):
-            with col:
-                if st.button(
-                    label,
-                    key=f"font_btn_{level_key}",
-                    type="primary" if current_font == level_key else "secondary",
-                    use_container_width=True,
-                ):
-                    if current_font != level_key:
-                        st.session_state["font_level"] = level_key
-                        st.rerun()
+        with st.container(key="font_pill_toggle"):
+            fcol1, fcol2, fcol3 = st.columns(3)
+            for col, level_key, label in (
+                (fcol1, "normal", "A"),
+                (fcol2, "large", "A+"),
+                (fcol3, "xlarge", "A++"),
+            ):
+                with col:
+                    if st.button(
+                        label,
+                        key=f"font_btn_{level_key}",
+                        type="primary" if current_font == level_key else "secondary",
+                        use_container_width=True,
+                    ):
+                        if current_font != level_key:
+                            st.session_state["font_level"] = level_key
+                            st.rerun()
 
         # Soft Color Theme Selector (clearly positioned in sidebar)
         theme_keys = list(SOFT_THEMES.keys())
