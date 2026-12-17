@@ -568,60 +568,124 @@ def extract_math_question_from_media(
     settings: AppSettings,
     http_client: httpx.Client | None = None,
 ) -> tuple[str | None, str | None]:
-    """Extract a math question from an uploaded image, PDF, or camera photo using free-tier Gemini Vision.
+    """Extract a math question from an uploaded image, PDF, or camera photo using free-tier Vision AI.
 
+    Tries free-tier Gemini Vision first (auto-upgrading deprecated model IDs on HTTP 404),
+    then falls back to free-tier Groq Vision (for images) if configured.
     Returns (extracted_text, error_message).
     """
     if not file_bytes:
         return None, "Empty file uploaded."
-    if not settings.gemini_api_key:
+    if not settings.gemini_api_key and not settings.groq_api_key:
         return (
             None,
-            "Image/PDF scanning uses free-tier Gemini Vision, which requires GEMINI_API_KEY in secrets. "
+            "Image/PDF scanning requires a free GEMINI_API_KEY or GROQ_API_KEY in secrets. "
             "You can still type or paste the question manually below!",
         )
 
     b64_data = base64.b64encode(file_bytes).decode("ascii")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{settings.gemini_model}:generateContent"
-    headers = {"x-goog-api-key": settings.gemini_api_key, "Content-Type": "application/json"}
-    payload = {
-        "contents": [
-            {
-                "role": "user",
-                "parts": [
-                    {
-                        "text": (
-                            "Extract the single main mathematical question from this image or document as plain text "
-                            "(e.g., 'Solve 2x + 4 = 12' or 'Calculate 25% of 200'). "
-                            "Return ONLY the extracted math question with no extra explanation."
-                        )
-                    },
-                    {"inlineData": {"mimeType": mime_type, "data": b64_data}},
-                ],
-            }
-        ],
-        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 200},
-    }
+    extract_prompt = (
+        "Extract the single main mathematical question from this image or document as plain text "
+        "(e.g., '3/5 + 2/3', 'Solve 2x + 4 = 12', or 'Calculate 25% of 200'). "
+        "Return ONLY the extracted math question with no extra explanation or markdown."
+    )
+    errors: list[str] = []
 
-    try:
-        if http_client is not None:
-            resp = http_client.post(url, headers=headers, json=payload, timeout=25)
-        else:
-            with httpx.Client(timeout=25) as client:
-                resp = client.post(url, headers=headers, json=payload)
-    except httpx.HTTPError as exc:
-        return None, f"Network error scanning question: {redact_secrets(str(exc), [settings.gemini_api_key])}"
+    # 1. Free-tier Gemini Vision (supports images + PDFs, auto-retries current models on 404)
+    if settings.gemini_api_key:
+        deprecated = {"gemini-2.5-flash", "gemini-2.0-flash", "models/gemini-2.5-flash"}
+        primary_model = (
+            "gemini-3.5-flash-lite"
+            if (settings.gemini_model or "").strip() in deprecated or not settings.gemini_model
+            else settings.gemini_model.strip().replace("models/", "")
+        )
+        candidate_models: list[str] = []
+        for m in (primary_model, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash-lite"):
+            if m and m not in candidate_models:
+                candidate_models.append(m)
 
-    if resp.status_code >= 400:
-        safe = redact_secrets(resp.text[:160], [settings.gemini_api_key])
-        return None, f"Vision scan failed (HTTP {resp.status_code}): {safe}"
+        headers = {"x-goog-api-key": settings.gemini_api_key, "Content-Type": "application/json"}
+        payload = {
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"text": extract_prompt},
+                        {"inlineData": {"mimeType": mime_type, "data": b64_data}},
+                    ],
+                }
+            ],
+            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 200},
+        }
 
-    try:
-        data = resp.json()
-        parts = data["candidates"][0]["content"]["parts"]
-        text = "".join(p.get("text", "") for p in parts).strip()
-        if not text:
-            return None, "No math question could be read from the image. Please try a clearer photo or type it manually."
-        return text, None
-    except Exception:
-        return None, "Could not parse the scanned question response."
+        for model_id in candidate_models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent"
+            try:
+                if http_client is not None:
+                    resp = http_client.post(url, headers=headers, json=payload, timeout=25)
+                else:
+                    with httpx.Client(timeout=25) as client:
+                        resp = client.post(url, headers=headers, json=payload)
+            except httpx.HTTPError as exc:
+                errors.append(f"Gemini network error: {redact_secrets(str(exc), [settings.gemini_api_key])}")
+                break
+
+            if resp.status_code == 404:
+                errors.append(f"Gemini {model_id} unavailable (HTTP 404)")
+                continue
+            if resp.status_code >= 400:
+                safe = redact_secrets(resp.text[:160], [settings.gemini_api_key])
+                errors.append(f"Gemini scan failed (HTTP {resp.status_code}): {safe}")
+                break
+
+            try:
+                data = resp.json()
+                parts = data["candidates"][0]["content"]["parts"]
+                text = "".join(p.get("text", "") for p in parts).strip().strip("`").strip()
+                if text:
+                    return text, None
+                errors.append("Gemini returned empty extraction.")
+                break
+            except Exception:
+                errors.append("Could not parse Gemini scan response.")
+                break
+
+    # 2. Free-tier Groq Vision fallback for images (PNG / JPG / WEBP)
+    if settings.groq_api_key and (mime_type or "").startswith("image/"):
+        groq_url = "https://api.groq.com/openai/v1/chat/completions"
+        groq_headers = {
+            "Authorization": f"Bearer {settings.groq_api_key}",
+            "Content-Type": "application/json",
+        }
+        groq_payload = {
+            "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": extract_prompt},
+                        {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{b64_data}"}},
+                    ],
+                }
+            ],
+            "temperature": 0.1,
+            "max_tokens": 200,
+        }
+        try:
+            if http_client is not None:
+                g_resp = http_client.post(groq_url, headers=groq_headers, json=groq_payload, timeout=25)
+            else:
+                with httpx.Client(timeout=25) as client:
+                    g_resp = client.post(groq_url, headers=groq_headers, json=groq_payload)
+            if g_resp.status_code < 400:
+                g_data = g_resp.json()
+                text = (g_data["choices"][0]["message"]["content"] or "").strip().strip("`").strip()
+                if text:
+                    return text, None
+            else:
+                safe = redact_secrets(g_resp.text[:160], [settings.groq_api_key])
+                errors.append(f"Groq Vision failed (HTTP {g_resp.status_code}): {safe}")
+        except httpx.HTTPError as exc:
+            errors.append(f"Groq Vision network error: {redact_secrets(str(exc), [settings.groq_api_key])}")
+
+    return None, " | ".join(errors) if errors else "Could not extract math question from the uploaded file."

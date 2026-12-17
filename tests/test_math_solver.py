@@ -61,3 +61,49 @@ def test_specific_verified_answers_for_all_categories():
 def test_invalid_inputs_are_handled_gracefully():
     assert solve_math_question("").is_valid is False
     assert solve_math_question("1/0 + 1/2").is_valid is False
+
+
+def test_media_extraction_auto_upgrades_deprecated_gemini_and_falls_back_to_groq():
+    from types import SimpleNamespace
+    from config import load_settings
+    from services.math_solver_service import extract_math_question_from_media
+
+    base = load_settings()
+    settings = SimpleNamespace(
+        **{
+            **base.__dict__,
+            "gemini_api_key": "fake-gem-key",
+            "gemini_model": "gemini-2.5-flash",
+            "groq_api_key": "fake-groq-key",
+        }
+    )
+    called_urls: list[str] = []
+
+    class FakeResp:
+        def __init__(self, code: int, payload: dict):
+            self.status_code = code
+            self._payload = payload
+            self.text = str(payload)
+
+        def json(self):
+            return self._payload
+
+    class FakeClient:
+        def post(self, url, **kwargs):
+            called_urls.append(url)
+            if "generativelanguage.googleapis.com" in url:
+                return FakeResp(404, {"error": {"code": 404, "message": "not found"}})
+            return FakeResp(200, {"choices": [{"message": {"content": "3/5 + 2/3"}}]})
+
+    text, err = extract_math_question_from_media(b"fake-jpg", "image/jpeg", settings, http_client=FakeClient())
+    assert err is None
+    assert text == "3/5 + 2/3"
+    # Deprecated gemini-2.5-flash should never be called
+    assert all("gemini-2.5-flash:" not in u for u in called_urls)
+    assert any("gemini-3.5-flash-lite" in u for u in called_urls)
+    assert any("api.groq.com" in u for u in called_urls)
+
+    # And solving the extracted question works cleanly!
+    sol = solve_math_question(text)
+    assert sol.is_valid is True
+    assert "19/15" in sol.verified_answer
