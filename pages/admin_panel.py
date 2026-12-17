@@ -7,6 +7,10 @@ from __future__ import annotations
 
 import streamlit as st
 
+from ai_providers.base import AIProviderError, AIRequest
+from ai_providers.gemini_adapter import GeminiAdapter
+from ai_providers.groq_adapter import GroqAdapter
+from config import redact_secrets
 from database.repository import AuthorizationError
 from services.i18n import pick_lang, t
 from services.quiz_generator_service import QuizGeneratorService
@@ -272,20 +276,65 @@ def render_admin_panel(ctx: dict) -> None:
 
         st.divider()
         st.info("Paid AI fallbacks are permanently disabled (`allow_paid_fallback = FALSE`).")
+        settings = ctx["settings"]
         configs = repo.get_provider_configs()
         for cfg in configs:
-            with st.form(f"cfg_{cfg['provider_name']}"):
-                st.subheader(f"Provider: {cfg['provider_name'].upper()}")
+            pname = cfg["provider_name"]
+            with st.form(f"cfg_{pname}"):
+                st.subheader(f"Provider: {pname.upper()}")
                 enabled = st.checkbox("Enabled", value=bool(cfg["enabled"]))
                 priority = st.number_input("Priority Order (1 = first)", min_value=1, max_value=5, value=int(cfg["priority_order"]))
                 model_id = st.text_input("Free-Tier Model ID", value=cfg["free_model_id"])
                 daily_limit = st.number_input("Daily Request Limit", min_value=10, max_value=5000, value=int(cfg["daily_request_limit"]))
-                if st.form_submit_button("Update Provider Config", type="primary"):
+                b_save, b_test = st.columns(2)
+                save_clicked = b_save.form_submit_button("💾 Update Provider Config", type="primary", use_container_width=True)
+                test_clicked = b_test.form_submit_button("🧪 Test Model Connection", use_container_width=True)
+
+                if save_clicked:
                     repo.update_provider_config(
-                        session.user_id, session.role, cfg["provider_name"], enabled, int(priority), int(daily_limit), model_id
+                        session.user_id, session.role, pname, enabled, int(priority), int(daily_limit), model_id
                     )
-                    st.success(f"Updated {cfg['provider_name']} configuration.")
+                    st.success(f"Updated {pname.upper()} configuration to `{model_id.strip()}`.")
                     st.rerun()
+
+                if test_clicked:
+                    test_model = model_id.strip()
+                    if pname == "groq":
+                        adapter = GroqAdapter(
+                            api_key=settings.groq_api_key,
+                            model=test_model,
+                            timeout_seconds=settings.ai_request_timeout_seconds,
+                        )
+                    elif pname == "gemini":
+                        adapter = GeminiAdapter(
+                            api_key=settings.gemini_api_key,
+                            model=test_model,
+                            timeout_seconds=settings.ai_request_timeout_seconds,
+                        )
+                    else:
+                        adapter = None
+
+                    if adapter is None or not adapter.is_configured():
+                        st.warning(f"{pname.upper()} API key is not configured in secrets/environment.")
+                    else:
+                        with st.spinner(f"Testing {pname.upper()} model `{test_model}`..."):
+                            try:
+                                resp = adapter.generate(
+                                    AIRequest(
+                                        system_prompt="You are a concise health-check responder.",
+                                        user_prompt="Reply with 'OK' and confirm you are ready in under 8 words.",
+                                        max_tokens=40,
+                                        temperature=0.0,
+                                        feature="tutor",
+                                    )
+                                )
+                                st.success(
+                                    f"✅ {pname.upper()} (`{resp.model}`) responded in **{resp.latency_ms} ms** "
+                                    f"({resp.total_tokens} tokens): \"{resp.text[:140]}\""
+                                )
+                            except AIProviderError as exc:
+                                safe_err = redact_secrets(str(exc), [settings.groq_api_key, settings.gemini_api_key])
+                                st.error(f"❌ {pname.upper()} (`{test_model}`) test failed [{exc.code}]: {safe_err}")
 
     # =========================================================================
     # TAB 5: APPLICATION LOGS & CURRICULUM AUDIT LOGS

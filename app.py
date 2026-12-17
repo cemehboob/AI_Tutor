@@ -176,21 +176,44 @@ def _build_services() -> dict:
     plan_svc = LearningPlanService(repo=repo, curriculum_service=curriculum)
     progress_svc = ProgressService(repo=repo, curriculum_service=curriculum)
 
+    # Apply any admin-updated free-tier model IDs / priorities from DB when authenticated
+    groq_model = settings.groq_model
+    gemini_model = settings.gemini_model
+    priority = settings.ai_provider_priority
+    if session:
+        try:
+            db_cfgs = repo.get_provider_configs()
+            if db_cfgs:
+                cfg_map = {c["provider_name"]: c for c in db_cfgs}
+                if "groq" in cfg_map and cfg_map["groq"].get("free_model_id"):
+                    groq_model = cfg_map["groq"]["free_model_id"]
+                if "gemini" in cfg_map and cfg_map["gemini"].get("free_model_id"):
+                    gemini_model = cfg_map["gemini"]["free_model_id"]
+                enabled_ordered = tuple(
+                    c["provider_name"]
+                    for c in sorted(db_cfgs, key=lambda x: int(x.get("priority_order", 1)))
+                    if c.get("enabled")
+                )
+                if enabled_ordered:
+                    priority = enabled_ordered
+        except Exception:
+            pass
+
     adapters = {
         "groq": GroqAdapter(
             api_key=settings.groq_api_key,
-            model=settings.groq_model,
+            model=groq_model,
             timeout_seconds=settings.ai_request_timeout_seconds,
         ),
         "gemini": GeminiAdapter(
             api_key=settings.gemini_api_key,
-            model=settings.gemini_model,
+            model=gemini_model,
             timeout_seconds=settings.ai_request_timeout_seconds,
         ),
     }
     provider_manager = AIProviderManager(
         adapters=adapters,
-        priority=settings.ai_provider_priority,
+        priority=priority,
         quota_policy=QuotaPolicy(
             max_requests_per_user_per_day=settings.ai_max_requests_per_user_per_day,
             max_requests_per_user_per_minute=settings.ai_max_requests_per_user_per_minute,
