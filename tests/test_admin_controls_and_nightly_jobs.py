@@ -78,3 +78,14 @@ def test_nightly_quiz_generator_respects_manual_mode_and_subject_approval_rules(
     repo.review_generated_quiz_batch(admin.user_id, admin.role, pending[0]["id"], "published")
     assert len(repo.list_generated_quiz_batches(status="in_review")) == 1
     assert len(repo.list_generated_quiz_batches(status="published")) == 3
+
+    # Running generator a second time on the same day must NOT create duplicate batches/questions
+    res_dup = gen.run_generation_job(admin.user_id, admin.role, trigger_mode="manual")
+    assert res_dup["created_published"] == 0
+    assert res_dup["created_in_review"] == 0
+    assert res_dup["skipped_duplicates"] >= 4
+
+    # Verify all generated question prompts are unique (no duplicate quiz vs practice prompts)
+    all_batches = repo.list_generated_quiz_batches(limit=50)
+    prompts = [q["prompt_en"] for b in all_batches for q in b["questions"]]
+    assert len(prompts) == len(set(prompts))

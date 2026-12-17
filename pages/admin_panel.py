@@ -130,11 +130,16 @@ def render_admin_panel(ctx: dict) -> None:
 
         with col_j2:
             if st.button("▶️ Run Generator Now (Manual)", type="primary", use_container_width=True):
-                gen = QuizGeneratorService(repo=repo, curriculum_service=curriculum)
+                gen = QuizGeneratorService(
+                    repo=repo,
+                    curriculum_service=curriculum,
+                    provider_manager=ctx.get("provider_manager"),
+                )
                 res = gen.run_generation_job(session.user_id, session.role, trigger_mode="manual")
                 st.success(
-                    f"Generated {res['created_in_review']} batch(es) pending admin review and "
-                    f"{res['created_published']} auto-published batch(es)."
+                    f"Generated {res['created_in_review']} batch(es) pending admin review, "
+                    f"{res['created_published']} auto-published batch(es), and "
+                    f"skipped {res.get('skipped_duplicates', 0)} duplicate(s)."
                 )
                 st.rerun()
 
@@ -188,8 +193,27 @@ def render_admin_panel(ctx: dict) -> None:
                     f"({len(b.get('questions', []))} items | {str(b.get('created_at', ''))[:16]})",
                     expanded=True,
                 ):
-                    for q in b.get("questions", []):
-                        st.write(f"• **EN:** {q.get('prompt_en')} | **UR:** {q.get('prompt_ur')} *(Ans: `{q.get('correct_answer')}`)*")
+                    for q_idx, q in enumerate(b.get("questions", []), start=1):
+                        st.markdown(f"**Q{q_idx} (EN):** {q.get('prompt_en', '')}")
+                        st.markdown(f"**Q{q_idx} (UR):** {q.get('prompt_ur', '')}")
+                        correct_key = str(q.get("correct_answer") or "").strip().upper()
+                        correct_label = correct_key
+                        opts = q.get("options", [])
+                        if opts:
+                            for o in opts:
+                                o_key = str(o.get("key", "")).strip().upper()
+                                is_right = o_key == correct_key
+                                mark = "✅" if is_right else "•"
+                                if is_right:
+                                    correct_label = f"{o_key} — {o.get('en', '')} / {o.get('ur', '')}"
+                                st.write(f"  {mark} **{o_key}:** {o.get('en', '')} | {o.get('ur', '')}")
+                        st.success(f"**Correct Answer:** {correct_label}")
+                        if q.get("explanation_en") or q.get("explanation_ur"):
+                            st.caption(
+                                f"**Explanation (EN):** {q.get('explanation_en', '')}  \n"
+                                f"**وضاحت (UR):** {q.get('explanation_ur', '')}"
+                            )
+                        st.divider()
                     b1, b2 = st.columns(2)
                     if b1.button("✅ Approve & Publish", key=f"pub_batch_{b['id']}", type="primary", use_container_width=True):
                         repo.review_generated_quiz_batch(session.user_id, session.role, b["id"], "published")
