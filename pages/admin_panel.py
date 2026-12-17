@@ -242,37 +242,57 @@ def render_admin_panel(ctx: dict) -> None:
     # TAB 4: AI MODEL CONFIGURATION, GLOBAL FREE-TIER BUDGETS & DIAGNOSTIC LIMIT
     # =========================================================================
     with tab_ai:
-        st.subheader("🧭 Student Diagnostic Retake Limit Policy")
-        diag_pol = repo.get_diagnostic_policy()
-        window_options = [1, 7, 15, 30]
-        cur_win = int(diag_pol.get("window_days", 7))
-        if cur_win not in window_options:
-            window_options.append(cur_win)
-            window_options.sort()
+        pol_col1, pol_col2 = st.columns(2)
+        window_labels = {
+            1: "Per Day (1 day)",
+            7: "Per Week (7 days)",
+            15: "Per 15 Days",
+            30: "Per Month (30 days)",
+        }
 
-        with st.form("admin_diag_policy_form"):
-            dc1, dc2 = st.columns(2)
-            max_att = dc1.number_input(
-                "Max Diagnostic Attempts per Student",
-                min_value=1,
-                max_value=20,
-                value=int(diag_pol.get("max_attempts", 2)),
-            )
-            win_days = dc2.selectbox(
-                "Time Window",
-                options=window_options,
-                index=window_options.index(cur_win),
-                format_func=lambda d: {
-                    1: "Per Day (1 day)",
-                    7: "Per Week (7 days)",
-                    15: "Per 15 Days",
-                    30: "Per Month (30 days)",
-                }.get(d, f"Per {d} Days"),
-            )
-            if st.form_submit_button("Save Diagnostic Limit Policy", type="primary"):
-                repo.update_diagnostic_policy(session.user_id, session.role, int(max_att), int(win_days))
-                st.success(f"Updated diagnostic limit to {int(max_att)} attempt(s) per {int(win_days)} day(s).")
-                st.rerun()
+        with pol_col1:
+            st.subheader("🧭 Diagnostic Retake Limit")
+            diag_pol = repo.get_diagnostic_policy()
+            d_opts = sorted(set([1, 7, 15, 30, int(diag_pol.get("window_days", 7))]))
+            with st.form("admin_diag_policy_form"):
+                max_att = st.number_input(
+                    "Max Diagnostic Attempts per Student",
+                    min_value=1,
+                    max_value=20,
+                    value=int(diag_pol.get("max_attempts", 2)),
+                )
+                win_days = st.selectbox(
+                    "Diagnostic Time Window",
+                    options=d_opts,
+                    index=d_opts.index(int(diag_pol.get("window_days", 7))),
+                    format_func=lambda d: window_labels.get(d, f"Per {d} Days"),
+                )
+                if st.form_submit_button("Save Diagnostic Limit", type="primary", use_container_width=True):
+                    repo.update_diagnostic_policy(session.user_id, session.role, int(max_att), int(win_days))
+                    st.success(f"Diagnostic limit: {int(max_att)} per {int(win_days)} day(s).")
+                    st.rerun()
+
+        with pol_col2:
+            st.subheader("🔄 Plan Regeneration Limit")
+            regen_pol = repo.get_plan_regeneration_policy()
+            r_opts = sorted(set([1, 7, 15, 30, int(regen_pol.get("window_days", 7))]))
+            with st.form("admin_regen_policy_form"):
+                max_regen = st.number_input(
+                    "Max Plan Regenerations per Student",
+                    min_value=1,
+                    max_value=20,
+                    value=int(regen_pol.get("max_attempts", 2)),
+                )
+                regen_win = st.selectbox(
+                    "Regeneration Time Window",
+                    options=r_opts,
+                    index=r_opts.index(int(regen_pol.get("window_days", 7))),
+                    format_func=lambda d: window_labels.get(d, f"Per {d} Days"),
+                )
+                if st.form_submit_button("Save Regeneration Limit", type="primary", use_container_width=True):
+                    repo.update_plan_regeneration_policy(session.user_id, session.role, int(max_regen), int(regen_win))
+                    st.success(f"Plan regeneration limit: {int(max_regen)} per {int(regen_win)} day(s).")
+                    st.rerun()
 
         st.divider()
         st.info("Paid AI fallbacks are permanently disabled (`allow_paid_fallback = FALSE`).")

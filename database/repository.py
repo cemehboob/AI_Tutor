@@ -1478,6 +1478,90 @@ class LocalSQLiteRepository:
                 )
         return len(rows)
 
+    # --- Plan Regeneration Limit Policy & Single-Subject Plan Stop ---
+    def get_plan_regeneration_policy(self) -> dict[str, Any]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT value_json FROM system_config WHERE key = 'plan_regeneration_policy'").fetchone()
+        if not row:
+            return {"max_attempts": 2, "window_days": 7}
+        return json.loads(row["value_json"])
+
+    def update_plan_regeneration_policy(
+        self, actor_user_id: str, actor_role: str, max_attempts: int, window_days: int
+    ) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id, "update_plan_regen_policy", "plan_regeneration_policy")
+        policy = {"max_attempts": max(1, int(max_attempts)), "window_days": max(1, int(window_days))}
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO system_config (key, value_json, updated_by, updated_at)
+                VALUES ('plan_regeneration_policy', ?, ?, ?)
+                ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json, updated_by=excluded.updated_by, updated_at=excluded.updated_at
+                """,
+                (json.dumps(policy), actor_user_id, _utc_now_iso()),
+            )
+        self.log_app_audit(actor_user_id, "update_plan_regen_policy", "plan_regeneration_policy", "allowed", policy)
+        return policy
+
+    def list_plan_regeneration_timestamps(self, actor_user_id: str, since_iso: str) -> list[str]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT created_at, metadata_json
+                FROM learning_history
+                WHERE user_id = ? AND activity_type = 'plan_updated' AND created_at >= ?
+                ORDER BY created_at ASC
+                """,
+                (actor_user_id, since_iso),
+            ).fetchall()
+        timestamps: list[str] = []
+        for r in rows:
+            meta = json.loads(r["metadata_json"] or "{}")
+            if meta.get("action") == "regenerated":
+                timestamps.append(r["created_at"])
+        return timestamps
+
+    def archive_subject_plan(self, actor_user_id: str, subject_id: str, reason_note: str) -> bool:
+        """Stop/archive the active plan for a single subject with an explicit stop date note."""
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            plan = conn.execute(
+                """
+                SELECT * FROM learning_plans
+                WHERE user_id = ? AND subject_id = ? AND status NOT IN ('archived', 'completed')
+                ORDER BY updated_at DESC LIMIT 1
+                """,
+                (actor_user_id, subject_id),
+            ).fetchone()
+            if not plan:
+                return False
+            next_ver = int(plan["active_version"]) + 1
+            conn.execute(
+                """
+                UPDATE learning_plans
+                SET status = 'archived', active_version = ?, learner_note = ?, updated_at = ?
+                WHERE id = ? AND user_id = ?
+                """,
+                (next_ver, reason_note, now, plan["id"], actor_user_id),
+            )
+            conn.execute(
+                """
+                INSERT INTO learning_plan_versions
+                (id, plan_id, user_id, version_number, status, plan_snapshot_json, learner_note, created_at)
+                VALUES (?, ?, ?, ?, 'superseded', ?, ?, ?)
+                """,
+                (str(uuid.uuid4()), plan["id"], actor_user_id, next_ver, plan["plan_snapshot_json"], reason_note, now),
+            )
+            conn.execute(
+                """
+                UPDATE learning_plan_activities
+                SET status = 'skipped', updated_at = ?
+                WHERE plan_id = ? AND user_id = ? AND status IN ('pending', 'in_progress')
+                """,
+                (now, plan["id"], actor_user_id),
+            )
+        return True
+
 
 def get_repository(settings: AppSettings, access_token: str = "") -> Any:
     """Return the active repository instance for application services.

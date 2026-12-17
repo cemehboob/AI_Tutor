@@ -341,35 +341,88 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
             st.rerun()
         return
 
-    # Top bar: Approve All Plans at once
-    if any(p["status"] != "approved" for p in plans):
+    # Check plan regeneration allowance (admin-controlled, separate from diagnostic limit)
+    regen_elig = plan_svc.check_plan_regeneration_eligibility(session.user_id)
+    regen_notice = st.session_state.pop("plan_regen_notice", None)
+    if regen_notice:
+        st.info(regen_notice)
+
+    if not regen_elig["allowed"]:
+        st.warning(
+            (
+                f"آپ منصوبہ دوبارہ بنانے کی حد پوری کر چکے ہیں ({regen_elig['used']}/{regen_elig['max_attempts']} فی {regen_elig['window_days']} دن)۔ "
+                f"براہِ کرم **{regen_elig['next_allowed_at']}** کے بعد دوبارہ کوشش کریں۔"
+            )
+            if lang == "ur"
+            else (
+                f"You have already exhausted the plan regeneration limit "
+                f"({regen_elig['used']}/{regen_elig['max_attempts']} allowed per {regen_elig['window_days']} day(s)). "
+                f"Please try again after **{regen_elig['next_allowed_at']}** (as configured by the administrator)."
+            )
+        )
+    else:
+        st.caption(
+            (f"منصوبہ دوبارہ بنانے کی حد: {regen_elig['used']}/{regen_elig['max_attempts']} استعمال شدہ (فی {regen_elig['window_days']} دن)۔")
+            if lang == "ur"
+            else f"Plan regeneration allowance: {regen_elig['used']}/{regen_elig['max_attempts']} used per {regen_elig['window_days']} day(s)."
+        )
+
+    # Top bar: Approve All Plans at once (only shown if at least one plan is not yet approved)
+    unapproved_plans = [p for p in plans if p["status"] != "approved"]
+    if unapproved_plans:
         if st.button(
-            "✅ " + ("تمام مضامین کے منصوبے منظور کریں" if lang == "ur" else f"Approve All {len(plans)} Subject Plans"),
+            "✅ " + ("تمام باقی منصوبے منظور کریں" if lang == "ur" else f"Approve All Remaining ({len(unapproved_plans)}) Subject Plans"),
             type="primary",
             use_container_width=True,
             key="btn_approve_all_plans",
         ):
-            for p in plans:
+            for p in unapproved_plans:
                 plan_svc.decide_plan(session.user_id, p["subject_id"], "approved", learner_note="Approved all subject plans.")
             st.success("All learning plans approved!" if lang == "en" else "تمام تعلیمی منصوبے منظور کر لیے گئے!")
             st.rerun()
 
     for plan in plans:
         sid = plan["subject_id"]
+        is_approved = plan["status"] == "approved"
         st.markdown(f"### {subj_map.get(sid, sid.upper())}")
         st.markdown(f"**Status:** `{plan['status']}` | **Version:** `v{plan['active_version']}`")
         st.info(plan.get("rationale_ur") if lang == "ur" else plan.get("rationale_en", ""))
 
         c1, c2, c3 = st.columns(3)
-        if c1.button("✅ " + ("منظور کریں" if lang == "ur" else "Approve"), key=f"approve_{sid}", type="primary", use_container_width=True):
+        approve_label = (
+            ("✅ " + ("منظور شدہ" if lang == "ur" else "Approved"))
+            if is_approved
+            else ("✅ " + ("منظور کریں" if lang == "ur" else "Approve"))
+        )
+        if c1.button(
+            approve_label,
+            key=f"approve_{sid}",
+            type="primary",
+            disabled=is_approved,
+            use_container_width=True,
+        ):
             plan_svc.decide_plan(session.user_id, sid, "approved", learner_note="Approved by learner.")
             st.rerun()
         if c2.button("❌ " + ("مسترد کریں" if lang == "ur" else "Reject"), key=f"reject_{sid}", use_container_width=True):
             plan_svc.decide_plan(session.user_id, sid, "rejected", learner_note="Rejected by learner.")
             st.rerun()
-        if c3.button("🔄 " + ("دوبارہ بنائیں" if lang == "ur" else "Re-Generate"), key=f"regen_{sid}", use_container_width=True):
-            plan_svc.propose_plan_from_diagnostic(session.user_id, sid, study_days_per_week=study_days)
-            st.rerun()
+        if c3.button(
+            "🔄 " + ("دوبارہ بنائیں" if lang == "ur" else "Re-Generate"),
+            key=f"regen_{sid}",
+            disabled=(not regen_elig["allowed"]),
+            use_container_width=True,
+        ):
+            try:
+                res = plan_svc.regenerate_subject_plan(session.user_id, sid, study_days_per_week=study_days)
+                if res["stopped_original"]:
+                    st.session_state["plan_regen_notice"] = (
+                        f"سابقہ منصوبے پر اختتامی تاریخ ({res['stop_date']}) درج کر کے نیا منصوبہ تیار کر دیا گیا ہے۔"
+                        if lang == "ur"
+                        else f"Original plan stopped on {res['stop_date']} and a fresh learning plan has been regenerated."
+                    )
+                st.rerun()
+            except ValueError as exc:
+                st.error(str(exc))
 
         topic_lookup = {t_item["id"]: t_item for t_item in curriculum.list_all_topics(subject_id=sid)}
         for act in plan.get("activities", []):
