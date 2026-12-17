@@ -29,7 +29,11 @@ def render_progress_and_map(ctx: dict) -> None:
     )
 
     with tab_map:
-        populated = [s for s in curriculum.list_subjects() if s.get("content_readiness") == "populated"]
+        populated = [
+            s
+            for s in curriculum.list_subjects_for_user(session.user_id if session else None)
+            if s.get("content_readiness") == "populated"
+        ]
         subj_map = {
             s["id"]: f"{s.get('icon', '📘')} {pick_lang(s, 'name', subject_content_lang(s['id'], lang))}"
             for s in populated

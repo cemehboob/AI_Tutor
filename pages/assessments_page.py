@@ -24,7 +24,12 @@ def render_assessments_page(ctx: dict) -> None:
 
     st.header("📝 " + t("nav_assessments", lang))
 
-    topics = curriculum.list_all_topics(include_unpublished=False)
+    allowed_subj_ids = {s["id"] for s in curriculum.list_subjects_for_user(session.user_id if session else None)}
+    topics = [
+        t_item
+        for t_item in curriculum.list_all_topics(include_unpublished=False)
+        if t_item["subject_id"] in allowed_subj_ids
+    ]
     topic_options = {
         t_item["id"]: f"[{t_item['subject_id'].upper()}] {pick_lang(t_item, 'title', subject_content_lang(t_item['subject_id'], lang))}"
         for t_item in topics

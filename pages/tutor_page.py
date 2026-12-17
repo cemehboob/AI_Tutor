@@ -52,7 +52,7 @@ def render_tutor_page(ctx: dict) -> None:
     UNCLEAR_CONTEXT = "__UNCLEAR__"
     unclear_label = "❓ مضمون / موضوع واضح نہیں" if lang == "ur" else "❓ Subject/topic not clear"
 
-    subjects = curriculum.list_subjects()
+    subjects = curriculum.list_subjects_for_user(session.user_id if session else None)
     subj_options: dict[str, str] = {UNCLEAR_CONTEXT: unclear_label}
     for s in subjects:
         s_lang = subject_content_lang(s["id"], lang)

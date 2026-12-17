@@ -88,3 +88,29 @@ def test_admin_curriculum_workflow_and_unauthorized_denial(tmp_path):
 
     logs = repo.list_curriculum_audit_logs(admin_logged.user_id, admin_logged.role)
     assert len(logs) >= 2
+
+
+def test_list_subjects_for_user_respects_onboarding_preferences(tmp_path):
+    repo = LocalSQLiteRepository(tmp_path / "prefs.db")
+    svc = CurriculumService(repo=repo)
+
+    # Guest sees all 11 subjects
+    assert len(svc.list_subjects_for_user(None)) == 11
+
+    student = repo.signup("prefstudent@example.com", "StrongPass123", "Bilal")
+    repo.update_profile_and_onboarding(
+        student.user_id,
+        student.user_id,
+        {
+            "display_name": "Bilal",
+            "preferred_language": "en",
+            "age_range": "10-13",
+            "subjects_of_interest": ["math", "biology", "computer_fundamentals"],
+            "learning_goals": "Master math and biology",
+            "daily_study_minutes": 30,
+            "current_learning_mode": "student_led",
+        },
+    )
+
+    user_subjects = svc.list_subjects_for_user(student.user_id)
+    assert [s["id"] for s in user_subjects] == ["math", "biology", "computer_fundamentals"]

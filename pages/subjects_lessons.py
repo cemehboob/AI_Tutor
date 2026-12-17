@@ -65,7 +65,13 @@ def render_subjects_lessons(ctx: dict) -> None:
                         repo.remove_bookmark(session.user_id, b_tid)
                         st.rerun()
 
-    subjects = curriculum.list_subjects()
+    subjects = curriculum.list_subjects_for_user(session.user_id if session else None)
+    if session and len(subjects) < len(curriculum.list_subjects()):
+        st.caption(
+            f"آپ کے منتخب کردہ {len(subjects)} مضامین دکھائے جا رہے ہیں (آپ تعارف اور پروفائل میں کسی بھی وقت مضامین تبدیل کر سکتے ہیں)۔"
+            if lang == "ur"
+            else f"Showing your {len(subjects)} selected subject(s) from Onboarding & Profile (you can add or change subjects there anytime)."
+        )
     subj_ids = [s["id"] for s in subjects]
     subj_labels = {
         s["id"]: f"{s.get('icon', '📘')} {pick_lang(s, 'name', subject_content_lang(s['id'], lang))}"

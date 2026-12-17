@@ -42,6 +42,32 @@ class CurriculumService:
     def list_subjects(self) -> list[dict[str, Any]]:
         return copy.deepcopy(self._catalog.get("subjects", []))
 
+    def list_subjects_for_user(self, user_id: str | None = None) -> list[dict[str, Any]]:
+        """Return only the subjects selected by the user during onboarding/preferences.
+
+        Falls back to all published subjects for guests or users who have not yet selected subjects.
+        """
+        all_subjects = self.list_subjects()
+        if not user_id or self.repo is None:
+            return all_subjects
+        try:
+            bundle = self.repo.get_profile_bundle(user_id, user_id)
+            prefs = bundle.get("preferences") or {}
+            selected_ids = list(prefs.get("subjects_of_interest") or [])
+            if not selected_ids:
+                selected_ids = [
+                    e["subject_id"]
+                    for e in (bundle.get("enrollments") or [])
+                    if isinstance(e, dict) and e.get("subject_id")
+                ]
+            if not selected_ids:
+                return all_subjects
+            selected_set = set(selected_ids)
+            filtered = [s for s in all_subjects if s["id"] in selected_set]
+            return filtered if filtered else all_subjects
+        except Exception:
+            return all_subjects
+
     def get_subject(self, subject_id: str) -> dict[str, Any] | None:
         for subj in self._catalog.get("subjects", []):
             if subj["id"] == subject_id:
