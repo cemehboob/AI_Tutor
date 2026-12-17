@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 from pathlib import Path
 
 import streamlit as st
@@ -31,10 +32,20 @@ from services.progress_service import ProgressService
 from services.rag_service import CurriculumRAGService
 
 ROOT_DIR = Path(__file__).resolve().parent
+ICON_PATH = ROOT_DIR / "assets" / "ai_tutor_icon.png"
+
+
+@st.cache_data
+def _load_icon_data_uri() -> str:
+    if not ICON_PATH.exists():
+        return ""
+    b64 = base64.b64encode(ICON_PATH.read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{b64}"
+
 
 st.set_page_config(
     page_title="AI Tutor — Bilingual Learning Platform",
-    page_icon="🎓",
+    page_icon=str(ICON_PATH) if ICON_PATH.exists() else "🎓",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -172,6 +183,7 @@ def _build_services() -> dict:
 
     return {
         "settings": settings,
+        "icon_uri": _load_icon_data_uri(),
         "repo": repo,
         "curriculum": curriculum,
         "rag": rag,
@@ -190,7 +202,19 @@ def _render_sidebar(ctx: dict) -> None:
     is_guest = st.session_state.get("is_guest", False)
 
     with st.sidebar:
-        st.title(f"🎓 {t('app_title', lang)}")
+        icon_uri = _load_icon_data_uri()
+        if icon_uri:
+            st.markdown(
+                f"""
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.6rem;">
+                    <img src="{icon_uri}" width="40" height="40" style="border-radius:10px;" alt="AI Tutor" />
+                    <span style="font-size:1.45rem;font-weight:700;color:var(--text-main);">{t('app_title', lang)}</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        else:
+            st.title(f"🎓 {t('app_title', lang)}")
 
         # Pill-style Language Toggle (EN | اُردو)
         with st.container(key="lang_pill_toggle"):

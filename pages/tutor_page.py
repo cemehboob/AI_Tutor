@@ -18,7 +18,19 @@ def render_tutor_page(ctx: dict) -> None:
     provider_manager = ctx["provider_manager"]
     settings = ctx["settings"]
 
-    st.header("🤖 " + t("nav_tutor", lang))
+    icon_uri = ctx.get("icon_uri", "")
+    if icon_uri:
+        st.markdown(
+            f"""
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:0.4rem;">
+                <img src="{icon_uri}" width="42" height="42" style="border-radius:10px;" alt="AI Tutor" />
+                <h2 style="margin:0;">{t('nav_tutor', lang)}</h2>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    else:
+        st.header("🤖 " + t("nav_tutor", lang))
 
     user_id = session.user_id if session else "guest_transient"
     remaining = provider_manager.remaining_daily_quota(user_id)

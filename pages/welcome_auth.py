@@ -12,11 +12,20 @@ def render_welcome_auth(ctx: dict) -> None:
     lang = st.session_state["lang"]
     repo = ctx["repo"]
 
+    icon_uri = ctx.get("icon_uri", "")
+    icon_html = (
+        f'<img src="{icon_uri}" width="54" height="54" style="border-radius:12px;" alt="AI Tutor" />'
+        if icon_uri
+        else "🎓"
+    )
     st.markdown(
         f"""
-        <div class="aitutor-hero">
-            <h1>🎓 {t('app_title', lang)}</h1>
-            <p>{t('app_tagline', lang)}</p>
+        <div class="aitutor-hero" style="display:flex;align-items:center;gap:16px;">
+            {icon_html}
+            <div>
+                <h1>{t('app_title', lang)}</h1>
+                <p>{t('app_tagline', lang)}</p>
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
