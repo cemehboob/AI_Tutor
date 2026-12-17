@@ -1,10 +1,12 @@
-"""AI Tutor Page — Bounded Curriculum RAG + Free-Only Quota Controls."""
+"""AI Tutor Page — Bounded Curriculum RAG + English/Urdu Voice Input (STT) + TTS."""
 
 from __future__ import annotations
 
+import hashlib
 import streamlit as st
 
 from services.i18n import pick_lang, t
+from services.voice_service import VoiceServiceError, synthesize_speech, transcribe_audio
 
 
 def render_tutor_page(ctx: dict) -> None:
@@ -14,6 +16,7 @@ def render_tutor_page(ctx: dict) -> None:
     curriculum = ctx["curriculum"]
     orchestrator = ctx["ai_orchestrator"]
     provider_manager = ctx["provider_manager"]
+    settings = ctx["settings"]
 
     st.header("🤖 " + t("nav_tutor", lang))
 
@@ -40,33 +43,102 @@ def render_tutor_page(ctx: dict) -> None:
     if selected_tid not in topic_options and topics:
         selected_tid = topics[0]["id"]
 
-    active_tid = st.selectbox(
-        "موجودہ سبق منتخب کریں" if lang == "ur" else "Current Lesson Context",
-        options=list(topic_options.keys()),
-        index=list(topic_options.keys()).index(selected_tid) if selected_tid in topic_options else 0,
-        format_func=lambda tid: topic_options[tid],
-    )
+    col_ctx, col_tts = st.columns([2.2, 1.0])
+    with col_ctx:
+        active_tid = st.selectbox(
+            "موجودہ سبق منتخب کریں" if lang == "ur" else "Current Lesson Context",
+            options=list(topic_options.keys()),
+            index=list(topic_options.keys()).index(selected_tid) if selected_tid in topic_options else 0,
+            format_func=lambda tid: topic_options[tid],
+        )
+    with col_tts:
+        auto_tts = st.toggle(
+            "🔊 " + ("جواب بلند آواز میں سنیں (TTS)" if lang == "ur" else "Read Replies Aloud (TTS)"),
+            value=st.session_state.get("tutor_auto_tts", True),
+            key="tutor_auto_tts_toggle",
+        )
+        st.session_state["tutor_auto_tts"] = auto_tts
+
     st.session_state["selected_topic_id"] = active_tid
     active_topic = curriculum.get_topic(active_tid, include_unpublished=False)
     subject_id = active_topic["subject_id"] if active_topic else None
 
-    # Show persisted or transient chat history
+    # --- Voice Input Section (English & Urdu) ---
+    with st.expander("🎙️ " + ("آواز کے ذریعے سوال پوچھیں (انگریزی یا اردو)" if lang == "ur" else "Ask by Voice (English or Urdu)"), expanded=False):
+        v_col1, v_col2 = st.columns([1.2, 2.0])
+        with v_col1:
+            voice_lang = st.selectbox(
+                "بولنے کی زبان" if lang == "ur" else "Spoken Language",
+                options=["auto", "en", "ur"],
+                index=2 if lang == "ur" else 1,
+                format_func=lambda v: {
+                    "auto": "Auto (English / اردو)",
+                    "en": "English",
+                    "ur": "اردو (Urdu)",
+                }[v],
+                key="tutor_voice_lang",
+            )
+        with v_col2:
+            audio_file = st.audio_input(
+                "مائیکروفون دبائیں اور اپنا سوال بولیں" if lang == "ur" else "Record your question",
+                key="tutor_audio_input",
+            )
+
+    voice_prompt: str | None = None
+    if audio_file is not None:
+        audio_bytes = audio_file.getvalue()
+        audio_hash = hashlib.sha256(audio_bytes).hexdigest()
+        if audio_bytes and st.session_state.get("last_processed_audio_hash") != audio_hash:
+            with st.spinner("آواز کو متن میں تبدیل کیا جا رہا ہے..." if lang == "ur" else "Transcribing your voice question..."):
+                try:
+                    tx = transcribe_audio(
+                        audio_bytes=audio_bytes,
+                        language=voice_lang,
+                        settings=settings,
+                        filename=getattr(audio_file, "name", "recording.wav"),
+                    )
+                    st.session_state["last_processed_audio_hash"] = audio_hash
+                    voice_prompt = tx.text
+                    st.caption(f"🎙️ Transcribed ({tx.provider}): {tx.text}")
+                except VoiceServiceError as exc:
+                    st.session_state["last_processed_audio_hash"] = audio_hash
+                    st.warning(str(exc))
+
+    # --- Show persisted or transient chat history ---
     if session:
         history = repo.list_ai_messages(session.user_id, topic_id=active_tid, limit=20)
     else:
         history = st.session_state.setdefault("guest_tutor_chat", [])
 
-    for msg in history:
+    tts_cache: dict[str, bytes] = st.session_state.setdefault("tutor_tts_cache", {})
+
+    for idx, msg in enumerate(history):
         role = "user" if msg["sender"] == "learner" else "assistant"
         with st.chat_message(role):
             st.write(msg["content"])
-            if role == "assistant" and msg.get("provider_used"):
-                st.caption(f"Source: {msg['provider_used']} ({msg.get('model_used') or 'curriculum'})")
+            if role == "assistant":
+                msg_lang = msg.get("language") or lang
+                msg_key = f"tts_{idx}_{hashlib.md5(msg['content'].encode('utf-8')).hexdigest()[:8]}"
+                if msg.get("provider_used"):
+                    st.caption(f"Source: {msg['provider_used']} ({msg.get('model_used') or 'curriculum'})")
+                if msg_key in tts_cache:
+                    st.audio(tts_cache[msg_key], format="audio/mp3")
+                elif st.button("🔊 " + ("سنیں" if lang == "ur" else "Listen"), key=f"btn_{msg_key}"):
+                    try:
+                        tts_cache[msg_key] = synthesize_speech(msg["content"], language=msg_lang)
+                        st.audio(tts_cache[msg_key], format="audio/mp3")
+                    except VoiceServiceError as exc:
+                        st.warning(str(exc))
 
-    prompt = st.chat_input(
+    typed_prompt = st.chat_input(
         "اس سبق کے بارے میں اپنا سوال لکھیں..." if lang == "ur" else "Ask a question about this lesson..."
     )
+    prompt = voice_prompt or typed_prompt
+
     if prompt:
+        # Determine reply language: if user spoke Urdu explicitly, reply in Urdu; else follow UI lang
+        reply_lang = "ur" if (voice_prompt and voice_lang == "ur") else ("en" if (voice_prompt and voice_lang == "en") else lang)
+
         with st.chat_message("user"):
             st.write(prompt)
 
@@ -79,7 +151,7 @@ def render_tutor_page(ctx: dict) -> None:
         reply = orchestrator.ask_tutor(
             user_id=user_id,
             question=prompt,
-            language=lang,
+            language=reply_lang,
             subject_id=subject_id,
             current_topic_id=active_tid,
             learner_profile_summary=profile_summary,
@@ -89,28 +161,43 @@ def render_tutor_page(ctx: dict) -> None:
             if reply.quota_exhausted:
                 st.warning(
                     "مفت اے آئی کوٹہ ختم ہو گیا ہے۔ نصاب سے متعلقہ رہنمائی نیچے دکھائی جا رہی ہے۔"
-                    if lang == "ur"
+                    if reply_lang == "ur"
                     else "Free AI quota reached. Showing curriculum-grounded fallback below — all non-AI features remain usable."
                 )
             st.write(reply.answer_text)
             st.caption(f"Provider: {reply.provider} | Grounded topics: {', '.join(reply.retrieved_topic_ids) or 'none'}")
 
+            if auto_tts:
+                try:
+                    audio_mp3 = synthesize_speech(reply.answer_text, language=reply_lang)
+                    new_key = f"tts_{len(history) + 1}_{hashlib.md5(reply.answer_text.encode('utf-8')).hexdigest()[:8]}"
+                    tts_cache[new_key] = audio_mp3
+                    st.audio(audio_mp3, format="audio/mp3", autoplay=True)
+                except VoiceServiceError as exc:
+                    st.caption(f"TTS unavailable: {exc}")
+
         if session:
-            repo.save_ai_message(session.user_id, subject_id, active_tid, "learner", prompt, language=lang)
+            repo.save_ai_message(session.user_id, subject_id, active_tid, "learner", prompt, language=reply_lang)
             repo.save_ai_message(
                 session.user_id,
                 subject_id,
                 active_tid,
                 "assistant",
                 reply.answer_text,
-                language=lang,
+                language=reply_lang,
                 provider_used=reply.provider,
                 model_used=reply.model,
                 retrieved_topic_ids=reply.retrieved_topic_ids,
             )
             repo.record_history(session.user_id, subject_id, active_tid, "tutor_question", "student_led")
         else:
-            st.session_state["guest_tutor_chat"].append({"sender": "learner", "content": prompt})
+            st.session_state["guest_tutor_chat"].append({"sender": "learner", "content": prompt, "language": reply_lang})
             st.session_state["guest_tutor_chat"].append(
-                {"sender": "assistant", "content": reply.answer_text, "provider_used": reply.provider, "model_used": reply.model}
+                {
+                    "sender": "assistant",
+                    "content": reply.answer_text,
+                    "language": reply_lang,
+                    "provider_used": reply.provider,
+                    "model_used": reply.model,
+                }
             )
