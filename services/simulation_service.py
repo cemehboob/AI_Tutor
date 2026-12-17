@@ -16,6 +16,10 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from services.simulation_generator import SimulationGeneratorProcess
+
+_GENERATOR = SimulationGeneratorProcess()
+
 
 SIMULATION_STYLES: dict[str, dict[str, str]] = {
     "process_flow": {
@@ -69,87 +73,28 @@ class SimulationSpec:
     language: str
     visual_archetype: str
     scenes: list[dict[str, Any]]
+    chapter_id: str = ""
+    chapter_title: str = ""
     narration_enabled: bool = True
     subtitles_enabled: bool = True
 
 
-def recommend_style_for_topic(subject_id: str, topic: dict[str, Any] | None = None) -> str:
-    """Return the most pedagogically effective default style for a subject/topic."""
-    sid = (subject_id or "").lower()
-    if sid == "math":
-        return "worked_example"
-    if sid in ("biology", "chemistry", "general_science", "computer_fundamentals"):
-        return "process_flow"
-    if sid in ("english", "urdu", "islamiat", "pakistan_studies", "social_studies"):
-        return "concept_cards"
-    return "process_flow"
+def recommend_style_for_topic(
+    subject_id: str,
+    topic: dict[str, Any] | None = None,
+    chapter: dict[str, Any] | None = None,
+) -> str:
+    """Return the most pedagogically effective default style for a (subject, chapter, topic)."""
+    return _GENERATOR.recommend_style({"id": subject_id}, chapter, topic or {})
 
 
-def detect_visual_archetype(subject_id: str, topic: dict[str, Any]) -> str:
-    """Choose the most accurate illustrated canvas diagram archetype for the subject & topic."""
-    sid = (subject_id or "").lower()
-    title_l = (topic.get("title_en") or "").lower()
-    text = f"{title_l} {(topic.get('explanation_en') or '').lower()} {(topic.get('id') or '').lower()}"
-
-    # 1. Biology & Living Systems (check photosynthesis/plants BEFORE generic cell!)
-    if any(k in title_l for k in ("photosynthesis", "plant", "root", "stem", "leaf", "leaves", "flower", "pollination", "seed")):
-        return "photosynthesis"
-    if any(k in title_l for k in ("cell", "microscope", "tissue", "organ", "mitosis", "dna")):
-        return "cell"
-    if sid == "biology":
-        if "photosynthesis" in text:
-            return "photosynthesis"
-        if any(k in text for k in ("nucleus", "membrane", "cytoplasm", "cell wall")):
-            return "cell"
-        return "bio_cycle"
-
-    # 2. General Science & Earth/Space
-    if any(k in title_l for k in ("water cycle", "cloud", "rain", "weather", "clean water", "evaporation")):
-        return "water_cycle"
-    if any(k in title_l for k in ("states of matter", "solid", "liquid", "gas", "matter")):
-        return "states_of_matter"
-    if any(k in title_l for k in ("solar", "planet", "moon", "sun", "space", "day, night", "earth")):
-        return "solar_system"
-
-    # 3. Physics (Forces, Motion, Energy, Electricity, Light, Sound)
-    if sid == "physics" or any(k in title_l for k in ("force", "motion", "speed", "gravity", "friction", "energy", "work", "mass", "circuit", "magnet")):
-        return "physics_motion"
-
-    # 4. Chemistry
-    if any(k in title_l for k in ("acid", "base", "neutral", "ph")):
-        return "chemistry_ph"
-    if sid == "chemistry" or any(k in title_l for k in ("atom", "molecule", "element", "periodic", "compound", "mixture", "metal", "solution")):
-        return "chemistry"
-
-    # 5. Mathematics
-    if sid == "math":
-        if any(k in title_l for k in ("place value", "addition", "subtraction", "rounding", "number")):
-            return "math_place_value"
-        if any(k in title_l for k in ("fraction", "percent", "ratio", "decimal")):
-            return "math_bars"
-        if any(k in title_l for k in ("angle", "triangle", "perimeter", "area", "shape", "geometry")):
-            return "math_geo"
-        return "math_flow"
-
-    # 6. Computer Fundamentals
-    if sid == "computer_fundamentals":
-        if any(k in title_l for k in ("password", "safe", "safety", "scam", "phishing", "privacy", "citizen", "security")):
-            return "computer_safety"
-        return "computer"
-
-    # 7. Languages (English & Urdu)
-    if sid in ("english", "urdu"):
-        return "language"
-
-    # 8. Geography / Maps / Pakistan Studies / Social Studies
-    if any(k in title_l for k in ("map", "compass", "province", "river", "punjab", "sindh", "khyber", "balochistan", "mountain", "geography")):
-        return "map_compass"
-    if sid == "islamiat" or any(k in title_l for k in ("pillar", "tawheed", "prophethood", "quran", "truthful", "respect", "islam")):
-        return "islamic_pillars"
-    if sid in ("pakistan_studies", "social_studies"):
-        return "timeline"
-
-    return "bio_cycle"
+def detect_visual_archetype(
+    subject_id: str,
+    topic: dict[str, Any],
+    chapter: dict[str, Any] | None = None,
+) -> str:
+    """Resolve the exact visual diagram archetype using Subject, Chapter, and Topic."""
+    return _GENERATOR.resolve_visual_archetype({"id": subject_id}, chapter, topic)
 
 
 def _split_sentences(text: str, max_parts: int = 4) -> list[str]:
@@ -197,19 +142,25 @@ def _extract_keywords(topic: dict[str, Any], lang: str) -> list[str]:
 def build_simulation_spec(
     topic: dict[str, Any],
     subject: dict[str, Any],
+    chapter: dict[str, Any] | None = None,
     style: str = "process_flow",
     visual_mode: str = "2.5D",
     language: str = "en",
     narration_enabled: bool = True,
     subtitles_enabled: bool = True,
 ) -> SimulationSpec:
-    """Build a structured 6-scene bilingual simulation spec grounded in the lesson."""
+    """Build a structured 6-scene bilingual simulation spec using Subject, Chapter, and Topic."""
     sim_lang = "ur" if language == "ur" else "en"
     style = style if style in SIMULATION_STYLES else "process_flow"
     visual_mode = visual_mode if visual_mode in VISUAL_MODES else "2.5D"
 
     subj_id = subject.get("id") or topic.get("subject_id", "general")
     subj_name = subject.get("name_ur" if sim_lang == "ur" else "name_en") or subj_id.replace("_", " ").title()
+    chapter_id = (chapter or {}).get("id") or topic.get("chapter_id", "")
+    chapter_title = (
+        (chapter or {}).get("title_ur" if sim_lang == "ur" else "title_en")
+        or chapter_id.replace("_", " ").title()
+    )
     topic_title = topic.get("title_ur" if sim_lang == "ur" else "title_en") or topic.get("id", "Lesson")
     explanation = topic.get("explanation_ur" if sim_lang == "ur" else "explanation_en") or ""
     objectives = [
@@ -237,7 +188,8 @@ def build_simulation_spec(
         else f"Summary: In {topic_title}, you learned to {objectives[0].rstrip('.').lower() if objectives else core_rule}"
     )
 
-    archetype = detect_visual_archetype(subj_id, topic)
+    blueprint = _GENERATOR.ensure_topic_simulation(subject, chapter, topic, persist=False)
+    archetype = blueprint["visual_archetype"]
     keywords = _extract_keywords(topic, sim_lang)
 
     if sim_lang == "ur":
@@ -382,6 +334,8 @@ def build_simulation_spec(
         topic_id=topic.get("id", "topic"),
         subject_id=subj_id,
         subject_name=subj_name,
+        chapter_id=chapter_id,
+        chapter_title=chapter_title,
         topic_title=topic_title,
         style=style,
         visual_mode=visual_mode,
@@ -436,6 +390,8 @@ def build_simulation_html(spec: SimulationSpec) -> str:
         "subjectId": spec.subject_id,
         "subjectName": spec.subject_name,
         "subjectUpper": subj_upper,
+        "chapterId": spec.chapter_id,
+        "chapterTitle": spec.chapter_title,
         "topicTitle": spec.topic_title,
         "style": spec.style,
         "styleShort": style_short,
@@ -2294,8 +2250,248 @@ function drawIslamicPillarsLab(cx, cy, t) {{
   ctx.restore();
 }}
 
+function drawHumanDigestiveLab(cx, cy, t) {{
+  // Animated Digestive System: Mouth -> Esophagus -> Stomach -> Small Intestine -> Nutrients!
+  ctx.save();
+  const stages = [
+    {{ x: cx - 195, y: cy - 34, col: "#f6ad55", lbl: SIM.isUrdu ? "منہ (چبانا)" : "1. Mouth" }},
+    {{ x: cx - 100, y: cy - 34, col: "#fc8181", lbl: SIM.isUrdu ? "خوراک کی نالی" : "2. Esophagus" }},
+    {{ x: cx - 2,   y: cy - 12, col: "#ed64a6", lbl: SIM.isUrdu ? "معدہ (Stomach)" : "3. Stomach" }},
+    {{ x: cx + 102, y: cy + 16, col: "#48bb78", lbl: SIM.isUrdu ? "چھوٹی آنت" : "4. Intestine" }},
+    {{ x: cx + 200, y: cy - 12, col: "#4299e1", lbl: SIM.isUrdu ? "توانائی جذب" : "5. Nutrients" }},
+  ];
+  // Digestive tract tube
+  ctx.strokeStyle = "rgba(252, 129, 129, 0.45)";
+  ctx.lineWidth = 14;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  stages.forEach((s, i) => i === 0 ? ctx.moveTo(s.x, s.y) : ctx.lineTo(s.x, s.y));
+  ctx.stroke();
+
+  // Animated glowing food bolus moving along tract
+  const seg = Math.floor((t * 0.75) % 4);
+  const frac = (t * 0.75) % 1;
+  const bx = stages[seg].x + (stages[seg + 1].x - stages[seg].x) * frac;
+  const by = stages[seg].y + (stages[seg + 1].y - stages[seg].y) * frac;
+  ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fillStyle = "#fefcbf"; ctx.fill();
+  ctx.strokeStyle = "#f6e05e"; ctx.lineWidth = 2; ctx.stroke();
+
+  stages.forEach((s, i) => {{
+    const active = Math.min(4, state.step) === i;
+    const rad = (i === 2 ? 28 : 22) * (active ? 1.12 : 1);
+    ctx.beginPath(); ctx.arc(s.x, s.y, rad, 0, Math.PI * 2);
+    ctx.fillStyle = s.col + (active ? "ee" : "99"); ctx.fill();
+    ctx.strokeStyle = active ? "#ffffff" : "rgba(255,255,255,0.4)"; ctx.lineWidth = active ? 2.5 : 1.3; ctx.stroke();
+    if (state.labels) {{
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(s.lbl, s.x, s.y + rad + 16);
+    }}
+  }});
+  ctx.restore();
+}}
+
+function drawHumanRespiratoryLab(cx, cy, t) {{
+  // Animated Breathing Lungs + Trachea + O2 In / CO2 Out!
+  ctx.save();
+  const breath = 1 + 0.08 * Math.sin(t * 2.4);
+  // Trachea
+  ctx.strokeStyle = "#90cdf4"; ctx.lineWidth = 10; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(cx, cy - 82); ctx.lineTo(cx, cy - 22); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy - 24); ctx.lineTo(cx - 46, cy - 4); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy - 24); ctx.lineTo(cx + 46, cy - 4); ctx.stroke();
+
+  // Left & Right Lungs expanding/contracting
+  [-62, 62].forEach(dx => {{
+    ctx.beginPath();
+    ctx.ellipse(cx + dx, cy + 12, 42 * breath, 58 * breath, dx < 0 ? 0.14 : -0.14, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(237, 100, 166, 0.55)"; ctx.fill();
+    ctx.strokeStyle = "#fbb6ce"; ctx.lineWidth = 2.4; ctx.stroke();
+  }});
+  drawDashedArrow(cx - 170, cy - 52, cx - 18, cy - 62, "#63b3ed", t);
+  drawDashedArrow(cx + 18, cy - 62, cx + 170, cy - 52, "#f6ad55", t);
+  if (state.labels) {{
+    ctx.fillStyle = "#90cdf4"; ctx.font = "700 11.5px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(SIM.isUrdu ? "آکسیجن اندر (O₂)" : "O₂ Inhale →", cx - 145, cy - 66);
+    ctx.fillStyle = "#fbd38d";
+    ctx.fillText(SIM.isUrdu ? "CO₂ باہر" : "→ CO₂ Exhale", cx + 145, cy - 66);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(SIM.isUrdu ? "پھیپھڑے (Lungs)" : "Lungs (Expand & Contract)", cx, cy + 84);
+  }}
+  ctx.restore();
+}}
+
+function drawHumanCirculatoryLab(cx, cy, t) {{
+  // Pulsing Heart + Red Oxygenated / Blue Deoxygenated Blood Loop!
+  ctx.save();
+  const beat = 1 + 0.09 * Math.abs(Math.sin(t * 3.8));
+  // Circulation loop
+  ctx.beginPath(); ctx.ellipse(cx, cy - 4, 155, 62, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(229, 62, 62, 0.55)"; ctx.lineWidth = 6; ctx.stroke();
+  // Moving blood cells
+  for (let i = 0; i < 4; i++) {{
+    const ang = t * 1.3 + i * (Math.PI / 2);
+    const px = cx + Math.cos(ang) * 155;
+    const py = cy - 4 + Math.sin(ang) * 62;
+    ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2);
+    ctx.fillStyle = py < cy ? "#fc8181" : "#63b3ed"; ctx.fill();
+  }}
+  // Pulsing Heart Center
+  ctx.beginPath(); ctx.arc(cx, cy - 4, 34 * beat, 0, Math.PI * 2);
+  ctx.fillStyle = "#e53e3e"; ctx.fill();
+  ctx.strokeStyle = "#feb2b2"; ctx.lineWidth = 2.5; ctx.stroke();
+  if (state.labels) {{
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(SIM.isUrdu ? "دل (Heart)" : "Heart", cx, cy);
+    ctx.fillStyle = "#feb2b2";
+    ctx.fillText(SIM.isUrdu ? "آکسیجن والا خون (شریانیں)" : "Oxygen-Rich Blood (Arteries)", cx, cy - 76);
+    ctx.fillStyle = "#90cdf4";
+    ctx.fillText(SIM.isUrdu ? "واپسی خون (وریدیں)" : "Return Blood (Veins)", cx, cy + 76);
+  }}
+  ctx.restore();
+}}
+
+function drawHumanNervousLab(cx, cy, t) {{
+  ctx.save();
+  // Glowing Brain in center + 5 Senses radial nodes
+  const senses = SIM.isUrdu ? ["بینائی", "سماعت", "لمس", "ذائقہ", "سونگھنا"] : ["Sight", "Hearing", "Touch", "Taste", "Smell"];
+  for (let i = 0; i < 5; i++) {{
+    const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+    const sx = cx + Math.cos(ang) * 115;
+    const sy = cy - 2 + Math.sin(ang) * 70;
+    drawDashedArrow(sx, sy, cx, cy - 2, "#a3bffa", t);
+    ctx.beginPath(); ctx.arc(sx, sy, 22, 0, Math.PI * 2);
+    ctx.fillStyle = "#4c51bf"; ctx.fill(); ctx.strokeStyle = "#c3dafe"; ctx.lineWidth = 1.6; ctx.stroke();
+    if (state.labels) {{
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(senses[i], sx, sy + 4);
+    }}
+  }}
+  ctx.beginPath(); ctx.arc(cx, cy - 2, 34, 0, Math.PI * 2);
+  ctx.fillStyle = "#805ad5"; ctx.fill(); ctx.strokeStyle = "#e9d8fd"; ctx.lineWidth = 2.4; ctx.stroke();
+  if (state.labels) {{
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(SIM.isUrdu ? "دماغ" : "Brain", cx, cy + 2);
+  }}
+  ctx.restore();
+}}
+
+function drawHumanSkeletonLab(cx, cy, t) {{
+  ctx.save();
+  const bend = Math.sin(t * 2.2) * 0.32;
+  // Upper arm bone
+  ctx.strokeStyle = "#edf2f7"; ctx.lineWidth = 14; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(cx - 110, cy + 16); ctx.lineTo(cx, cy + 16); ctx.stroke();
+  // Forearm bone bending at joint
+  const fx = cx + Math.cos(-0.6 + bend) * 110;
+  const fy = cy + 16 + Math.sin(-0.6 + bend) * 110;
+  ctx.beginPath(); ctx.moveTo(cx, cy + 16); ctx.lineTo(fx, fy); ctx.stroke();
+  // Muscle band
+  ctx.strokeStyle = "#e53e3e"; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(cx - 75, cy - 6); ctx.quadraticCurveTo(cx - 10, cy - 36 - bend * 20, fx - 25, fy + 10); ctx.stroke();
+  // Joint circle
+  ctx.beginPath(); ctx.arc(cx, cy + 16, 14, 0, Math.PI * 2);
+  ctx.fillStyle = "#4299e1"; ctx.fill(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+  if (state.labels) {{
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 11.5px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(SIM.isUrdu ? "جوڑ (Joint)" : "Joint Hinge", cx, cy + 46);
+    ctx.fillStyle = "#feb2b2";
+    ctx.fillText(SIM.isUrdu ? "پٹھے (Muscle)" : "Contracting Muscle", cx - 15, cy - 48);
+  }}
+  ctx.restore();
+}}
+
+function drawFoodChainLab(cx, cy, t) {{
+  ctx.save();
+  const items = [
+    {{ x: cx - 200, col: "#ecc94b", icon: "☀️", lbl: SIM.isUrdu ? "سورج" : "Sun" }},
+    {{ x: cx - 100, col: "#48bb78", icon: "🌿", lbl: SIM.isUrdu ? "پودے" : "Producer" }},
+    {{ x: cx,       col: "#4299e1", icon: "🐇", lbl: SIM.isUrdu ? "سبزی خور" : "Herbivore" }},
+    {{ x: cx + 100, col: "#ed8936", icon: "🦊", lbl: SIM.isUrdu ? "گوشت خور" : "Carnivore" }},
+    {{ x: cx + 200, col: "#9f7aea", icon: "🍄", lbl: SIM.isUrdu ? "تجزیہ کار" : "Decomposer" }},
+  ];
+  for (let i = 0; i < items.length - 1; i++) {{
+    drawDashedArrow(items[i].x + 28, cy - 6, items[i + 1].x - 28, cy - 6, "#68d391", t);
+  }}
+  items.forEach((it, i) => {{
+    const active = Math.min(4, state.step) === i;
+    ctx.beginPath(); ctx.arc(it.x, cy - 6, active ? 28 : 24, 0, Math.PI * 2);
+    ctx.fillStyle = it.col + (active ? "dd" : "77"); ctx.fill();
+    ctx.strokeStyle = active ? "#ffffff" : "rgba(255,255,255,0.35)"; ctx.lineWidth = active ? 2.4 : 1.2; ctx.stroke();
+    ctx.font = "20px sans-serif"; ctx.textAlign = "center"; ctx.fillText(it.icon, it.x, cy + 1);
+    if (state.labels) {{
+      ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px sans-serif";
+      ctx.fillText(it.lbl, it.x, cy + 40);
+    }}
+  }});
+  ctx.restore();
+}}
+
+function drawSpreadsheetTableLab(cx, cy, t) {{
+  // Animated Spreadsheet Grid (A1:D4) + Live Formula Bar (=SUM(B2:B4))!
+  ctx.save();
+  const gx = cx - 210, gy = cy - 78, gw = 420, gh = 152;
+  // Formula Bar
+  roundRect(ctx, gx, gy, gw, 26, 6);
+  ctx.fillStyle = "rgba(18, 42, 68, 0.95)"; ctx.fill();
+  ctx.strokeStyle = "#4fd1c5"; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.fillStyle = "#81e6d9"; ctx.font = "700 11.5px monospace"; ctx.textAlign = "left";
+  ctx.fillText("fx  =SUM(B2:B4)  →  270", gx + 12, gy + 17);
+
+  // Table Grid (4 cols x 4 rows)
+  const cols = ["", "A (Item)", "B (Score)", "C (Grade)"];
+  const rows = [
+    ["1", "Math", "95", "A+"],
+    ["2", "Science", "85", "A"],
+    ["3", "English", "90", "A+"],
+    ["4", "Total", "=SUM", "270"],
+  ];
+  const colW = [36, 132, 126, 126];
+  const rowH = 24;
+  const tableY = gy + 32;
+
+  // Header row
+  let curX = gx;
+  cols.forEach((h, ci) => {{
+    ctx.fillStyle = "rgba(49, 130, 206, 0.38)";
+    ctx.fillRect(curX, tableY, colW[ci], rowH);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.35)"; ctx.strokeRect(curX, tableY, colW[ci], rowH);
+    ctx.fillStyle = "#90cdf4"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(h, curX + colW[ci] / 2, tableY + 16);
+    curX += colW[ci];
+  }});
+
+  // Data rows with active animated cell highlight
+  const activeRow = state.step % 4;
+  rows.forEach((r, ri) => {{
+    let rx = gx;
+    const ry = tableY + (ri + 1) * rowH;
+    r.forEach((val, ci) => {{
+      const isCellActive = (ri === activeRow && ci === 2) || (ri === 3 && ci === 3 && state.step >= 4);
+      ctx.fillStyle = isCellActive ? "rgba(72, 187, 120, 0.38)" : "rgba(15, 29, 50, 0.85)";
+      ctx.fillRect(rx, ry, colW[ci], rowH);
+      ctx.strokeStyle = isCellActive ? "#68d391" : "rgba(148, 163, 184, 0.25)";
+      ctx.lineWidth = isCellActive ? 2 : 1;
+      ctx.strokeRect(rx, ry, colW[ci], rowH);
+      ctx.fillStyle = isCellActive ? "#ffffff" : "#e2e8f0";
+      ctx.font = (isCellActive ? "700 " : "500 ") + "11.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(val, rx + colW[ci] / 2, ry + 16);
+      rx += colW[ci];
+    }});
+  }});
+  ctx.restore();
+}}
+
 function drawSubjectDiagram(cx, cy, t) {{
-  if (SIM.archetype === "photosynthesis") drawPhotosynthesisLab(cx, cy, t);
+  if (SIM.archetype === "human_digestive") drawHumanDigestiveLab(cx, cy, t);
+  else if (SIM.archetype === "human_respiratory") drawHumanRespiratoryLab(cx, cy, t);
+  else if (SIM.archetype === "human_circulatory") drawHumanCirculatoryLab(cx, cy, t);
+  else if (SIM.archetype === "human_nervous") drawHumanNervousLab(cx, cy, t);
+  else if (SIM.archetype === "human_skeleton") drawHumanSkeletonLab(cx, cy, t);
+  else if (SIM.archetype === "food_chain") drawFoodChainLab(cx, cy, t);
+  else if (SIM.archetype === "spreadsheet_table") drawSpreadsheetTableLab(cx, cy, t);
+  else if (SIM.archetype === "photosynthesis") drawPhotosynthesisLab(cx, cy, t);
   else if (SIM.archetype === "cell") drawCellLab(cx, cy, t);
   else if (SIM.archetype === "water_cycle") drawWaterCycleLab(cx, cy, t);
   else if (SIM.archetype === "states_of_matter") drawStatesOfMatterLab(cx, cy, t);

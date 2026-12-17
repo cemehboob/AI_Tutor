@@ -99,3 +99,40 @@ def test_visual_archetype_and_style_recommendations_match_subjects():
     urdu_topics = curr.list_all_topics(subject_id="urdu")
     assert detect_visual_archetype("urdu", urdu_topics[0]) == "language"
     assert recommend_style_for_topic("urdu", urdu_topics[0]) == "concept_cards"
+
+
+def test_simulation_generator_process_uses_subject_chapter_topic_and_auto_generates_new_topics(tmp_path):
+    from services.simulation_generator import SimulationGeneratorProcess
+
+    curr = CurriculumService()
+    gen = SimulationGeneratorProcess(registry_path=tmp_path / "sim_registry.json")
+
+    # Whole-word matching fixes: Digestive & Respiratory must NOT map to photosynthesis!
+    bio_subj = curr.get_subject("biology")
+    bio_topics = {t["id"]: t for t in curr.list_all_topics(subject_id="biology")}
+    assert gen.resolve_visual_archetype(bio_subj, None, bio_topics["bio_digestive"]) == "human_digestive"
+    assert gen.resolve_visual_archetype(bio_subj, None, bio_topics["bio_respiratory"]) == "human_respiratory"
+    assert gen.resolve_visual_archetype(bio_subj, None, bio_topics["bio_circulatory"]) == "human_circulatory"
+
+    # Computer Fundamentals -> Intro to Spreadsheets & Tables
+    comp_subj = curr.get_subject("computer_fundamentals")
+    comp_topics = curr.list_all_topics(subject_id="computer_fundamentals")
+    sheet_topic = next(t for t in comp_topics if "spreadsheet" in t["title_en"].lower())
+    assert gen.resolve_visual_archetype(comp_subj, None, sheet_topic) == "spreadsheet_table"
+
+    # Brand-new topic added to the system automatically gets a blueprint persisted in the registry!
+    new_chapter = {"id": "ch_new_human", "title_en": "Chapter 5: Human Body Systems", "title_ur": "انسانی جسم"}
+    new_topic = {
+        "id": "bio_new_stomach",
+        "subject_id": "biology",
+        "chapter_id": "ch_new_human",
+        "title_en": "How the Stomach Digests Food",
+        "title_ur": "معدہ خوراک کیسے ہضم کرتا ہے",
+        "explanation_en": "The stomach uses digestive juices to break down food.",
+        "curriculum_version": 1,
+    }
+    bp = gen.ensure_topic_simulation(bio_subj, new_chapter, new_topic, persist=True)
+    assert bp["visual_archetype"] == "human_digestive"
+    assert bp["chapter_id"] == "ch_new_human"
+    assert bp["subject_id"] == "biology"
+    assert (tmp_path / "sim_registry.json").exists()

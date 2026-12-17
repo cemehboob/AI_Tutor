@@ -257,7 +257,12 @@ def render_subjects_lessons(ctx: dict) -> None:
         st.rerun()
 
     st.divider()
-    render_simulation_studio(topic=topic, subject=active_subj, ui_lang=lang)
+    render_simulation_studio(
+        topic=topic,
+        subject=active_subj,
+        chapter=chapter_map.get(selected_cid),
+        ui_lang=lang,
+    )
 
     if selected_sid == "math":
         st.divider()

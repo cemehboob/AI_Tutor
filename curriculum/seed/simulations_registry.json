@@ -1,0 +1,5062 @@
+{
+  "math_place_value": {
+    "topic_id": "math_place_value",
+    "subject_id": "math",
+    "chapter_id": "math_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Place Value & Addition",
+    "topic_title_ur": "مقامی قیمت اور جمع",
+    "visual_archetype": "math_place_value",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "27367a71c0e5"
+  },
+  "math_mult": {
+    "topic_id": "math_mult",
+    "subject_id": "math",
+    "chapter_id": "math_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Multiplication Basics (Published v3)",
+    "topic_title_ur": "ضرب کی بنیادیں",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "db3364ec567b"
+  },
+  "math_div": {
+    "topic_id": "math_div",
+    "subject_id": "math",
+    "chapter_id": "math_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Division & Equal Sharing",
+    "topic_title_ur": "تقسیم اور برابر بانٹنا",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "8c56b8493341"
+  },
+  "math_frac": {
+    "topic_id": "math_frac",
+    "subject_id": "math",
+    "chapter_id": "math_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Understanding Fractions",
+    "topic_title_ur": "کسور کی سمجھ",
+    "visual_archetype": "math_bars",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "220e3d954fd9"
+  },
+  "math_pct": {
+    "topic_id": "math_pct",
+    "subject_id": "math",
+    "chapter_id": "math_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Percentages in Daily Life",
+    "topic_title_ur": "روزمرہ زندگی میں فیصد",
+    "visual_archetype": "math_bars",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "154176c8b2f8"
+  },
+  "math_sub": {
+    "topic_id": "math_sub",
+    "subject_id": "math",
+    "chapter_id": "math_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Subtraction with Borrowing",
+    "topic_title_ur": "حاصل کے ساتھ تفریق",
+    "visual_archetype": "math_place_value",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "603789a2ebbb"
+  },
+  "math_even_odd": {
+    "topic_id": "math_even_odd",
+    "subject_id": "math",
+    "chapter_id": "math_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Even & Odd Numbers",
+    "topic_title_ur": "جفت اور طاق اعداد",
+    "visual_archetype": "math_place_value",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "028ebd06147e"
+  },
+  "math_rounding": {
+    "topic_id": "math_rounding",
+    "subject_id": "math",
+    "chapter_id": "math_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Rounding & Estimation",
+    "topic_title_ur": "تخمینہ اور قربت",
+    "visual_archetype": "math_place_value",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "11dbe6c281eb"
+  },
+  "math_factors": {
+    "topic_id": "math_factors",
+    "subject_id": "math",
+    "chapter_id": "math_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Factors & Multiples",
+    "topic_title_ur": "اجزائے ضربی اور اضعاف",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c7698388779b"
+  },
+  "math_primes": {
+    "topic_id": "math_primes",
+    "subject_id": "math",
+    "chapter_id": "math_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Prime & Composite Numbers",
+    "topic_title_ur": "مفرد اور مرکب اعداد",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "cdc71b338385"
+  },
+  "math_decimals": {
+    "topic_id": "math_decimals",
+    "subject_id": "math",
+    "chapter_id": "math_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Decimals & Place Value",
+    "topic_title_ur": "اعشاری اعداد اور مقامی قیمت",
+    "visual_archetype": "math_place_value",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "4e9ea42bd63e"
+  },
+  "math_ratios": {
+    "topic_id": "math_ratios",
+    "subject_id": "math",
+    "chapter_id": "math_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Ratios & Proportions",
+    "topic_title_ur": "نسبت اور تناسب",
+    "visual_archetype": "math_bars",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2a345fa13efe"
+  },
+  "math_order_ops": {
+    "topic_id": "math_order_ops",
+    "subject_id": "math",
+    "chapter_id": "math_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Order of Operations (BODMAS)",
+    "topic_title_ur": "عملیات کی ترتیب (BODMAS)",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "ddbdac6ed782"
+  },
+  "math_perimeter": {
+    "topic_id": "math_perimeter",
+    "subject_id": "math",
+    "chapter_id": "math_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Perimeter of Shapes",
+    "topic_title_ur": "اشکال کا احاطہ",
+    "visual_archetype": "math_geo",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a6950e6d83a5"
+  },
+  "math_area": {
+    "topic_id": "math_area",
+    "subject_id": "math",
+    "chapter_id": "math_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Area of Rectangles & Squares",
+    "topic_title_ur": "مستطیل اور مربع کا رقبہ",
+    "visual_archetype": "math_geo",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "0b3cab78f812"
+  },
+  "math_angles": {
+    "topic_id": "math_angles",
+    "subject_id": "math",
+    "chapter_id": "math_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Angles & Triangles",
+    "topic_title_ur": "زاویے اور مثلث",
+    "visual_archetype": "math_geo",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "b4d3c495392d"
+  },
+  "math_time_money": {
+    "topic_id": "math_time_money",
+    "subject_id": "math",
+    "chapter_id": "math_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Time, Clocks & Money Math",
+    "topic_title_ur": "وقت، گھڑی اور پیسوں کا حساب",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "fef7d3431f09"
+  },
+  "math_averages": {
+    "topic_id": "math_averages",
+    "subject_id": "math",
+    "chapter_id": "math_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Mean, Median & Mode",
+    "topic_title_ur": "اوسط، وسطانیہ اور عادہ",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f983a201a8bb"
+  },
+  "math_algebra_intro": {
+    "topic_id": "math_algebra_intro",
+    "subject_id": "math",
+    "chapter_id": "math_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Intro to Variables & Expressions",
+    "topic_title_ur": "متغیرات اور الجبری جملے",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "9e28f7f1fc68"
+  },
+  "math_linear_eq": {
+    "topic_id": "math_linear_eq",
+    "subject_id": "math",
+    "chapter_id": "math_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Solving Simple Equations",
+    "topic_title_ur": "سادہ مساوات حل کرنا",
+    "visual_archetype": "math_flow",
+    "recommended_style": "worked_example",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "0cd23e6ee8fd"
+  },
+  "eng_nouns_pronouns": {
+    "topic_id": "eng_nouns_pronouns",
+    "subject_id": "english",
+    "chapter_id": "english_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Nouns & Pronouns",
+    "topic_title_ur": "اسم اور ضمیر (Nouns & Pronouns)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "9b27d644130d"
+  },
+  "eng_verbs_present": {
+    "topic_id": "eng_verbs_present",
+    "subject_id": "english",
+    "chapter_id": "english_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Action Verbs & Simple Present Tense",
+    "topic_title_ur": "فعل اور فعلِ حال سادہ (Simple Present)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f77f0a5ed8a0"
+  },
+  "eng_reading_comp": {
+    "topic_id": "eng_reading_comp",
+    "subject_id": "english",
+    "chapter_id": "english_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Reading Comprehension Basics",
+    "topic_title_ur": "انگریزی عبارت کی تفہیم",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "9183c64f0a1a"
+  },
+  "eng_articles": {
+    "topic_id": "eng_articles",
+    "subject_id": "english",
+    "chapter_id": "english_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Articles: A, An, and The",
+    "topic_title_ur": "حروفِ تنکیر و تعریف (A, An, The)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c126ddb0184c"
+  },
+  "eng_adjectives": {
+    "topic_id": "eng_adjectives",
+    "subject_id": "english",
+    "chapter_id": "english_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Describing Words (Adjectives)",
+    "topic_title_ur": "اسمِ صفت (Adjectives)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "60c8d6f6fc24"
+  },
+  "eng_adverbs": {
+    "topic_id": "eng_adverbs",
+    "subject_id": "english",
+    "chapter_id": "english_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Adverbs of Manner & Time",
+    "topic_title_ur": "متعلق فعل (Adverbs)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "3d1a7caf1ca9"
+  },
+  "eng_prepositions": {
+    "topic_id": "eng_prepositions",
+    "subject_id": "english",
+    "chapter_id": "english_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Prepositions of Place & Time",
+    "topic_title_ur": "حروفِ جار (Prepositions)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "5ef9c2e69147"
+  },
+  "eng_conjunctions": {
+    "topic_id": "eng_conjunctions",
+    "subject_id": "english",
+    "chapter_id": "english_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Joining Ideas with Conjunctions",
+    "topic_title_ur": "حروفِ عطف (Conjunctions)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f89d8a96f688"
+  },
+  "eng_past_tense": {
+    "topic_id": "eng_past_tense",
+    "subject_id": "english",
+    "chapter_id": "english_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Simple Past Tense",
+    "topic_title_ur": "فعلِ ماضی سادہ (Simple Past)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "117b7b4ada4c"
+  },
+  "eng_future_tense": {
+    "topic_id": "eng_future_tense",
+    "subject_id": "english",
+    "chapter_id": "english_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Simple Future Tense (Will / Going to)",
+    "topic_title_ur": "فعلِ مستقبل سادہ (Simple Future)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "556b47f3898c"
+  },
+  "eng_present_cont": {
+    "topic_id": "eng_present_cont",
+    "subject_id": "english",
+    "chapter_id": "english_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Present Continuous Tense",
+    "topic_title_ur": "فعلِ حال جاری (Present Continuous)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "7f7c55b23520"
+  },
+  "eng_questions": {
+    "topic_id": "eng_questions",
+    "subject_id": "english",
+    "chapter_id": "english_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Asking Wh- Questions",
+    "topic_title_ur": "سوالیہ جملے بنانا (Wh- Questions)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "04eb8b8568cf"
+  },
+  "eng_negatives": {
+    "topic_id": "eng_negatives",
+    "subject_id": "english",
+    "chapter_id": "english_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Making Negative Sentences",
+    "topic_title_ur": "منفی جملے بنانا",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d40d2c9cbe82"
+  },
+  "eng_plurals": {
+    "topic_id": "eng_plurals",
+    "subject_id": "english",
+    "chapter_id": "english_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Singular & Plural Nouns",
+    "topic_title_ur": "واحد اور جمع (Singular & Plural)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "bb2a8edd98dc"
+  },
+  "eng_punctuation": {
+    "topic_id": "eng_punctuation",
+    "subject_id": "english",
+    "chapter_id": "english_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Capital Letters & Punctuation",
+    "topic_title_ur": "بڑے حروف اور رموزِ اوقاف",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "66af50855b28"
+  },
+  "eng_synonyms": {
+    "topic_id": "eng_synonyms",
+    "subject_id": "english",
+    "chapter_id": "english_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Synonyms & Antonyms",
+    "topic_title_ur": "مترادف اور متضاد الفاظ",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "346a0fb17fb1"
+  },
+  "eng_paragraphs": {
+    "topic_id": "eng_paragraphs",
+    "subject_id": "english",
+    "chapter_id": "english_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Writing a Clear Paragraph",
+    "topic_title_ur": "واضح پیراگراف لکھنا",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2cba9a12c908"
+  },
+  "eng_letters": {
+    "topic_id": "eng_letters",
+    "subject_id": "english",
+    "chapter_id": "english_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Writing Simple Letters & Messages",
+    "topic_title_ur": "سادہ خط اور پیغام لکھنا",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c413ee1d5d51"
+  },
+  "eng_dialogue": {
+    "topic_id": "eng_dialogue",
+    "subject_id": "english",
+    "chapter_id": "english_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Everyday Spoken Dialogues",
+    "topic_title_ur": "روزمرہ مکالمے",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d76b42924787"
+  },
+  "eng_summary": {
+    "topic_id": "eng_summary",
+    "subject_id": "english",
+    "chapter_id": "english_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Summarizing Short Stories",
+    "topic_title_ur": "مختصر کہانی کا خلاصہ لکھنا",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "4e426f5d74f0"
+  },
+  "urdu_words_sounds": {
+    "topic_id": "urdu_words_sounds",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Joining Letters into Words",
+    "topic_title_ur": "حروف جوڑ کر الفاظ بنانا",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "3b46ec851357"
+  },
+  "urdu_ism_fail": {
+    "topic_id": "urdu_ism_fail",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Ism (Noun) & Fail (Verb)",
+    "topic_title_ur": "اسم اور فعل کی پہچان",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "b50694ae6ba0"
+  },
+  "urdu_jumla_sazi": {
+    "topic_id": "urdu_jumla_sazi",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Sentence Construction & Comprehension",
+    "topic_title_ur": "جملہ سازی اور فہمِ عبارت",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a3e91f10b7db"
+  },
+  "urdu_wahid_jama": {
+    "topic_id": "urdu_wahid_jama",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Singular & Plural (واحد جمع)",
+    "topic_title_ur": "واحد اور جمع کی پہچان",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "74d9229c956a"
+  },
+  "urdu_muzakkar": {
+    "topic_id": "urdu_muzakkar",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Gender in Urdu (مذکر مؤنث)",
+    "topic_title_ur": "مذکر اور مؤنث الفاظ",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1e197bd166ce"
+  },
+  "urdu_sifat": {
+    "topic_id": "urdu_sifat",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Adjectives (اسمِ صفت)",
+    "topic_title_ur": "اسمِ صفت اور موصوف",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d0e3076a9c70"
+  },
+  "urdu_zameer": {
+    "topic_id": "urdu_zameer",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Pronouns (اسمِ ضمیر)",
+    "topic_title_ur": "اسمِ ضمیر کا استعمال",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "58cebafac4d6"
+  },
+  "urdu_mutazad": {
+    "topic_id": "urdu_mutazad",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Opposites (الفاظ متضاد)",
+    "topic_title_ur": "الفاظ اور ان کے متضاد",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "3073b78f6df6"
+  },
+  "urdu_mutaradif": {
+    "topic_id": "urdu_mutaradif",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Synonyms (الفاظ مترادف)",
+    "topic_title_ur": "ہم معنی یا مترادف الفاظ",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "0828d3647bfb"
+  },
+  "urdu_mazi": {
+    "topic_id": "urdu_mazi",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Past Tense (فعلِ ماضی)",
+    "topic_title_ur": "فعلِ ماضی کی اقسام",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "28ab6090d591"
+  },
+  "urdu_haal": {
+    "topic_id": "urdu_haal",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Present Tense (فعلِ حال)",
+    "topic_title_ur": "فعلِ حال اور اس کا استعمال",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "70257051db38"
+  },
+  "urdu_mustaqbil": {
+    "topic_id": "urdu_mustaqbil",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Future Tense (فعلِ مستقبل)",
+    "topic_title_ur": "فعلِ مستقبل میں جملہ سازی",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2de358add060"
+  },
+  "urdu_haroof_jar": {
+    "topic_id": "urdu_haroof_jar",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Prepositions (حروفِ جار)",
+    "topic_title_ur": "حروفِ جار (میں، پر، سے، تک)",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c8b34fed3dd0"
+  },
+  "urdu_ramooz": {
+    "topic_id": "urdu_ramooz",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Urdu Punctuation (رموزِ اوقاف)",
+    "topic_title_ur": "ختمہ، سکتہ اور سوالیہ نشان",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "5ea4d0f780b4"
+  },
+  "urdu_muhavrat": {
+    "topic_id": "urdu_muhavrat",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Common Idioms (عام محاورات)",
+    "topic_title_ur": "روزمرہ اردو محاورات",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "34f44b48fa3d"
+  },
+  "urdu_darkhwast": {
+    "topic_id": "urdu_darkhwast",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Application Writing (درخواست نویسی)",
+    "topic_title_ur": "بنیادی درخواست لکھنے کا طریقہ",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "3825e44bbac8"
+  },
+  "urdu_khat": {
+    "topic_id": "urdu_khat",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Letter Writing (خط نویسی)",
+    "topic_title_ur": "دوست یا والدین کے نام خط",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "8f0e1ffcb1db"
+  },
+  "urdu_mazmoon": {
+    "topic_id": "urdu_mazmoon",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Short Essay Writing (مضمون نویسی)",
+    "topic_title_ur": "سادہ اور منظم مضمون لکھنا",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "9e8a5f99cfa9"
+  },
+  "urdu_kahani": {
+    "topic_id": "urdu_kahani",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Moral Story Writing (کہانی نویسی)",
+    "topic_title_ur": "سبق آموز کہانی لکھنا",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "35e6713fe33a"
+  },
+  "urdu_khulasa": {
+    "topic_id": "urdu_khulasa",
+    "subject_id": "urdu",
+    "chapter_id": "urdu_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Passage Summary (خلاصہ نگاری)",
+    "topic_title_ur": "عبارت کا مختصر خلاصہ بنانا",
+    "visual_archetype": "language",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a7f9fd7811a3"
+  },
+  "phy_measurement": {
+    "topic_id": "phy_measurement",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Measurement & SI Units",
+    "topic_title_ur": "پیمائش اور معیاری اکائیاں (SI Units)",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "524b71a91176"
+  },
+  "phy_motion_forces": {
+    "topic_id": "phy_motion_forces",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Speed, Motion & Forces",
+    "topic_title_ur": "رفتار، حرکت اور قوتیں",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1e26db454d5c"
+  },
+  "phy_gravity": {
+    "topic_id": "phy_gravity",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Gravity & Weight vs Mass",
+    "topic_title_ur": "کششِ ثقل، وزن اور کمیت",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "eeae39d4a5c4"
+  },
+  "phy_friction": {
+    "topic_id": "phy_friction",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Friction in Daily Life",
+    "topic_title_ur": "روزمرہ زندگی میں رگڑ",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "64e702afa73d"
+  },
+  "phy_work_energy": {
+    "topic_id": "phy_work_energy",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Work & Forms of Energy",
+    "topic_title_ur": "کام اور توانائی کی اقسام",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "eccdd836b8bb"
+  },
+  "phy_kinetic_pot": {
+    "topic_id": "phy_kinetic_pot",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Kinetic & Potential Energy",
+    "topic_title_ur": "حرکی اور مخفی توانائی",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a598f935ad70"
+  },
+  "phy_simple_mach": {
+    "topic_id": "phy_simple_mach",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Simple Machines: Levers & Pulleys",
+    "topic_title_ur": "سادہ مشینیں: لیور اور پلی",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "4f5ef397914f"
+  },
+  "phy_heat_temp": {
+    "topic_id": "phy_heat_temp",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Heat & Temperature Scales",
+    "topic_title_ur": "حرارت اور درجہ حرارت",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "4f0bed4ea4ce"
+  },
+  "phy_heat_transfer": {
+    "topic_id": "phy_heat_transfer",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Conduction, Convection & Radiation",
+    "topic_title_ur": "انتقالِ حرارت کے طریقے",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1f906635173f"
+  },
+  "phy_light_reflect": {
+    "topic_id": "phy_light_reflect",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Reflection of Light & Mirrors",
+    "topic_title_ur": "روشنی کا انعکاس اور آئینے",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "6c96e1bffae7"
+  },
+  "phy_light_refract": {
+    "topic_id": "phy_light_refract",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Refraction & Lenses",
+    "topic_title_ur": "روشنی کا انعطاف اور عدسے",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "78787cdf1b83"
+  },
+  "phy_sound": {
+    "topic_id": "phy_sound",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Sound Waves & Pitch",
+    "topic_title_ur": "صوتی لہریں اور آواز کی شدت",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d567f00ead19"
+  },
+  "phy_circuits": {
+    "topic_id": "phy_circuits",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Electric Circuits & Conductors",
+    "topic_title_ur": "برقی سرکٹ اور موصل اشیاء",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "478c3a4d4a20"
+  },
+  "phy_ohms_law": {
+    "topic_id": "phy_ohms_law",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Voltage, Current & Resistance",
+    "topic_title_ur": "وولٹیج، کرنٹ اور مزاحمت",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "db554f7b98a4"
+  },
+  "phy_magnets": {
+    "topic_id": "phy_magnets",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Magnets & Magnetic Fields",
+    "topic_title_ur": "مقناطیس اور مقناطیسی میدان",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "7aec9c3f04c5"
+  },
+  "phy_electromag": {
+    "topic_id": "phy_electromag",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Electromagnets & Uses",
+    "topic_title_ur": "برقی مقناطیس اور استعمالات",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "ea6742121173"
+  },
+  "phy_pressure": {
+    "topic_id": "phy_pressure",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Pressure in Solids & Liquids",
+    "topic_title_ur": "ٹھوس اور مائعات میں دباؤ",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "ad7f3ec98014"
+  },
+  "phy_density": {
+    "topic_id": "phy_density",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Density & Floating",
+    "topic_title_ur": "کثافت اور تیرنے کا اصول",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "eeae3f593736"
+  },
+  "phy_newtons_laws": {
+    "topic_id": "phy_newtons_laws",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Newton's Laws of Motion",
+    "topic_title_ur": "نیوٹن کے قوانینِ حرکت",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "ccae77a5f4b1"
+  },
+  "phy_renewable": {
+    "topic_id": "phy_renewable",
+    "subject_id": "physics",
+    "chapter_id": "physics_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Solar & Renewable Energy",
+    "topic_title_ur": "شمسی اور قابلِ تجدید توانائی",
+    "visual_archetype": "solar_system",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "ca8220c1674d"
+  },
+  "bio_cells": {
+    "topic_id": "bio_cells",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Living Things & Cells",
+    "topic_title_ur": "جاندار اور خلیے (Cells)",
+    "visual_archetype": "cell",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "debf4b277097"
+  },
+  "bio_nutrition": {
+    "topic_id": "bio_nutrition",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Photosynthesis & Human Nutrition",
+    "topic_title_ur": "ضیائی تالیف اور انسانی غذائیت",
+    "visual_archetype": "photosynthesis",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a4166c02f1cb"
+  },
+  "bio_microscope": {
+    "topic_id": "bio_microscope",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Using a Microscope",
+    "topic_title_ur": "خوردبین کا استعمال",
+    "visual_archetype": "cell",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "31b99539a0a4"
+  },
+  "bio_tissues": {
+    "topic_id": "bio_tissues",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Cells, Tissues & Organs",
+    "topic_title_ur": "خلیے، بافتیں اور اعضاء",
+    "visual_archetype": "cell",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "14c4c209e8db"
+  },
+  "bio_plant_parts": {
+    "topic_id": "bio_plant_parts",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Roots, Stems & Leaves",
+    "topic_title_ur": "جڑیں، تنے اور پتے",
+    "visual_archetype": "photosynthesis",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "7b796e901ff3"
+  },
+  "bio_pollination": {
+    "topic_id": "bio_pollination",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Flowers, Pollination & Seeds",
+    "topic_title_ur": "پھول، زیرگی اور بیج",
+    "visual_archetype": "photosynthesis",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f21563ec5261"
+  },
+  "bio_digestive": {
+    "topic_id": "bio_digestive",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Human Digestive System",
+    "topic_title_ur": "انسانی نظامِ انہضام",
+    "visual_archetype": "human_digestive",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "496c7cc81905"
+  },
+  "bio_respiratory": {
+    "topic_id": "bio_respiratory",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Breathing & Respiratory System",
+    "topic_title_ur": "سانس لینے کا نظام",
+    "visual_archetype": "human_respiratory",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1512dfec6656"
+  },
+  "bio_circulatory": {
+    "topic_id": "bio_circulatory",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Heart & Blood Circulation",
+    "topic_title_ur": "دل اور دورانِ خون",
+    "visual_archetype": "human_circulatory",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f366c4eb7440"
+  },
+  "bio_skeleton": {
+    "topic_id": "bio_skeleton",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Bones, Joints & Muscles",
+    "topic_title_ur": "ہڈیاں، جوڑ اور عضلات",
+    "visual_archetype": "human_skeleton",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "602a3504d007"
+  },
+  "bio_nervous": {
+    "topic_id": "bio_nervous",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Brain & Five Senses",
+    "topic_title_ur": "دماغ اور حواسِ خمسہ",
+    "visual_archetype": "human_nervous",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2625729fa3d5"
+  },
+  "bio_microbes": {
+    "topic_id": "bio_microbes",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Helpful & Harmful Microbes",
+    "topic_title_ur": "مفید اور نقصان دہ جراثیم",
+    "visual_archetype": "cell",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "b1f5399546b0"
+  },
+  "bio_immunity": {
+    "topic_id": "bio_immunity",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Hygiene, Vaccines & Immunity",
+    "topic_title_ur": "صفائی، ویکسین اور قوتِ مدافعت",
+    "visual_archetype": "cell",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f9265b1bb1fb"
+  },
+  "bio_classification": {
+    "topic_id": "bio_classification",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Classifying Animals & Plants",
+    "topic_title_ur": "جانوروں اور پودوں کی درجہ بندی",
+    "visual_archetype": "photosynthesis",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "8639468554cd"
+  },
+  "bio_ecosystems": {
+    "topic_id": "bio_ecosystems",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Habitats & Ecosystems",
+    "topic_title_ur": "مسکن اور ماحولیاتی نظام",
+    "visual_archetype": "food_chain",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "6e77700a477a"
+  },
+  "bio_food_chains": {
+    "topic_id": "bio_food_chains",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Food Chains & Food Webs",
+    "topic_title_ur": "غذائی زنجیر اور غذائی جال",
+    "visual_archetype": "food_chain",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "80538453dedd"
+  },
+  "bio_adaptation": {
+    "topic_id": "bio_adaptation",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Animal & Plant Adaptations",
+    "topic_title_ur": "جانداروں کی ماحولیاتی مطابقت",
+    "visual_archetype": "photosynthesis",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1e90a9ac73f1"
+  },
+  "bio_water_plants": {
+    "topic_id": "bio_water_plants",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Transpiration in Plants",
+    "topic_title_ur": "پودوں میں عملِ تبخیر",
+    "visual_archetype": "photosynthesis",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "edffc9f73226"
+  },
+  "bio_genetics": {
+    "topic_id": "bio_genetics",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Traits & Inheritance Basics",
+    "topic_title_ur": "وراثت اور خصوصیات کی منتقلی",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d76e25602513"
+  },
+  "bio_conservation": {
+    "topic_id": "bio_conservation",
+    "subject_id": "biology",
+    "chapter_id": "biology_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Protecting Biodiversity",
+    "topic_title_ur": "حیاتیاتی تنوع کا تحفظ",
+    "visual_archetype": "food_chain",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "68779cf80cff"
+  },
+  "gsci_matter": {
+    "topic_id": "gsci_matter",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "States of Matter",
+    "topic_title_ur": "مادے کی حالتیں",
+    "visual_archetype": "states_of_matter",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "8ccc9337d9e5"
+  },
+  "gsci_water_cycle": {
+    "topic_id": "gsci_water_cycle",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Water Cycle & Clean Water",
+    "topic_title_ur": "آبی چکر اور صاف پانی",
+    "visual_archetype": "water_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "eadd2d85a87a"
+  },
+  "gsci_air": {
+    "topic_id": "gsci_air",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Properties of Air & Atmosphere",
+    "topic_title_ur": "ہوا کی خصوصیات اور کرۂ ہوائی",
+    "visual_archetype": "water_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f4070b90620f"
+  },
+  "gsci_weather": {
+    "topic_id": "gsci_weather",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Weather, Clouds & Seasons",
+    "topic_title_ur": "موسم، بادل اور رتیں",
+    "visual_archetype": "water_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2c373deef0ba"
+  },
+  "gsci_solar_system": {
+    "topic_id": "gsci_solar_system",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "The Sun & Solar System",
+    "topic_title_ur": "سورج اور نظامِ شمسی",
+    "visual_archetype": "solar_system",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "8e1fe7abfa7a"
+  },
+  "gsci_earth_moon": {
+    "topic_id": "gsci_earth_moon",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Day, Night & Moon Phases",
+    "topic_title_ur": "دن، رات اور چاند کی شکلیں",
+    "visual_archetype": "solar_system",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f99ae7ac2481"
+  },
+  "gsci_soil": {
+    "topic_id": "gsci_soil",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Types of Soil & Farming",
+    "topic_title_ur": "مٹی کی اقسام اور زراعت",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "e63a076b024a"
+  },
+  "gsci_rocks": {
+    "topic_id": "gsci_rocks",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Rocks, Minerals & Fossils",
+    "topic_title_ur": "چٹانیں، معدنیات اور رکازات",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "aa698eab42db"
+  },
+  "gsci_forces_basic": {
+    "topic_id": "gsci_forces_basic",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Pushes, Pulls & Gravity",
+    "topic_title_ur": "دھکا، کھنچاؤ اور کششِ ثقل",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "928e4d342f8d"
+  },
+  "gsci_light_shadow": {
+    "topic_id": "gsci_light_shadow",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Light Sources & Shadows",
+    "topic_title_ur": "روشنی کے ذرائع اور سائے",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f7b3742fd063"
+  },
+  "gsci_sound_basic": {
+    "topic_id": "gsci_sound_basic",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "How Sound Travels",
+    "topic_title_ur": "آواز کیسے سفر کرتی ہے",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "683db0e680c7"
+  },
+  "gsci_electricity": {
+    "topic_id": "gsci_electricity",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Safe Use of Electricity",
+    "topic_title_ur": "بجلی کا محفوظ استعمال",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "554b6481cba8"
+  },
+  "gsci_magnets_basic": {
+    "topic_id": "gsci_magnets_basic",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Attract & Repel with Magnets",
+    "topic_title_ur": "مقناطیس کی کشش اور دفع",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1efbc61affd2"
+  },
+  "gsci_recycling": {
+    "topic_id": "gsci_recycling",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Reduce, Reuse & Recycle",
+    "topic_title_ur": "کمی، دوبارہ استعمال اور ری سائیکلنگ",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "ae39cfecbad2"
+  },
+  "gsci_pollution": {
+    "topic_id": "gsci_pollution",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Air & Water Pollution",
+    "topic_title_ur": "فضائی اور آبی آلودگی",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c97a155242b0"
+  },
+  "gsci_climate": {
+    "topic_id": "gsci_climate",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Climate & Saving Trees",
+    "topic_title_ur": "آب و ہوا اور شجرکاری",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "3897c2ab3969"
+  },
+  "gsci_materials": {
+    "topic_id": "gsci_materials",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Natural vs Man-Made Materials",
+    "topic_title_ur": "قدرتی اور مصنوعی اشیاء",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c120fec3226d"
+  },
+  "gsci_physical_change": {
+    "topic_id": "gsci_physical_change",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Reversible & Irreversible Changes",
+    "topic_title_ur": "طبعی اور کیمیائی تبدیلیاں",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1e70218f0a20"
+  },
+  "gsci_first_aid": {
+    "topic_id": "gsci_first_aid",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Basic Health & First Aid",
+    "topic_title_ur": "بنیادی صحت اور ابتدائی طبی امداد",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f50e5219a6ce"
+  },
+  "gsci_scientific_method": {
+    "topic_id": "gsci_scientific_method",
+    "subject_id": "general_science",
+    "chapter_id": "general_science_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Observing & Testing Ideas",
+    "topic_title_ur": "سائنسی طریقہ کار اور مشاہدہ",
+    "visual_archetype": "bio_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "4a5d22e4b56b"
+  },
+  "chem_elements": {
+    "topic_id": "chem_elements",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Elements, Compounds & Mixtures",
+    "topic_title_ur": "عناصر، مرکبات اور آمیزے",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "70e481e16d9e"
+  },
+  "chem_acids_bases": {
+    "topic_id": "chem_acids_bases",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Acids, Bases & Neutralization",
+    "topic_title_ur": "تیزاب، اساس اور تعدیل",
+    "visual_archetype": "chemistry_ph",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "bf4c788b6a24"
+  },
+  "chem_atoms": {
+    "topic_id": "chem_atoms",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Structure of an Atom",
+    "topic_title_ur": "ایٹم کی ساخت",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "38ebf998c301"
+  },
+  "chem_periodic": {
+    "topic_id": "chem_periodic",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Intro to the Periodic Table",
+    "topic_title_ur": "دوری جدول کا تعارف",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "73ad35e3f212"
+  },
+  "chem_metals": {
+    "topic_id": "chem_metals",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Metals & Non-Metals",
+    "topic_title_ur": "دھاتیں اور غیر دھاتیں",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "b6c26c548baa"
+  },
+  "chem_solutions": {
+    "topic_id": "chem_solutions",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Solutes, Solvents & Solutions",
+    "topic_title_ur": "منحل، محلل اور محلول",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "e92b1b2eee5f"
+  },
+  "chem_separation": {
+    "topic_id": "chem_separation",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Filtration & Evaporation",
+    "topic_title_ur": "تقطیر، چھاننا اور تبخیر",
+    "visual_archetype": "water_cycle",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a5ceaf332622"
+  },
+  "chem_phys_chem": {
+    "topic_id": "chem_phys_chem",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Physical vs Chemical Changes",
+    "topic_title_ur": "طبعی اور کیمیائی تبدیلیاں",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1d5ac9d78225"
+  },
+  "chem_rusting": {
+    "topic_id": "chem_rusting",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Oxidation & Preventing Rust",
+    "topic_title_ur": "زنگ لگنا اور اس سے بچاؤ",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c1b9e03eef2f"
+  },
+  "chem_combustion": {
+    "topic_id": "chem_combustion",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Burning & Fire Safety",
+    "topic_title_ur": "جلنے کا عمل اور آگ سے تحفظ",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "7ce869fed02e"
+  },
+  "chem_salts": {
+    "topic_id": "chem_salts",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Common Salts & Uses",
+    "topic_title_ur": "عام نمکیات اور ان کے استعمال",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "edc03879c384"
+  },
+  "chem_carbon": {
+    "topic_id": "chem_carbon",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Carbon & Fuels in Daily Life",
+    "topic_title_ur": "کاربن اور روزمرہ ایندھن",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "9a8b654b29a8"
+  },
+  "chem_water_chem": {
+    "topic_id": "chem_water_chem",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Hard vs Soft Water",
+    "topic_title_ur": "بھاری اور ہلکا پانی",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "996a4ca18912"
+  },
+  "chem_gases": {
+    "topic_id": "chem_gases",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Oxygen, Nitrogen & CO2",
+    "topic_title_ur": "آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "38d04ded1cbf"
+  },
+  "chem_formulas": {
+    "topic_id": "chem_formulas",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Reading Simple Chemical Formulas",
+    "topic_title_ur": "کیمیائی فارمولے پڑھنا",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "97a193d1637e"
+  },
+  "chem_equations": {
+    "topic_id": "chem_equations",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Word Equations in Chemistry",
+    "topic_title_ur": "لفظی کیمیائی مساوات",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f6ca6569ac08"
+  },
+  "chem_conservation": {
+    "topic_id": "chem_conservation",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Conservation of Mass",
+    "topic_title_ur": "بقائے کمیت کا قانون",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "b42e15286b3c"
+  },
+  "chem_polymers": {
+    "topic_id": "chem_polymers",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Plastics & Responsible Use",
+    "topic_title_ur": "پلاسٹک اور ذمہ دارانہ استعمال",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a5398f6c8daf"
+  },
+  "chem_soaps": {
+    "topic_id": "chem_soaps",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "How Soaps & Detergents Clean",
+    "topic_title_ur": "صابن اور صفائی کی کیمیا",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d31c21433a3e"
+  },
+  "chem_lab_safety": {
+    "topic_id": "chem_lab_safety",
+    "subject_id": "chemistry",
+    "chapter_id": "chemistry_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Chemistry Safety Rules",
+    "topic_title_ur": "کیمیا کے حفاظتی اصول",
+    "visual_archetype": "chemistry",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "26312035b8f6"
+  },
+  "soc_citizenship": {
+    "topic_id": "soc_citizenship",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Communities & Good Citizenship",
+    "topic_title_ur": "معاشرہ اور اچھی شہریت",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "72937cdd466f"
+  },
+  "soc_maps": {
+    "topic_id": "soc_maps",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Compass Directions & Reading Maps",
+    "topic_title_ur": "سمتیں اور نقشہ خوانی",
+    "visual_archetype": "map_compass",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "6fda24ed5864"
+  },
+  "soc_family": {
+    "topic_id": "soc_family",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Family & Neighborhood Roles",
+    "topic_title_ur": "خاندان اور پڑوس کے کردار",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f9064f70072f"
+  },
+  "soc_rules_laws": {
+    "topic_id": "soc_rules_laws",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Why Rules & Laws Matter",
+    "topic_title_ur": "قواعد و قوانین کی اہمیت",
+    "visual_archetype": "states_of_matter",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d629c21e9b88"
+  },
+  "soc_professions": {
+    "topic_id": "soc_professions",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Community Helpers & Jobs",
+    "topic_title_ur": "معاشرے کے مددگار اور پیشے",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a5b3a7e51599"
+  },
+  "soc_trade": {
+    "topic_id": "soc_trade",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Goods, Services & Markets",
+    "topic_title_ur": "اشیاء، خدمات اور بازار",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a8e918b3daea"
+  },
+  "soc_saving": {
+    "topic_id": "soc_saving",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Earning, Spending & Saving",
+    "topic_title_ur": "کمائی، خرچ اور بچت",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "5781adfca391"
+  },
+  "soc_transport": {
+    "topic_id": "soc_transport",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Transport & Communication",
+    "topic_title_ur": "ذرائع آمدورفت اور مواصلات",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "ae5817b81385"
+  },
+  "soc_continents": {
+    "topic_id": "soc_continents",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Continents & Oceans of the World",
+    "topic_title_ur": "دنیا کے براعظم اور سمندر",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "651b7f404c28"
+  },
+  "soc_landforms": {
+    "topic_id": "soc_landforms",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Mountains, Plains & Deserts",
+    "topic_title_ur": "پہاڑ، میدان اور صحرا",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "707394374a34"
+  },
+  "soc_climate_zones": {
+    "topic_id": "soc_climate_zones",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Climate & How People Live",
+    "topic_title_ur": "آب و ہوا اور انسانی زندگی",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "67348e04d8e6"
+  },
+  "soc_resources": {
+    "topic_id": "soc_resources",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Natural Resources & Conservation",
+    "topic_title_ur": "قدرتی وسائل اور تحفظ",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "38148eb2c649"
+  },
+  "soc_culture": {
+    "topic_id": "soc_culture",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Cultural Diversity & Harmony",
+    "topic_title_ur": "ثقافتی تنوع اور ہم آہنگی",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "775a373f935b"
+  },
+  "soc_festivals": {
+    "topic_id": "soc_festivals",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "National & Cultural Festivals",
+    "topic_title_ur": "قومی اور ثقافتی تہوار",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "152a769220f8"
+  },
+  "soc_rights": {
+    "topic_id": "soc_rights",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Children's Rights & Education",
+    "topic_title_ur": "بچوں کے حقوق اور تعلیم",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "7fcf01f6134e"
+  },
+  "soc_democracy": {
+    "topic_id": "soc_democracy",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Local Government & Services",
+    "topic_title_ur": "مقامی حکومت اور عوامی خدمات",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "6a60e16f7a06"
+  },
+  "soc_media_lit": {
+    "topic_id": "soc_media_lit",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Fact vs Opinion in News",
+    "topic_title_ur": "خبروں میں حقیقت اور رائے کا فرق",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "4aca88be09ab"
+  },
+  "soc_peace": {
+    "topic_id": "soc_peace",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Conflict Resolution & Peace",
+    "topic_title_ur": "تنازعات کا پرامن حل",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2af727da7da5"
+  },
+  "soc_volunteering": {
+    "topic_id": "soc_volunteering",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Helping Others & Volunteering",
+    "topic_title_ur": "رضاکارانہ خدمت اور امداد",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a58ee55c1e24"
+  },
+  "soc_global": {
+    "topic_id": "soc_global",
+    "subject_id": "social_studies",
+    "chapter_id": "social_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Our Connected World",
+    "topic_title_ur": "ہماری باہم جڑی ہوئی دنیا",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a5ea1abad523"
+  },
+  "pak_geography": {
+    "topic_id": "pak_geography",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Provinces, Capital & Rivers of Pakistan",
+    "topic_title_ur": "پاکستان کے صوبے، دارالحکومت اور دریا",
+    "visual_archetype": "map_compass",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "126e39382a1d"
+  },
+  "pak_history": {
+    "topic_id": "pak_history",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Independence & National Heritage",
+    "topic_title_ur": "قیامِ پاکستان اور قومی ورثہ",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "831126eda5df"
+  },
+  "pak_punjab": {
+    "topic_id": "pak_punjab",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Punjab: Land of Five Rivers",
+    "topic_title_ur": "پنجاب: پانچ دریاؤں کی سرزمین",
+    "visual_archetype": "map_compass",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "aaa335150482"
+  },
+  "pak_sindh": {
+    "topic_id": "pak_sindh",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Sindh: Indus & Coastal Heritage",
+    "topic_title_ur": "سندھ: دریائے سندھ اور ساحلی ورثہ",
+    "visual_archetype": "map_compass",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a1d0122fb903"
+  },
+  "pak_kp": {
+    "topic_id": "pak_kp",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Khyber Pakhtunkhwa: Mountains & Valleys",
+    "topic_title_ur": "خیبر پختونخوا: پہاڑ اور وادیاں",
+    "visual_archetype": "map_compass",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "51802ff35742"
+  },
+  "pak_balochistan": {
+    "topic_id": "pak_balochistan",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Balochistan: Plateaus & Minerals",
+    "topic_title_ur": "بلوچستان: سطح مرتفع اور معدنیات",
+    "visual_archetype": "map_compass",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "01cdb02dbaf8"
+  },
+  "pak_gb_ajk": {
+    "topic_id": "pak_gb_ajk",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Gilgit-Baltistan & Azad Kashmir",
+    "topic_title_ur": "گلگت بلتستان اور آزاد کشمیر",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "7f9a4880bc9b"
+  },
+  "pak_neighbors": {
+    "topic_id": "pak_neighbors",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Neighboring Countries of Pakistan",
+    "topic_title_ur": "پاکستان کے ہمسایہ ممالک",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f8027a7a8084"
+  },
+  "pak_climate": {
+    "topic_id": "pak_climate",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Seasons & Climate of Pakistan",
+    "topic_title_ur": "پاکستان کے موسم اور آب و ہوا",
+    "visual_archetype": "water_cycle",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "533bc0880c9e"
+  },
+  "pak_agriculture": {
+    "topic_id": "pak_agriculture",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Major Crops & Canal System",
+    "topic_title_ur": "اہم فصلیں اور نہری نظام",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "e7f97d12ca81"
+  },
+  "pak_industries": {
+    "topic_id": "pak_industries",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Key Industries & Crafts",
+    "topic_title_ur": "اہم صنعتیں اور دستکاریاں",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "45dd20ce0a8d"
+  },
+  "pak_lahore_res": {
+    "topic_id": "pak_lahore_res",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Pakistan Resolution (23 March 1940)",
+    "topic_title_ur": "قراردادِ پاکستان (23 مارچ 1940)",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "eae4b5c2df4e"
+  },
+  "pak_quaid": {
+    "topic_id": "pak_quaid",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Quaid-e-Azam Muhammad Ali Jinnah",
+    "topic_title_ur": "قائدِ اعظم محمد علی جناح",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "22b7f1a333d7"
+  },
+  "pak_iqbal": {
+    "topic_id": "pak_iqbal",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Allama Iqbal's Vision",
+    "topic_title_ur": "علامہ اقبال کا تصورِ پاکستان",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "fdcdba7ddc3f"
+  },
+  "pak_fatima": {
+    "topic_id": "pak_fatima",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Mohtarma Fatima Jinnah",
+    "topic_title_ur": "محترمہ فاطمہ جناح",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "e56a48358d56"
+  },
+  "pak_constitution": {
+    "topic_id": "pak_constitution",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Constitution & Citizen Rights",
+    "topic_title_ur": "آئینِ پاکستان اور شہری حقوق",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "dc047613c1bd"
+  },
+  "pak_symbols": {
+    "topic_id": "pak_symbols",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "National Flag, Anthem & Symbols",
+    "topic_title_ur": "قومی پرچم، ترانہ اور علامات",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "e1ba652b05f7"
+  },
+  "pak_languages": {
+    "topic_id": "pak_languages",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Languages & Culture of Pakistan",
+    "topic_title_ur": "پاکستان کی زبانیں اور ثقافت",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c5e7e971b8e2"
+  },
+  "pak_archaeology": {
+    "topic_id": "pak_archaeology",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Mohenjo-daro, Harappa & Taxila",
+    "topic_title_ur": "موئن جو دڑو، ہڑپہ اور ٹیکسلا",
+    "visual_archetype": "timeline",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "5cec73dc6618"
+  },
+  "pak_environment": {
+    "topic_id": "pak_environment",
+    "subject_id": "pakistan_studies",
+    "chapter_id": "pakistan_studies_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Protecting Pakistan's Rivers & Forests",
+    "topic_title_ur": "پاکستان کے دریاؤں اور جنگلات کا تحفظ",
+    "visual_archetype": "map_compass",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1f50174e6ada"
+  },
+  "isl_ethics": {
+    "topic_id": "isl_ethics",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Truthfulness & Trustworthiness",
+    "topic_title_ur": "سچائی اور امانت داری",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2a248820e0b5"
+  },
+  "isl_respect": {
+    "topic_id": "isl_respect",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Respect for Parents, Teachers & Seeking Knowledge",
+    "topic_title_ur": "والدین و اساتذہ کا احترام اور حصولِ علم",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "3ea62a73ee79"
+  },
+  "isl_tauheed": {
+    "topic_id": "isl_tauheed",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Belief in One God (توحید)",
+    "topic_title_ur": "عقیدۂ توحید کا تعارف",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "85a525951c31"
+  },
+  "isl_risalat": {
+    "topic_id": "isl_risalat",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Prophethood (رسالت)",
+    "topic_title_ur": "عقیدۂ رسالت اور انبیاء کرام",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "b1aef89f0a6a"
+  },
+  "isl_quran": {
+    "topic_id": "isl_quran",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "The Holy Quran: Guidance for All",
+    "topic_title_ur": "قرآنِ مجید: انسانیت کے لیے ہدایت",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "7280fed7c402"
+  },
+  "isl_pillars": {
+    "topic_id": "isl_pillars",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Five Pillars of Islam",
+    "topic_title_ur": "اسلام کے پانچ بنیادی ارکان",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "5b2f202ad065"
+  },
+  "isl_namaz": {
+    "topic_id": "isl_namaz",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Importance of Prayer (نماز)",
+    "topic_title_ur": "نماز کی اہمیت اور پابندی",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "0637e963a1bf"
+  },
+  "isl_roza": {
+    "topic_id": "isl_roza",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Fasting & Self-Discipline (روزہ)",
+    "topic_title_ur": "روزہ اور صبر و تقویٰ",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "e003dfcaf8b8"
+  },
+  "isl_zakat": {
+    "topic_id": "isl_zakat",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Charity & Helping the Needy (زکوٰۃ و صدقہ)",
+    "topic_title_ur": "زکوٰۃ، صدقہ اور مستحقین کی مدد",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "94588af10773"
+  },
+  "isl_hajj": {
+    "topic_id": "isl_hajj",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Hajj & Brotherhood (حج اور اخوت)",
+    "topic_title_ur": "حج اور اسلامی اخوت",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "7a2c28b9f824"
+  },
+  "isl_cleanliness": {
+    "topic_id": "isl_cleanliness",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Cleanliness is Half of Faith (صفائی)",
+    "topic_title_ur": "صفائی نصف ایمان ہے",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "0af5529bce89"
+  },
+  "isl_kindness": {
+    "topic_id": "isl_kindness",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Kindness to Neighbors & Animals",
+    "topic_title_ur": "پڑوسیوں اور جانوروں سے حسنِ سلوک",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "645c65ebe1db"
+  },
+  "isl_patience": {
+    "topic_id": "isl_patience",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Patience & Gratitude (صبر و شکر)",
+    "topic_title_ur": "صبر اور شکر کی فضیلت",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c0f67c94954f"
+  },
+  "isl_forgiveness": {
+    "topic_id": "isl_forgiveness",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Forgiveness & Controlling Anger",
+    "topic_title_ur": "معاف کرنا اور غصے پر قابو پانا",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "3fb48b8563b3"
+  },
+  "isl_equality": {
+    "topic_id": "isl_equality",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Equality & Brotherhood (مساوات)",
+    "topic_title_ur": "اسلام میں مساوات اور بھائی چارہ",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a659d371daea"
+  },
+  "isl_rights_people": {
+    "topic_id": "isl_rights_people",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Rights of Fellow Humans (حقوق العباد)",
+    "topic_title_ur": "حقوق العباد کی اہمیت",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d5bd9838ddbd"
+  },
+  "isl_seerah_mercy": {
+    "topic_id": "isl_seerah_mercy",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Mercy & Justice in Seerah",
+    "topic_title_ur": "سیرتِ طیبہ میں رحمت اور عدل",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "848b577deb5b"
+  },
+  "isl_promises": {
+    "topic_id": "isl_promises",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Fulfilling Promises (ایفائے عہد)",
+    "topic_title_ur": "وعدہ پورا کرنے کی اہمیت",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "def9c5387e9f"
+  },
+  "isl_moderation": {
+    "topic_id": "isl_moderation",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Avoid Waste & Practice Moderation",
+    "topic_title_ur": "اسراف سے بچنا اور میانہ روی",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "c40596219d99"
+  },
+  "isl_community": {
+    "topic_id": "isl_community",
+    "subject_id": "islamiat",
+    "chapter_id": "islamiat_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Serving Society with Good Deeds",
+    "topic_title_ur": "نیکی اور خدمتِ خلق",
+    "visual_archetype": "islamic_pillars",
+    "recommended_style": "concept_cards",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "e4510b5122aa"
+  },
+  "comp_hardware_software": {
+    "topic_id": "comp_hardware_software",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Hardware, Software & Input/Output",
+    "topic_title_ur": "ہارڈویئر، سافٹ ویئر اور ان پٹ/آؤٹ پٹ",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "5ac7225b98e8"
+  },
+  "comp_online_safety": {
+    "topic_id": "comp_online_safety",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Strong Passwords & Safe Internet Use",
+    "topic_title_ur": "مضبوط پاس ورڈ اور محفوظ انٹرنیٹ استعمال",
+    "visual_archetype": "computer_safety",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "a170b92ea6d4"
+  },
+  "comp_cpu_memory": {
+    "topic_id": "comp_cpu_memory",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "CPU, RAM & Storage Basics",
+    "topic_title_ur": "سی پی یو، ریم اور اسٹوریج",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "27b8258a4dca"
+  },
+  "comp_os": {
+    "topic_id": "comp_os",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "What is an Operating System?",
+    "topic_title_ur": "آپریٹنگ سسٹم کیا ہوتا ہے؟",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "21bc201f12a8"
+  },
+  "comp_files": {
+    "topic_id": "comp_files",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch1",
+    "chapter_title_en": "Chapter 1: Core Foundations",
+    "chapter_title_ur": "باب ۱: بنیادی تصورات",
+    "topic_title_en": "Files, Folders & Organization",
+    "topic_title_ur": "فائلیں، فولڈرز اور ترتیب",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "d06280353e47"
+  },
+  "comp_typing": {
+    "topic_id": "comp_typing",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Keyboard Shortcuts & Typing",
+    "topic_title_ur": "کی بورڈ شارٹ کٹس اور ٹائپنگ",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2fcdc6bef5af"
+  },
+  "comp_word_proc": {
+    "topic_id": "comp_word_proc",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Creating Documents (Word Processing)",
+    "topic_title_ur": "دستاویزات تیار کرنا",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "15b878e8e48b"
+  },
+  "comp_spreadsheets": {
+    "topic_id": "comp_spreadsheets",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Intro to Spreadsheets & Tables",
+    "topic_title_ur": "اسپریڈشیٹس اور جدول کا تعارف",
+    "visual_archetype": "spreadsheet_table",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "f9f3aefc5550"
+  },
+  "comp_presentations": {
+    "topic_id": "comp_presentations",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "Making Clear Slide Presentations",
+    "topic_title_ur": "پریزنٹیشن سلائیڈز بنانا",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "9e404499b65f"
+  },
+  "comp_internet": {
+    "topic_id": "comp_internet",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch2",
+    "chapter_title_en": "Chapter 2: Building Skills",
+    "chapter_title_ur": "باب ۲: مہارتوں کی تعمیر",
+    "topic_title_en": "How the Internet & Browsers Work",
+    "topic_title_ur": "انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں",
+    "visual_archetype": "physics_motion",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "2e1008733f68"
+  },
+  "comp_search": {
+    "topic_id": "comp_search",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Smart & Safe Web Searching",
+    "topic_title_ur": "انٹرنیٹ پر مؤثر اور محفوظ تلاش",
+    "visual_archetype": "computer_safety",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "0a637a46827e"
+  },
+  "comp_email": {
+    "topic_id": "comp_email",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Writing Polite Emails",
+    "topic_title_ur": "شائستہ ای میل لکھنے کا طریقہ",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "1d71ff631ac4"
+  },
+  "comp_cyberbullying": {
+    "topic_id": "comp_cyberbullying",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Digital Citizenship & Kindness",
+    "topic_title_ur": "ڈیجیٹل شہریت اور آن لائن اخلاقیات",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "6e67e4435631"
+  },
+  "comp_privacy": {
+    "topic_id": "comp_privacy",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Protecting Personal Data Online",
+    "topic_title_ur": "آن لائن ذاتی معلومات کا تحفظ",
+    "visual_archetype": "spreadsheet_table",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "6730c367f3d1"
+  },
+  "comp_phishing": {
+    "topic_id": "comp_phishing",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch3",
+    "chapter_title_en": "Chapter 3: Intermediate Concepts",
+    "chapter_title_ur": "باب ۳: درمیانی سطح کے تصورات",
+    "topic_title_en": "Spotting Scams & Phishing Links",
+    "topic_title_ur": "جعلی لنکس اور دھوکہ دہی کی پہچان",
+    "visual_archetype": "computer_safety",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "ef08c7a1e460"
+  },
+  "comp_binary": {
+    "topic_id": "comp_binary",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "How Computers Use 0s and 1s",
+    "topic_title_ur": "کمپیوٹر میں صفر اور ایک (Binary)",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "204ad74ee2a7"
+  },
+  "comp_algorithms": {
+    "topic_id": "comp_algorithms",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Step-by-Step Thinking (Algorithms)",
+    "topic_title_ur": "مرحلہ وار سوچ اور الگورتھم",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "3c992b6e0814"
+  },
+  "comp_coding_intro": {
+    "topic_id": "comp_coding_intro",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Intro to Programming Concepts",
+    "topic_title_ur": "پروگرامنگ کے بنیادی تصورات",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "355385709af6"
+  },
+  "comp_ai_basics": {
+    "topic_id": "comp_ai_basics",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "What is Artificial Intelligence?",
+    "topic_title_ur": "مصنوعی ذہانت (AI) کیا ہے؟",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "8d6ea30d0b1a"
+  },
+  "comp_ai_ethics": {
+    "topic_id": "comp_ai_ethics",
+    "subject_id": "computer_fundamentals",
+    "chapter_id": "computer_fundamentals_ch4",
+    "chapter_title_en": "Chapter 4: Applied Mastery",
+    "chapter_title_ur": "باب ۴: عملی اطلاق اور مہارت",
+    "topic_title_en": "Using AI Responsibly for Learning",
+    "topic_title_ur": "تعلیم میں اے آئی کا ذمہ دارانہ استعمال",
+    "visual_archetype": "computer",
+    "recommended_style": "process_flow",
+    "supported_styles": [
+      "process_flow",
+      "worked_example",
+      "concept_cards",
+      "visual_lab",
+      "quick_recall"
+    ],
+    "supported_languages": [
+      "en",
+      "ur"
+    ],
+    "fingerprint": "cd831a80b01b"
+  }
+}

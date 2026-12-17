@@ -19,9 +19,10 @@ from services.simulation_service import (
 def render_simulation_studio(
     topic: dict,
     subject: dict,
+    chapter: dict | None = None,
     ui_lang: str = "en",
 ) -> None:
-    """Render the interactive Educational Simulation Studio for the selected lesson topic."""
+    """Render the interactive Educational Simulation Studio for (subject, chapter, topic)."""
     tid = topic["id"]
     sid = subject["id"]
     default_sim_lang = subject_content_lang(sid, ui_lang)
@@ -59,14 +60,16 @@ def render_simulation_studio(
         return
 
     subj_display = pick_lang(subject, "name", default_sim_lang)
+    chap_display = pick_lang(chapter, "title", default_sim_lang) if chapter else ""
     topic_display = pick_lang(topic, "title", default_sim_lang)
+    path_display = f"{subj_display} · {chap_display} · {topic_display}" if chap_display else f"{subj_display} · {topic_display}"
     st.caption(
-        f"آپ کے سبق سے تیار کردہ انٹرایکٹو متحرک مظاہرہ ({subj_display} · {topic_display})"
+        f"آپ کے سبق سے تیار کردہ انٹرایکٹو متحرک مظاہرہ ({path_display})"
         if is_ur_ui
-        else f"Interactive animated demonstration generated from your saved lesson ({subj_display} · {topic_display})"
+        else f"Interactive animated demonstration generated from your saved lesson ({path_display})"
     )
 
-    rec_style = recommend_style_for_topic(sid, topic)
+    rec_style = recommend_style_for_topic(sid, topic, chapter=chapter)
     mode_key = f"sim_mode_{tid}"
     style_key_ss = f"sim_style_sel_{tid}"
     lang_key_ss = f"sim_lang_sel_{tid}"
@@ -193,10 +196,11 @@ def render_simulation_studio(
                 st.session_state[f"sim_restore_{tid}"] = dict(cfg)
                 st.rerun()
 
-    # Build spec and attach crisp cached gTTS MP3 audio for English & Urdu narration
+    # Build spec using all 3 parameters (Subject, Chapter, Topic) and attach crisp cached gTTS MP3 audio
     spec = build_simulation_spec(
         topic=topic,
         subject=subject,
+        chapter=chapter,
         style=active_cfg["style"],
         visual_mode=active_cfg["visual_mode"],
         language=active_cfg["language"],

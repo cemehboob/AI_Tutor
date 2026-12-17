@@ -213,7 +213,7 @@ class CurriculumService:
         if not existing:
             raise ValueError(f"Topic '{topic_id}' not found.")
         merged = {**existing, **updates}
-        return self.repo.save_curriculum_topic_override(
+        saved = self.repo.save_curriculum_topic_override(
             actor_user_id=actor_user_id,
             actor_role=actor_role,
             subject_id=existing["subject_id"],
@@ -222,3 +222,14 @@ class CurriculumService:
             status=new_status,
             change_summary=change_summary,
         )
+        # Automatically generate/refresh simulation blueprint for the updated/new topic
+        try:
+            from services.simulation_generator import SimulationGeneratorProcess
+
+            subj = self.get_subject(existing["subject_id"]) or {"id": existing["subject_id"]}
+            chapters = self.get_chapters_for_subject(existing["subject_id"], include_unpublished=True)
+            ch = next((c for c in chapters if c["id"] == existing["chapter_id"]), {"id": existing["chapter_id"]})
+            SimulationGeneratorProcess().ensure_topic_simulation(subj, ch, merged, persist=True)
+        except Exception:
+            pass
+        return saved
