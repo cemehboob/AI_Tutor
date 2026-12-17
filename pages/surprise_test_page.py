@@ -50,30 +50,17 @@ def render_surprise_test_page(ctx: dict) -> None:
         )
         st.divider()
 
-    # Format selector (Auto / Quiz / Written Test / Reading Test)
-    selected_fmt = st.radio(
-        "ٹیسٹ کی قسم" if lang == "ur" else "Surprise Test Format",
-        options=["auto", "quiz", "written", "reading"],
-        format_func=lambda f: {
-            "auto": "🎲 Auto (AI Picks)" if lang == "en" else "🎲 خودکار (اے آئی منتخب کرے)",
-            "quiz": "📝 Quiz" if lang == "en" else "📝 کوئز",
-            "written": "✍️ Written Test" if lang == "en" else "✍️ تحریری ٹیسٹ",
-            "reading": "📖 Reading Test" if lang == "en" else "📖 مطالعہ و تفہیم ٹیسٹ",
-        }[f],
-        horizontal=True,
-        key="surprise_test_format_radio",
-    )
-
     if "surprise_nonce" not in st.session_state:
         st.session_state["surprise_nonce"] = str(uuid.uuid4())
     if "surprise_token" not in st.session_state:
         st.session_state["surprise_token"] = str(uuid.uuid4())
 
+    # Surprise test format is ALWAYS picked automatically by AI (one of: MCQ, Quiz, Reading, or Written)
     test_pack = surprise_svc.build_surprise_test(
         actor_user_id=session.user_id,
         count=5,
         attempt_nonce=st.session_state["surprise_nonce"],
-        test_format=selected_fmt,
+        test_format="auto",
     )
     questions = test_pack["questions"]
     actual_fmt = test_pack["test_format"]
@@ -82,11 +69,18 @@ def render_surprise_test_page(ctx: dict) -> None:
         st.warning("No questions available for your selected subjects yet.")
         return
 
+    fmt_labels = {
+        "mcq": "MCQ" if lang == "en" else "کثیر الانتخابی (MCQ)",
+        "quiz": "Quiz" if lang == "en" else "کوئز (Quiz)",
+        "reading": "Reading Test" if lang == "en" else "مطالعہ و تفہیم (Reading)",
+        "written": "Written Test" if lang == "en" else "تحریری ٹیسٹ (Written)",
+    }
     today_note = (
         " | Grounded in today's studied topics" if test_pack.get("based_on_today_study") else ""
     )
     st.caption(
-        f"Format: **{actual_fmt.title()}** | Age Group: **{test_pack['age_range']}** | "
+        f"🤖 {'اے آئی کا منتخب کردہ ٹیسٹ:' if lang == 'ur' else 'AI Selected Format:'} **{fmt_labels.get(actual_fmt, actual_fmt.title())}** | "
+        f"Age Group: **{test_pack['age_range']}** | "
         f"Subjects: **{', '.join(s.upper() for s in test_pack['subjects_covered'])}**{today_note}"
     )
 

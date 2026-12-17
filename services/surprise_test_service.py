@@ -85,8 +85,8 @@ class SurpriseTestService:
 
         rng = random.Random(f"surprise:{actor_user_id}:{attempt_nonce}")
 
-        if test_format not in ("quiz", "written", "reading"):
-            test_format = rng.choice(["quiz", "written", "reading"])
+        if test_format not in ("mcq", "quiz", "written", "reading"):
+            test_format = rng.choice(["mcq", "quiz", "written", "reading"])
 
         # Collect candidate topics prioritized by:
         # Tier 0: Studied today | Tier 1: needs_revision | Tier 2: developing | Tier 3: age-matched in selected subjects
@@ -165,16 +165,16 @@ class SurpriseTestService:
                             break
                 if len(questions) >= min(3, count):
                     break
-        else:
-            # 'quiz' format: objective MCQ / True-False prioritized by today's study & mastery
+        elif test_format == "mcq":
+            # Pure MCQ format ONLY (no true/false or written mixed in)
             seen_ids: set[str] = set()
             seen_topics: set[str] = set()
             for topic in ordered_topics:
                 if topic["id"] in seen_topics:
                     continue
-                obj_qs = [q for q in topic.get("questions", []) if q["question_type"] in ("mcq", "true_false")]
-                rng.shuffle(obj_qs)
-                for q in obj_qs:
+                mcq_qs = [q for q in topic.get("questions", []) if q["question_type"] == "mcq"]
+                rng.shuffle(mcq_qs)
+                for q in mcq_qs:
                     if q["id"] in seen_ids:
                         continue
                     q_copy = copy.deepcopy(q)
@@ -184,6 +184,30 @@ class SurpriseTestService:
                     seen_ids.add(q["id"])
                     seen_topics.add(topic["id"])
                     break
+                if len(questions) >= count:
+                    break
+        else:
+            # 'quiz' format: True/False & Fill-in-Blank prioritized by today's study & mastery (MCQ fallback only if pool is short)
+            seen_ids = set()
+            seen_topics = set()
+            for q_types in (("true_false", "fill_blank"), ("mcq",)):
+                for topic in ordered_topics:
+                    if topic["id"] in seen_topics:
+                        continue
+                    obj_qs = [q for q in topic.get("questions", []) if q["question_type"] in q_types]
+                    rng.shuffle(obj_qs)
+                    for q in obj_qs:
+                        if q["id"] in seen_ids:
+                            continue
+                        q_copy = copy.deepcopy(q)
+                        q_copy["subject_id"] = topic["subject_id"]
+                        q_copy["topic_id"] = topic["id"]
+                        questions.append(q_copy)
+                        seen_ids.add(q["id"])
+                        seen_topics.add(topic["id"])
+                        break
+                    if len(questions) >= count:
+                        break
                 if len(questions) >= count:
                     break
 
