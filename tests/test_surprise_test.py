@@ -79,3 +79,24 @@ def test_daily_study_time_accumulates_across_multiple_login_sessions(tmp_path):
 
     # Total accumulated time today = 30 minutes (1800s)
     assert repo.get_today_study_seconds(user.user_id) == 1800
+
+
+def test_consecutive_missed_surprise_tests_escalation_and_reset(tmp_path):
+    repo = LocalSQLiteRepository(tmp_path / "missed.db")
+    curr = CurriculumService(repo=repo)
+    surp = SurpriseTestService(repo=repo, curriculum_service=curr)
+
+    user = repo.signup("miss@example.com", "StrongPass123", "Omer")
+    assert surp.count_consecutive_missed(user.user_id) == 0
+
+    # Miss 3 consecutive times -> triggers warning state (count == 3)
+    assert surp.record_missed_surprise_test(user.user_id) == 1
+    assert surp.record_missed_surprise_test(user.user_id) == 2
+    assert surp.record_missed_surprise_test(user.user_id) == 3
+
+    # Miss 4th time -> triggers mandatory auto-launch (count >= 4)
+    assert surp.record_missed_surprise_test(user.user_id) == 4
+
+    # Completing a surprise test resets consecutive missed count to 0
+    repo.record_history(user.user_id, "math", None, "quiz_completed", "ai_led", {"type": "surprise_quiz", "percentage": 80.0})
+    assert surp.count_consecutive_missed(user.user_id) == 0

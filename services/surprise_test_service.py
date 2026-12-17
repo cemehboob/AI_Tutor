@@ -33,6 +33,31 @@ class SurpriseTestService:
                     topic_ids.append(h["topic_id"])
         return topic_ids
 
+    def count_consecutive_missed(self, actor_user_id: str) -> int:
+        """Count how many AI Surprise Tests the learner missed consecutively since their last completed one."""
+        history = self.repo.list_history(actor_user_id, limit=60)
+        missed = 0
+        for h in history:
+            meta = h.get("metadata") or {}
+            ev_type = str(meta.get("type") or "")
+            if ev_type == "surprise_missed":
+                missed += 1
+            elif ev_type.startswith("surprise_"):
+                break
+        return missed
+
+    def record_missed_surprise_test(self, actor_user_id: str) -> int:
+        """Record a missed/skipped AI Surprise Test and return the updated consecutive missed count."""
+        self.repo.record_history(
+            actor_user_id,
+            None,
+            None,
+            "quiz_completed",
+            "ai_led",
+            {"type": "surprise_missed"},
+        )
+        return self.count_consecutive_missed(actor_user_id)
+
     def build_surprise_test(
         self,
         actor_user_id: str,

@@ -34,6 +34,7 @@ from services.mentor_service import MentorService
 from services.plan_service import LearningPlanService
 from services.progress_service import ProgressService
 from services.rag_service import CurriculumRAGService
+from services.surprise_test_service import SurpriseTestService
 
 ROOT_DIR = Path(__file__).resolve().parent
 ICON_PATH = ROOT_DIR / "assets" / "ai_tutor_icon.png"
@@ -553,29 +554,61 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
                 st.session_state["current_page"] = "surprise_test"
                 st.rerun()
 
-    # Proactive friendly AI Surprise Test prompt once 20% or less of daily study time remains (>= 80% elapsed)
-    total_today_sec = prior_today_seconds + max(0, int((time.time() * 1000 - start_ms) / 1000))
-    if (
-        session
-        and page not in ("welcome", "reset_password", "onboarding", "surprise_test", "admin")
-        and not st.session_state.get("surprise_prompt_dismissed", False)
-        and goal_seconds > 0
-        and (total_today_sec / goal_seconds) >= 0.80
-    ):
-        st.info(
-            "⚡ **اے آئی اچانک ٹیسٹ کے لیے تیار ہو جائیں!** آپ کے آج کے مطالعے کا 20% وقت باقی ہے۔ "
-            "آج کے پڑھے گئے موضوعات، مضمون اور عمر کے مطابق اپنا اچانک کوئز، تحریری یا مطالعہ ٹیسٹ دیں۔"
-            if lang == "ur"
-            else "⚡ **Be Ready for Your AI Surprise Test!** Only 20% of your daily study time is left. "
-            "Take a quick Quiz, Written Test, or Reading Test tailored to today's study, topics, subjects, and age!"
-        )
-        p1, p2 = st.columns([1.2, 1])
-        if p1.button("✅ " + ("ٹیسٹ شروع کریں" if lang == "ur" else "Start Surprise Test"), key="prompt_start_surprise", type="primary", use_container_width=True):
-            st.session_state["current_page"] = "surprise_test"
-            st.rerun()
-        if p2.button("⏭️ " + ("بعد میں" if lang == "ur" else "Maybe Later"), key="prompt_dismiss_surprise", use_container_width=True):
-            st.session_state["surprise_prompt_dismissed"] = True
-            st.rerun()
+    # Consecutive missed AI Surprise Test tracking & escalation
+    if session and session.role == "student" and page not in ("welcome", "reset_password", "onboarding", "admin"):
+        surp_svc = SurpriseTestService(repo=repo, curriculum_service=ctx["curriculum"])
+        missed_count = surp_svc.count_consecutive_missed(session.user_id)
+
+        # Stage 3: Missed > 3 times (ignored the 3-miss warning) -> auto-launch without asking until attempted!
+        if missed_count >= 4:
+            if page != "surprise_test":
+                st.session_state["current_page"] = "surprise_test"
+                st.rerun()
+            st.error(
+                "🚨 **لازمی اے آئی اچانک ٹیسٹ:** آپ متعدد اچانک ٹیسٹ چھوڑ چکے ہیں۔ آگے بڑھنے سے پہلے براہِ کرم یہ ٹیسٹ مکمل کریں۔"
+                if lang == "ur"
+                else "🚨 **Mandatory AI Surprise Test Launched:** You have missed multiple AI Surprise Tests. Please attempt and submit this test to continue."
+            )
+            return
+
+        # Stage 2: Missed 3 consecutive times -> persistent top warning urging student to take it ASAP
+        if missed_count == 3 and page != "surprise_test":
+            st.warning(
+                "⚠️ **انتباہ:** آپ مسلسل **3** اے آئی اچانک ٹیسٹ چھوڑ چکے ہیں! براہِ کرم جلد از جلد اپنا اے آئی اچانک ٹیسٹ مکمل کریں۔"
+                if lang == "ur"
+                else "⚠️ **Warning:** You have missed **3 consecutive** AI Surprise Tests! Please complete an AI Surprise Test as quickly as you can."
+            )
+            w1, w2 = st.columns([1.3, 1])
+            if w1.button("⚡ " + ("ابھی اچانک ٹیسٹ دیں" if lang == "ur" else "Take AI Surprise Test Now"), key="warn_start_surprise", type="primary", use_container_width=True):
+                st.session_state["current_page"] = "surprise_test"
+                st.rerun()
+            if w2.button("⏭️ " + ("پھر بھی چھوڑیں" if lang == "ur" else "Skip Again"), key="warn_skip_surprise", use_container_width=True):
+                surp_svc.record_missed_surprise_test(session.user_id)
+                st.session_state["current_page"] = "surprise_test"
+                st.rerun()
+            return
+
+        # Stage 1: Normal prompt once <= 20% of daily study time remains (>= 80% elapsed)
+        total_today_sec = prior_today_seconds + max(0, int((time.time() * 1000 - start_ms) / 1000))
+        if (
+            page != "surprise_test"
+            and not st.session_state.get("surprise_prompt_dismissed", False)
+            and goal_seconds > 0
+            and (total_today_sec / goal_seconds) >= 0.80
+        ):
+            st.info(
+                "⚡ **اے آئی اچانک ٹیسٹ کے لیے تیار ہو جائیں!** آپ کے آج کے مطالعے کا 20% وقت باقی ہے۔"
+                if lang == "ur"
+                else "⚡ **Be Ready for Your AI Surprise Test!** Only 20% of your daily study time is left."
+            )
+            p1, p2 = st.columns([1.2, 1])
+            if p1.button("✅ " + ("ٹیسٹ شروع کریں" if lang == "ur" else "Start Surprise Test"), key="prompt_start_surprise", type="primary", use_container_width=True):
+                st.session_state["current_page"] = "surprise_test"
+                st.rerun()
+            if p2.button("⏭️ " + ("بعد میں" if lang == "ur" else "Maybe Later"), key="prompt_dismiss_surprise", use_container_width=True):
+                surp_svc.record_missed_surprise_test(session.user_id)
+                st.session_state["surprise_prompt_dismissed"] = True
+                st.rerun()
 
 
 def main() -> None:
