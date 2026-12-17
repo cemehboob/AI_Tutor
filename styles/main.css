@@ -1,0 +1,74 @@
+/* AI Tutor — Main Responsive & Accessible Stylesheet */
+:root {
+    --brand-primary: #0F766E;
+    --brand-secondary: #115E59;
+    --brand-accent: #D97706;
+    --surface: #FFFFFF;
+    --bg-soft: #F8FAFC;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --border-soft: #E2E8F0;
+}
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    max-width: 1120px;
+}
+
+.aitutor-hero {
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    color: #FFFFFF;
+    padding: 1.5rem 1.75rem;
+    border-radius: 14px;
+    margin-bottom: 1.25rem;
+}
+
+.aitutor-hero h1, .aitutor-hero p {
+    color: #FFFFFF !important;
+    margin: 0;
+}
+
+.aitutor-card {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 0.9rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.status-mastered { background: #DCFCE7; color: #166534; }
+.status-developing { background: #FEF3C7; color: #92400E; }
+.status-needs_revision { background: #FEE2E2; color: #991B1B; }
+.status-current { background: #DBEAFE; color: #1E40AF; }
+.status-not_started { background: #F1F5F9; color: #475569; }
+.status-structure_only { background: #E2E8F0; color: #334155; }
+.status-populated { background: #CCFBF1; color: #115E59; }
+
+.privacy-box {
+    background: #F0FDFA;
+    border-left: 4px solid #0F766E;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    margin: 0.75rem 0;
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+    }
+    .aitutor-hero {
+        padding: 1.1rem;
+    }
+}

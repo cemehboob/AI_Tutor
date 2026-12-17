@@ -1,0 +1,73 @@
+"""Tests for learning plans, versioning, mode switching, Knowledge Map, and AI Learning Mentor."""
+
+from __future__ import annotations
+
+from database.repository import LocalSQLiteRepository
+from services.curriculum_service import CurriculumService
+from services.mastery_service import MasteryService
+from services.mentor_service import MentorService
+from services.plan_service import LearningPlanService
+from services.progress_service import ProgressService
+
+
+def test_plan_lifecycle_versioning_and_mode_switch_preserves_history(tmp_path):
+    repo = LocalSQLiteRepository(tmp_path / "plan.db")
+    curr = CurriculumService(repo=repo)
+    plan_svc = LearningPlanService(repo=repo, curriculum_service=curr)
+    mastery_svc = MasteryService(repo=repo, curriculum_service=curr)
+    progress_svc = ProgressService(repo=repo, curriculum_service=curr)
+    mentor_svc = MentorService(repo=repo, curriculum_service=curr, provider_manager=None)
+
+    user = repo.signup("zara@example.com", "Password123!", "Zara")
+    repo.update_profile_and_onboarding(
+        user.user_id,
+        user.user_id,
+        {
+            "display_name": "Zara",
+            "age_range": "10-13",
+            "preferred_language": "en",
+            "current_learning_mode": "ai_led",
+            "subjects_of_interest": ["math"],
+            "daily_study_minutes": 30,
+            "study_days_per_week": 5,
+        },
+    )
+
+    # Propose plan from diagnostic scores (gap in math_mult, strength in math_place_value)
+    plan_v1 = plan_svc.propose_plan_from_diagnostic(
+        user.user_id,
+        "math",
+        per_topic_scores={
+            "math_place_value": {"earned": 1.0, "possible": 1.0},
+            "math_mult": {"earned": 0.0, "possible": 1.0},
+        },
+    )
+    assert plan_v1["status"] == "proposed"
+    assert plan_v1["active_version"] == 1
+    assert len(plan_v1["activities"]) >= 4
+
+    # Approve plan -> creates v2
+    plan_v2 = plan_svc.decide_plan(user.user_id, "math", "approved", learner_note="Looks good")
+    assert plan_v2["status"] == "approved"
+    assert plan_v2["active_version"] == 2
+    assert len(plan_v2["versions"]) == 2
+
+    # Record mastery evidence & switch mode to student_led -> history and mastery preserved
+    mastery_svc.record_evidence_and_recompute(user.user_id, "math_mult", "quiz", None, 0.4, 1, 2)
+    repo.update_learning_mode(user.user_id, "student_led")
+
+    summary = progress_svc.get_dashboard_summary(user.user_id)
+    assert summary["topics_studied"] == 1
+    assert summary["needs_revision_count"] == 1
+
+    # Knowledge map reflects real status and prerequisite edges
+    kmap = progress_svc.build_knowledge_map(user.user_id, "math")
+    assert len(kmap["nodes"]) >= 5
+    assert ("math_mult", "math_div") in kmap["edges"]
+    mult_node = [n for n in kmap["nodes"] if n["id"] == "math_mult"][0]
+    assert mult_node["status"] == "needs_revision"
+
+    # Mentor check-in uses ONLY persisted evidence
+    checkin = mentor_svc.generate_checkin(user.user_id, language="en", use_ai=False)
+    assert "math_mult" in checkin["evidence_snapshot"]["needs_revision_topics"]
+    assert checkin["provider_used"] == "deterministic"

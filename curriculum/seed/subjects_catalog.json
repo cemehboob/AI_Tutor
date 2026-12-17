@@ -1,0 +1,191 @@
+{
+  "education_levels": [
+    {
+      "id": "foundational",
+      "name_en": "Foundational (Primary / Bridge)",
+      "name_ur": "بنیادی سطح (پرائمری / برج)",
+      "sort_order": 1
+    },
+    {
+      "id": "middle",
+      "name_en": "Middle School (Grades 6-8)",
+      "name_ur": "مڈل سطح (جماعت ۶ تا ۸)",
+      "sort_order": 2
+    },
+    {
+      "id": "secondary",
+      "name_en": "Secondary (Grades 9-10)",
+      "name_ur": "ثانوی سطح (جماعت ۹ تا ۱۰)",
+      "sort_order": 3
+    }
+  ],
+  "subjects": [
+    {
+      "id": "math",
+      "code": "MATH",
+      "name_en": "Foundational Mathematics",
+      "name_ur": "بنیادی ریاضی",
+      "description_en": "Core arithmetic, multiplication, division, fractions, and percentages for everyday problem-solving.",
+      "description_ur": "روزمرہ مسائل کے حل کے لیے بنیادی حساب، ضرب، تقسیم، کسور اور فیصد۔",
+      "icon": "🧮",
+      "content_readiness": "populated",
+      "status": "published",
+      "sort_order": 1,
+      "seed_file": "mathematics.json"
+    },
+    {
+      "id": "english",
+      "code": "ENG",
+      "name_en": "English",
+      "name_ur": "انگریزی",
+      "description_en": "Essential vocabulary, grammar, sentence building, and everyday reading comprehension.",
+      "description_ur": "بنیادی الفاظ، گرامر، جملہ سازی اور روزمرہ مطالعہ و تفہیم۔",
+      "icon": "📖",
+      "content_readiness": "populated",
+      "status": "published",
+      "sort_order": 2,
+      "seed_file": "english.json"
+    },
+    {
+      "id": "urdu",
+      "code": "URD",
+      "name_en": "Urdu",
+      "name_ur": "اردو",
+      "description_en": "Foundational Urdu reading, parts of speech, sentence construction, and comprehension.",
+      "description_ur": "اردو پڑھنا، بنیادی قواعد (اسم و فعل)، جملہ سازی اور فہمِ عبارت۔",
+      "icon": "✍️",
+      "content_readiness": "populated",
+      "status": "published",
+      "sort_order": 3,
+      "seed_file": "urdu.json"
+    },
+    {
+      "id": "physics",
+      "code": "PHY",
+      "name_en": "Physics",
+      "name_ur": "طبیعیات",
+      "description_en": "Curriculum structure ready: measurement, motion, force, and energy (lessons coming in next curriculum phase).",
+      "description_ur": "نصابی ڈھانچہ تیار ہے: پیمائش، حرکت، قوت اور توانائی (اسباق اگلے مرحلے میں شامل کیے جائیں گے)۔",
+      "icon": "⚡",
+      "content_readiness": "structure_only",
+      "status": "published",
+      "sort_order": 4,
+      "planned_chapters": [
+        {"en": "Measurement & Units", "ur": "پیمائش اور اکائیاں"},
+        {"en": "Motion & Forces", "ur": "حرکت اور قوتیں"}
+      ]
+    },
+    {
+      "id": "biology",
+      "code": "BIO",
+      "name_en": "Biology",
+      "name_ur": "حیاتیات",
+      "description_en": "Curriculum structure ready: living organisms, cells, human body, and plants (lessons coming soon).",
+      "description_ur": "نصابی ڈھانچہ تیار ہے: جاندار، خلیے، انسانی جسم اور پودے (اسباق جلد آرہے ہیں)۔",
+      "icon": "🌿",
+      "content_readiness": "structure_only",
+      "status": "published",
+      "sort_order": 5,
+      "planned_chapters": [
+        {"en": "Living Things & Cells", "ur": "جاندار اور خلیے"},
+        {"en": "Human Health & Nutrition", "ur": "انسانی صحت اور غذائیت"}
+      ]
+    },
+    {
+      "id": "general_science",
+      "code": "GSCI",
+      "name_en": "General Science",
+      "name_ur": "عمومی سائنس",
+      "description_en": "Curriculum structure ready: matter, weather, solar system, and clean water (lessons coming in P1).",
+      "description_ur": "نصابی ڈھانچہ تیار ہے: مادہ، موسم، نظامِ شمسی اور صاف پانی (اسباق اگلے مرحلے میں)۔",
+      "icon": "🔬",
+      "content_readiness": "structure_only",
+      "status": "published",
+      "sort_order": 6,
+      "planned_chapters": [
+        {"en": "States of Matter", "ur": "مادے کی حالتیں"},
+        {"en": "Water & Environment", "ur": "پانی اور ماحول"}
+      ]
+    },
+    {
+      "id": "chemistry",
+      "code": "CHEM",
+      "name_en": "Chemistry",
+      "name_ur": "کیمیا",
+      "description_en": "Curriculum structure ready: atoms, elements, mixtures, and everyday reactions (lessons coming soon).",
+      "description_ur": "نصابی ڈھانچہ تیار ہے: ایٹم، عناصر، آمیزے اور روزمرہ تعاملات (اسباق جلد آرہے ہیں)۔",
+      "icon": "🧪",
+      "content_readiness": "structure_only",
+      "status": "published",
+      "sort_order": 7,
+      "planned_chapters": [
+        {"en": "Elements & Compounds", "ur": "عناصر اور مرکبات"},
+        {"en": "Acids, Bases & Salts", "ur": "تیزاب، اساس اور نمکیات"}
+      ]
+    },
+    {
+      "id": "social_studies",
+      "code": "SOC",
+      "name_en": "Social Studies",
+      "name_ur": "معاشرتی علوم",
+      "description_en": "Curriculum structure ready: communities, maps, citizenship, and civic responsibility (lessons coming in P1).",
+      "description_ur": "نصابی ڈھانچہ تیار ہے: معاشرہ، نقشے، شہریت اور شہری ذمہ داریاں (اسباق اگلے مرحلے میں)۔",
+      "icon": "🌍",
+      "content_readiness": "structure_only",
+      "status": "published",
+      "sort_order": 8,
+      "planned_chapters": [
+        {"en": "Communities & Citizenship", "ur": "معاشرہ اور شہریت"},
+        {"en": "Reading Maps & Geography", "ur": "نقشہ خوانی اور جغرافیہ"}
+      ]
+    },
+    {
+      "id": "pakistan_studies",
+      "code": "PAK",
+      "name_en": "Pakistan Studies",
+      "name_ur": "مطالعہ پاکستان",
+      "description_en": "Curriculum structure ready: geography, provinces, history, and heritage of Pakistan (lessons coming soon).",
+      "description_ur": "نصابی ڈھانچہ تیار ہے: پاکستان کا جغرافیہ، صوبے، تاریخ اور ورثہ (اسباق جلد آرہے ہیں)۔",
+      "icon": "🇵🇰",
+      "content_readiness": "structure_only",
+      "status": "published",
+      "sort_order": 9,
+      "planned_chapters": [
+        {"en": "Geography & Provinces of Pakistan", "ur": "پاکستان کا جغرافیہ اور صوبے"},
+        {"en": "History & Civic Institutions", "ur": "تاریخ اور قومی ادارے"}
+      ]
+    },
+    {
+      "id": "islamiat",
+      "code": "ISL",
+      "name_en": "Islamiat",
+      "name_ur": "اسلامیات",
+      "description_en": "Curriculum structure ready: core ethics, honesty, kindness, and foundational teachings (lessons coming soon).",
+      "description_ur": "نصابی ڈھانچہ تیار ہے: بنیادی اخلاقیات، سچائی، حسنِ سلوک اور بنیادی تعلیمات (اسباق جلد آرہے ہیں)۔",
+      "icon": "🌙",
+      "content_readiness": "structure_only",
+      "status": "published",
+      "sort_order": 10,
+      "planned_chapters": [
+        {"en": "Ethics & Good Character", "ur": "اخلاقیات اور حسنِ کردار"},
+        {"en": "Respect for Parents & Teachers", "ur": "والدین اور اساتذہ کا احترام"}
+      ]
+    },
+    {
+      "id": "computer_fundamentals",
+      "code": "COMP",
+      "name_en": "Computer Fundamentals",
+      "name_ur": "بنیادی کمپیوٹر",
+      "description_en": "Curriculum structure ready: digital literacy, hardware/software basics, and online safety (lessons coming in P1).",
+      "description_ur": "نصابی ڈھانچہ تیار ہے: ڈیجیٹل خواندگی، ہارڈویئر و سافٹ ویئر اور آن لائن تحفظ (اسباق اگلے مرحلے میں)۔",
+      "icon": "💻",
+      "content_readiness": "structure_only",
+      "status": "published",
+      "sort_order": 11,
+      "planned_chapters": [
+        {"en": "Parts of a Computer", "ur": "کمپیوٹر کے حصے"},
+        {"en": "Safe Internet Use", "ur": "انٹرنیٹ کا محفوظ استعمال"}
+      ]
+    }
+  ]
+}

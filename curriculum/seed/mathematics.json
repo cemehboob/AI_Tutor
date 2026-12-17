@@ -1,0 +1,370 @@
+{
+  "subject_id": "math",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "math_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Whole Numbers & Core Operations",
+      "title_ur": "باب ۱: مکمل اعداد اور بنیادی عمل",
+      "description_en": "Build strong foundations in place value, multiplication, and division.",
+      "description_ur": "مقامی قیمت، ضرب اور تقسیم میں مضبوط بنیاد بنائیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "math_place_value",
+          "title_en": "Place Value & Addition",
+          "title_ur": "مقامی قیمت اور جمع",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {
+              "en": "Identify ones, tens, and hundreds in a 3-digit number.",
+              "ur": "تین ہندسوں والے عدد میں اکائی، دہائی اور سینکڑہ پہچاننا۔"
+            },
+            {
+              "en": "Add two- and three-digit numbers accurately.",
+              "ur": "دو اور تین ہندسوں والے اعداد کو درست طریقے سے جمع کرنا۔"
+            }
+          ],
+          "explanation_en": "Every digit in a number has a value based on its position. Starting from the right: the first place is Ones, the second is Tens, and the third is Hundreds. For example, in 345, the digit 3 means 300, 4 means 40, and 5 means 5. When adding numbers, line up ones under ones and tens under tens, and carry over when a column reaches 10 or more.",
+          "explanation_ur": "کسی عدد میں ہر ہندسے کی قیمت اس کے مقام پر منحصر ہوتی ہے۔ دائیں طرف سے پہلا مقام اکائی، دوسرا دہائی اور تیسرا سینکڑہ ہوتا ہے۔ مثال کے طور پر 345 میں 3 کا مطلب 300، 4 کا مطلب 40 اور 5 کا مطلب 5 ہے۔ جمع کرتے وقت اکائی کے نیچے اکائی اور دہائی کے نیچے دہائی رکھیں، اور جب مجموعہ 10 یا اس سے زیادہ ہو تو حاصل اگلے کالم میں لے جائیں۔",
+          "examples": [
+            {
+              "title_en": "Shopkeeper Addition",
+              "title_ur": "دکاندار کا حساب",
+              "content_en": "Amina buys notebooks for Rs. 145 and pencils for Rs. 38. Ones: 5 + 8 = 13 (write 3, carry 1). Tens: 4 + 3 + 1 = 8. Hundreds: 1. Total = Rs. 183.",
+              "content_ur": "آمنہ نے 145 روپے کی کاپیاں اور 38 روپے کی پنسلیں خریدیں۔ اکائی: 5 + 8 = 13 (3 لکھیں، 1 حاصل)۔ دہائی: 4 + 3 + 1 = 8۔ سینکڑہ: 1۔ کل = 183 روپے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_pv_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the place value of 7 in the number 472?",
+              "prompt_ur": "عدد 472 میں ہندسہ 7 کی مقامی قیمت کیا ہے؟",
+              "options": [
+                {"key": "A", "en": "7", "ur": "7"},
+                {"key": "B", "en": "70", "ur": "70"},
+                {"key": "C", "en": "700", "ur": "700"},
+                {"key": "D", "en": "47", "ur": "47"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "7 is in the tens place, so its value is 7 × 10 = 70.",
+              "explanation_ur": "7 دہائی کے مقام پر ہے، اس لیے اس کی قیمت 7 × 10 = 70 ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_pv_2",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is 128 + 54?",
+              "prompt_ur": "128 + 54 کتنا ہوتا ہے؟",
+              "options": [
+                {"key": "A", "en": "172", "ur": "172"},
+                {"key": "B", "en": "182", "ur": "182"},
+                {"key": "C", "en": "174", "ur": "174"},
+                {"key": "D", "en": "192", "ur": "192"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "8 + 4 = 12 (carry 1); 2 + 5 + 1 = 8; 1 stays 1. Answer: 182.",
+              "explanation_ur": "8 + 4 = 12 (1 حاصل)؛ 2 + 5 + 1 = 8؛ 1 ویسے ہی رہے گا۔ جواب: 182۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_mult",
+          "title_en": "Multiplication Basics",
+          "title_ur": "ضرب کی بنیادیں",
+          "difficulty": "beginner",
+          "estimated_minutes": 20,
+          "prerequisites": ["math_place_value"],
+          "objectives": [
+            {
+              "en": "Understand multiplication as repeated addition of equal groups.",
+              "ur": "ضرب کو برابر گروہوں کی بار بار جمع کے طور پر سمجھنا۔"
+            },
+            {
+              "en": "Solve single-digit and two-digit by one-digit multiplication problems.",
+              "ur": "ایک ہندسے اور دو ہندسوں کو ایک ہندسے سے ضرب دینے کے سوالات حل کرنا۔"
+            }
+          ],
+          "explanation_en": "Multiplication is a fast way to add equal groups. If you have 4 baskets with 6 mangoes in each basket, instead of writing 6 + 6 + 6 + 6, you write 4 × 6 = 24. Multiplication is commutative, meaning 4 × 6 gives the exact same answer as 6 × 4.",
+          "explanation_ur": "ضرب برابر گروہوں کو تیزی سے جمع کرنے کا طریقہ ہے۔ اگر آپ کے پاس 4 ٹوکریاں ہیں اور ہر ٹوکری میں 6 آم ہیں، تو 6 + 6 + 6 + 6 لکھنے کے بجائے آپ 4 × 6 = 24 لکھتے ہیں۔ ضرب میں ترتیب بدلنے سے جواب نہیں بدلتا، یعنی 4 × 6 اور 6 × 4 دونوں 24 ہیں۔",
+          "examples": [
+            {
+              "title_en": "Buying Fruit Packs",
+              "title_ur": "پھلوں کے پیکٹ خریدنا",
+              "content_en": "Each pack has 12 oranges. How many oranges are in 3 packs? 12 × 3 = (10 × 3) + (2 × 3) = 30 + 6 = 36 oranges.",
+              "content_ur": "ہر پیکٹ میں 12 مالٹے ہیں۔ 3 پیکٹوں میں کتنے مالٹے ہوں گے؟ 12 × 3 = (10 × 3) + (2 × 3) = 30 + 6 = 36 مالٹے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_mult_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "A tailor sews 7 shirts each day. How many shirts does the tailor sew in 6 days?",
+              "prompt_ur": "ایک درزی روزانہ 7 قمیضیں سیتا ہے۔ وہ 6 دنوں میں کتنی قمیضیں سیے گا؟",
+              "options": [
+                {"key": "A", "en": "13", "ur": "13"},
+                {"key": "B", "en": "36", "ur": "36"},
+                {"key": "C", "en": "42", "ur": "42"},
+                {"key": "D", "en": "48", "ur": "48"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "6 equal groups of 7 is 6 × 7 = 42.",
+              "explanation_ur": "7 کے 6 برابر گروہ یعنی 6 × 7 = 42۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_mult_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: 8 × 5 has the same value as 5 × 8.",
+              "prompt_ur": "درست یا غلط: 8 × 5 کی قیمت 5 × 8 کے برابر ہے۔",
+              "options": [
+                {"key": "TRUE", "en": "True", "ur": "درست"},
+                {"key": "FALSE", "en": "False", "ur": "غلط"}
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Both 8 × 5 and 5 × 8 equal 40.",
+              "explanation_ur": "8 × 5 اور 5 × 8 دونوں 40 کے برابر ہیں۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_div",
+          "title_en": "Division & Equal Sharing",
+          "title_ur": "تقسیم اور برابر بانٹنا",
+          "difficulty": "beginner",
+          "estimated_minutes": 20,
+          "prerequisites": ["math_mult"],
+          "objectives": [
+            {
+              "en": "Understand division as splitting a total into equal groups.",
+              "ur": "تقسیم کو کسی کل مقدار کو برابر حصوں میں بانٹنے کے طور پر سمجھنا۔"
+            },
+            {
+              "en": "Check division answers using multiplication.",
+              "ur": "ضرب کی مدد سے تقسیم کے جواب کی پڑتال کرنا۔"
+            }
+          ],
+          "explanation_en": "Division means sharing equally or finding how many equal groups fit inside a number. Division is the opposite of multiplication. For example, 24 ÷ 4 = 6 because 6 × 4 = 24. When a number cannot be shared completely equally, the leftover amount is called the remainder.",
+          "explanation_ur": "تقسیم کا مطلب برابر بانٹنا یا یہ معلوم کرنا ہے کہ کسی عدد میں کتنے برابر گروہ بنتے ہیں۔ تقسیم ضرب کا الٹ ہے۔ مثال کے طور پر 24 ÷ 4 = 6 کیونکہ 6 × 4 = 24۔ اگر کوئی عدد مکمل برابر تقسیم نہ ہو تو بچ جانے والی رقم کو باقی (Remainder) کہتے ہیں۔",
+          "examples": [
+            {
+              "title_en": "Sharing Books Equally",
+              "title_ur": "کتابیں برابر بانٹنا",
+              "content_en": "35 notebooks are shared equally among 5 students. 35 ÷ 5 = 7 notebooks per student. Check: 7 × 5 = 35.",
+              "content_ur": "35 کاپیاں 5 طلبہ میں برابر بانٹی گئیں۔ 35 ÷ 5 = ہر طالب علم کو 7 کاپیاں ملیں۔ پڑتال: 7 × 5 = 35۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_div_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "If 48 pencils are packed equally into 6 boxes, how many pencils are in each box?",
+              "prompt_ur": "اگر 48 پنسلیں 6 ڈبوں میں برابر رکھی جائیں تو ہر ڈبے میں کتنی پنسلیں ہوں گی؟",
+              "options": [
+                {"key": "A", "en": "6", "ur": "6"},
+                {"key": "B", "en": "7", "ur": "7"},
+                {"key": "C", "en": "8", "ur": "8"},
+                {"key": "D", "en": "9", "ur": "9"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "48 ÷ 6 = 8 because 8 × 6 = 48.",
+              "explanation_ur": "48 ÷ 6 = 8 کیونکہ 8 × 6 = 48۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_div_2",
+              "question_type": "short_answer",
+              "difficulty": "intermediate",
+              "prompt_en": "Explain in your own words how you can use multiplication to check whether 36 ÷ 4 = 9 is correct.",
+              "prompt_ur": "اپنے الفاظ میں وضاحت کریں کہ آپ ضرب کی مدد سے کیسے جانچ سکتے ہیں کہ 36 ÷ 4 = 9 درست ہے۔",
+              "options": [],
+              "correct_answer": null,
+              "explanation_en": "Multiply the quotient (9) by the divisor (4). Since 9 × 4 = 36, the division is correct.",
+              "explanation_ur": "حاصلِ تقسیم (9) کو مقسوم علیہ (4) سے ضرب دیں۔ چونکہ 9 × 4 = 36 ہے، اس لیے تقسیم درست ہے۔",
+              "rubric": {
+                "criteria": [
+                  "Mentions multiplying 9 and 4 (or quotient and divisor)",
+                  "Notes that the result equals 36 (the original total/dividend)"
+                ],
+                "max_score": 2.0
+              },
+              "points": 2.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "math_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Fractions & Percentages",
+      "title_ur": "باب ۲: کسور اور فیصد",
+      "description_en": "Connect division to parts of a whole, equivalent fractions, and everyday percentages.",
+      "description_ur": "تقسیم کو کل کے حصوں، مساوی کسور اور روزمرہ فیصد سے جوڑیں۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "math_frac",
+          "title_en": "Understanding Fractions",
+          "title_ur": "کسور کی سمجھ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 25,
+          "prerequisites": ["math_div"],
+          "objectives": [
+            {
+              "en": "Identify numerator and denominator in a fraction.",
+              "ur": "کسر میں شمار کنندہ اور مخرج کی پہچان کرنا۔"
+            },
+            {
+              "en": "Compare and add simple fractions with the same denominator.",
+              "ur": "یکساں مخرج والی سادہ کسور کا موازنہ اور جمع کرنا۔"
+            }
+          ],
+          "explanation_en": "A fraction represents equal parts of a whole. The bottom number (denominator) tells how many equal parts the whole is divided into. The top number (numerator) tells how many of those parts we have. For example, if a roti is cut into 4 equal pieces and you eat 3 pieces, you ate 3/4 of the roti.",
+          "explanation_ur": "کسر کسی مکمل چیز کے برابر حصوں کو ظاہر کرتی ہے۔ نیچے والا عدد (مخرج) بتاتا ہے کہ کل کتنے برابر حصے کیے گئے، اور اوپر والا عدد (شمار کنندہ) بتاتا ہے کہ ہمارے پاس کتنے حصے ہیں۔ مثال کے طور پر اگر ایک روٹی کے 4 برابر ٹکڑے کیے جائیں اور آپ 3 ٹکڑے کھا لیں، تو آپ نے 3/4 روٹی کھائی۔",
+          "examples": [
+            {
+              "title_en": "Adding Like Fractions",
+              "title_ur": "یکساں مخرج والی کسور کی جمع",
+              "content_en": "2/8 + 3/8 = (2 + 3)/8 = 5/8. Notice the denominator stays 8 because the size of each piece did not change.",
+              "content_ur": "2/8 + 3/8 = (2 + 3)/8 = 5/8۔ دھیان دیں کہ مخرج 8 ہی رہتا ہے کیونکہ ہر حصے کا سائز نہیں بدلا۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_frac_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "A water tank is divided into 5 equal levels and 2 levels are full. What fraction is full?",
+              "prompt_ur": "پانی کی ٹینکی کو 5 برابر حصوں میں بانٹا گیا ہے اور 2 حصے بھرے ہیں۔ کتنا حصہ بھرا ہے؟",
+              "options": [
+                {"key": "A", "en": "5/2", "ur": "5/2"},
+                {"key": "B", "en": "2/5", "ur": "2/5"},
+                {"key": "C", "en": "2/3", "ur": "2/3"},
+                {"key": "D", "en": "3/5", "ur": "3/5"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "2 full parts out of 5 total equal parts is written as 2/5.",
+              "explanation_ur": "کل 5 برابر حصوں میں سے 2 بھرے حصے 2/5 لکھے جاتے ہیں۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_frac_2",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is 1/6 + 4/6?",
+              "prompt_ur": "1/6 + 4/6 کس کے برابر ہے؟",
+              "options": [
+                {"key": "A", "en": "5/12", "ur": "5/12"},
+                {"key": "B", "en": "5/6", "ur": "5/6"},
+                {"key": "C", "en": "4/6", "ur": "4/6"},
+                {"key": "D", "en": "3/6", "ur": "3/6"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Add numerators (1 + 4 = 5) and keep the denominator 6: 5/6.",
+              "explanation_ur": "شمار کنندہ جمع کریں (1 + 4 = 5) اور مخرج 6 رکھیں: 5/6۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_pct",
+          "title_en": "Percentages in Daily Life",
+          "title_ur": "روزمرہ زندگی میں فیصد",
+          "difficulty": "intermediate",
+          "estimated_minutes": 25,
+          "prerequisites": ["math_frac"],
+          "objectives": [
+            {
+              "en": "Understand percent as 'out of 100'.",
+              "ur": "فیصد کو '100 میں سے' کے طور پر سمجھنا۔"
+            },
+            {
+              "en": "Calculate simple percentages like 10%, 25%, and 50% of a quantity.",
+              "ur": "کسی مقدار کا 10%، 25% اور 50% آسانی سے معلوم کرنا۔"
+            }
+          ],
+          "explanation_en": "Percent (%) means 'out of 100'. So 50% means 50/100, which is the same as 1/2 (half). Similarly, 25% is 25/100 = 1/4 (a quarter), and 10% is 10/100 = 1/10. Percentages are used for exam marks, discounts at markets, and savings.",
+          "explanation_ur": "فیصد (%) کا مطلب '100 میں سے' ہے۔ چنانچہ 50% کا مطلب 50/100 یعنی آدھا (1/2) ہے۔ اسی طرح 25% کا مطلب ایک چوتھائی (1/4) اور 10% کا مطلب دسواں حصہ (1/10) ہے۔ فیصد امتحانی نمبروں، بازار میں رعایت اور بچت کے حساب میں استعمال ہوتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Market Discount",
+              "title_ur": "بازار میں رعایت",
+              "content_en": "A school bag costs Rs. 800 with a 25% discount. 25% is 1/4, so discount = 800 ÷ 4 = Rs. 200. Final price = 800 - 200 = Rs. 600.",
+              "content_ur": "ایک اسکول بیگ کی قیمت 800 روپے ہے اور 25% رعایت ہے۔ 25% یعنی چوتھائی حصہ: 800 ÷ 4 = 200 روپے رعایت۔ حتمی قیمت = 800 - 200 = 600 روپے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_pct_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is 50% of 120?",
+              "prompt_ur": "120 کا 50% کتنا ہوگا؟",
+              "options": [
+                {"key": "A", "en": "30", "ur": "30"},
+                {"key": "B", "en": "50", "ur": "50"},
+                {"key": "C", "en": "60", "ur": "60"},
+                {"key": "D", "en": "70", "ur": "70"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "50% is half. Half of 120 is 120 ÷ 2 = 60.",
+              "explanation_ur": "50% کا مطلب آدھا ہے۔ 120 کا آدھا 60 ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_pct_2",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "A shirt costs Rs. 400 and has a 10% discount. How much is the discount?",
+              "prompt_ur": "ایک قمیض 400 روپے کی ہے اور اس پر 10% رعایت ہے۔ رعایت کتنے روپے ہوگی؟",
+              "options": [
+                {"key": "A", "en": "Rs. 10", "ur": "10 روپے"},
+                {"key": "B", "en": "Rs. 20", "ur": "20 روپے"},
+                {"key": "C", "en": "Rs. 40", "ur": "40 روپے"},
+                {"key": "D", "en": "Rs. 80", "ur": "80 روپے"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "10% of 400 is 400 ÷ 10 = Rs. 40.",
+              "explanation_ur": "400 کا 10% یعنی 400 ÷ 10 = 40 روپے۔",
+              "points": 1.5,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

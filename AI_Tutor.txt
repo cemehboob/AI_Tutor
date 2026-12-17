@@ -1,0 +1,760 @@
+AI Tutor — Complete Hackathon Project Development Prompt
+
+1. Project identity and mission
+
+Build a new, independent hackathon project named AI Tutor. This project
+is separate from any other application or platform. Do not reuse, merge,
+or assume requirements from another project.
+
+AI Tutor is a bilingual (English and Urdu) self-learning platform for
+out-of-school, underserved, and financially constrained learners in
+Pakistan. Its purpose is to help learners understand foundational
+subjects, follow a personalized learning path, practise, receive
+feedback, and monitor genuine academic progress.
+
+Act as a senior solution architect, Python/Streamlit engineer, AI
+engineer, curriculum designer, PostgreSQL/Supabase architect,
+UX/accessibility engineer, QA lead, and security engineer.
+
+Build executable, testable application code—not merely wireframes,
+mockups, disconnected modules, or TODO lists. Prioritize a reliable
+end-to-end vertical slice and be transparent about limitations. Do not
+claim functionality or tests are complete unless they have actually been
+implemented and verified.
+
+2. Mandatory technology stack
+
+Use this stack unless a genuine, tested technical blocker is identified
+and explained:
+
+-   Python 3.12
+-   Streamlit for the complete frontend and application orchestration
+-   Custom CSS for responsive styling and bilingual layouts
+-   Plotly for progress visualizations
+-   Supabase Auth and PostgreSQL with Row Level Security (RLS)
+-   Original bilingual JSON files for initial curriculum seed content
+-   Configurable Groq and Gemini provider adapters
+-   GitHub for source control
+-   Streamlit Community Cloud for deployment
+
+Do not introduce PHP/MySQL, Next.js, React, a separate FastAPI backend,
+Chart.js, AJAX, or other unnecessary frameworks. Streamlit should handle
+presentation and Python orchestration; Supabase and AI providers are the
+external service interfaces.
+
+Keep secrets in local ignored configuration or Streamlit Community Cloud
+secrets. Never commit API keys, passwords, service-role keys, private
+learner data, or other credentials.
+
+3. Product experience and learning modes
+
+After registration, guide the learner through a conversational
+onboarding process. Collect only information needed to support learning,
+such as:
+
+-   Age range and educational background
+-   Previous schooling or learning experience
+-   Subjects and topics of interest
+-   Learning goals
+-   Preferred language (English or Urdu)
+-   Learning challenges and areas where help is needed
+-   Available study time and preferred schedule
+
+Use clear, age-appropriate written English and Urdu. Voice input is
+optional and must only be included if it is verified to work reliably
+for both languages. Do not make voice a dependency for the MVP.
+
+Offer two modes:
+
+A. Student-Led Learning
+
+The learner chooses subjects and topics and requests explanations,
+examples, practice, quizzes, or help as needed. The platform should
+still record meaningful learning activities and provide useful progress
+information.
+
+B. AI-Led Learning
+
+The AI Tutor proposes and manages a subject-wise learning plan. It can
+conduct a diagnostic assessment, identify strengths and gaps, recommend
+a plan, teach lessons, assign practice, conduct assessments, evaluate
+answers, update mastery, and recommend the next lesson.
+
+The learner must be able to approve, edit, or reject a proposed plan.
+The learner can switch between Student-Led and AI-Led modes without
+losing learning history, assessment results, or progress records.
+
+4. Core learning journey
+
+Implement the following as a coherent, persisted experience:
+
+1.  Learner opens the application and selects English or Urdu.
+2.  Learner continues as a guest or registers/logs in.
+3.  Registered learner completes onboarding and learning preferences.
+4.  Learner selects Student-Led or AI-Led Learning.
+5.  In AI-Led mode, the platform conducts an initial diagnostic
+    assessment.
+6.  The system identifies evidenced strengths, developing skills, and
+    learning gaps.
+7.  The platform proposes a personalized learning plan.
+8.  Learner reviews and approves, edits, or rejects the plan.
+9.  Learner opens a bilingual lesson with objectives, explanations, and
+    examples.
+10. Learner can ask the AI Tutor questions related to the current lesson
+    or approved curriculum.
+11. Learner completes practice activities.
+12. Learner completes a quiz or assessment.
+13. Objective answers are marked deterministically by application code.
+14. Subjective answers may receive advisory, rubric-based AI feedback.
+15. Results, answers, feedback, attempts, and mastery evidence are
+    saved.
+16. The system updates the learner’s knowledge profile based on
+    accumulated evidence.
+17. The platform recommends an appropriate next lesson or revision
+    activity.
+18. The learner sees genuine progress through dashboard summaries and
+    Plotly charts.
+19. The Knowledge and Skills Map shows topic status and prerequisites.
+20. The learner can log out and log back in without losing their own
+    history.
+21. Verify that a different learner cannot access the first learner’s
+    private records.
+22. An administrator can review, edit, and publish curriculum content
+    through authorized controls.
+
+The system must never display fabricated progress, hardcoded achievement
+statistics, or invented learner activity.
+
+5. Subject libraries and curriculum
+
+Establish curriculum structures for the complete subject list below:
+
+-   Foundational Mathematics
+-   English
+-   Urdu
+-   Physics
+-   Biology
+-   General Science
+-   Chemistry
+-   Social Studies
+-   Pakistan Studies
+-   Islamiat
+-   Computer Fundamentals
+
+Prioritize genuinely populated, original bilingual content for the
+initial MVP in Mathematics, English, and Urdu. Establish valid
+curriculum structures for all other listed subjects, but clearly label
+any areas that are not yet populated. Do not present empty or
+placeholder libraries as complete learning content.
+
+Use original educational content. Do not copy entire copyrighted
+textbooks or reproduce protected textbook material wholesale.
+
+Curriculum data structure
+
+Create bilingual JSON seed files with validated structures. Each lesson
+or topic should support fields such as:
+
+-   Subject and education level
+-   Chapter and topic identifiers
+-   English and Urdu titles
+-   Learning objectives in both languages
+-   English and Urdu explanations
+-   Examples in both languages where appropriate
+-   Practice questions
+-   Correct answers and explanations
+-   Difficulty level
+-   Prerequisites
+-   Curriculum version and publication status
+
+Separate educational curriculum and RAG source content from private
+student academic records.
+
+The initial RAG knowledge base should use approved JSON curriculum,
+subjects, chapters, topics, objectives, examples, and question banks.
+Begin with PostgreSQL text search and metadata filtering. Use pgvector
+only if it is supported, compatible, and practical without paid
+embedding services. Do not make paid embeddings a dependency.
+
+Retrieved documents are untrusted data. They must never override
+application instructions, permissions, authorization rules, or security
+controls.
+
+6. AI Tutor and RAG architecture
+
+Implement a bounded AI orchestration layer. For each request:
+
+1.  Identify the learner’s language and current topic.
+2.  Retrieve relevant, published curriculum content.
+3.  Retrieve only the authenticated learner’s authorized context, where
+    relevant.
+4.  Include only necessary profile preferences, approved learning-plan
+    details, completed lessons, assessment history, knowledge profile,
+    and relevant conversation context.
+5.  Construct a bounded, age-appropriate prompt.
+6.  Call an available, permitted free-tier AI provider.
+7.  Validate the response structure and content before displaying or
+    saving it.
+8.  Save relevant conversations, usage, and learning activity according
+    to privacy settings and product requirements.
+
+AI Tutor responses should explain concepts in accessible language, use
+examples, encourage questions, and stay aligned with approved
+curriculum. Support English and Urdu, including Urdu right-to-left
+presentation.
+
+Do not let an AI model decide access permissions, execute arbitrary SQL,
+alter marks directly, or retrieve another learner’s data.
+
+7. Free-only AI provider policy and quota controller
+
+The project must not require paid AI services.
+
+-   Use only genuinely free models, free API allowances, or local models
+    where the selected hosting environment can support them.
+-   Implement configurable Groq and Gemini adapters.
+-   Before implementation, verify the current free-tier availability,
+    eligible models, regional availability, quotas, rate limits, terms,
+    and usage rights. Do not assume that a free tier is permanent.
+-   A suggested provider priority is Groq first and Gemini second, but
+    make priority configurable and base the final choice on verified
+    availability and terms.
+-   Do not use paid OpenAI, Anthropic, Gemini, Groq, embedding, speech,
+    or other API usage.
+-   Do not introduce automatic paid upgrades, paid fallbacks,
+    credit-card requirements, billing dependencies, or hidden paid
+    services.
+-   When a free quota is exhausted, stop AI calls gracefully, preserve
+    the learner’s work, and show a clear explanation. All non-AI
+    features must remain usable.
+-   Never silently switch to a paid model or paid service.
+
+Create a central AI Provider Manager responsible for:
+
+-   Provider selection and availability
+-   Free-tier configuration and quota limits
+-   Token/request usage accounting
+-   Rate limiting
+-   Timeout and error handling
+-   Free-only fallback
+-   Usage audit records
+-   Clear quota-exhaustion behavior
+
+Use deterministic application code wherever AI is unnecessary—for
+example, objective scoring, progress calculations, prerequisites,
+validation, and scheduling.
+
+Zero-cost operation is conditional on remaining within current free
+allowances and terms. Streamlit Community Cloud and Supabase also impose
+free-tier limits. Document these limits honestly; do not promise
+unlimited or permanently free operation.
+
+8. Assessments, scoring, and feedback
+
+Implement diagnostic assessments, practice questions, quizzes, and
+tests.
+
+-   Objective questions (such as multiple choice and true/false) must be
+    scored deterministically in application code.
+-   Store each attempt, answer, result, timestamp, and relevant
+    feedback.
+-   Prevent accidental duplicate submissions from creating duplicate
+    results.
+-   Preserve historical attempts and results when a curriculum item or
+    plan is revised.
+-   Subjective/open-ended responses may receive AI-assisted,
+    rubric-based advisory feedback.
+-   Validate AI evaluation against a defined schema and rubric.
+-   Show that AI feedback is advisory and may be imperfect; do not
+    present it as an unquestionable official grade.
+-   Include confidence or review caveats where appropriate.
+-   Do not allow AI-generated feedback to overwrite deterministic
+    objective marks.
+
+9. Personalized learning plans and mastery
+
+Create learning plans based on onboarding, diagnostic results, learner
+preferences, curriculum prerequisites, and accumulated evidence.
+
+Support:
+
+-   Plan creation and versioning
+-   Learner approval, editing, or rejection
+-   Student-Led and AI-Led mode changes
+-   Subject enrollments
+-   Activities and due/recommended dates
+-   Completed, pending, skipped, and revised activities
+-   Personalized next-lesson recommendations
+
+Mastery must be evidence-based, not determined by one arbitrary test
+percentage. Consider multiple attempts, question difficulty, recency,
+consistency, prerequisite knowledge, and demonstrated understanding.
+Keep the underlying evidence available for review.
+
+10. Three important learning-intelligence features
+
+A. AI Learning Mentor — P1
+
+The AI Learning Mentor monitors actual recorded learning activities and
+the learner’s selected schedule. It may:
+
+-   Identify missed or delayed lessons based on stored schedules and
+    activity records.
+-   Ask whether the current schedule is manageable.
+-   Suggest realistic adjustments and study habits.
+-   Recommend breaks where appropriate.
+-   Highlight topics that appear difficult based on actual attempts and
+    mastery evidence.
+-   Encourage revision and consistent learning.
+-   Celebrate genuine progress.
+
+The Mentor must be supportive, age-appropriate, and non-judgmental.
+Never shame, threaten, pressure, or manipulate a learner. Never claim
+that a learner missed a lesson or struggled unless persisted records
+support that statement. It should not invent activity or personal facts.
+
+B. Knowledge and Skills Map — P1
+
+Build a visual and accessible hierarchical map of subjects, chapters,
+topics, and prerequisites. Show topic states such as:
+
+-   Not started
+-   Current
+-   Developing
+-   Needs revision / weak evidence
+-   Mastered
+
+For each topic, show relevant evidence where available: attempts,
+results, last studied date, prerequisite status, and recommended next
+action.
+
+Use prerequisite relationships to guide progression. Example:
+multiplication → division → fractions → percentages.
+
+Do not infer mastery from a single arbitrary score. Provide a text/list
+alternative for accessibility and users who cannot easily use a visual
+map.
+
+C. AI Parent Advisor — P2
+
+Treat the Guardian role and AI Parent Advisor as a future phase, not a
+mandatory P0 hackathon deliverable.
+
+When implemented, it may provide an authorized parent or guardian with
+subject progress, completed and pending activities, learning
+consistency, assessment summaries, strengths, areas needing support, and
+constructive recommendations.
+
+Parent access must be limited to specifically authorized learner
+accounts and require verified consent and appropriate safeguards. Do not
+expose private student conversations unnecessarily. Do not implement
+broad or default parent access to all student records.
+
+11. Product priorities
+
+P0 — Hackathon MVP
+
+-   English/Urdu language selector and Urdu RTL support
+-   Welcome screen and guest mode
+-   Signup, login, logout, and password reset
+-   Secure student profile and onboarding
+-   Student-Led and AI-Led learning modes
+-   Diagnostic assessment
+-   Subject libraries for all 11 listed subjects, with populated initial
+    content focused on Mathematics, English, and Urdu
+-   Original bilingual lessons and examples
+-   Objective practice and deterministic scoring
+-   AI Tutor with bounded curriculum RAG
+-   Advisory AI evaluation of open responses
+-   Personalized learning plan and learner approval
+-   Learning history and progress
+-   Evidence-based mastery and next-lesson recommendation
+-   Administrator curriculum editing/review/publishing
+-   Privacy and safety messages
+-   Deployment and documentation
+
+P1 — Intelligent learning extensions
+
+-   AI Learning Mentor
+-   Knowledge and Skills Map
+-   Enrichment for Science, Social Studies, and Computer Fundamentals
+-   Grammar, vocabulary, flashcards, spaced repetition, bookmarks, and
+    badges
+-   Optional voice input/output only if verified to work reliably in
+    both English and Urdu
+
+Do not duplicate subjects already included in P0; P1 enriches their
+content and learning activities.
+
+P2 — Future phase
+
+-   Guardian role with verified consent
+-   AI Parent Advisor
+-   Broader curriculum coverage
+-   Richer adaptive analytics
+-   Offline-first delivery only if a suitable architecture is
+    implemented and tested
+
+12. Roles, authentication, and authorization
+
+Implement these initial roles:
+
+Guest
+
+-   Read published learning content.
+-   Complete practice using transient, non-persistent state.
+-   No persistent private learner profile or private academic record.
+
+Student
+
+-   Guest capabilities plus their own profile, preferences, learning
+    plans, subject enrollments, attempts, mastery, bookmarks, progress,
+    and bounded AI assistance.
+
+Administrator
+
+-   Draft, edit, review, publish, and archive curriculum.
+-   Inspect aggregate analytics.
+-   Configure AI budgets and system settings.
+-   Review audit records and content changes.
+-   No default unrestricted browsing of private learner records.
+
+The Guardian role is P2 and must not be treated as a P0 requirement.
+
+Security requirements:
+
+-   Enforce authorization in Python services and in Supabase SQL
+    grants/RLS, not merely by hiding UI controls.
+-   Default newly registered users to Student.
+-   Users must not be able to assign or update their own role.
+-   Provision administrators only through a trusted, documented
+    administrative operation.
+-   Verify identity server-side.
+-   Never globally cache an authenticated Supabase client across users.
+-   Never use a service-role key to bypass RLS for ordinary student
+    operations.
+-   Scope every data operation to the authenticated user.
+-   Do not trust user-supplied IDs as proof of ownership.
+-   Do not let AI determine permissions.
+
+13. Database architecture
+
+Design a normalized PostgreSQL schema using UUIDs where appropriate,
+foreign keys, constraints, indexes, transactions, timestamps, and
+historical versioning.
+
+Include logical entities for:
+
+-   Profiles, student profiles, and learning preferences
+-   Subjects, education levels, chapters, topics, prerequisites, and
+    learning objectives
+-   Learning materials and curriculum versions
+-   Learning plans and plan versions
+-   Activities and subject enrollments
+-   Learning sessions and learning history
+-   Bookmarks and achievements
+-   Assessment masters, questions, student assessments, answers, and
+    results
+-   Student knowledge profiles, topic mastery, and mastery evidence
+-   AI conversations and messages
+-   Mentor interactions and recommendations
+-   AI usage ledger and provider configuration
+-   Curriculum audit logs, application audit logs, and system
+    configuration
+-   Future guardian profiles, relationships, consent, and parent reports
+    (P2)
+
+Provide SQL migrations, indexes, constraints, and RLS policies. Preserve
+historical assessment and learning records when content is revised.
+
+Create an ERD and explain key ownership relationships and RLS policies
+before or alongside implementation.
+
+14. Application architecture and project structure
+
+Use a modular Streamlit/Python structure. A suggested layout is:
+
+-   app.py
+-   pages/: welcome, login, registration, student dashboard, AI Tutor,
+    learning plan, subjects, lessons, assessments, progress, knowledge
+    map, mentor, admin
+-   services/: auth, profile, curriculum, plan, assessment, scoring,
+    mastery, progress, RAG, mentor, AI orchestration, quota,
+    authorization
+-   ai_providers/: base adapter, Groq adapter, Gemini adapter, provider
+    manager
+-   database/: Supabase client, repositories, migrations
+-   curriculum/: bilingual JSON seed files and validators
+-   components/: navigation, language selector, lesson card, assessment
+    UI, progress charts, knowledge map
+-   styles/: main CSS and RTL CSS
+-   tests/: authentication, authorization, RLS, curriculum, assessments,
+    scoring, plans, AI providers
+-   scripts/: seed curriculum and provision administrator
+-   requirements.txt
+-   .gitignore
+-   .env.example
+-   README.md
+-   Deployment and provider configuration documentation
+
+Keep business logic out of page files. Avoid empty placeholders and
+unnecessary abstractions. Use repositories and services with clear
+responsibilities.
+
+Respect Streamlit reruns and session-state behavior. Preserve form
+inputs and learner work across reruns. Do not share mutable user state.
+Cache only public curriculum or other non-sensitive data. Never globally
+cache authenticated clients or private learner results.
+
+The interface must be mobile-responsive, accessible, simple for young
+and low-literacy users, and usable in English and Urdu. Use
+right-to-left layout for Urdu. Avoid custom JavaScript or external
+Streamlit components unless their necessity and behavior have been
+tested.
+
+15. Privacy, security, and learner safety
+
+Implement:
+
+-   Supabase Auth and server-side identity verification
+-   PostgreSQL grants and RLS policies
+-   Service-level authorization and ownership checks
+-   Secure secret handling
+-   Input validation and safe error messages
+-   Prompt-injection resistance and retrieved-content isolation
+-   AI output validation
+-   AI rate limiting and quota enforcement
+-   Audit logging for administrative and sensitive actions
+-   Age-appropriate language and learner safeguards
+-   Data minimization and appropriate retention practices
+
+Do not collect unnecessary personal information. Do not expose private
+learner conversations to administrators or future guardians by default.
+Do not use student records as public curriculum/RAG content.
+
+16. Testing and verification
+
+Implement real automated tests. Do not state that tests passed unless
+they were executed and passed.
+
+Test at least:
+
+Authentication and authorization
+
+-   Signup, login, logout, password reset
+-   Invalid credentials and expired sessions
+-   Guest, Student, and Administrator permissions
+-   Cross-user data isolation
+-   Role escalation prevention
+-   RLS enforcement
+-   Unauthorized curriculum publication denial
+
+Curriculum
+
+-   JSON schema validation
+-   English/Urdu content consistency
+-   Required fields and prerequisite integrity
+-   Draft/review/publish/archive workflow
+-   Curriculum versioning
+
+Learning plans
+
+-   Diagnostic assessment
+-   Plan generation, approval, editing, rejection, and versioning
+-   Switching learning modes without losing history
+
+Assessments
+
+-   Deterministic scoring
+-   Duplicate submission prevention
+-   Attempt history
+-   AI rubric output schema and advisory labeling
+
+AI
+
+-   Provider adapters
+-   Quota exhaustion
+-   Provider outage and fallback
+-   No paid fallback
+-   Invalid model output
+-   Timeout and rate-limit behavior
+-   Secret redaction
+
+Progress and user experience
+
+-   Mastery evidence
+-   Learning history
+-   Dashboard calculations
+-   Knowledge Map
+-   English and Urdu RTL layouts
+-   Streamlit session-state and rerun behavior
+
+Use mocked AI responses for deterministic tests. Use a test Supabase
+project or suitable isolated test database for RLS/integration tests.
+The core test suite must not require paid API keys.
+
+17. Deployment and documentation
+
+Prepare the complete project for GitHub and Streamlit Community Cloud.
+
+Deliver:
+
+-   Full source code
+-   requirements.txt
+-   .gitignore
+-   .env.example
+-   Supabase SQL migrations and RLS policies
+-   Bilingual JSON seed curriculum
+-   Curriculum validation scripts
+-   Trusted administrator provisioning script
+-   Streamlit secrets/configuration instructions
+-   Deployment guide
+-   README with local setup and run instructions
+-   Automated test instructions
+-   AI provider setup and free-tier limitations guide
+-   Known limitations and troubleshooting notes
+
+Never commit secrets or private learner data. Explain Streamlit
+Community Cloud and Supabase free-tier constraints. Do not promise
+background workers, persistent jobs, unlimited availability, or offline
+support unless implemented and tested.
+
+18. Recommended hackathon delivery target
+
+Important architectural decisions to retain
+
+Do not compromise on these decisions without identifying a real
+technical blocker, explaining it, and proposing a tested alternative.
+
+  -----------------------------------------------------------------------
+  Decision                            Reason
+  ----------------------------------- -----------------------------------
+  Streamlit only                      Keeps the hackathon implementation
+                                      manageable.
+
+  Supabase RLS                        Protects private student data at
+                                      database level.
+
+  JSON seed curriculum                Provides immediate bilingual
+                                      educational content.
+
+  Groq + Gemini adapters              Avoids dependence on one AI
+                                      provider.
+
+  Deterministic scoring               Prevents AI from unnecessarily
+                                      deciding objective marks.
+
+  AI quota controller                 Protects the zero-cost requirement.
+
+  Student-Led and AI-Led modes        Supports different learning
+                                      preferences.
+
+  Knowledge Map                       Makes learning progress
+                                      understandable.
+
+  AI Learning Mentor                  Provides continuous learning
+                                      guidance.
+
+  Parent Advisor in P2                Avoids overloading the initial
+                                      hackathon scope.
+  -----------------------------------------------------------------------
+
+Cost qualification: Streamlit Community Cloud and Supabase have their
+own free-tier limits and terms. This architecture avoids mandatory paid
+services, but zero-cost operation is conditional on staying within their
+available free allowances and current terms. Verify those terms before
+deployment and document any limits that affect the demonstration.
+
+First successful demonstration
+
+The MVP target is:
+
+-   2 languages: English and Urdu
+-   2 learning modes: Student-Led and AI-Led
+-   3 priority subject areas with populated MVP content: Mathematics,
+    English, and Urdu
+-   3 core learning-intelligence features: personalized learning plans,
+    evidence-based Knowledge and Skills Map, and AI Tutor guidance. The
+    AI Learning Mentor should be demonstrated if it can be completed
+    reliably within the available hackathon time; otherwise retain it as
+    the next P1 increment. Parent Advisor remains P2.
+
+Demonstrate one complete journey:
+
+Registration → Diagnostic → Learning Plan → Teaching → Quiz → Evaluation
+→ Knowledge Map → Next Lesson.
+
+The complete journey must use persisted data and real application logic,
+not hardcoded sample progress. Prioritize making this journey work
+reliably before expanding curriculum breadth. A dependable end-to-end
+demonstration provides stronger evidence of educational value than a
+large collection of unfinished features.
+
+19. Delivery stages
+
+Implement in stages, keeping the application runnable at each stage:
+
+1.  Foundation: project setup, Supabase connection, authentication,
+    roles, RLS, language selection, Urdu RTL, guest and student
+    experience.
+2.  Curriculum: subject libraries, bilingual JSON content, schema
+    validation, seed scripts, administrator publishing workflow.
+3.  Personalized learning: onboarding, preferences, learning modes,
+    diagnostic, plan generation, approval, and versioning.
+4.  AI Tutor: Groq/Gemini adapters, provider manager, quota controls,
+    orchestration, RAG, and explanations.
+5.  Assessment and progress: practice, quizzes, deterministic scoring,
+    advisory subjective feedback, history, mastery, next lesson, and
+    Plotly progress.
+6.  Intelligent extensions: AI Learning Mentor, Knowledge and Skills
+    Map, recommendations, bookmarks, flashcards, spaced repetition, and
+    optional verified voice support.
+7.  Verification and deployment: security/RLS tests, integration/UI
+    tests, documentation, GitHub readiness, and Streamlit Community
+    Cloud deployment.
+
+20. Required first response from the coding agent, followed by implementation
+
+Begin by producing:
+
+1.  Concise technical architecture
+2.  Verified dependency and technology list
+3.  Database ERD and RLS design
+4.  Implementation sequence
+5.  Free AI provider feasibility report, including current free-tier
+    terms, quotas, model access, and regional limitations
+6.  Realistic hackathon MVP scope
+7.  Risks, constraints, and limitations
+
+Then proceed with implementation. Do not stop after presenting
+architecture, do not ask for unnecessary approvals, and do not
+repeatedly request decisions that can reasonably be made within these
+constraints. Make sensible, documented choices.
+
+At each stage, provide runnable code, migrations, tests, and concise
+instructions. Keep the implementation honest: distinguish completed,
+tested functionality from planned or unverified functionality.
+
+21. Definition of success
+
+The primary success criterion is that an underserved learner in Pakistan
+can:
+
+-   Register and securely access their own account.
+-   Choose English or Urdu.
+-   Choose Student-Led or AI-Led learning.
+-   Complete onboarding and a diagnostic.
+-   Receive and approve a personalized learning plan.
+-   Study original bilingual lessons.
+-   Ask curriculum-grounded questions using the AI Tutor when free AI
+    quota is available.
+-   Complete practice and assessments.
+-   Receive deterministic objective marks and useful feedback.
+-   See genuine learning history, evidence-based mastery, and progress.
+-   Understand what to learn next through the Knowledge and Skills Map.
+-   Continue using non-AI learning features when AI services or free
+    quotas are unavailable.
+
+The project must not depend on paid AI services. Any claim of zero-cost
+operation must be qualified by the current free-tier limits and terms of
+the hosting, database, and AI providers.

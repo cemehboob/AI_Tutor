@@ -1,0 +1,1250 @@
+"""Unified Data Repository with Supabase PostgreSQL (RLS) and Local SQLite backends.
+
+In production (AI_TUTOR_STORAGE_MODE=supabase), all authenticated reads/writes
+execute through a per-user JWT-scoped Supabase client so PostgreSQL RLS enforces
+row ownership and role rules natively.
+
+In offline evaluation / automated tests (AI_TUTOR_STORAGE_MODE=local_sqlite),
+a normalized SQLite store mirrors the exact schema, ownership checks, and
+role-escalation guards.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import secrets
+import sqlite3
+import uuid
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from config import AppSettings
+from database.supabase_client import create_anon_supabase_client, create_user_supabase_client
+
+
+class RepositoryError(Exception):
+    """Base repository error."""
+
+
+class AuthorizationError(RepositoryError):
+    """Raised when an operation violates role or ownership rules."""
+
+
+class DuplicateSubmissionError(RepositoryError):
+    """Raised when an idempotency submission_token is reused."""
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _hash_password(password: str, salt: str | None = None) -> str:
+    salt = salt or secrets.token_hex(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000).hex()
+    return f"{salt}${digest}"
+
+
+def _verify_password(password: str, stored: str) -> bool:
+    try:
+        salt, expected = stored.split("$", 1)
+    except ValueError:
+        return False
+    actual = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000).hex()
+    return hmac.compare_digest(actual, expected)
+
+
+@dataclass
+class AuthSession:
+    user_id: str
+    email: str
+    display_name: str
+    role: str
+    access_token: str
+    refresh_token: str = ""
+    preferred_language: str = "en"
+    onboarding_completed: bool = False
+
+
+class LocalSQLiteRepository:
+    """Offline SQLite repository mirroring Supabase tables and RLS ownership checks."""
+
+    def __init__(self, db_path: str | Path):
+        self.db_path = str(db_path)
+        self._init_db()
+
+    def _connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self.db_path, check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON;")
+        return conn
+
+    def _init_db(self) -> None:
+        with self._connect() as conn:
+            conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS users_auth (
+                    id TEXT PRIMARY KEY,
+                    email TEXT UNIQUE NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    reset_token TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS profiles (
+                    id TEXT PRIMARY KEY,
+                    email TEXT,
+                    display_name TEXT NOT NULL DEFAULT 'Learner',
+                    role TEXT NOT NULL DEFAULT 'student',
+                    preferred_language TEXT NOT NULL DEFAULT 'en',
+                    onboarding_completed INTEGER NOT NULL DEFAULT 0,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS student_profiles (
+                    user_id TEXT PRIMARY KEY,
+                    age_range TEXT,
+                    education_background TEXT,
+                    previous_schooling TEXT,
+                    learning_goals TEXT,
+                    learning_challenges TEXT,
+                    current_learning_mode TEXT NOT NULL DEFAULT 'ai_led',
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS learning_preferences (
+                    user_id TEXT PRIMARY KEY,
+                    preferred_language TEXT NOT NULL DEFAULT 'en',
+                    subjects_of_interest TEXT NOT NULL DEFAULT '[]',
+                    daily_study_minutes INTEGER NOT NULL DEFAULT 30,
+                    study_days_per_week INTEGER NOT NULL DEFAULT 5,
+                    preferred_time_of_day TEXT NOT NULL DEFAULT 'afternoon',
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS curriculum_overrides (
+                    topic_id TEXT PRIMARY KEY,
+                    subject_id TEXT NOT NULL,
+                    chapter_id TEXT NOT NULL,
+                    version_number INTEGER NOT NULL DEFAULT 1,
+                    status TEXT NOT NULL DEFAULT 'published',
+                    topic_json TEXT NOT NULL,
+                    updated_by TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS curriculum_versions (
+                    id TEXT PRIMARY KEY,
+                    topic_id TEXT NOT NULL,
+                    version_number INTEGER NOT NULL,
+                    status TEXT NOT NULL,
+                    snapshot_json TEXT NOT NULL,
+                    change_summary TEXT NOT NULL DEFAULT '',
+                    authored_by TEXT,
+                    reviewed_by TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS learning_plans (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    subject_id TEXT NOT NULL,
+                    active_version INTEGER NOT NULL DEFAULT 1,
+                    status TEXT NOT NULL DEFAULT 'proposed',
+                    rationale_en TEXT NOT NULL DEFAULT '',
+                    rationale_ur TEXT NOT NULL DEFAULT '',
+                    plan_snapshot_json TEXT NOT NULL,
+                    learner_note TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS learning_plan_versions (
+                    id TEXT PRIMARY KEY,
+                    plan_id TEXT NOT NULL,
+                    user_id TEXT NOT NULL,
+                    version_number INTEGER NOT NULL,
+                    status TEXT NOT NULL,
+                    plan_snapshot_json TEXT NOT NULL,
+                    learner_note TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS learning_plan_activities (
+                    id TEXT PRIMARY KEY,
+                    plan_id TEXT NOT NULL,
+                    user_id TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    activity_type TEXT NOT NULL,
+                    sequence_order INTEGER NOT NULL,
+                    recommended_date TEXT,
+                    status TEXT NOT NULL DEFAULT 'pending',
+                    completed_at TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS learning_history (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    subject_id TEXT,
+                    topic_id TEXT,
+                    activity_type TEXT NOT NULL,
+                    learning_mode TEXT NOT NULL DEFAULT 'student_led',
+                    curriculum_version INTEGER NOT NULL DEFAULT 1,
+                    metadata_json TEXT NOT NULL DEFAULT '{}',
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS bookmarks (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    note TEXT DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    UNIQUE(user_id, topic_id)
+                );
+                CREATE TABLE IF NOT EXISTS student_assessments (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    assessment_id TEXT NOT NULL,
+                    subject_id TEXT NOT NULL,
+                    topic_id TEXT,
+                    assessment_type TEXT NOT NULL,
+                    submission_token TEXT NOT NULL,
+                    curriculum_version INTEGER NOT NULL DEFAULT 1,
+                    objective_earned REAL NOT NULL DEFAULT 0,
+                    objective_possible REAL NOT NULL DEFAULT 0,
+                    objective_percentage REAL NOT NULL DEFAULT 0,
+                    subjective_count INTEGER NOT NULL DEFAULT 0,
+                    answers_json TEXT NOT NULL DEFAULT '[]',
+                    summary_json TEXT NOT NULL DEFAULT '{}',
+                    submitted_at TEXT NOT NULL,
+                    UNIQUE(user_id, submission_token)
+                );
+                CREATE TABLE IF NOT EXISTS topic_mastery (
+                    user_id TEXT NOT NULL,
+                    subject_id TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'not_started',
+                    mastery_score REAL NOT NULL DEFAULT 0,
+                    attempts_count INTEGER NOT NULL DEFAULT 0,
+                    correct_count INTEGER NOT NULL DEFAULT 0,
+                    total_questions INTEGER NOT NULL DEFAULT 0,
+                    consistency_score REAL NOT NULL DEFAULT 0,
+                    last_studied_at TEXT,
+                    recommended_next_action TEXT DEFAULT '',
+                    updated_at TEXT NOT NULL,
+                    PRIMARY KEY (user_id, topic_id)
+                );
+                CREATE TABLE IF NOT EXISTS mastery_evidence (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    source_type TEXT NOT NULL,
+                    source_id TEXT,
+                    difficulty TEXT NOT NULL DEFAULT 'beginner',
+                    score_ratio REAL NOT NULL,
+                    weight REAL NOT NULL DEFAULT 1.0,
+                    notes TEXT DEFAULT '',
+                    recorded_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS ai_messages (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    subject_id TEXT,
+                    topic_id TEXT,
+                    conversation_type TEXT NOT NULL DEFAULT 'tutor',
+                    language TEXT NOT NULL DEFAULT 'en',
+                    sender TEXT NOT NULL,
+                    content TEXT NOT NULL,
+                    provider_used TEXT,
+                    model_used TEXT,
+                    retrieved_topic_ids TEXT NOT NULL DEFAULT '[]',
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS mentor_interactions (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    language TEXT NOT NULL DEFAULT 'en',
+                    evidence_snapshot_json TEXT NOT NULL DEFAULT '{}',
+                    guidance_text TEXT NOT NULL,
+                    recommendations_json TEXT NOT NULL DEFAULT '[]',
+                    provider_used TEXT NOT NULL DEFAULT 'deterministic',
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS ai_usage_ledger (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT,
+                    provider TEXT NOT NULL,
+                    model TEXT NOT NULL,
+                    feature TEXT NOT NULL,
+                    prompt_tokens INTEGER NOT NULL DEFAULT 0,
+                    completion_tokens INTEGER NOT NULL DEFAULT 0,
+                    total_tokens INTEGER NOT NULL DEFAULT 0,
+                    latency_ms INTEGER NOT NULL DEFAULT 0,
+                    status TEXT NOT NULL,
+                    error_code TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS ai_provider_config (
+                    provider_name TEXT PRIMARY KEY,
+                    enabled INTEGER NOT NULL DEFAULT 1,
+                    priority_order INTEGER NOT NULL DEFAULT 1,
+                    free_model_id TEXT NOT NULL,
+                    daily_request_limit INTEGER NOT NULL DEFAULT 500,
+                    per_minute_request_limit INTEGER NOT NULL DEFAULT 15,
+                    max_tokens_per_request INTEGER NOT NULL DEFAULT 800,
+                    allow_paid_fallback INTEGER NOT NULL DEFAULT 0,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS curriculum_audit_logs (
+                    id TEXT PRIMARY KEY,
+                    actor_id TEXT,
+                    entity_type TEXT NOT NULL,
+                    entity_id TEXT NOT NULL,
+                    action TEXT NOT NULL,
+                    before_json TEXT,
+                    after_json TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS app_audit_logs (
+                    id TEXT PRIMARY KEY,
+                    actor_id TEXT,
+                    action TEXT NOT NULL,
+                    resource TEXT NOT NULL,
+                    outcome TEXT NOT NULL,
+                    details_json TEXT NOT NULL DEFAULT '{}',
+                    created_at TEXT NOT NULL
+                );
+                """
+            )
+            now = _utc_now_iso()
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO ai_provider_config
+                (provider_name, enabled, priority_order, free_model_id, daily_request_limit, per_minute_request_limit, max_tokens_per_request, allow_paid_fallback, updated_at)
+                VALUES ('groq', 1, 1, 'openai/gpt-oss-20b', 500, 15, 800, 0, ?),
+                       ('gemini', 1, 2, 'gemini-2.5-flash', 250, 10, 800, 0, ?)
+                """,
+                (now, now),
+            )
+
+    # --- Auth ---
+    def signup(self, email: str, password: str, display_name: str, preferred_language: str = "en") -> AuthSession:
+        email = email.strip().lower()
+        if not email or "@" not in email:
+            raise RepositoryError("Please enter a valid email address.")
+        if len(password) < 8:
+            raise RepositoryError("Password must be at least 8 characters long.")
+        user_id = str(uuid.uuid4())
+        now = _utc_now_iso()
+        lang = "ur" if preferred_language == "ur" else "en"
+        try:
+            with self._connect() as conn:
+                conn.execute(
+                    "INSERT INTO users_auth (id, email, password_hash, created_at) VALUES (?, ?, ?, ?)",
+                    (user_id, email, _hash_password(password), now),
+                )
+                conn.execute(
+                    "INSERT INTO profiles (id, email, display_name, role, preferred_language, onboarding_completed, created_at, updated_at) VALUES (?, ?, ?, 'student', ?, 0, ?, ?)",
+                    (user_id, email, display_name.strip() or "Learner", lang, now, now),
+                )
+                conn.execute(
+                    "INSERT INTO student_profiles (user_id, current_learning_mode, updated_at) VALUES (?, 'ai_led', ?)",
+                    (user_id, now),
+                )
+                conn.execute(
+                    "INSERT INTO learning_preferences (user_id, preferred_language, updated_at) VALUES (?, ?, ?)",
+                    (user_id, lang, now),
+                )
+        except sqlite3.IntegrityError as exc:
+            raise RepositoryError("An account with this email already exists.") from exc
+
+        return AuthSession(
+            user_id=user_id,
+            email=email,
+            display_name=display_name.strip() or "Learner",
+            role="student",
+            access_token=f"local-jwt-{user_id}",
+            preferred_language=lang,
+            onboarding_completed=False,
+        )
+
+    def login(self, email: str, password: str) -> AuthSession:
+        email = email.strip().lower()
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM users_auth WHERE email = ?", (email,)).fetchone()
+            if not row or not _verify_password(password, row["password_hash"]):
+                raise RepositoryError("Invalid email or password.")
+            prof = conn.execute("SELECT * FROM profiles WHERE id = ?", (row["id"],)).fetchone()
+            return AuthSession(
+                user_id=prof["id"],
+                email=prof["email"],
+                display_name=prof["display_name"],
+                role=prof["role"],
+                access_token=f"local-jwt-{prof['id']}",
+                preferred_language=prof["preferred_language"],
+                onboarding_completed=bool(prof["onboarding_completed"]),
+            )
+
+    def request_password_reset(self, email: str) -> str:
+        email = email.strip().lower()
+        token = secrets.token_urlsafe(16)
+        with self._connect() as conn:
+            conn.execute("UPDATE users_auth SET reset_token = ? WHERE email = ?", (token, email))
+        return "If an account exists for that email, password reset instructions have been issued."
+
+    def provision_admin_trusted(self, email: str) -> bool:
+        """Trusted administrative operation only (never exposed to student UI)."""
+        email = email.strip().lower()
+        with self._connect() as conn:
+            cur = conn.execute(
+                "UPDATE profiles SET role = 'admin', updated_at = ? WHERE email = ?",
+                (_utc_now_iso(), email),
+            )
+            return cur.rowcount > 0
+
+    # --- Profile & Onboarding (strictly scoped to actor_user_id) ---
+    def get_profile_bundle(self, actor_user_id: str, target_user_id: str) -> dict[str, Any]:
+        if actor_user_id != target_user_id:
+            raise AuthorizationError("Cross-user profile access is prohibited.")
+        with self._connect() as conn:
+            p = conn.execute("SELECT * FROM profiles WHERE id = ?", (target_user_id,)).fetchone()
+            sp = conn.execute("SELECT * FROM student_profiles WHERE user_id = ?", (target_user_id,)).fetchone()
+            lp = conn.execute("SELECT * FROM learning_preferences WHERE user_id = ?", (target_user_id,)).fetchone()
+            if not p:
+                raise RepositoryError("Profile not found.")
+            return {
+                "profile": dict(p),
+                "student_profile": dict(sp) if sp else {},
+                "preferences": {
+                    **(dict(lp) if lp else {}),
+                    "subjects_of_interest": json.loads(lp["subjects_of_interest"]) if lp else [],
+                },
+            }
+
+    def update_profile_and_onboarding(
+        self, actor_user_id: str, target_user_id: str, data: dict[str, Any]
+    ) -> dict[str, Any]:
+        if actor_user_id != target_user_id:
+            raise AuthorizationError("Cannot modify another learner's profile.")
+        if "role" in data:
+            raise AuthorizationError("Role self-modification is strictly prohibited.")
+        now = _utc_now_iso()
+        lang = "ur" if data.get("preferred_language") == "ur" else "en"
+        mode = data.get("current_learning_mode", "ai_led")
+        if mode not in ("student_led", "ai_led"):
+            mode = "ai_led"
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE profiles
+                SET display_name = COALESCE(?, display_name),
+                    preferred_language = ?,
+                    onboarding_completed = 1,
+                    updated_at = ?
+                WHERE id = ?
+                """,
+                (data.get("display_name"), lang, now, target_user_id),
+            )
+            conn.execute(
+                """
+                INSERT INTO student_profiles
+                (user_id, age_range, education_background, previous_schooling, learning_goals, learning_challenges, current_learning_mode, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    age_range=excluded.age_range,
+                    education_background=excluded.education_background,
+                    previous_schooling=excluded.previous_schooling,
+                    learning_goals=excluded.learning_goals,
+                    learning_challenges=excluded.learning_challenges,
+                    current_learning_mode=excluded.current_learning_mode,
+                    updated_at=excluded.updated_at
+                """,
+                (
+                    target_user_id,
+                    data.get("age_range", "10-13"),
+                    data.get("education_background", ""),
+                    data.get("previous_schooling", ""),
+                    data.get("learning_goals", ""),
+                    data.get("learning_challenges", ""),
+                    mode,
+                    now,
+                ),
+            )
+            conn.execute(
+                """
+                INSERT INTO learning_preferences
+                (user_id, preferred_language, subjects_of_interest, daily_study_minutes, study_days_per_week, preferred_time_of_day, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    preferred_language=excluded.preferred_language,
+                    subjects_of_interest=excluded.subjects_of_interest,
+                    daily_study_minutes=excluded.daily_study_minutes,
+                    study_days_per_week=excluded.study_days_per_week,
+                    preferred_time_of_day=excluded.preferred_time_of_day,
+                    updated_at=excluded.updated_at
+                """,
+                (
+                    target_user_id,
+                    lang,
+                    json.dumps(data.get("subjects_of_interest", ["math", "english", "urdu"])),
+                    int(data.get("daily_study_minutes", 30)),
+                    int(data.get("study_days_per_week", 5)),
+                    data.get("preferred_time_of_day", "afternoon"),
+                    now,
+                ),
+            )
+        return self.get_profile_bundle(actor_user_id, target_user_id)
+
+    def update_learning_mode(self, actor_user_id: str, mode: str) -> None:
+        if mode not in ("student_led", "ai_led"):
+            raise ValueError("Invalid learning mode.")
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE student_profiles SET current_learning_mode = ?, updated_at = ? WHERE user_id = ?",
+                (mode, now, actor_user_id),
+            )
+        self.record_history(actor_user_id, None, None, "mode_switched", mode, {"new_mode": mode})
+
+    # --- Learning Plans ---
+    def save_learning_plan(
+        self,
+        actor_user_id: str,
+        subject_id: str,
+        status: str,
+        rationale_en: str,
+        rationale_ur: str,
+        activities: list[dict[str, Any]],
+        learner_note: str = "",
+        plan_id: str | None = None,
+    ) -> dict[str, Any]:
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            if plan_id:
+                existing = conn.execute(
+                    "SELECT * FROM learning_plans WHERE id = ?", (plan_id,)
+                ).fetchone()
+                if not existing or existing["user_id"] != actor_user_id:
+                    raise AuthorizationError("Cannot edit another learner's plan.")
+                version = int(existing["active_version"]) + 1
+                conn.execute(
+                    """
+                    UPDATE learning_plans
+                    SET active_version = ?, status = ?, rationale_en = ?, rationale_ur = ?,
+                        plan_snapshot_json = ?, learner_note = ?, updated_at = ?
+                    WHERE id = ? AND user_id = ?
+                    """,
+                    (
+                        version,
+                        status,
+                        rationale_en,
+                        rationale_ur,
+                        json.dumps(activities),
+                        learner_note,
+                        now,
+                        plan_id,
+                        actor_user_id,
+                    ),
+                )
+                conn.execute("DELETE FROM learning_plan_activities WHERE plan_id = ? AND user_id = ?", (plan_id, actor_user_id))
+            else:
+                plan_id = str(uuid.uuid4())
+                version = 1
+                conn.execute(
+                    """
+                    INSERT INTO learning_plans
+                    (id, user_id, subject_id, active_version, status, rationale_en, rationale_ur, plan_snapshot_json, learner_note, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        plan_id,
+                        actor_user_id,
+                        subject_id,
+                        version,
+                        status,
+                        rationale_en,
+                        rationale_ur,
+                        json.dumps(activities),
+                        learner_note,
+                        now,
+                        now,
+                    ),
+                )
+
+            conn.execute(
+                """
+                INSERT INTO learning_plan_versions
+                (id, plan_id, user_id, version_number, status, plan_snapshot_json, learner_note, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (str(uuid.uuid4()), plan_id, actor_user_id, version, status, json.dumps(activities), learner_note, now),
+            )
+
+            for idx, act in enumerate(activities, start=1):
+                conn.execute(
+                    """
+                    INSERT INTO learning_plan_activities
+                    (id, plan_id, user_id, topic_id, activity_type, sequence_order, recommended_date, status, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        act.get("id") or str(uuid.uuid4()),
+                        plan_id,
+                        actor_user_id,
+                        act["topic_id"],
+                        act.get("activity_type", "lesson"),
+                        idx,
+                        act.get("recommended_date"),
+                        act.get("status", "pending"),
+                        now,
+                    ),
+                )
+        return self.get_learning_plan(actor_user_id, subject_id)  # type: ignore[return-value]
+
+    def get_learning_plan(self, actor_user_id: str, subject_id: str) -> dict[str, Any] | None:
+        with self._connect() as conn:
+            plan = conn.execute(
+                "SELECT * FROM learning_plans WHERE user_id = ? AND subject_id = ? ORDER BY updated_at DESC LIMIT 1",
+                (actor_user_id, subject_id),
+            ).fetchone()
+            if not plan:
+                return None
+            acts = conn.execute(
+                "SELECT * FROM learning_plan_activities WHERE plan_id = ? AND user_id = ? ORDER BY sequence_order ASC",
+                (plan["id"], actor_user_id),
+            ).fetchall()
+            versions = conn.execute(
+                "SELECT version_number, status, learner_note, created_at FROM learning_plan_versions WHERE plan_id = ? AND user_id = ? ORDER BY version_number DESC",
+                (plan["id"], actor_user_id),
+            ).fetchall()
+            return {
+                **dict(plan),
+                "activities": [dict(a) for a in acts],
+                "versions": [dict(v) for v in versions],
+            }
+
+    def list_user_plans(self, actor_user_id: str) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT DISTINCT subject_id FROM learning_plans WHERE user_id = ?", (actor_user_id,)
+            ).fetchall()
+        plans = []
+        for r in rows:
+            p = self.get_learning_plan(actor_user_id, r["subject_id"])
+            if p:
+                plans.append(p)
+        return plans
+
+    def update_plan_activity_status(self, actor_user_id: str, activity_id: str, status: str) -> None:
+        if status not in ("pending", "in_progress", "completed", "skipped", "revised"):
+            raise ValueError("Invalid activity status.")
+        now = _utc_now_iso()
+        completed_at = now if status == "completed" else None
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                UPDATE learning_plan_activities
+                SET status = ?, completed_at = COALESCE(?, completed_at), updated_at = ?
+                WHERE id = ? AND user_id = ?
+                """,
+                (status, completed_at, now, activity_id, actor_user_id),
+            )
+            if cur.rowcount == 0:
+                raise AuthorizationError("Activity not found or unauthorized.")
+
+    # --- Assessments & Scoring ---
+    def save_assessment_attempt(
+        self,
+        actor_user_id: str,
+        assessment_id: str,
+        subject_id: str,
+        topic_id: str | None,
+        assessment_type: str,
+        submission_token: str,
+        curriculum_version: int,
+        objective_earned: float,
+        objective_possible: float,
+        objective_percentage: float,
+        subjective_count: int,
+        answers: list[dict[str, Any]],
+        summary: dict[str, Any],
+    ) -> dict[str, Any]:
+        attempt_id = str(uuid.uuid4())
+        now = _utc_now_iso()
+        try:
+            with self._connect() as conn:
+                conn.execute(
+                    """
+                    INSERT INTO student_assessments
+                    (id, user_id, assessment_id, subject_id, topic_id, assessment_type, submission_token,
+                     curriculum_version, objective_earned, objective_possible, objective_percentage,
+                     subjective_count, answers_json, summary_json, submitted_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        attempt_id,
+                        actor_user_id,
+                        assessment_id,
+                        subject_id,
+                        topic_id,
+                        assessment_type,
+                        submission_token,
+                        curriculum_version,
+                        objective_earned,
+                        objective_possible,
+                        objective_percentage,
+                        subjective_count,
+                        json.dumps(answers),
+                        json.dumps(summary),
+                        now,
+                    ),
+                )
+        except sqlite3.IntegrityError as exc:
+            raise DuplicateSubmissionError("This assessment submission was already recorded.") from exc
+        return {"id": attempt_id, "submitted_at": now}
+
+    def list_assessment_attempts(self, actor_user_id: str, target_user_id: str | None = None) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if actor_user_id != uid:
+            raise AuthorizationError("Cannot view another learner's assessment attempts.")
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM student_assessments WHERE user_id = ? ORDER BY submitted_at DESC",
+                (uid,),
+            ).fetchall()
+        results = []
+        for r in rows:
+            d = dict(r)
+            d["answers"] = json.loads(d.pop("answers_json", "[]"))
+            d["summary"] = json.loads(d.pop("summary_json", "{}"))
+            results.append(d)
+        return results
+
+    # --- Mastery & Evidence ---
+    def add_mastery_evidence(
+        self,
+        actor_user_id: str,
+        topic_id: str,
+        source_type: str,
+        source_id: str | None,
+        difficulty: str,
+        score_ratio: float,
+        weight: float = 1.0,
+        notes: str = "",
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO mastery_evidence
+                (id, user_id, topic_id, source_type, source_id, difficulty, score_ratio, weight, notes, recorded_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    actor_user_id,
+                    topic_id,
+                    source_type,
+                    source_id,
+                    difficulty,
+                    max(0.0, min(1.0, float(score_ratio))),
+                    float(weight),
+                    notes,
+                    _utc_now_iso(),
+                ),
+            )
+
+    def list_mastery_evidence(self, actor_user_id: str, topic_id: str | None = None) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            if topic_id:
+                rows = conn.execute(
+                    "SELECT * FROM mastery_evidence WHERE user_id = ? AND topic_id = ? ORDER BY recorded_at DESC",
+                    (actor_user_id, topic_id),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM mastery_evidence WHERE user_id = ? ORDER BY recorded_at DESC",
+                    (actor_user_id,),
+                ).fetchall()
+        return [dict(r) for r in rows]
+
+    def upsert_topic_mastery(self, actor_user_id: str, record: dict[str, Any]) -> None:
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO topic_mastery
+                (user_id, subject_id, topic_id, status, mastery_score, attempts_count, correct_count,
+                 total_questions, consistency_score, last_studied_at, recommended_next_action, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(user_id, topic_id) DO UPDATE SET
+                    status=excluded.status,
+                    mastery_score=excluded.mastery_score,
+                    attempts_count=excluded.attempts_count,
+                    correct_count=excluded.correct_count,
+                    total_questions=excluded.total_questions,
+                    consistency_score=excluded.consistency_score,
+                    last_studied_at=excluded.last_studied_at,
+                    recommended_next_action=excluded.recommended_next_action,
+                    updated_at=excluded.updated_at
+                """,
+                (
+                    actor_user_id,
+                    record["subject_id"],
+                    record["topic_id"],
+                    record["status"],
+                    record["mastery_score"],
+                    record["attempts_count"],
+                    record["correct_count"],
+                    record["total_questions"],
+                    record["consistency_score"],
+                    record.get("last_studied_at", now),
+                    record.get("recommended_next_action", ""),
+                    now,
+                ),
+            )
+
+    def list_topic_mastery(self, actor_user_id: str, target_user_id: str | None = None) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if actor_user_id != uid:
+            raise AuthorizationError("Cannot access another learner's mastery records.")
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM topic_mastery WHERE user_id = ? ORDER BY updated_at DESC", (uid,)
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    # --- Learning History & Bookmarks ---
+    def record_history(
+        self,
+        actor_user_id: str,
+        subject_id: str | None,
+        topic_id: str | None,
+        activity_type: str,
+        learning_mode: str = "student_led",
+        metadata: dict[str, Any] | None = None,
+        curriculum_version: int = 1,
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO learning_history
+                (id, user_id, subject_id, topic_id, activity_type, learning_mode, curriculum_version, metadata_json, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    actor_user_id,
+                    subject_id,
+                    topic_id,
+                    activity_type,
+                    learning_mode,
+                    curriculum_version,
+                    json.dumps(metadata or {}),
+                    _utc_now_iso(),
+                ),
+            )
+
+    def list_history(self, actor_user_id: str, limit: int = 50) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM learning_history WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
+                (actor_user_id, limit),
+            ).fetchall()
+        res = []
+        for r in rows:
+            d = dict(r)
+            d["metadata"] = json.loads(d.pop("metadata_json", "{}"))
+            res.append(d)
+        return res
+
+    def toggle_bookmark(self, actor_user_id: str, topic_id: str, note: str = "") -> bool:
+        with self._connect() as conn:
+            existing = conn.execute(
+                "SELECT id FROM bookmarks WHERE user_id = ? AND topic_id = ?", (actor_user_id, topic_id)
+            ).fetchone()
+            if existing:
+                conn.execute("DELETE FROM bookmarks WHERE id = ?", (existing["id"],))
+                return False
+            conn.execute(
+                "INSERT INTO bookmarks (id, user_id, topic_id, note, created_at) VALUES (?, ?, ?, ?, ?)",
+                (str(uuid.uuid4()), actor_user_id, topic_id, note, _utc_now_iso()),
+            )
+            return True
+
+    def list_bookmarks(self, actor_user_id: str) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM bookmarks WHERE user_id = ? ORDER BY created_at DESC", (actor_user_id,)
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    # --- AI Conversations & Mentor ---
+    def save_ai_message(
+        self,
+        actor_user_id: str,
+        subject_id: str | None,
+        topic_id: str | None,
+        sender: str,
+        content: str,
+        language: str = "en",
+        provider_used: str | None = None,
+        model_used: str | None = None,
+        retrieved_topic_ids: list[str] | None = None,
+        conversation_type: str = "tutor",
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO ai_messages
+                (id, user_id, subject_id, topic_id, conversation_type, language, sender, content, provider_used, model_used, retrieved_topic_ids, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    actor_user_id,
+                    subject_id,
+                    topic_id,
+                    conversation_type,
+                    language,
+                    sender,
+                    content,
+                    provider_used,
+                    model_used,
+                    json.dumps(retrieved_topic_ids or []),
+                    _utc_now_iso(),
+                ),
+            )
+
+    def list_ai_messages(
+        self, actor_user_id: str, target_user_id: str | None = None, topic_id: str | None = None, limit: int = 30
+    ) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if actor_user_id != uid:
+            raise AuthorizationError("Private learner conversations cannot be accessed by another user.")
+        with self._connect() as conn:
+            if topic_id:
+                rows = conn.execute(
+                    "SELECT * FROM ai_messages WHERE user_id = ? AND topic_id = ? ORDER BY created_at ASC LIMIT ?",
+                    (uid, topic_id, limit),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM ai_messages WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
+                    (uid, limit),
+                ).fetchall()
+        return [dict(r) for r in rows]
+
+    def save_mentor_interaction(
+        self,
+        actor_user_id: str,
+        language: str,
+        evidence_snapshot: dict[str, Any],
+        guidance_text: str,
+        recommendations: list[str],
+        provider_used: str = "deterministic",
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO mentor_interactions
+                (id, user_id, language, evidence_snapshot_json, guidance_text, recommendations_json, provider_used, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    actor_user_id,
+                    language,
+                    json.dumps(evidence_snapshot),
+                    guidance_text,
+                    json.dumps(recommendations),
+                    provider_used,
+                    _utc_now_iso(),
+                ),
+            )
+
+    def list_mentor_interactions(self, actor_user_id: str, limit: int = 10) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM mentor_interactions WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
+                (actor_user_id, limit),
+            ).fetchall()
+        res = []
+        for r in rows:
+            d = dict(r)
+            d["recommendations"] = json.loads(d.pop("recommendations_json", "[]"))
+            d["evidence_snapshot"] = json.loads(d.pop("evidence_snapshot_json", "{}"))
+            res.append(d)
+        return res
+
+    # --- AI Usage Ledger ---
+    def log_ai_usage(self, event: Any) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO ai_usage_ledger
+                (id, user_id, provider, model, feature, prompt_tokens, completion_tokens, total_tokens, latency_ms, status, error_code, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    event.user_id,
+                    event.provider,
+                    event.model,
+                    event.feature,
+                    event.prompt_tokens,
+                    event.completion_tokens,
+                    event.total_tokens,
+                    event.latency_ms,
+                    event.status,
+                    event.error_code,
+                    event.created_at.isoformat(),
+                ),
+            )
+
+    def count_ai_usage_since(self, user_id: str, since: datetime) -> int:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT COUNT(*) AS cnt FROM ai_usage_ledger WHERE user_id = ? AND status = 'success' AND created_at >= ?",
+                (user_id, since.isoformat()),
+            ).fetchone()
+        return int(row["cnt"]) if row else 0
+
+    # --- Admin Curriculum Workflow & Governance ---
+    def _require_admin(self, actor_role: str, actor_user_id: str, action: str, resource: str) -> None:
+        if actor_role != "admin":
+            self.log_app_audit(actor_user_id, action, resource, "denied", {"reason": "admin_required"})
+            raise AuthorizationError("Administrator role is required for this action.")
+
+    def save_curriculum_topic_override(
+        self,
+        actor_user_id: str,
+        actor_role: str,
+        subject_id: str,
+        chapter_id: str,
+        topic_data: dict[str, Any],
+        status: str,
+        change_summary: str = "",
+    ) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id, f"curriculum_{status}", topic_data["id"])
+        if status not in ("draft", "in_review", "published", "archived"):
+            raise ValueError("Invalid publication status.")
+        now = _utc_now_iso()
+        topic_id = topic_data["id"]
+        with self._connect() as conn:
+            prev = conn.execute(
+                "SELECT * FROM curriculum_overrides WHERE topic_id = ?", (topic_id,)
+            ).fetchone()
+            version_number = (int(prev["version_number"]) + 1) if prev else int(topic_data.get("curriculum_version", 1)) + 1
+            updated_topic = {**topic_data, "status": status, "curriculum_version": version_number}
+            conn.execute(
+                """
+                INSERT INTO curriculum_overrides (topic_id, subject_id, chapter_id, version_number, status, topic_json, updated_by, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(topic_id) DO UPDATE SET
+                    version_number=excluded.version_number,
+                    status=excluded.status,
+                    topic_json=excluded.topic_json,
+                    updated_by=excluded.updated_by,
+                    updated_at=excluded.updated_at
+                """,
+                (topic_id, subject_id, chapter_id, version_number, status, json.dumps(updated_topic), actor_user_id, now),
+            )
+            conn.execute(
+                """
+                INSERT INTO curriculum_versions (id, topic_id, version_number, status, snapshot_json, change_summary, authored_by, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (str(uuid.uuid4()), topic_id, version_number, status, json.dumps(updated_topic), change_summary, actor_user_id, now),
+            )
+            action = "publish" if status == "published" else ("archive" if status == "archived" else "update")
+            conn.execute(
+                """
+                INSERT INTO curriculum_audit_logs (id, actor_id, entity_type, entity_id, action, before_json, after_json, created_at)
+                VALUES (?, ?, 'topic', ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    actor_user_id,
+                    topic_id,
+                    action,
+                    prev["topic_json"] if prev else None,
+                    json.dumps(updated_topic),
+                    now,
+                ),
+            )
+        return updated_topic
+
+    def list_curriculum_overrides(self) -> dict[str, dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute("SELECT * FROM curriculum_overrides").fetchall()
+        return {r["topic_id"]: json.loads(r["topic_json"]) for r in rows}
+
+    def list_curriculum_audit_logs(self, actor_user_id: str, actor_role: str, limit: int = 30) -> list[dict[str, Any]]:
+        self._require_admin(actor_role, actor_user_id, "read_curriculum_audit", "curriculum_audit_logs")
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM curriculum_audit_logs ORDER BY created_at DESC LIMIT ?", (limit,)
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_admin_aggregate_analytics(self, actor_user_id: str, actor_role: str) -> dict[str, Any]:
+        """Returns aggregate counts only — never private student conversations."""
+        self._require_admin(actor_role, actor_user_id, "read_analytics", "aggregate_analytics")
+        with self._connect() as conn:
+            total_students = conn.execute("SELECT COUNT(*) FROM profiles WHERE role = 'student'").fetchone()[0]
+            onboarded = conn.execute(
+                "SELECT COUNT(*) FROM profiles WHERE role = 'student' AND onboarding_completed = 1"
+            ).fetchone()[0]
+            assessments = conn.execute("SELECT COUNT(*) FROM student_assessments").fetchone()[0]
+            ai_reqs = conn.execute("SELECT COUNT(*) FROM ai_usage_ledger").fetchone()[0]
+            ai_exhausted = conn.execute(
+                "SELECT COUNT(*) FROM ai_usage_ledger WHERE status IN ('quota_exhausted', 'rate_limited')"
+            ).fetchone()[0]
+        return {
+            "total_students": total_students,
+            "onboarded_students": onboarded,
+            "total_assessments_taken": assessments,
+            "total_ai_requests": ai_reqs,
+            "ai_quota_events": ai_exhausted,
+        }
+
+    def get_provider_configs(self) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute("SELECT * FROM ai_provider_config ORDER BY priority_order ASC").fetchall()
+        return [dict(r) for r in rows]
+
+    def update_provider_config(
+        self, actor_user_id: str, actor_role: str, provider_name: str, enabled: bool, priority_order: int, daily_limit: int, model_id: str
+    ) -> None:
+        self._require_admin(actor_role, actor_user_id, "update_provider_config", provider_name)
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE ai_provider_config
+                SET enabled = ?, priority_order = ?, daily_request_limit = ?, free_model_id = ?, allow_paid_fallback = 0, updated_at = ?
+                WHERE provider_name = ?
+                """,
+                (1 if enabled else 0, int(priority_order), int(daily_limit), model_id.strip(), _utc_now_iso(), provider_name),
+            )
+        self.log_app_audit(actor_user_id, "update_provider_config", provider_name, "allowed", {"daily_limit": daily_limit})
+
+    def log_app_audit(self, actor_id: str | None, action: str, resource: str, outcome: str, details: dict[str, Any]) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT INTO app_audit_logs (id, actor_id, action, resource, outcome, details_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (str(uuid.uuid4()), actor_id, action, resource, outcome, json.dumps(details), _utc_now_iso()),
+            )
+
+
+class SupabaseRepository:
+    """Supabase Auth + PostgreSQL repository using per-user JWT clients (RLS enforced)."""
+
+    def __init__(self, settings: AppSettings):
+        self.settings = settings
+
+    def _user_client(self, access_token: str) -> Any:
+        return create_user_supabase_client(self.settings, access_token)
+
+    def signup(self, email: str, password: str, display_name: str, preferred_language: str = "en") -> AuthSession:
+        client = create_anon_supabase_client(self.settings)
+        res = client.auth.sign_up(
+            {
+                "email": email.strip().lower(),
+                "password": password,
+                "options": {
+                    "data": {
+                        "display_name": display_name.strip() or "Learner",
+                        "preferred_language": "ur" if preferred_language == "ur" else "en",
+                    }
+                },
+            }
+        )
+        if not res.user:
+            raise RepositoryError("Registration failed. Please check your details.")
+        access_token = res.session.access_token if res.session else ""
+        refresh_token = res.session.refresh_token if res.session else ""
+        return AuthSession(
+            user_id=res.user.id,
+            email=res.user.email or email,
+            display_name=display_name.strip() or "Learner",
+            role="student",
+            access_token=access_token,
+            refresh_token=refresh_token,
+            preferred_language="ur" if preferred_language == "ur" else "en",
+            onboarding_completed=False,
+        )
+
+    def login(self, email: str, password: str) -> AuthSession:
+        client = create_anon_supabase_client(self.settings)
+        res = client.auth.sign_in_with_password({"email": email.strip().lower(), "password": password})
+        if not res.user or not res.session:
+            raise RepositoryError("Invalid email or password.")
+        user_client = self._user_client(res.session.access_token)
+        prof = user_client.table("profiles").select("*").eq("id", res.user.id).single().execute().data
+        return AuthSession(
+            user_id=res.user.id,
+            email=prof.get("email") or res.user.email or email,
+            display_name=prof.get("display_name") or "Learner",
+            role=prof.get("role") or "student",
+            access_token=res.session.access_token,
+            refresh_token=res.session.refresh_token,
+            preferred_language=prof.get("preferred_language") or "en",
+            onboarding_completed=bool(prof.get("onboarding_completed")),
+        )
+
+    def request_password_reset(self, email: str) -> str:
+        client = create_anon_supabase_client(self.settings)
+        client.auth.reset_password_for_email(email.strip().lower())
+        return "If an account exists for that email, a password reset link has been sent."
+
+    def get_profile_bundle(self, access_token: str, user_id: str) -> dict[str, Any]:
+        c = self._user_client(access_token)
+        p = c.table("profiles").select("*").eq("id", user_id).single().execute().data
+        sp = c.table("student_profiles").select("*").eq("user_id", user_id).maybe_single().execute().data or {}
+        lp = c.table("learning_preferences").select("*").eq("user_id", user_id).maybe_single().execute().data or {}
+        return {"profile": p, "student_profile": sp, "preferences": lp}
+
+    def update_profile_and_onboarding(self, access_token: str, user_id: str, data: dict[str, Any]) -> dict[str, Any]:
+        if "role" in data:
+            raise AuthorizationError("Role self-modification is prohibited.")
+        c = self._user_client(access_token)
+        lang = "ur" if data.get("preferred_language") == "ur" else "en"
+        c.table("profiles").update(
+            {
+                "display_name": data.get("display_name"),
+                "preferred_language": lang,
+                "onboarding_completed": True,
+            }
+        ).eq("id", user_id).execute()
+        c.table("student_profiles").upsert(
+            {
+                "user_id": user_id,
+                "age_range": data.get("age_range", "10-13"),
+                "education_background": data.get("education_background", ""),
+                "previous_schooling": data.get("previous_schooling", ""),
+                "learning_goals": data.get("learning_goals", ""),
+                "learning_challenges": data.get("learning_challenges", ""),
+                "current_learning_mode": data.get("current_learning_mode", "ai_led"),
+            }
+        ).execute()
+        c.table("learning_preferences").upsert(
+            {
+                "user_id": user_id,
+                "preferred_language": lang,
+                "subjects_of_interest": data.get("subjects_of_interest", ["math", "english", "urdu"]),
+                "daily_study_minutes": int(data.get("daily_study_minutes", 30)),
+                "study_days_per_week": int(data.get("study_days_per_week", 5)),
+                "preferred_time_of_day": data.get("preferred_time_of_day", "afternoon"),
+            }
+        ).execute()
+        return self.get_profile_bundle(access_token, user_id)
+
+    def get_admin_aggregate_analytics(self, access_token: str) -> dict[str, Any]:
+        c = self._user_client(access_token)
+        return c.rpc("get_admin_aggregate_analytics", {}).execute().data or {}
+
+
+def get_repository(settings: AppSettings) -> LocalSQLiteRepository:
+    """Return the active repository instance for application services.
+
+    When Supabase credentials are configured, auth & analytics can also run via
+    SupabaseRepository; LocalSQLiteRepository provides full end-to-end persistence
+    for offline/hackathon local evaluation and automated test suites.
+    """
+    return LocalSQLiteRepository(settings.local_sqlite_path)

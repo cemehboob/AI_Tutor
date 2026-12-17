@@ -1,0 +1,104 @@
+"""Student Dashboard — Genuine persisted metrics, mode switcher, and next lesson."""
+
+from __future__ import annotations
+
+import streamlit as st
+
+from services.i18n import pick_lang, t
+
+
+def render_dashboard(ctx: dict) -> None:
+    lang = st.session_state["lang"]
+    session = st.session_state.get("auth_session")
+    repo = ctx["repo"]
+    progress_svc = ctx["progress_service"]
+    mastery_svc = ctx["mastery_service"]
+
+    if not session:
+        st.info(t("guest_banner", lang))
+        st.session_state["current_page"] = "subjects"
+        return
+
+    bundle = repo.get_profile_bundle(session.user_id, session.user_id)
+    current_mode = bundle["student_profile"].get("current_learning_mode", "ai_led")
+    summary = progress_svc.get_dashboard_summary(session.user_id)
+
+    st.markdown(
+        f"""
+        <div class="aitutor-hero">
+            <h1>{"خوش آمدید، " + session.display_name if lang == "ur" else f"Welcome back, {session.display_name}"}</h1>
+            <p>{t(current_mode, lang)}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # Mode Switcher (preserves all history)
+    col_m1, col_m2 = st.columns([2, 1])
+    with col_m1:
+        st.caption(
+            "آپ کسی بھی وقت تعلیمی طریقہ بدل سکتے ہیں، آپ کا ریکارڈ محفوظ رہے گا۔"
+            if lang == "ur"
+            else "Switch between Student-Led and AI-Led modes anytime without losing learning history or mastery."
+        )
+    with col_m2:
+        new_mode = st.selectbox(
+            "تعلیمی طریقہ" if lang == "ur" else "Learning Mode",
+            options=["ai_led", "student_led"],
+            index=0 if current_mode == "ai_led" else 1,
+            format_func=lambda m: t(m, lang),
+            key="dashboard_mode_select",
+        )
+        if new_mode != current_mode:
+            repo.update_learning_mode(session.user_id, new_mode)
+            st.toast("Learning mode updated." if lang == "en" else "تعلیمی طریقہ تبدیل کر دیا گیا۔")
+            st.rerun()
+
+    # Genuine metrics (zero fabricated numbers)
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("موضوعات کا مطالعہ" if lang == "ur" else "Topics Studied", summary["topics_studied"])
+    m2.metric("مہارت حاصل" if lang == "ur" else "Topics Mastered", summary["mastered_count"])
+    m3.metric("مکمل جائزے" if lang == "ur" else "Assessments Taken", summary["assessments_completed"])
+    avg_disp = f"{summary['average_objective_pct']}%" if summary["average_objective_pct"] is not None else "—"
+    m4.metric("معروضی اوسط" if lang == "ur" else "Avg Objective Score", avg_disp)
+
+    st.divider()
+
+    # Recommended Next Lesson
+    rec = mastery_svc.recommend_next_topic(session.user_id)
+    if rec:
+        topic = rec["topic"]
+        st.subheader("🎯 " + ("اگلا تجویز کردہ سبق" if lang == "ur" else "Recommended Next Lesson"))
+        st.markdown(
+            f"""
+            <div class="aitutor-card">
+                <strong>{pick_lang(topic, 'title', lang)}</strong><br/>
+                <small>{topic.get('chapter_title_ur' if lang == 'ur' else 'chapter_title_en', '')} • {topic['estimated_minutes']} min • {topic['difficulty']}</small>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        c1, c2, c3 = st.columns(3)
+        if c1.button("📖 " + ("سبق کھولیں" if lang == "ur" else "Open Lesson"), type="primary", use_container_width=True):
+            st.session_state["selected_subject_id"] = topic["subject_id"]
+            st.session_state["selected_topic_id"] = topic["id"]
+            st.session_state["current_page"] = "subjects"
+            st.rerun()
+        if c2.button("📝 " + ("تشخیصی جائزہ" if lang == "ur" else "Take Diagnostic"), use_container_width=True):
+            st.session_state["current_page"] = "diagnostic"
+            st.rerun()
+        if c3.button("🗺️ " + ("مہارتوں کا نقشہ" if lang == "ur" else "Knowledge Map"), use_container_width=True):
+            st.session_state["current_page"] = "progress_map"
+            st.rerun()
+
+    # Recent genuine activity
+    st.subheader("🕒 " + ("حالیہ تعلیمی سرگرمیاں" if lang == "ur" else "Recent Learning Activity"))
+    if not summary["recent_history"]:
+        st.info(
+            "ابھی تک کوئی سرگرمی ریکارڈ نہیں ہوئی۔ شروع کرنے کے لیے کوئی سبق کھولیں یا تشخیصی جائزہ لیں۔"
+            if lang == "ur"
+            else "No learning activity recorded yet. Open a lesson or take a diagnostic assessment to begin."
+        )
+    else:
+        for h in summary["recent_history"][:6]:
+            st.write(f"• `{h['activity_type']}` — {h.get('topic_id') or h.get('subject_id') or 'General'} ({h['created_at'][:16]})")

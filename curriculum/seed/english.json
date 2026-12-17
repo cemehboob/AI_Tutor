@@ -1,0 +1,202 @@
+{
+  "subject_id": "english",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "eng_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Core Grammar & Sentence Building",
+      "title_ur": "باب ۱: بنیادی گرامر اور جملہ سازی",
+      "description_en": "Learn nouns, pronouns, verbs, and clear simple sentences.",
+      "description_ur": "اسم، ضمیر، فعل اور سادہ واضح جملے بنانا سیکھیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "eng_nouns_pronouns",
+          "title_en": "Nouns & Pronouns",
+          "title_ur": "اسم اور ضمیر (Nouns & Pronouns)",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {
+              "en": "Identify naming words (nouns) in everyday sentences.",
+              "ur": "روزمرہ جملوں میں اسم (Nouns) کی پہچان کرنا۔"
+            },
+            {
+              "en": "Replace repeated nouns with appropriate pronouns (he, she, it, they, we).",
+              "ur": "بار بار آنے والے اسم کی جگہ مناسب ضمیر (he, she, it, they, we) استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "A noun is the name of a person, place, animal, or thing—such as 'teacher', 'Lahore', 'book', or 'tree'. A pronoun takes the place of a noun so we do not repeat the same name again and again. Common pronouns are I, you, he, she, it, we, and they.",
+          "explanation_ur": "اسم (Noun) کسی شخص، جگہ، جانور یا چیز کے نام کو کہتے ہیں، جیسے teacher (استاد)، Lahore (لاہور)، book (کتاب)۔ ضمیر (Pronoun) اسم کی جگہ استعمال ہوتا ہے تاکہ ایک ہی نام بار بار نہ دہرانا پڑے، جیسے I، you، he، she، it، we اور they۔",
+          "examples": [
+            {
+              "title_en": "Using a Pronoun",
+              "title_ur": "ضمیر کا استعمال",
+              "content_en": "Instead of saying 'Bilal likes math. Bilal studies daily.', we say 'Bilal likes math. He studies daily.'",
+              "content_ur": "'Bilal likes math. Bilal studies daily.' کہنے کے بجائے ہم کہتے ہیں: 'Bilal likes math. He studies daily.'"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_np_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Which word is a noun in the sentence: 'The green bird sings loudly'?",
+              "prompt_ur": "جملہ 'The green bird sings loudly' میں اسم (Noun) کون سا لفظ ہے؟",
+              "options": [
+                {"key": "A", "en": "green", "ur": "green"},
+                {"key": "B", "en": "bird", "ur": "bird"},
+                {"key": "C", "en": "sings", "ur": "sings"},
+                {"key": "D", "en": "loudly", "ur": "loudly"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "'bird' is the name of an animal, so it is a noun.",
+              "explanation_ur": "'bird' ایک پرندے کا نام ہے، اس لیے یہ اسم (Noun) ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_np_2",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Choose the right pronoun: 'Sana and Zara are sisters. ___ go to school together.'",
+              "prompt_ur": "درست ضمیر منتخب کریں: 'Sana and Zara are sisters. ___ go to school together.'",
+              "options": [
+                {"key": "A", "en": "She", "ur": "She"},
+                {"key": "B", "en": "It", "ur": "It"},
+                {"key": "C", "en": "They", "ur": "They"},
+                {"key": "D", "en": "He", "ur": "He"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "Sana and Zara are two people (plural), so we use 'They'.",
+              "explanation_ur": "ثنا اور زارا دو افراد (جمع) ہیں، اس لیے 'They' استعمال ہوگا۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_verbs_present",
+          "title_en": "Action Verbs & Simple Present Tense",
+          "title_ur": "فعل اور فعلِ حال سادہ (Simple Present)",
+          "difficulty": "beginner",
+          "estimated_minutes": 20,
+          "prerequisites": ["eng_nouns_pronouns"],
+          "objectives": [
+            {
+              "en": "Identify action verbs in sentences.",
+              "ur": "جملوں میں فعل (Action Verbs) کی پہچان کرنا۔"
+            },
+            {
+              "en": "Use -s or -es with he, she, and it in the simple present tense.",
+              "ur": "فعلِ حال سادہ میں he, she, it کے ساتھ verb کے آخر میں s یا es لگانا۔"
+            }
+          ],
+          "explanation_en": "A verb shows an action or state, such as read, write, walk, or help. We use the Simple Present Tense to talk about daily habits and facts. With I, you, we, and they, use the base verb (I read). With he, she, it, or a single person, add -s or -es (She reads).",
+          "explanation_ur": "فعل (Verb) کسی کام کو ظاہر کرتا ہے جیسے read (پڑھنا)، write (لکھنا)، walk (چلنا)۔ روزمرہ عادات اور حقائق کے لیے Simple Present Tense استعمال ہوتا ہے۔ I, you, we, they کے ساتھ اصل فعل آتا ہے (I read)، جبکہ he, she, it یا واحد نام کے ساتھ s یا es لگایا جاتا ہے (She reads)۔",
+          "examples": [
+            {
+              "title_en": "Daily Routine",
+              "title_ur": "روزمرہ معمول",
+              "content_en": "I wake up early. My brother wakes up early too. We drink tea together.",
+              "content_ur": "I wake up early. My brother wakes up early too. We drink tea together."
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_vp_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Complete the sentence: 'Ali ___ his homework every evening.'",
+              "prompt_ur": "جملہ مکمل کریں: 'Ali ___ his homework every evening.'",
+              "options": [
+                {"key": "A", "en": "do", "ur": "do"},
+                {"key": "B", "en": "does", "ur": "does"},
+                {"key": "C", "en": "doing", "ur": "doing"},
+                {"key": "D", "en": "done", "ur": "done"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Ali is singular (he), so we use 'does' in the simple present tense.",
+              "explanation_ur": "علی واحد ہے (he)، اس لیے فعلِ حال سادہ میں 'does' استعمال ہوگا۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_vp_2",
+              "question_type": "short_answer",
+              "difficulty": "intermediate",
+              "prompt_en": "Write two short English sentences about your daily study routine using Simple Present Tense.",
+              "prompt_ur": "Simple Present Tense استعمال کرتے ہوئے اپنے روزمرہ مطالعے کے بارے میں انگریزی کے دو مختصر جملے لکھیں۔",
+              "options": [],
+              "correct_answer": null,
+              "explanation_en": "Example: 'I read my lessons every afternoon. I practice math questions in my notebook.'",
+              "explanation_ur": "مثال: 'I read my lessons every afternoon. I practice math questions in my notebook.'",
+              "rubric": {
+                "criteria": [
+                  "Contains two understandable English sentences",
+                  "Uses simple present tense verbs accurately with subject-verb agreement"
+                ],
+                "max_score": 2.0
+              },
+              "points": 2.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_reading_comp",
+          "title_en": "Reading Comprehension Basics",
+          "title_ur": "انگریزی عبارت کی تفہیم",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": ["eng_verbs_present"],
+          "objectives": [
+            {
+              "en": "Find the main idea and key details in a short paragraph.",
+              "ur": "مختصر پیراگراف کا مرکزی خیال اور اہم تفصیلات تلاش کرنا۔"
+            }
+          ],
+          "explanation_en": "Reading comprehension means understanding what you read, not just pronouncing words. To understand a short passage: (1) Read once for the main topic, (2) Look for Who, What, Where, and Why, and (3) Check the passage again before answering questions.",
+          "explanation_ur": "تفہیمِ عبارت کا مطلب صرف الفاظ پڑھنا نہیں بلکہ ان کا مفہوم سمجھنا ہے۔ مختصر پیراگراف سمجھنے کے لیے: (۱) پہلے مرکزی موضوع سمجھیں، (۲) کون، کیا، کہاں اور کیوں تلاش کریں، اور (۳) جواب دینے سے پہلے عبارت دوبارہ دیکھیں۔",
+          "examples": [
+            {
+              "title_en": "Short Passage: Community Library",
+              "title_ur": "مختصر عبارت: محلے کی لائبریری",
+              "content_en": "Passage: 'Every Saturday, Nadia visits the small library near the park. She borrows two storybooks and reads them to her younger brother.' Main idea: Nadia regularly borrows books to read with her brother.",
+              "content_ur": "عبارت: نادیہ ہر ہفتے پارک کے قریب چھوٹی لائبریری جاتی ہے، دو کہانیوں کی کتابیں لیتی ہے اور اپنے چھوٹے بھائی کو پڑھ کر سناتی ہے۔ مرکزی خیال: نادیہ باقاعدگی سے کتابیں لے کر بھائی کو سناتی ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_rc_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "Read: 'Tariq plants mango trees near his village canal so travelers can rest in the shade.' Why does Tariq plant trees?",
+              "prompt_ur": "پڑھیں: 'Tariq plants mango trees near his village canal so travelers can rest in the shade.' طارق درخت کیوں لگاتا ہے؟",
+              "options": [
+                {"key": "A", "en": "To sell wood", "ur": "لکڑی بیچنے کے لیے"},
+                {"key": "B", "en": "So travelers can rest in the shade", "ur": "تاکہ مسافر سائے میں آرام کر سکیں"},
+                {"key": "C", "en": "To build a fence", "ur": "باڑ لگانے کے لیے"},
+                {"key": "D", "en": "To block the canal", "ur": "نہر روکنے کے لیے"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "The sentence directly states: 'so travelers can rest in the shade.'",
+              "explanation_ur": "جملے میں واضح لکھا ہے: 'so travelers can rest in the shade.'",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

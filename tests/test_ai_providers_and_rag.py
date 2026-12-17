@@ -1,0 +1,106 @@
+"""Tests for free-only AI providers, fallback, quota exhaustion, timeouts, secret redaction, and RAG."""
+
+from __future__ import annotations
+
+import pytest
+
+from ai_providers.base import (
+    AIProviderError,
+    AIQuotaExhaustedError,
+    AIRateLimitError,
+    AIRequest,
+    AIResponse,
+    AITimeoutError,
+    BaseAIAdapter,
+)
+from ai_providers.provider_manager import AIProviderManager, QuotaPolicy
+from config import redact_secrets
+from services.ai_orchestrator import AIOrchestrator
+from services.curriculum_service import CurriculumService
+from services.rag_service import CurriculumRAGService
+
+
+class MockAdapter(BaseAIAdapter):
+    def __init__(self, name: str, configured: bool = True, behavior: str = "ok", reply: str = "Hello"):
+        self.provider_name = name
+        self.model = f"{name}-free-model"
+        self._configured = configured
+        self._behavior = behavior
+        self._reply = reply
+
+    def is_configured(self) -> bool:
+        return self._configured
+
+    def generate(self, request: AIRequest) -> AIResponse:
+        if self._behavior == "timeout":
+            raise AITimeoutError(f"{self.provider_name} timed out")
+        if self._behavior == "rate_limit":
+            raise AIRateLimitError(f"{self.provider_name} 429")
+        if self._behavior == "error":
+            raise AIProviderError(f"{self.provider_name} outage", code="upstream_5xx")
+        return AIResponse(text=self._reply, provider=self.provider_name, model=self.model, total_tokens=40)
+
+
+def test_free_only_fallback_from_groq_to_gemini():
+    events = []
+    mgr = AIProviderManager(
+        adapters={
+            "groq": MockAdapter("groq", behavior="timeout"),
+            "gemini": MockAdapter("gemini", behavior="ok", reply="Gemini free answer"),
+        },
+        priority=("groq", "gemini"),
+        usage_logger=events.append,
+    )
+    resp = mgr.generate("user-1", AIRequest(system_prompt="sys", user_prompt="hi"))
+    assert resp.provider == "gemini"
+    assert resp.text == "Gemini free answer"
+    statuses = [e.status for e in events]
+    assert "timeout" in statuses
+    assert "fallback" in statuses
+    assert "success" in statuses
+
+
+def test_paid_fallback_is_strictly_rejected():
+    with pytest.raises(ValueError):
+        AIProviderManager(
+            adapters={"groq": MockAdapter("groq")},
+            quota_policy=QuotaPolicy(allow_paid_fallback=True),
+        )
+
+
+def test_quota_exhaustion_and_graceful_tutor_fallback():
+    mgr = AIProviderManager(
+        adapters={"groq": MockAdapter("groq", behavior="ok", reply="Hi")},
+        quota_policy=QuotaPolicy(max_requests_per_user_per_day=1, max_requests_per_user_per_minute=5),
+    )
+    # First request succeeds
+    r1 = mgr.generate("u-quota", AIRequest(system_prompt="s", user_prompt="q1"))
+    assert r1.provider == "groq"
+
+    # Second request hits daily quota
+    with pytest.raises(AIQuotaExhaustedError):
+        mgr.generate("u-quota", AIRequest(system_prompt="s", user_prompt="q2"))
+
+    # AI Orchestrator handles quota exhaustion gracefully with curriculum fallback
+    curr = CurriculumService()
+    rag = CurriculumRAGService(curr)
+    orch = AIOrchestrator(mgr, rag)
+    reply = orch.ask_tutor("u-quota", "What is a fraction?", subject_id="math", current_topic_id="math_frac")
+    assert reply.is_fallback is True
+    assert reply.quota_exhausted is True
+    assert "math_frac" in reply.retrieved_topic_ids
+
+
+def test_secret_redaction_and_rag_isolation():
+    leaked = "Failed request with key gsk_supersecretkey1234567890"
+    cleaned = redact_secrets(leaked, ["gsk_supersecretkey1234567890"])
+    assert "gsk_supersecretkey1234567890" not in cleaned
+    assert "[REDACTED]" in cleaned
+
+    curr = CurriculumService()
+    rag = CurriculumRAGService(curr)
+    chunks = rag.retrieve("multiplication equal groups", subject_id="math")
+    assert len(chunks) >= 1
+    isolated = rag.format_isolated_context(chunks)
+    assert isolated.startswith("<CURRICULUM_CONTEXT>")
+    assert isolated.endswith("</CURRICULUM_CONTEXT>")

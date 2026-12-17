@@ -1,0 +1,24 @@
+/* AI Tutor — Urdu Right-to-Left (RTL) Layout Overrides */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+
+.stApp, .main, .block-container, section[data-testid="stSidebar"] {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
+}
+
+.stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+    direction: rtl;
+    text-align: right;
+    line-height: 1.95;
+}
+
+.privacy-box {
+    border-left: none;
+    border-right: 4px solid #0F766E;
+}
+
+input, textarea {
+    direction: rtl;
+    text-align: right;
+}

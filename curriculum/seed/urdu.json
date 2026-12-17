@@ -1,0 +1,196 @@
+{
+  "subject_id": "urdu",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "urdu_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Foundational Urdu Grammar & Sentences",
+      "title_ur": "باب ۱: بنیادی اردو قواعد اور جملہ سازی",
+      "description_en": "Learn words, nouns, verbs, clear sentence construction, and short Urdu comprehension.",
+      "description_ur": "الفاظ، اسم، فعل، درست جملہ سازی اور مختصر عبارت کی تفہیم سیکھیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "urdu_words_sounds",
+          "title_en": "Joining Letters into Words",
+          "title_ur": "حروف جوڑ کر الفاظ بنانا",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {
+              "en": "Distinguish connectors and non-connector Urdu letters (شرارتی نو).",
+              "ur": "شرارتی حروف (جو آگے سے نہیں جڑتے) اور جڑنے والے حروف میں فرق کرنا۔"
+            },
+            {
+              "en": "Form simple everyday Urdu words from individual letters.",
+              "ur": "الگ الگ حروف کو ملا کر روزمرہ کے سادہ اردو الفاظ بنانا۔"
+            }
+          ],
+          "explanation_en": "In Urdu script (written right-to-left), most letters connect to the next letter. However, nine special letters—often called 'Shararti No' (ا، د، ڈ، ذ، ر، ڑ، ز، ژ، و)—never connect to the letter that comes after them. Recognizing these letters makes reading and spelling much easier.",
+          "explanation_ur": "اردو دائیں سے بائیں لکھی جاتی ہے۔ زیادہ تر حروف اپنے بعد آنے والے حرف سے جڑ جاتے ہیں، لیکن نو خاص حروف جنہیں 'شرارتی نو' کہتے ہیں (ا، د، ڈ، ذ، ر، ڑ، ز، ژ، و) اپنے بعد آنے والے حرف سے نہیں جڑتے۔ ان کی پہچان سے اردو پڑھنا اور املا لکھنا بہت آسان ہو جاتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Joining Example",
+              "title_ur": "حروف جوڑنے کی مثال",
+              "content_en": "ک + ت + ا + ب = کتاب (Notice 'ا' does not connect to 'ب'). م + د + ر + س + ہ = مدرسہ.",
+              "content_ur": "ک + ت + ا + ب = کتاب (دیکھیں 'ا' اپنے بعد 'ب' سے نہیں جڑا)۔ م + د + ر + س + ہ = مدرسہ۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_ws_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Which word is formed by joining ق + ل + م?",
+              "prompt_ur": "ق + ل + م کو جوڑنے سے کون سا لفظ بنتا ہے؟",
+              "options": [
+                {"key": "A", "en": "علم", "ur": "علم"},
+                {"key": "B", "en": "قلم", "ur": "قلم"},
+                {"key": "C", "en": "ملک", "ur": "ملک"},
+                {"key": "D", "en": "قدم", "ur": "قدم"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Joining ق + ل + م forms قلم (pen).",
+              "explanation_ur": "ق + ل + م کو جوڑنے سے 'قلم' بنتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_ws_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: The letter 'ا' (Alif) connects to the letter that comes after it.",
+              "prompt_ur": "درست یا غلط: حرف 'ا' اپنے بعد آنے والے حرف سے جڑ جاتا ہے۔",
+              "options": [
+                {"key": "TRUE", "en": "True", "ur": "درست"},
+                {"key": "FALSE", "en": "False", "ur": "غلط"}
+              ],
+              "correct_answer": "FALSE",
+              "explanation_en": "Alif (ا) is one of the nine non-connector letters and does not connect to the following letter.",
+              "explanation_ur": "الف (ا) شرارتی حروف میں سے ہے اور اپنے بعد آنے والے حرف سے نہیں جڑتا۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_ism_fail",
+          "title_en": "Ism (Noun) & Fail (Verb)",
+          "title_ur": "اسم اور فعل کی پہچان",
+          "difficulty": "beginner",
+          "estimated_minutes": 20,
+          "prerequisites": ["urdu_words_sounds"],
+          "objectives": [
+            {
+              "en": "Identify Ism (noun) and Fail (verb) in simple Urdu sentences.",
+              "ur": "سادہ اردو جملوں میں اسم اور فعل کی پہچان کرنا۔"
+            }
+          ],
+          "explanation_en": "In Urdu grammar, 'Ism' (اسم) is the name of a person, place, or thing—such as کتاب (book), کراچی (Karachi), or استاد (teacher). 'Fail' (فعل) is a word that shows an action—such as پڑھنا (reading), لکھنا (writing), or دوڑنا (running).",
+          "explanation_ur": "اردو قواعد میں کسی شخص، جگہ یا چیز کے نام کو 'اسم' کہتے ہیں، جیسے کتاب، کراچی، استاد۔ اور جس لفظ سے کسی کام کا کرنا یا ہونا ظاہر ہو اسے 'فعل' کہتے ہیں، جیسے پڑھنا، لکھنا، دوڑنا۔",
+          "examples": [
+            {
+              "title_en": "Spotting Ism and Fail",
+              "title_ur": "اسم اور فعل کی مثال",
+              "content_en": "جملہ: 'فاطمہ کتاب پڑھتی ہے۔' یہاں 'فاطمہ' اور 'کتاب' اسم ہیں، اور 'پڑھتی ہے' فعل ہے۔",
+              "content_ur": "جملہ: 'فاطمہ کتاب پڑھتی ہے۔' یہاں 'فاطمہ' اور 'کتاب' اسم ہیں، اور 'پڑھتی ہے' فعل ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_if_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "In the sentence 'احمد خط لکھتا ہے', which word is the Fail (verb)?",
+              "prompt_ur": "جملہ 'احمد خط لکھتا ہے' میں فعل کون سا ہے؟",
+              "options": [
+                {"key": "A", "en": "احمد", "ur": "احمد"},
+                {"key": "B", "en": "خط", "ur": "خط"},
+                {"key": "C", "en": "لکھتا ہے", "ur": "لکھتا ہے"},
+                {"key": "D", "en": "کوئی نہیں", "ur": "کوئی نہیں"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "'لکھتا ہے' (writes) shows the action, so it is the Fail (verb).",
+              "explanation_ur": "'لکھتا ہے' سے کام ظاہر ہوتا ہے، اس لیے یہ فعل ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_jumla_sazi",
+          "title_en": "Sentence Construction & Comprehension",
+          "title_ur": "جملہ سازی اور فہمِ عبارت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": ["urdu_ism_fail"],
+          "objectives": [
+            {
+              "en": "Arrange Urdu words in Subject-Object-Verb order to form clear sentences.",
+              "ur": "فاعل، مفعول اور فعل کی درست ترتیب سے واضح اردو جملے بنانا۔"
+            }
+          ],
+          "explanation_en": "A complete Urdu sentence usually follows Subject (فاعل) + Object (مفعول) + Verb (فعل) order, ending with a full stop (۔). For example: 'ہم روزانہ سبق پڑھتے ہیں۔' Clear sentences communicate one complete thought.",
+          "explanation_ur": "مکمل اردو جملے میں عموماً پہلے فاعل (کام کرنے والا)، پھر مفعول (جس پر کام ہو) اور آخر میں فعل (کام) آتا ہے، اور جملے کے آخر میں ختمہ (۔) لگایا جاتا ہے۔ مثال: 'ہم روزانہ سبق پڑھتے ہیں۔'",
+          "examples": [
+            {
+              "title_en": "Building a Clear Sentence",
+              "title_ur": "واضح جملہ بنانا",
+              "content_en": "الفاظ: (بچے، میدان میں، کھیلتے ہیں) -> درست جملہ: 'بچے میدان میں کھیلتے ہیں۔'",
+              "content_ur": "الفاظ: (بچے، میدان میں، کھیلتے ہیں) -> درست جملہ: 'بچے میدان میں کھیلتے ہیں۔'"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_js_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "Which is the grammatically correct Urdu sentence?",
+              "prompt_ur": "درج ذیل میں سے کون سا اردو جملہ درست ترتیب میں ہے؟",
+              "options": [
+                {"key": "A", "en": "پیتا ہے پانی بلال۔", "ur": "پیتا ہے پانی بلال۔"},
+                {"key": "B", "en": "بلال پانی پیتا ہے۔", "ur": "بلال پانی پیتا ہے۔"},
+                {"key": "C", "en": "پانی بلال ہے پیتا۔", "ur": "پانی بلال ہے پیتا۔"},
+                {"key": "D", "en": "ہے بلال پیتا پانی۔", "ur": "ہے بلال پیتا پانی۔"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Subject (بلال) + Object (پانی) + Verb (پیتا ہے) is the standard Urdu order.",
+              "explanation_ur": "فاعل (بلال) + مفعول (پانی) + فعل (پیتا ہے) درست اردو ترتیب ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_js_2",
+              "question_type": "short_answer",
+              "difficulty": "intermediate",
+              "prompt_en": "Write one clear Urdu sentence about why learning is important to you.",
+              "prompt_ur": "اردو میں ایک واضح جملہ لکھیں کہ تعلیم آپ کے لیے کیوں اہم ہے۔",
+              "options": [],
+              "correct_answer": null,
+              "explanation_en": "مثال: 'تعلیم مجھے آگے بڑھنے اور اپنے خاندان کی مدد کرنے کے قابل بناتی ہے۔'",
+              "explanation_ur": "مثال: 'تعلیم مجھے آگے بڑھنے اور اپنے خاندان کی مدد کرنے کے قابل بناتی ہے۔'",
+              "rubric": {
+                "criteria": [
+                  "Clear, complete thought in Urdu",
+                  "Appropriate subject-object-verb structure"
+                ],
+                "max_score": 2.0
+              },
+              "points": 2.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}
