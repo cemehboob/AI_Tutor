@@ -142,17 +142,50 @@ def render_tutor_page(ctx: dict) -> None:
                     except VoiceServiceError as exc:
                         st.warning(str(exc))
 
+    # If there is a pending out-of-context question awaiting learner confirmation, show quick buttons
+    pending_ooc = st.session_state.get("pending_ooc_question")
+    ooc_confirmed = False
+    if pending_ooc:
+        c_ooc1, c_ooc2 = st.columns([2, 1])
+        if c_ooc1.button(
+            "✅ " + ("جی ہاں، اس غیر متعلقہ سوال کا جواب دیں" if lang == "ur" else "Yes, please answer this out-of-context question anyway"),
+            type="primary",
+            use_container_width=True,
+            key="btn_confirm_ooc",
+        ):
+            ooc_confirmed = True
+        if c_ooc2.button(
+            "❌ " + ("منسوخ کریں" if lang == "ur" else "Cancel"),
+            use_container_width=True,
+            key="btn_cancel_ooc",
+        ):
+            st.session_state.pop("pending_ooc_question", None)
+            st.rerun()
+
     typed_prompt = st.chat_input(
         "اس سبق کے بارے میں اپنا سوال لکھیں..." if lang == "ur" else "Ask a question about this lesson..."
     )
     prompt = voice_prompt or typed_prompt
 
-    if prompt:
-        # Determine reply language: if user spoke Urdu explicitly, reply in Urdu; else follow UI lang
+    # Also detect affirmative text/voice confirmation ("yes", "answer", "جی ہاں", "ہاں", "جواب دیں")
+    AFFIRMATIVES = {"yes", "y", "yes please", "please answer", "answer", "answer it", "need answer", "haan", "han", "ji", "ji haan", "جی", "جی ہاں", "ہاں", "جواب دیں"}
+    allow_ooc = False
+    if ooc_confirmed and pending_ooc:
+        prompt = pending_ooc["question"]
+        reply_lang = pending_ooc["language"]
+        allow_ooc = True
+        st.session_state.pop("pending_ooc_question", None)
+    elif prompt and pending_ooc and prompt.strip().lower() in AFFIRMATIVES:
+        prompt = pending_ooc["question"]
+        reply_lang = pending_ooc["language"]
+        allow_ooc = True
+        st.session_state.pop("pending_ooc_question", None)
+    else:
         reply_lang = "ur" if (voice_prompt and voice_lang == "ur") else ("en" if (voice_prompt and voice_lang == "en") else lang)
 
+    if prompt:
         with st.chat_message("user"):
-            st.write(prompt)
+            st.write(prompt if not allow_ooc else (f"Yes, please answer: {prompt}" if reply_lang == "en" else f"جی ہاں، جواب دیں: {prompt}"))
 
         profile_summary = ""
         if session:
@@ -167,7 +200,13 @@ def render_tutor_page(ctx: dict) -> None:
             subject_id=subject_id,
             current_topic_id=active_tid,
             learner_profile_summary=profile_summary,
+            allow_out_of_context=allow_ooc,
         )
+
+        if reply.is_out_of_context:
+            st.session_state["pending_ooc_question"] = {"question": prompt, "language": reply_lang}
+        else:
+            st.session_state.pop("pending_ooc_question", None)
 
         with st.chat_message("assistant"):
             if reply.quota_exhausted:
@@ -213,3 +252,5 @@ def render_tutor_page(ctx: dict) -> None:
                     "model_used": reply.model,
                 }
             )
+        if reply.is_out_of_context:
+            st.rerun()

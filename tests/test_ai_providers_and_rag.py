@@ -104,3 +104,25 @@ def test_secret_redaction_and_rag_isolation():
     isolated = rag.format_isolated_context(chunks)
     assert isolated.startswith("<CURRICULUM_CONTEXT>")
     assert isolated.endswith("</CURRICULUM_CONTEXT>")
+
+
+def test_out_of_context_question_warns_then_announces_and_answers_on_confirmation():
+    curr = CurriculumService()
+    rag = CurriculumRAGService(curr)
+
+    # First call: model returns [OUT_OF_CONTEXT]
+    mgr_ooc = AIProviderManager(adapters={"groq": MockAdapter("groq", reply="[OUT_OF_CONTEXT]")})
+    orch_ooc = AIOrchestrator(mgr_ooc, rag)
+    r1 = orch_ooc.ask_tutor("u-ooc", "Who won the cricket world cup?", subject_id="math", current_topic_id="math_pct")
+    assert r1.is_out_of_context is True
+    assert "not relevant" in r1.answer_text.lower()
+
+    # Second call: learner confirms allow_out_of_context=True -> announces out-of-context & answers
+    mgr_ans = AIProviderManager(adapters={"groq": MockAdapter("groq", reply="Cricket is a bat-and-ball sport.")})
+    orch_ans = AIOrchestrator(mgr_ans, rag)
+    r2 = orch_ans.ask_tutor(
+        "u-ooc", "Who won the cricket world cup?", subject_id="math", current_topic_id="math_pct", allow_out_of_context=True
+    )
+    assert r2.is_out_of_context is False
+    assert "out of context" in r2.answer_text.lower()
+    assert "Cricket is a bat-and-ball sport." in r2.answer_text
