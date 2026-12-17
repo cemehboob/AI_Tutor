@@ -554,10 +554,11 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-    -- Allow service_role (SQL Editor / trusted provisioning script) to change roles.
-    -- Block any authenticated JWT session from changing profiles.role.
+    -- Allow service_role (trusted provisioning script) and postgres/supabase_admin (SQL Editor) to change roles.
+    -- Block any authenticated/anon JWT session from changing profiles.role.
     IF NEW.role IS DISTINCT FROM OLD.role THEN
-        IF COALESCE(auth.role(), '') <> 'service_role' THEN
+        IF COALESCE(auth.role(), '') <> 'service_role'
+           AND current_user NOT IN ('postgres', 'supabase_admin') THEN
             RAISE EXCEPTION 'Role modification is prohibited for non-service sessions.'
                 USING ERRCODE = '42501';
         END IF;
