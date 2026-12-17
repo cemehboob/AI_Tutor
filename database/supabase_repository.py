@@ -77,7 +77,7 @@ class SupabaseRepository:
 
         if not res.session:
             raise RepositoryError(
-                "Account created in Supabase! Please check your email inbox to confirm your address, then log in."
+                "User created successfully! Please check your email inbox to confirm your address, then log in."
             )
 
         self._access_token = res.session.access_token

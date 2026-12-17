@@ -170,7 +170,11 @@ def render_welcome_auth(ctx: dict) -> None:
                         )
                         st.rerun()
                     except RepositoryError as exc:
-                        st.error(str(exc))
+                        msg_str = str(exc)
+                        if msg_str.startswith("User created successfully"):
+                            st.success(msg_str)
+                        else:
+                            st.error(msg_str)
 
         with tab_signup:
             with st.form("signup_form"):
@@ -190,7 +194,11 @@ def render_welcome_auth(ctx: dict) -> None:
                         st.session_state["current_page"] = "onboarding"
                         st.rerun()
                     except RepositoryError as exc:
-                        st.error(str(exc))
+                        msg_str = str(exc)
+                        if msg_str.startswith("User created successfully"):
+                            st.success(msg_str)
+                        else:
+                            st.error(msg_str)
 
         with tab_reset:
             with st.form("reset_form"):
@@ -204,4 +212,8 @@ def render_welcome_auth(ctx: dict) -> None:
                         msg = repo.request_password_reset(reset_email)
                         st.info(msg)
                     except RepositoryError as exc:
-                        st.error(str(exc))
+                        msg_str = str(exc)
+                        if msg_str.startswith("User created successfully"):
+                            st.success(msg_str)
+                        else:
+                            st.error(msg_str)
