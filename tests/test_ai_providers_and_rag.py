@@ -126,3 +126,28 @@ def test_out_of_context_question_warns_then_announces_and_answers_on_confirmatio
     assert r2.is_out_of_context is False
     assert "out of context" in r2.answer_text.lower()
     assert "Cricket is a bat-and-ball sport." in r2.answer_text
+
+
+def test_groq_adapter_uses_openai_responses_create_api():
+    from types import SimpleNamespace
+    from ai_providers.groq_adapter import GroqAdapter
+
+    captured = {}
+
+    class FakeResponses:
+        def create(self, **kwargs):
+            captured.update(kwargs)
+            return SimpleNamespace(
+                output_text="Fast models help learners get immediate feedback.",
+                usage=SimpleNamespace(input_tokens=12, output_tokens=8, total_tokens=20),
+            )
+
+    fake_client = SimpleNamespace(responses=FakeResponses())
+    adapter = GroqAdapter(api_key="gsk_test_12345678", model="openai/gpt-oss-20b", openai_client=fake_client)
+    resp = adapter.generate(AIRequest(system_prompt="Be concise.", user_prompt="Explain fast models"))
+
+    assert adapter.base_url == "https://api.groq.com/openai/v1"
+    assert captured["model"] == "openai/gpt-oss-20b"
+    assert captured["input"] == "Explain fast models"
+    assert resp.text == "Fast models help learners get immediate feedback."
+    assert resp.total_tokens == 20
