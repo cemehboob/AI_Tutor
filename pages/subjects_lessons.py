@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import streamlit as st
 
+from components.math_solver_widget import render_math_solver_frame
 from components.simulation_studio import render_simulation_studio
 from services.i18n import is_rtl_subject, pick_lang, subject_content_lang, t
 
@@ -85,6 +86,15 @@ def render_subjects_lessons(ctx: dict) -> None:
             format_func=lambda sid: subj_labels[sid],
             key="lesson_subject_select",
         )
+        if selected_sid == "math":
+            if st.button(
+                "🧮 " + ("ریاضی سوال حل کنندہ" if lang == "ur" else "Mathematics Question Solver"),
+                key="btn_jump_math_solver",
+                type="secondary",
+                use_container_width=True,
+            ):
+                st.session_state["scroll_to_math_solver"] = True
+                st.rerun()
 
     if selected_sid != st.session_state.get("selected_subject_id"):
         st.session_state["selected_subject_id"] = selected_sid
@@ -248,3 +258,7 @@ def render_subjects_lessons(ctx: dict) -> None:
 
     st.divider()
     render_simulation_studio(topic=topic, subject=active_subj, ui_lang=lang)
+
+    if selected_sid == "math":
+        st.divider()
+        render_math_solver_frame(settings=ctx["settings"], lang=lang)
