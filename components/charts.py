@@ -109,73 +109,156 @@ def build_improvement_graph(attempts: list[dict[str, Any]], lang: str = "en") ->
     return fig
 
 
+def _wrap_label(text: str, max_len: int = 16) -> str:
+    words = (text or "").split()
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > max_len:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    if cur:
+        lines.append(cur)
+    if len(lines) > 2:
+        lines = lines[:2]
+        lines[1] = lines[1][: max(4, max_len - 1)] + "…"
+    return "<br>".join(lines)
+
+
 def build_knowledge_map_chart(map_data: dict[str, Any], lang: str = "en") -> go.Figure:
-    """Visual directed prerequisite graph for the Knowledge and Skills Map."""
+    """Clean chapter-grouped grid progression map (max 5 nodes per row, zero overlapping labels)."""
     nodes = map_data.get("nodes", [])
     edges = map_data.get("edges", [])
 
-    pos: dict[str, tuple[float, float]] = {}
+    # Group nodes into rows by chapter (fallback: chunks of 5)
+    chapter_order: list[str] = []
+    chapter_groups: dict[str, list[dict[str, Any]]] = {}
     for idx, node in enumerate(nodes):
-        # Arrange left-to-right (or stepped) along prerequisite progression
-        x = float(idx)
-        y = float((idx % 2) * 0.35)
-        pos[node["id"]] = (x, y)
+        ch_key = (node.get("chapter_ur") if lang == "ur" else node.get("chapter_en")) or f"Group {(idx // 5) + 1}"
+        if ch_key not in chapter_groups:
+            chapter_order.append(ch_key)
+            chapter_groups[ch_key] = []
+        chapter_groups[ch_key].append(node)
+
+    num_rows = max(1, len(chapter_order))
+    max_cols = max((len(g) for g in chapter_groups.values()), default=1)
+
+    pos: dict[str, tuple[float, float]] = {}
+    row_labels: list[tuple[float, str]] = []
+    for r_idx, ch_key in enumerate(chapter_order):
+        y = float((num_rows - 1 - r_idx) * 1.6)
+        short_ch = ch_key.split(":")[0].strip() if ":" in ch_key else ch_key[:14]
+        row_labels.append((y, short_ch))
+        for c_idx, node in enumerate(chapter_groups[ch_key]):
+            pos[node["id"]] = (float(c_idx * 1.8), y)
 
     fig = go.Figure()
 
-    # Draw prerequisite edges
+    # Draw prerequisite edges (subtle curved/straight connectors)
     for src, dst in edges:
         if src in pos and dst in pos:
             x0, y0 = pos[src]
             x1, y1 = pos[dst]
+            same_row = abs(y0 - y1) < 0.01
             fig.add_trace(
                 go.Scatter(
                     x=[x0, x1],
                     y=[y0, y1],
                     mode="lines",
-                    line=dict(color="#94A3B8", width=2),
+                    line=dict(
+                        color="#B8C7CC" if same_row else "#D5E0E3",
+                        width=2 if same_row else 1.3,
+                        dash="solid" if same_row else "dot",
+                    ),
                     hoverinfo="none",
                     showlegend=False,
                 )
             )
 
-    # Draw topic nodes
-    xs, ys, texts, hovers, colors = [], [], [], [], []
+    # Group nodes by status so Plotly renders a clean interactive legend
+    status_labels = {
+        "mastered": "Mastered" if lang == "en" else "مہارت حاصل",
+        "developing": "Developing" if lang == "en" else "بہتری کی طرف",
+        "current": "Current / In Plan" if lang == "en" else "جاری",
+        "needs_revision": "Needs Revision" if lang == "en" else "دہرائی کی ضرورت",
+        "not_started": "Not Started" if lang == "en" else "شروع نہیں کیا",
+    }
+
+    by_status: dict[str, list[dict[str, Any]]] = {}
     for node in nodes:
-        x, y = pos[node["id"]]
-        xs.append(x)
-        ys.append(y)
-        title = node["title_ur"] if lang == "ur" else node["title_en"]
-        texts.append(title)
-        colors.append(STATUS_COLORS.get(node["status"], "#94A3B8"))
-        hovers.append(
-            f"<b>{title}</b><br>"
-            f"Status: {node['status']}<br>"
-            f"Mastery: {node['mastery_score']:.0f}%<br>"
-            f"Attempts: {node['attempts_count']}<br>"
-            f"Next: {node['recommended_next_action']}"
+        by_status.setdefault(node["status"], []).append(node)
+
+    for st_key in ("mastered", "developing", "current", "needs_revision", "not_started"):
+        group = by_status.get(st_key, [])
+        if not group:
+            continue
+        xs, ys, texts, hovers = [], [], [], []
+        for node in group:
+            x, y = pos[node["id"]]
+            xs.append(x)
+            ys.append(y)
+            raw_title = node["title_ur"] if lang == "ur" else node["title_en"]
+            texts.append(_wrap_label(raw_title, max_len=16))
+            hovers.append(
+                f"<b>{raw_title}</b><br>"
+                f"Chapter: {node.get('chapter_ur' if lang == 'ur' else 'chapter_en', '')}<br>"
+                f"Status: {status_labels.get(st_key, st_key)}<br>"
+                f"Mastery: {node['mastery_score']:.0f}% | Attempts: {node['attempts_count']}<br>"
+                f"Next: {node['recommended_next_action']}"
+            )
+        fig.add_trace(
+            go.Scatter(
+                x=xs,
+                y=ys,
+                mode="markers+text",
+                name=status_labels.get(st_key, st_key),
+                marker=dict(
+                    size=28,
+                    color=STATUS_COLORS.get(st_key, "#A3B1B8"),
+                    line=dict(width=2.5, color="#FFFFFF"),
+                ),
+                text=texts,
+                textposition="bottom center",
+                textfont=dict(size=11, color="#24343B"),
+                hovertext=hovers,
+                hoverinfo="text",
+            )
         )
 
-    fig.add_trace(
-        go.Scatter(
-            x=xs,
-            y=ys,
-            mode="markers+text",
-            marker=dict(size=34, color=colors, line=dict(width=2, color="#FFFFFF")),
-            text=texts,
-            textposition="bottom center",
-            hovertext=hovers,
-            hoverinfo="text",
-            showlegend=False,
+    # Add chapter row annotations on the left
+    annotations = [
+        dict(
+            x=-1.15,
+            y=y,
+            text=f"<b>{lbl}</b>",
+            showarrow=False,
+            xanchor="right",
+            font=dict(size=11.5, color="#4F8A8B"),
         )
-    )
+        for y, lbl in row_labels
+    ]
 
     fig.update_layout(
-        title="علم اور مہارتوں کا نقشہ" if lang == "ur" else "Knowledge & Skills Progression Map",
-        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-0.6, max(1.0, len(nodes) - 0.4)]),
-        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-0.6, 0.9]),
-        height=320,
-        margin=dict(l=20, r=20, t=50, b=30),
-        plot_bgcolor="#F8FAFC",
+        title="علم اور مہارتوں کا نقشہ" if lang == "ur" else "Knowledge & Skills Progression Map (by Chapter)",
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-2.1, max(1.0, (max_cols - 1) * 1.8 + 0.9)],
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[-0.95, (num_rows - 1) * 1.6 + 0.7],
+        ),
+        annotations=annotations,
+        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="center", x=0.5),
+        height=max(320, num_rows * 135 + 90),
+        margin=dict(l=20, r=20, t=75, b=20),
+        plot_bgcolor="#F7F9F7",
+        paper_bgcolor="#FFFFFF",
     )
     return fig

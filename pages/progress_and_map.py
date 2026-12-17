@@ -10,7 +10,7 @@ from components.charts import (
     build_knowledge_map_chart,
     build_mastery_bar_chart,
 )
-from services.i18n import pick_lang, t
+from services.i18n import pick_lang, subject_content_lang, t
 
 
 def render_progress_and_map(ctx: dict) -> None:
@@ -30,24 +30,68 @@ def render_progress_and_map(ctx: dict) -> None:
 
     with tab_map:
         populated = [s for s in curriculum.list_subjects() if s.get("content_readiness") == "populated"]
-        subj_map = {s["id"]: f"{s.get('icon', '📘')} {pick_lang(s, 'name', lang)}" for s in populated}
-        selected_sid = st.selectbox(
-            "مضمون منتخب کریں" if lang == "ur" else "Select Subject for Knowledge Map",
-            options=list(subj_map.keys()),
-            format_func=lambda sid: subj_map[sid],
-            key="kmap_subject_select",
-        )
+        subj_map = {
+            s["id"]: f"{s.get('icon', '📘')} {pick_lang(s, 'name', subject_content_lang(s['id'], lang))}"
+            for s in populated
+        }
+        c_sel1, c_sel2 = st.columns([1.4, 1.4])
+        with c_sel1:
+            selected_sid = st.selectbox(
+                "مضمون منتخب کریں" if lang == "ur" else "Select Subject for Knowledge Map",
+                options=list(subj_map.keys()),
+                format_func=lambda sid: subj_map[sid],
+                key="kmap_subject_select",
+            )
 
+        c_lang = subject_content_lang(selected_sid, lang)
         map_data = progress_svc.build_knowledge_map(session.user_id if session else None, selected_sid)
-        if not map_data["nodes"]:
+
+        # Mark the first pending/in-progress topic from the learner's active plan as 'current' if not yet started
+        if session:
+            active_plan = ctx["repo"].get_learning_plan(session.user_id, selected_sid)
+            if active_plan and active_plan.get("status") in ("proposed", "approved", "edited"):
+                plan_next_tid = next(
+                    (a["topic_id"] for a in active_plan.get("activities", []) if a.get("status") in ("pending", "in_progress")),
+                    None,
+                )
+                if plan_next_tid:
+                    for n in map_data["nodes"]:
+                        if n["id"] == plan_next_tid and n["status"] == "not_started":
+                            n["status"] = "current"
+                            n["recommended_next_action"] = "Next scheduled in your Learning Plan!"
+
+        chapters_in_map = []
+        for n in map_data["nodes"]:
+            ch_lbl = n["chapter_ur"] if c_lang == "ur" else n["chapter_en"]
+            if ch_lbl and ch_lbl not in chapters_in_map:
+                chapters_in_map.append(ch_lbl)
+
+        all_opt = "تمام ابواب" if lang == "ur" else "All Chapters (4-Row Overview)"
+        with c_sel2:
+            chosen_ch = st.selectbox(
+                "باب فلٹر کریں" if lang == "ur" else "Filter by Chapter",
+                options=[all_opt] + chapters_in_map,
+                key="kmap_chapter_filter",
+            )
+
+        filtered_nodes = (
+            map_data["nodes"]
+            if chosen_ch == all_opt
+            else [n for n in map_data["nodes"] if (n["chapter_ur"] if c_lang == "ur" else n["chapter_en"]) == chosen_ch]
+        )
+        filtered_ids = {n["id"] for n in filtered_nodes}
+        filtered_edges = [(s, d) for s, d in map_data["edges"] if s in filtered_ids and d in filtered_ids]
+        display_map = {"subject_id": selected_sid, "nodes": filtered_nodes, "edges": filtered_edges}
+
+        if not filtered_nodes:
             st.info("No published topics available for this subject.")
         else:
-            fig = build_knowledge_map_chart(map_data, lang=lang)
-            st.plotly_chart(fig, use_container_width=True)
+            fig = build_knowledge_map_chart(display_map, lang=c_lang)
+            st.plotly_chart(fig, use_container_width=True, key="kmap_progression_chart")
 
             st.subheader("♿ " + ("قابلِ رسائی فہرست (Accessible Topic List)" if lang == "ur" else "Accessible Topic & Prerequisite List"))
-            for node in map_data["nodes"]:
-                title = node["title_ur"] if lang == "ur" else node["title_en"]
+            for node in filtered_nodes:
+                title = node["title_ur"] if c_lang == "ur" else node["title_en"]
                 status_label = t(f"status_{node['status']}", lang)
                 prereqs_str = ", ".join(node["prerequisites"]) if node["prerequisites"] else ("None" if lang == "en" else "کوئی نہیں")
                 last_dt = (node["last_studied_at"] or "—")[:10]
