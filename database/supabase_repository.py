@@ -121,10 +121,24 @@ class SupabaseRepository:
             onboarding_completed=bool(prof.get("onboarding_completed", False)),
         )
 
+    def _log_public_auth_event(self, action: str, resource: str, outcome: str, details: dict[str, Any]) -> None:
+        """Record unauthenticated auth/reset events via SECURITY DEFINER RPC."""
+        try:
+            client = create_anon_supabase_client(self.settings)
+            client.rpc(
+                "log_auth_event",
+                {"p_action": action, "p_resource": resource, "p_outcome": outcome, "p_details": details},
+            ).execute()
+        except Exception:
+            pass
+
     def request_password_reset(self, email: str) -> str:
+        email_clean = email.strip().lower()
+        if not email_clean or "@" not in email_clean:
+            raise RepositoryError("Please enter a valid email address.")
         client = create_anon_supabase_client(self.settings)
         try:
-            client.auth.reset_password_for_email(email.strip().lower())
+            client.auth.reset_password_for_email(email_clean)
             # Capture the generated PKCE code_verifier so a new tab clicking ?code=... can exchange it
             storage = getattr(client.auth, "_storage", None)
             storage_key = getattr(client.auth, "_storage_key", "")
@@ -135,8 +149,26 @@ class SupabaseRepository:
                 now = time.time()
                 _PKCE_VERIFIERS[:] = [(ts, v) for ts, v in _PKCE_VERIFIERS if now - ts < _PKCE_TTL_SECONDS]
                 _PKCE_VERIFIERS.append((now, str(verifier)))
-        except Exception:
-            pass
+            self._log_public_auth_event(
+                "password_reset_requested",
+                "auth_reset",
+                "allowed",
+                {"email": email_clean, "pkce_captured": bool(verifier)},
+            )
+        except Exception as exc:
+            err_str = str(exc)
+            self._log_public_auth_event(
+                "password_reset_failed",
+                "auth_reset",
+                "error",
+                {"email": email_clean, "error": err_str[:250]},
+            )
+            if "rate limit" in err_str.lower() or "429" in err_str or "over_email_send_rate_limit" in err_str.lower():
+                raise RepositoryError(
+                    "Supabase email rate limit reached (the built-in free sender allows ~2 emails/hour). "
+                    "Please wait before trying again, or configure a free Custom SMTP provider in Supabase Auth settings."
+                ) from exc
+            raise RepositoryError(f"Could not send reset email: {err_str}") from exc
         return "If an account exists for that email, a password reset link has been sent."
 
     def complete_password_reset(
@@ -188,8 +220,10 @@ class SupabaseRepository:
         try:
             client.auth.update_user({"password": new_password})
         except Exception as exc:
+            self._log_public_auth_event("password_reset_failed", "auth_update_password", "error", {"error": str(exc)[:250]})
             raise RepositoryError(f"Could not update password: {exc}") from exc
 
+        self._log_public_auth_event("password_reset_completed", "auth_update_password", "allowed", {})
         return "Your password has been updated successfully! You can now log in with your new password."
 
     # --- Profile & Onboarding ---

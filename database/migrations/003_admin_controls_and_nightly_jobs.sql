@@ -170,3 +170,33 @@ $$;
 
 REVOKE ALL ON FUNCTION public.get_admin_recent_activities(INTEGER) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_admin_recent_activities(INTEGER) TO authenticated;
+
+-- Allow unauthenticated/authenticated auth lifecycle logging (e.g. password reset errors) into app_audit_logs
+CREATE OR REPLACE FUNCTION public.log_auth_event(
+    p_action TEXT,
+    p_resource TEXT,
+    p_outcome TEXT,
+    p_details JSONB DEFAULT '{}'::jsonb
+)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+    IF p_action NOT IN (
+        'password_reset_requested',
+        'password_reset_failed',
+        'password_reset_completed',
+        'login_failed'
+    ) THEN
+        RAISE EXCEPTION 'Unsupported auth audit action.' USING ERRCODE = '42501';
+    END IF;
+
+    INSERT INTO public.app_audit_logs (actor_id, action, resource, outcome, details_json)
+    VALUES (auth.uid(), p_action, left(COALESCE(p_resource, 'auth'), 120), p_outcome, COALESCE(p_details, '{}'::jsonb));
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.log_auth_event(TEXT, TEXT, TEXT, JSONB) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.log_auth_event(TEXT, TEXT, TEXT, JSONB) TO anon, authenticated;

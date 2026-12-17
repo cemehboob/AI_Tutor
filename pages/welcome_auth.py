@@ -200,5 +200,8 @@ def render_welcome_auth(ctx: dict) -> None:
                     use_container_width=True,
                 )
                 if submitted:
-                    msg = repo.request_password_reset(reset_email)
-                    st.info(msg)
+                    try:
+                        msg = repo.request_password_reset(reset_email)
+                        st.info(msg)
+                    except RepositoryError as exc:
+                        st.error(str(exc))

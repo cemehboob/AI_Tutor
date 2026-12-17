@@ -374,9 +374,11 @@ def render_admin_panel(ctx: dict) -> None:
                 st.info("No application audit events recorded yet.")
             else:
                 for log in app_logs:
+                    details = log.get("details_json")
+                    detail_str = f" — `{details}`" if details and details != "{}" and details != {} else ""
                     st.write(
                         f"• `{str(log.get('created_at', ''))[:16]}` | **{log.get('action')}** on `{log.get('resource')}` "
-                        f"→ `{log.get('outcome')}`"
+                        f"→ `{log.get('outcome')}`{detail_str}"
                     )
         with col_l2:
             st.subheader("Curriculum Audit Logs")
