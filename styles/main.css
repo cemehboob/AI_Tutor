@@ -1,13 +1,25 @@
-/* AI Tutor — Main Responsive & Accessible Stylesheet */
+/* AI Tutor — Soft, Calm, Responsive & Accessible Stylesheet */
 :root {
-    --brand-primary: #0F766E;
-    --brand-secondary: #115E59;
-    --brand-accent: #D97706;
+    --brand-primary: #4F8A8B;
+    --brand-secondary: #68A3A4;
+    --brand-soft-bg: #EAF3F2;
+    --brand-accent: #D99B52;
     --surface: #FFFFFF;
-    --bg-soft: #F8FAFC;
-    --text-main: #0F172A;
-    --text-muted: #475569;
-    --border-soft: #E2E8F0;
+    --bg-soft: #F7F9F7;
+    --sidebar-bg: #EEF3F0;
+    --text-main: #24343B;
+    --text-muted: #5A6B72;
+    --border-soft: #DCE5E1;
+}
+
+.stApp {
+    background-color: var(--bg-soft);
+    color: var(--text-main);
+}
+
+section[data-testid="stSidebar"] {
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-soft);
 }
 
 .block-container {
@@ -17,49 +29,90 @@
 }
 
 .aitutor-hero {
-    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
-    color: #FFFFFF;
+    background: linear-gradient(135deg, #E3F0EE 0%, #EEF6F1 55%, #F6EFE6 100%);
+    color: #1F3A3D;
+    border: 1px solid #CFE3E0;
     padding: 1.5rem 1.75rem;
-    border-radius: 14px;
+    border-radius: 16px;
     margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px rgba(79, 138, 139, 0.08);
 }
 
 .aitutor-hero h1, .aitutor-hero p {
-    color: #FFFFFF !important;
+    color: #1F3A3D !important;
     margin: 0;
+}
+
+.aitutor-hero p {
+    color: #466366 !important;
+    margin-top: 0.35rem;
 }
 
 .aitutor-card {
     background: var(--surface);
     border: 1px solid var(--border-soft);
-    border-radius: 12px;
-    padding: 1.1rem 1.25rem;
+    border-radius: 14px;
+    padding: 1.15rem 1.3rem;
     margin-bottom: 0.9rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 6px rgba(36, 52, 59, 0.04);
+}
+
+div[data-testid="stForm"] {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.stButton > button[kind="primary"],
+div[data-testid="stFormSubmitButton"] > button {
+    background-color: var(--brand-primary) !important;
+    border-color: var(--brand-primary) !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+div[data-testid="stFormSubmitButton"] > button:hover {
+    background-color: #3F7677 !important;
+    border-color: #3F7677 !important;
+}
+
+.stButton > button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--border-soft) !important;
+    color: var(--text-main) !important;
+    border-radius: 10px !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: var(--brand-soft-bg) !important;
+    border-color: #B9D4D1 !important;
 }
 
 .status-pill {
     display: inline-block;
-    padding: 0.2rem 0.65rem;
+    padding: 0.22rem 0.7rem;
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 600;
 }
 
-.status-mastered { background: #DCFCE7; color: #166534; }
-.status-developing { background: #FEF3C7; color: #92400E; }
-.status-needs_revision { background: #FEE2E2; color: #991B1B; }
-.status-current { background: #DBEAFE; color: #1E40AF; }
-.status-not_started { background: #F1F5F9; color: #475569; }
-.status-structure_only { background: #E2E8F0; color: #334155; }
-.status-populated { background: #CCFBF1; color: #115E59; }
+.status-mastered { background: #E3F5E8; color: #26643B; }
+.status-developing { background: #FDF3DC; color: #8A5A19; }
+.status-needs_revision { background: #FCE8E6; color: #9E342D; }
+.status-current { background: #E4F0FB; color: #26568A; }
+.status-not_started { background: #EEF2F3; color: #52646B; }
+.status-structure_only { background: #ECEFF1; color: #4A5B63; }
+.status-populated { background: #E2F2F0; color: #285E61; }
 
 .privacy-box {
-    background: #F0FDFA;
-    border-left: 4px solid #0F766E;
-    padding: 0.85rem 1rem;
-    border-radius: 8px;
+    background: #EFF7F6;
+    border-left: 4px solid #68A3A4;
+    padding: 0.9rem 1.05rem;
+    border-radius: 10px;
     font-size: 0.92rem;
+    color: #2E4A4D;
     margin: 0.75rem 0;
 }
 

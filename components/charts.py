@@ -7,11 +7,11 @@ from typing import Any
 import plotly.graph_objects as go
 
 STATUS_COLORS = {
-    "mastered": "#16A34A",
-    "developing": "#D97706",
-    "needs_revision": "#DC2626",
-    "current": "#2563EB",
-    "not_started": "#94A3B8",
+    "mastered": "#52A475",
+    "developing": "#D99B52",
+    "needs_revision": "#D46A6A",
+    "current": "#5B8EC9",
+    "not_started": "#A3B1B8",
 }
 
 
@@ -51,8 +51,8 @@ def build_assessment_trend_chart(attempts: list[dict[str, Any]], lang: str = "en
             x=x_vals,
             y=y_vals,
             mode="lines+markers",
-            line=dict(color="#0F766E", width=3),
-            marker=dict(size=10, color="#0F766E"),
+            line=dict(color="#4F8A8B", width=3),
+            marker=dict(size=10, color="#4F8A8B"),
         )
     )
     fig.update_layout(
