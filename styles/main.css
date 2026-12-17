@@ -285,3 +285,11 @@ div[data-testid="stColumn"]:has(.plan-btn-skipped) button:hover {
     border-color: #991B1B !important;
     color: #FFFFFF !important;
 }
+/* Collapse zero-height marker containers so colored plan buttons stay perfectly aligned */
+div[data-testid="stElementContainer"]:has(.plan-btn-inprogress),
+div[data-testid="stElementContainer"]:has(.plan-btn-completed),
+div[data-testid="stElementContainer"]:has(.plan-btn-skipped) {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}

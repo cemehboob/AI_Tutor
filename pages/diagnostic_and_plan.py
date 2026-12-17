@@ -433,7 +433,7 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
         for act in plan.get("activities", []):
             t_obj = topic_lookup.get(act["topic_id"], {})
             t_title = pick_lang(t_obj, "title", lang) if t_obj else act["topic_id"]
-            col_a, col_b, col_c = st.columns([2.5, 1.2, 1.3])
+            col_a, col_b, col_c = st.columns([2.5, 1.2, 1.3], vertical_alignment="center")
             col_a.write(
                 f"**{act['sequence_order']}. {t_title}** (`{act['activity_type']}`) — Target: `{act.get('recommended_date') or 'Flexible'}`"
             )
