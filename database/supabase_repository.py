@@ -75,6 +75,7 @@ class SupabaseRepository:
             )
 
         self._access_token = res.session.access_token
+        self.log_app_audit(res.user.id, "user_signup", "auth", "allowed", {"email": email_clean})
         return AuthSession(
             user_id=res.user.id,
             email=res.user.email or email_clean,
@@ -101,6 +102,7 @@ class SupabaseRepository:
         c = self._client()
         prof_resp = c.table("profiles").select("*").eq("id", res.user.id).maybe_single().execute()
         prof = (prof_resp.data if prof_resp else None) or {}
+        self.log_app_audit(res.user.id, "user_login", "auth", "allowed", {"role": prof.get("role") or "student"})
 
         return AuthSession(
             user_id=res.user.id,
@@ -410,6 +412,13 @@ class SupabaseRepository:
                 # Preserve assessment summary even if an adaptive bank question_id is not yet seeded in assessment_questions
                 pass
 
+        self.log_app_audit(
+            actor_user_id,
+            "assessment_submitted",
+            assessment_id,
+            "allowed",
+            {"subject_id": subject_id, "type": assessment_type, "pct": objective_percentage},
+        )
         return {"id": attempt_id, "submitted_at": now}
 
     def list_assessment_attempts(self, actor_user_id: str, target_user_id: str | None = None) -> list[dict[str, Any]]:
@@ -815,6 +824,25 @@ class SupabaseRepository:
         c = self._client()
         return c.table("ai_provider_config").select("*").order("priority_order", desc=False).execute().data or []
 
+    def log_app_audit(self, actor_id: str | None, action: str, resource: str, outcome: str, details: dict[str, Any]) -> None:
+        if not self._access_token or not actor_id:
+            return
+        try:
+            c = self._client()
+            c.table("app_audit_logs").insert(
+                {
+                    "id": str(uuid.uuid4()),
+                    "actor_id": actor_id,
+                    "action": action,
+                    "resource": resource,
+                    "outcome": outcome,
+                    "details_json": details,
+                    "created_at": _utc_now_iso(),
+                }
+            ).execute()
+        except Exception:
+            pass
+
     def update_provider_config(
         self, actor_user_id: str, actor_role: str, provider_name: str, enabled: bool, priority_order: int, daily_limit: int, model_id: str
     ) -> None:
@@ -832,6 +860,13 @@ class SupabaseRepository:
                 "updated_at": _utc_now_iso(),
             }
         ).eq("provider_name", provider_name).execute()
+        self.log_app_audit(
+            actor_user_id,
+            "update_provider_config",
+            provider_name,
+            "allowed",
+            {"model": model_id.strip(), "daily_limit": daily_limit, "enabled": enabled},
+        )
 
     def list_app_audit_logs(self, actor_user_id: str, actor_role: str, limit: int = 50) -> list[dict[str, Any]]:
         if actor_role != "admin":
@@ -889,6 +924,13 @@ class SupabaseRepository:
                 "updated_at": _utc_now_iso(),
             }
         ).execute()
+        self.log_app_audit(
+            actor_user_id,
+            "update_user_ai_quota",
+            target_user_id,
+            "allowed",
+            {"ai_enabled": ai_enabled, "daily_request_limit": daily_request_limit, "daily_token_limit": daily_token_limit},
+        )
 
     def get_nightly_job_config(self) -> dict[str, Any]:
         try:
@@ -911,6 +953,7 @@ class SupabaseRepository:
         c.table("system_config").upsert(
             {"key": "nightly_quiz_job", "value_json": updated, "updated_by": actor_user_id, "updated_at": _utc_now_iso()}
         ).execute()
+        self.log_app_audit(actor_user_id, "update_nightly_job_config", "nightly_quiz_job", "allowed", {"mode": mode})
         return updated
 
     def list_subject_generation_policies(self) -> list[dict[str, Any]]:
@@ -940,6 +983,13 @@ class SupabaseRepository:
                 "updated_at": _utc_now_iso(),
             }
         ).execute()
+        self.log_app_audit(
+            actor_user_id,
+            "update_subject_policy",
+            subject_id,
+            "allowed",
+            {"auto_generate_enabled": auto_generate_enabled, "require_admin_approval": require_admin_approval},
+        )
 
     def create_generated_quiz_batch(
         self,
@@ -996,6 +1046,20 @@ class SupabaseRepository:
             payload["published_at"] = now
         c = self._client()
         c.table("generated_quiz_batches").update(payload).eq("id", batch_id).execute()
+        self.log_app_audit(actor_user_id, f"quiz_batch_{decision}", batch_id, "allowed", {"decision": decision})
+        try:
+            c.table("curriculum_audit_logs").insert(
+                {
+                    "id": str(uuid.uuid4()),
+                    "actor_id": actor_user_id,
+                    "entity_type": "generated_quiz_batch",
+                    "entity_id": batch_id,
+                    "action": "publish" if decision == "published" else "archive",
+                    "after_json": {"status": decision},
+                }
+            ).execute()
+        except Exception:
+            pass
 
     # --- Diagnostic Retake Policy & Stopping Prior Plans ---
     def get_diagnostic_policy(self) -> dict[str, Any]:
@@ -1018,6 +1082,7 @@ class SupabaseRepository:
         c.table("system_config").upsert(
             {"key": "diagnostic_policy", "value_json": policy, "updated_by": actor_user_id, "updated_at": _utc_now_iso()}
         ).execute()
+        self.log_app_audit(actor_user_id, "update_diagnostic_policy", "diagnostic_policy", "allowed", policy)
         return policy
 
     def list_diagnostic_run_timestamps(self, actor_user_id: str, since_iso: str) -> list[str]:

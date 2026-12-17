@@ -332,9 +332,15 @@ def render_admin_panel(ctx: dict) -> None:
                                     f"✅ {pname.upper()} (`{resp.model}`) responded in **{resp.latency_ms} ms** "
                                     f"({resp.total_tokens} tokens): \"{resp.text[:140]}\""
                                 )
+                                repo.log_app_audit(
+                                    session.user_id, "test_ai_model", f"{pname}:{resp.model}", "allowed", {"latency_ms": resp.latency_ms}
+                                )
                             except AIProviderError as exc:
                                 safe_err = redact_secrets(str(exc), [settings.groq_api_key, settings.gemini_api_key])
                                 st.error(f"❌ {pname.upper()} (`{test_model}`) test failed [{exc.code}]: {safe_err}")
+                                repo.log_app_audit(
+                                    session.user_id, "test_ai_model", f"{pname}:{test_model}", "error", {"code": exc.code}
+                                )
 
     # =========================================================================
     # TAB 5: APPLICATION LOGS & CURRICULUM AUDIT LOGS
