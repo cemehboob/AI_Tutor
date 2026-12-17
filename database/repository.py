@@ -310,9 +310,50 @@ class LocalSQLiteRepository:
                     details_json TEXT NOT NULL DEFAULT '{}',
                     created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS user_ai_quotas (
+                    user_id TEXT PRIMARY KEY,
+                    ai_enabled INTEGER NOT NULL DEFAULT 1,
+                    daily_request_limit INTEGER NOT NULL DEFAULT 30,
+                    daily_token_limit INTEGER NOT NULL DEFAULT 15000,
+                    updated_by TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS subject_generation_policies (
+                    subject_id TEXT PRIMARY KEY,
+                    auto_generate_enabled INTEGER NOT NULL DEFAULT 1,
+                    require_admin_approval INTEGER NOT NULL DEFAULT 1,
+                    updated_by TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS generated_quiz_batches (
+                    id TEXT PRIMARY KEY,
+                    subject_id TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    batch_type TEXT NOT NULL,
+                    trigger_mode TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    questions_json TEXT NOT NULL DEFAULT '[]',
+                    generated_by TEXT NOT NULL DEFAULT 'nightly_job',
+                    reviewed_by TEXT,
+                    published_at TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS system_config (
+                    key TEXT PRIMARY KEY,
+                    value_json TEXT NOT NULL,
+                    updated_by TEXT,
+                    updated_at TEXT NOT NULL
+                );
                 """
             )
             now = _utc_now_iso()
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO system_config (key, value_json, updated_at)
+                VALUES ('nightly_quiz_job', '{"mode": "automatic", "run_hour_utc": 0, "questions_per_subject": 2, "last_run_at": null}', ?)
+                """,
+                (now,),
+            )
             conn.execute(
                 """
                 INSERT OR IGNORE INTO ai_provider_config
@@ -1130,6 +1171,227 @@ class LocalSQLiteRepository:
                 "INSERT INTO app_audit_logs (id, actor_id, action, resource, outcome, details_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (str(uuid.uuid4()), actor_id, action, resource, outcome, json.dumps(details), _utc_now_iso()),
             )
+
+    def list_app_audit_logs(self, actor_user_id: str, actor_role: str, limit: int = 50) -> list[dict[str, Any]]:
+        self._require_admin(actor_role, actor_user_id, "read_app_audit", "app_audit_logs")
+        with self._connect() as conn:
+            rows = conn.execute("SELECT * FROM app_audit_logs ORDER BY created_at DESC LIMIT ?", (limit,)).fetchall()
+        return [dict(r) for r in rows]
+
+    def list_users_overview(self, actor_user_id: str, actor_role: str) -> list[dict[str, Any]]:
+        self._require_admin(actor_role, actor_user_id, "read_users_overview", "profiles")
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT
+                    p.id, p.email, p.display_name, p.role, p.preferred_language,
+                    p.onboarding_completed, p.created_at,
+                    sp.age_range, sp.current_learning_mode,
+                    COALESCE(q.ai_enabled, 1) AS ai_enabled,
+                    COALESCE(q.daily_request_limit, 30) AS daily_request_limit,
+                    COALESCE(q.daily_token_limit, 15000) AS daily_token_limit,
+                    (SELECT COUNT(*) FROM student_assessments sa WHERE sa.user_id = p.id) AS assessments_count,
+                    (SELECT COALESCE(SUM(total_tokens), 0) FROM ai_usage_ledger u WHERE u.user_id = p.id) AS tokens_used_24h,
+                    (SELECT COUNT(*) FROM ai_usage_ledger u WHERE u.user_id = p.id AND u.status = 'success') AS requests_used_24h
+                FROM profiles p
+                LEFT JOIN student_profiles sp ON sp.user_id = p.id
+                LEFT JOIN user_ai_quotas q ON q.user_id = p.id
+                ORDER BY p.created_at DESC
+                """
+            ).fetchall()
+        return [{**dict(r), "ai_enabled": bool(r["ai_enabled"]), "onboarding_completed": bool(r["onboarding_completed"])} for r in rows]
+
+    def list_recent_activities_admin(self, actor_user_id: str, actor_role: str, limit: int = 50) -> list[dict[str, Any]]:
+        self._require_admin(actor_role, actor_user_id, "read_activities", "learning_history")
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT h.id, p.display_name, p.email, h.subject_id, h.topic_id, h.activity_type, h.learning_mode, h.created_at
+                FROM learning_history h
+                LEFT JOIN profiles p ON p.id = h.user_id
+                ORDER BY h.created_at DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_user_ai_quota(self, user_id: str) -> dict[str, Any]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM user_ai_quotas WHERE user_id = ?", (user_id,)).fetchone()
+        if not row:
+            return {"user_id": user_id, "ai_enabled": True, "daily_request_limit": 30, "daily_token_limit": 15000}
+        return {**dict(row), "ai_enabled": bool(row["ai_enabled"])}
+
+    def upsert_user_ai_quota(
+        self,
+        actor_user_id: str,
+        actor_role: str,
+        target_user_id: str,
+        ai_enabled: bool,
+        daily_request_limit: int,
+        daily_token_limit: int,
+    ) -> None:
+        self._require_admin(actor_role, actor_user_id, "update_user_ai_quota", target_user_id)
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO user_ai_quotas (user_id, ai_enabled, daily_request_limit, daily_token_limit, updated_by, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    ai_enabled=excluded.ai_enabled,
+                    daily_request_limit=excluded.daily_request_limit,
+                    daily_token_limit=excluded.daily_token_limit,
+                    updated_by=excluded.updated_by,
+                    updated_at=excluded.updated_at
+                """,
+                (target_user_id, 1 if ai_enabled else 0, int(daily_request_limit), int(daily_token_limit), actor_user_id, now),
+            )
+        self.log_app_audit(
+            actor_user_id,
+            "update_user_ai_quota",
+            target_user_id,
+            "allowed",
+            {"ai_enabled": ai_enabled, "daily_request_limit": daily_request_limit, "daily_token_limit": daily_token_limit},
+        )
+
+    def get_nightly_job_config(self) -> dict[str, Any]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT value_json FROM system_config WHERE key = 'nightly_quiz_job'").fetchone()
+        if not row:
+            return {"mode": "automatic", "run_hour_utc": 0, "questions_per_subject": 2, "last_run_at": None}
+        return json.loads(row["value_json"])
+
+    def update_nightly_job_config(
+        self, actor_user_id: str | None, actor_role: str, mode: str, last_run_at: str | None = None
+    ) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id or "system", "update_nightly_job_config", "nightly_quiz_job")
+        if mode not in ("automatic", "manual"):
+            raise ValueError("Mode must be 'automatic' or 'manual'.")
+        current = self.get_nightly_job_config()
+        updated = {
+            **current,
+            "mode": mode,
+            "last_run_at": last_run_at if last_run_at is not None else current.get("last_run_at"),
+        }
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO system_config (key, value_json, updated_by, updated_at)
+                VALUES ('nightly_quiz_job', ?, ?, ?)
+                ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json, updated_by=excluded.updated_by, updated_at=excluded.updated_at
+                """,
+                (json.dumps(updated), actor_user_id, _utc_now_iso()),
+            )
+        self.log_app_audit(actor_user_id, "update_nightly_job_config", "nightly_quiz_job", "allowed", {"mode": mode})
+        return updated
+
+    def list_subject_generation_policies(self) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute("SELECT * FROM subject_generation_policies").fetchall()
+        return [
+            {
+                **dict(r),
+                "auto_generate_enabled": bool(r["auto_generate_enabled"]),
+                "require_admin_approval": bool(r["require_admin_approval"]),
+            }
+            for r in rows
+        ]
+
+    def upsert_subject_generation_policy(
+        self,
+        actor_user_id: str,
+        actor_role: str,
+        subject_id: str,
+        auto_generate_enabled: bool,
+        require_admin_approval: bool,
+    ) -> None:
+        self._require_admin(actor_role, actor_user_id, "update_subject_policy", subject_id)
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO subject_generation_policies (subject_id, auto_generate_enabled, require_admin_approval, updated_by, updated_at)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(subject_id) DO UPDATE SET
+                    auto_generate_enabled=excluded.auto_generate_enabled,
+                    require_admin_approval=excluded.require_admin_approval,
+                    updated_by=excluded.updated_by,
+                    updated_at=excluded.updated_at
+                """,
+                (subject_id, 1 if auto_generate_enabled else 0, 1 if require_admin_approval else 0, actor_user_id, _utc_now_iso()),
+            )
+        self.log_app_audit(
+            actor_user_id,
+            "update_subject_policy",
+            subject_id,
+            "allowed",
+            {"auto_generate_enabled": auto_generate_enabled, "require_admin_approval": require_admin_approval},
+        )
+
+    def create_generated_quiz_batch(
+        self,
+        actor_user_id: str | None,
+        actor_role: str,
+        subject_id: str,
+        topic_id: str,
+        batch_type: str,
+        trigger_mode: str,
+        status: str,
+        questions: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id or "nightly_job", "generate_quiz_batch", subject_id)
+        batch_id = str(uuid.uuid4())
+        now = _utc_now_iso()
+        pub_at = now if status == "published" else None
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO generated_quiz_batches
+                (id, subject_id, topic_id, batch_type, trigger_mode, status, questions_json, generated_by, published_at, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (batch_id, subject_id, topic_id, batch_type, trigger_mode, status, json.dumps(questions), actor_user_id or "nightly_job", pub_at, now),
+            )
+        return {
+            "id": batch_id,
+            "subject_id": subject_id,
+            "topic_id": topic_id,
+            "batch_type": batch_type,
+            "trigger_mode": trigger_mode,
+            "status": status,
+            "questions": questions,
+            "created_at": now,
+        }
+
+    def list_generated_quiz_batches(self, status: str | None = None, limit: int = 50) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            if status:
+                rows = conn.execute(
+                    "SELECT * FROM generated_quiz_batches WHERE status = ? ORDER BY created_at DESC LIMIT ?",
+                    (status, limit),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM generated_quiz_batches ORDER BY created_at DESC LIMIT ?",
+                    (limit,),
+                ).fetchall()
+        return [{**dict(r), "questions": json.loads(r["questions_json"])} for r in rows]
+
+    def review_generated_quiz_batch(
+        self, actor_user_id: str, actor_role: str, batch_id: str, decision: str
+    ) -> None:
+        self._require_admin(actor_role, actor_user_id, f"quiz_batch_{decision}", batch_id)
+        if decision not in ("published", "rejected"):
+            raise ValueError("Decision must be 'published' or 'rejected'.")
+        now = _utc_now_iso()
+        pub_at = now if decision == "published" else None
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE generated_quiz_batches SET status = ?, reviewed_by = ?, published_at = COALESCE(?, published_at) WHERE id = ?",
+                (decision, actor_user_id, pub_at, batch_id),
+            )
+        self.log_app_audit(actor_user_id, f"quiz_batch_{decision}", batch_id, "allowed", {"decision": decision})
 
 
 def get_repository(settings: AppSettings, access_token: str = "") -> Any:

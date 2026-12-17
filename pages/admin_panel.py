@@ -1,6 +1,6 @@
-"""Administrator Panel — Curriculum Review/Publishing, Aggregate Analytics & AI Quotas.
+"""Administrator Panel — Users & Token Control, Nightly 00:00 Quiz Job, Approval Queue, AI Config & Logs.
 
-Strictly enforces role == 'admin' and does NOT expose private student conversations.
+Strictly enforces role == 'admin'.
 """
 
 from __future__ import annotations
@@ -8,7 +8,8 @@ from __future__ import annotations
 import streamlit as st
 
 from database.repository import AuthorizationError
-from services.i18n import t
+from services.i18n import pick_lang, t
+from services.quiz_generator_service import QuizGeneratorService
 
 
 def render_admin_panel(ctx: dict) -> None:
@@ -22,16 +23,181 @@ def render_admin_panel(ctx: dict) -> None:
         return
 
     st.header("🛡️ " + t("nav_admin", lang))
-    st.caption(
-        "Authorized administrators can edit, review, publish, or archive curriculum, inspect aggregate analytics, "
-        "and manage free-tier AI budgets. Private learner conversations are not exposed here."
+
+    # Top aggregate KPI strip
+    stats = repo.get_admin_aggregate_analytics(session.user_id, session.role)
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("Students", stats.get("total_students", 0))
+    k2.metric("Onboarded", stats.get("onboarded_students", 0))
+    k3.metric("Assessments", stats.get("total_assessments_taken", 0))
+    k4.metric("AI Requests", stats.get("total_ai_requests", 0))
+    k5.metric("Quota Events", stats.get("ai_quota_events", 0))
+
+    tab_users, tab_nightly, tab_review, tab_ai, tab_logs = st.tabs(
+        [
+            "👥 Users, Activities & Tokens",
+            "⏰ Nightly 00:00 Quiz Job",
+            "✅ Approval Queue & Curriculum",
+            "⚙️ AI Models & Budgets",
+            "📜 App & Audit Logs",
+        ]
     )
 
-    tab_curr, tab_analytics, tab_ai, tab_audit = st.tabs(
-        ["📚 Curriculum Workflow", "📊 Aggregate Analytics", "⚙️ AI Free-Tier Budgets", "📜 Audit Logs"]
-    )
+    # =========================================================================
+    # TAB 1: USERS OVERVIEW, ACTIVITIES & PER-USER AI TOKEN CONTROL
+    # =========================================================================
+    with tab_users:
+        st.subheader("Registered Users & Per-User AI Token Controls")
+        users = repo.list_users_overview(session.user_id, session.role)
+        if not users:
+            st.info("No users found (or run migration 003 in Supabase to enable get_admin_users_overview).")
+        else:
+            for u in users:
+                with st.expander(
+                    f"👤 {u.get('display_name', 'Learner')} ({u.get('email', '—')}) | Role: {u.get('role')} | "
+                    f"Assessments: {u.get('assessments_count', 0)} | 24h Tokens: {u.get('tokens_used_24h', 0)}",
+                    expanded=False,
+                ):
+                    st.caption(
+                        f"Age Range: `{u.get('age_range') or '—'}` | Mode: `{u.get('current_learning_mode') or '—'}` | "
+                        f"Language: `{u.get('preferred_language', 'en')}` | Joined: `{str(u.get('created_at', ''))[:16]}`"
+                    )
+                    with st.form(f"user_quota_{u['id']}"):
+                        c1, c2, c3 = st.columns(3)
+                        ai_on = c1.checkbox("AI Access Enabled", value=bool(u.get("ai_enabled", True)))
+                        req_lim = c2.number_input(
+                            "Daily AI Requests Limit",
+                            min_value=0,
+                            max_value=500,
+                            value=int(u.get("daily_request_limit", 30)),
+                        )
+                        tok_lim = c3.number_input(
+                            "Daily AI Token Limit",
+                            min_value=0,
+                            max_value=200000,
+                            step=500,
+                            value=int(u.get("daily_token_limit", 15000)),
+                        )
+                        if st.form_submit_button("Save User AI Quota", type="primary"):
+                            repo.upsert_user_ai_quota(
+                                session.user_id, session.role, u["id"], ai_on, int(req_lim), int(tok_lim)
+                            )
+                            st.success(f"Updated AI quota for {u.get('email')}.")
+                            st.rerun()
 
-    with tab_curr:
+        st.divider()
+        st.subheader("Recent Learner Activities (Academic Events)")
+        activities = repo.list_recent_activities_admin(session.user_id, session.role, limit=30)
+        if not activities:
+            st.info("No learner activities recorded yet.")
+        else:
+            for act in activities:
+                st.write(
+                    f"• `{str(act.get('created_at', ''))[:16]}` | **{act.get('display_name') or act.get('email') or 'User'}** "
+                    f"→ `{act.get('activity_type')}` ({act.get('subject_id') or '—'} / {act.get('topic_id') or '—'})"
+                )
+
+    # =========================================================================
+    # TAB 2: NIGHTLY 00:00 QUIZ GENERATOR & PER-SUBJECT APPROVAL POLICIES
+    # =========================================================================
+    with tab_nightly:
+        st.subheader("Daily 00:00 UTC Quiz & Practice Generator")
+        job_cfg = repo.get_nightly_job_config()
+        current_mode = job_cfg.get("mode", "automatic")
+
+        col_j1, col_j2 = st.columns([2, 1])
+        with col_j1:
+            new_mode = st.radio(
+                "Execution Mode (00:00 UTC Daily Job)",
+                options=["automatic", "manual"],
+                index=0 if current_mode == "automatic" else 1,
+                format_func=lambda m: (
+                    "Automatic — Run daily at 00:00 UTC via GitHub Actions cron"
+                    if m == "automatic"
+                    else "Manual Only — Scheduled 00:00 runs are paused until triggered by Admin"
+                ),
+                key="admin_nightly_mode_radio",
+            )
+            if new_mode != current_mode:
+                repo.update_nightly_job_config(session.user_id, session.role, mode=new_mode)
+                st.success(f"Nightly job mode updated to '{new_mode}'.")
+                st.rerun()
+            st.caption(f"Last Run: `{job_cfg.get('last_run_at') or 'Never'}`")
+
+        with col_j2:
+            if st.button("▶️ Run Generator Now (Manual)", type="primary", use_container_width=True):
+                gen = QuizGeneratorService(repo=repo, curriculum_service=curriculum)
+                res = gen.run_generation_job(session.user_id, session.role, trigger_mode="manual")
+                st.success(
+                    f"Generated {res['created_in_review']} batch(es) pending admin review and "
+                    f"{res['created_published']} auto-published batch(es)."
+                )
+                st.rerun()
+
+        st.divider()
+        st.subheader("Per-Subject Approval vs Auto-Publish Rules")
+        st.caption(
+            "Subjects with 'Require Admin Approval' ticked will NEVER auto-publish generated quizzes/practice tests; "
+            "they will wait in the Approval Queue until an administrator publishes them."
+        )
+
+        policies_map = {p["subject_id"]: p for p in repo.list_subject_generation_policies()}
+        subjects = curriculum.list_subjects()
+
+        with st.form("subject_policies_form"):
+            updated_policies: list[tuple[str, bool, bool]] = []
+            for subj in subjects:
+                sid = subj["id"]
+                pol = policies_map.get(sid, {"auto_generate_enabled": True, "require_admin_approval": True})
+                c_name, c_gen, c_app = st.columns([2, 1.3, 1.7])
+                c_name.write(f"**{subj.get('icon', '📘')} {pick_lang(subj, 'name', lang)}**")
+                en_gen = c_gen.checkbox(
+                    "Enable Generation",
+                    value=bool(pol.get("auto_generate_enabled", True)),
+                    key=f"pol_gen_{sid}",
+                )
+                req_app = c_app.checkbox(
+                    "Require Admin Approval (unchecked = Auto-Publish)",
+                    value=bool(pol.get("require_admin_approval", True)),
+                    key=f"pol_app_{sid}",
+                )
+                updated_policies.append((sid, en_gen, req_app))
+
+            if st.form_submit_button("Save Subject Approval Policies", type="primary", use_container_width=True):
+                for sid, en_gen, req_app in updated_policies:
+                    repo.upsert_subject_generation_policy(session.user_id, session.role, sid, en_gen, req_app)
+                st.success("Saved per-subject quiz generation & approval policies.")
+                st.rerun()
+
+    # =========================================================================
+    # TAB 3: QUIZ APPROVAL QUEUE & CURRICULUM PUBLISHING
+    # =========================================================================
+    with tab_review:
+        st.subheader("Pending Quiz & Practice Approval Queue")
+        pending_batches = repo.list_generated_quiz_batches(status="in_review", limit=30)
+        if not pending_batches:
+            st.info("No generated quizzes or practice tests are waiting for admin approval.")
+        else:
+            for b in pending_batches:
+                with st.expander(
+                    f"📝 [{b['subject_id'].upper()}] {b['batch_type'].title()} for `{b['topic_id']}` "
+                    f"({len(b.get('questions', []))} items | {str(b.get('created_at', ''))[:16]})",
+                    expanded=True,
+                ):
+                    for q in b.get("questions", []):
+                        st.write(f"• **EN:** {q.get('prompt_en')} | **UR:** {q.get('prompt_ur')} *(Ans: `{q.get('correct_answer')}`)*")
+                    b1, b2 = st.columns(2)
+                    if b1.button("✅ Approve & Publish", key=f"pub_batch_{b['id']}", type="primary", use_container_width=True):
+                        repo.review_generated_quiz_batch(session.user_id, session.role, b["id"], "published")
+                        st.success("Batch published!")
+                        st.rerun()
+                    if b2.button("❌ Reject", key=f"rej_batch_{b['id']}", use_container_width=True):
+                        repo.review_generated_quiz_batch(session.user_id, session.role, b["id"], "rejected")
+                        st.warning("Batch rejected.")
+                        st.rerun()
+
+        st.divider()
+        st.subheader("Curriculum Topic Editor & Publication Workflow")
         topics = curriculum.list_all_topics(include_unpublished=True)
         topic_map = {f"{t_item['subject_id'].upper()} | {t_item['id']} ({t_item['status']})": t_item for t_item in topics}
         selected_label = st.selectbox("Select Topic to Edit / Review / Publish", options=list(topic_map.keys()))
@@ -40,16 +206,15 @@ def render_admin_panel(ctx: dict) -> None:
         with st.form(f"admin_edit_{topic['id']}"):
             title_en = st.text_input("Title (English)", value=topic["title_en"])
             title_ur = st.text_input("Title (Urdu)", value=topic["title_ur"])
-            exp_en = st.text_area("Explanation (English)", value=topic["explanation_en"], height=120)
-            exp_ur = st.text_area("Explanation (Urdu)", value=topic["explanation_ur"], height=120)
+            exp_en = st.text_area("Explanation (English)", value=topic["explanation_en"], height=110)
+            exp_ur = st.text_area("Explanation (Urdu)", value=topic["explanation_ur"], height=110)
             new_status = st.selectbox(
                 "Publication Status",
                 options=["draft", "in_review", "published", "archived"],
                 index=["draft", "in_review", "published", "archived"].index(topic.get("status", "published")),
             )
             change_summary = st.text_input("Change Summary", placeholder="e.g., Clarified example for beginners")
-            saved = st.form_submit_button("Save Version & Update Status", type="primary")
-            if saved:
+            if st.form_submit_button("Save Version & Update Status", type="primary"):
                 try:
                     updated = curriculum.admin_update_topic(
                         actor_user_id=session.user_id,
@@ -69,15 +234,9 @@ def render_admin_panel(ctx: dict) -> None:
                 except AuthorizationError as exc:
                     st.error(str(exc))
 
-    with tab_analytics:
-        stats = repo.get_admin_aggregate_analytics(session.user_id, session.role)
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Registered Students", stats["total_students"])
-        c2.metric("Onboarded Students", stats["onboarded_students"])
-        c3.metric("Assessments Taken", stats["total_assessments_taken"])
-        c4.metric("AI Requests Logged", stats["total_ai_requests"])
-        st.caption(f"AI quota/rate-limit events recorded: {stats['ai_quota_events']}")
-
+    # =========================================================================
+    # TAB 4: AI MODEL CONFIGURATION & GLOBAL FREE-TIER BUDGETS
+    # =========================================================================
     with tab_ai:
         st.info("Paid AI fallbacks are permanently disabled (`allow_paid_fallback = FALSE`).")
         configs = repo.get_provider_configs()
@@ -88,17 +247,37 @@ def render_admin_panel(ctx: dict) -> None:
                 priority = st.number_input("Priority Order (1 = first)", min_value=1, max_value=5, value=int(cfg["priority_order"]))
                 model_id = st.text_input("Free-Tier Model ID", value=cfg["free_model_id"])
                 daily_limit = st.number_input("Daily Request Limit", min_value=10, max_value=5000, value=int(cfg["daily_request_limit"]))
-                if st.form_submit_button("Update Provider Config"):
+                if st.form_submit_button("Update Provider Config", type="primary"):
                     repo.update_provider_config(
                         session.user_id, session.role, cfg["provider_name"], enabled, int(priority), int(daily_limit), model_id
                     )
                     st.success(f"Updated {cfg['provider_name']} configuration.")
                     st.rerun()
 
-    with tab_audit:
-        logs = repo.list_curriculum_audit_logs(session.user_id, session.role, limit=25)
-        if not logs:
-            st.info("No curriculum edits have been logged yet.")
-        else:
-            for log in logs:
-                st.write(f"• `{log['created_at'][:16]}` | **{log['action']}** on `{log['entity_id']}` by `{log['actor_id']}`")
+    # =========================================================================
+    # TAB 5: APPLICATION LOGS & CURRICULUM AUDIT LOGS
+    # =========================================================================
+    with tab_logs:
+        col_l1, col_l2 = st.columns(2)
+        with col_l1:
+            st.subheader("Application & Security Logs")
+            app_logs = repo.list_app_audit_logs(session.user_id, session.role, limit=40)
+            if not app_logs:
+                st.info("No application audit events recorded yet.")
+            else:
+                for log in app_logs:
+                    st.write(
+                        f"• `{str(log.get('created_at', ''))[:16]}` | **{log.get('action')}** on `{log.get('resource')}` "
+                        f"→ `{log.get('outcome')}`"
+                    )
+        with col_l2:
+            st.subheader("Curriculum Audit Logs")
+            curr_logs = repo.list_curriculum_audit_logs(session.user_id, session.role, limit=40)
+            if not curr_logs:
+                st.info("No curriculum audit logs yet.")
+            else:
+                for log in curr_logs:
+                    st.write(
+                        f"• `{str(log.get('created_at', ''))[:16]}` | **{log.get('action')}** on `{log.get('entity_id')}` "
+                        f"by `{log.get('actor_id')}`"
+                    )

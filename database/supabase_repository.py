@@ -832,3 +832,167 @@ class SupabaseRepository:
                 "updated_at": _utc_now_iso(),
             }
         ).eq("provider_name", provider_name).execute()
+
+    def list_app_audit_logs(self, actor_user_id: str, actor_role: str, limit: int = 50) -> list[dict[str, Any]]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        return c.table("app_audit_logs").select("*").order("created_at", desc=True).limit(limit).execute().data or []
+
+    def list_users_overview(self, actor_user_id: str, actor_role: str) -> list[dict[str, Any]]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        try:
+            return c.rpc("get_admin_users_overview", {}).execute().data or []
+        except Exception:
+            return []
+
+    def list_recent_activities_admin(self, actor_user_id: str, actor_role: str, limit: int = 50) -> list[dict[str, Any]]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        try:
+            return c.rpc("get_admin_recent_activities", {"max_rows": limit}).execute().data or []
+        except Exception:
+            return []
+
+    def get_user_ai_quota(self, user_id: str) -> dict[str, Any]:
+        try:
+            c = self._client()
+            row = c.table("user_ai_quotas").select("*").eq("user_id", user_id).maybe_single().execute().data
+            if row:
+                return row
+        except Exception:
+            pass
+        return {"user_id": user_id, "ai_enabled": True, "daily_request_limit": 30, "daily_token_limit": 15000}
+
+    def upsert_user_ai_quota(
+        self,
+        actor_user_id: str,
+        actor_role: str,
+        target_user_id: str,
+        ai_enabled: bool,
+        daily_request_limit: int,
+        daily_token_limit: int,
+    ) -> None:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        c.table("user_ai_quotas").upsert(
+            {
+                "user_id": target_user_id,
+                "ai_enabled": ai_enabled,
+                "daily_request_limit": int(daily_request_limit),
+                "daily_token_limit": int(daily_token_limit),
+                "updated_by": actor_user_id,
+                "updated_at": _utc_now_iso(),
+            }
+        ).execute()
+
+    def get_nightly_job_config(self) -> dict[str, Any]:
+        try:
+            c = self._client()
+            row = c.table("system_config").select("value_json").eq("key", "nightly_quiz_job").maybe_single().execute().data
+            if row and row.get("value_json"):
+                return row["value_json"]
+        except Exception:
+            pass
+        return {"mode": "automatic", "run_hour_utc": 0, "questions_per_subject": 2, "last_run_at": None}
+
+    def update_nightly_job_config(
+        self, actor_user_id: str | None, actor_role: str, mode: str, last_run_at: str | None = None
+    ) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        current = self.get_nightly_job_config()
+        updated = {**current, "mode": mode, "last_run_at": last_run_at if last_run_at is not None else current.get("last_run_at")}
+        c = self._client()
+        c.table("system_config").upsert(
+            {"key": "nightly_quiz_job", "value_json": updated, "updated_by": actor_user_id, "updated_at": _utc_now_iso()}
+        ).execute()
+        return updated
+
+    def list_subject_generation_policies(self) -> list[dict[str, Any]]:
+        try:
+            c = self._client()
+            return c.table("subject_generation_policies").select("*").execute().data or []
+        except Exception:
+            return []
+
+    def upsert_subject_generation_policy(
+        self,
+        actor_user_id: str,
+        actor_role: str,
+        subject_id: str,
+        auto_generate_enabled: bool,
+        require_admin_approval: bool,
+    ) -> None:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        c.table("subject_generation_policies").upsert(
+            {
+                "subject_id": subject_id,
+                "auto_generate_enabled": auto_generate_enabled,
+                "require_admin_approval": require_admin_approval,
+                "updated_by": actor_user_id,
+                "updated_at": _utc_now_iso(),
+            }
+        ).execute()
+
+    def create_generated_quiz_batch(
+        self,
+        actor_user_id: str | None,
+        actor_role: str,
+        subject_id: str,
+        topic_id: str,
+        batch_type: str,
+        trigger_mode: str,
+        status: str,
+        questions: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        batch_id = str(uuid.uuid4())
+        now = _utc_now_iso()
+        c = self._client()
+        c.table("generated_quiz_batches").insert(
+            {
+                "id": batch_id,
+                "subject_id": subject_id,
+                "topic_id": topic_id,
+                "batch_type": batch_type,
+                "trigger_mode": trigger_mode,
+                "status": status,
+                "questions_json": questions,
+                "generated_by": actor_user_id or "nightly_job",
+                "published_at": now if status == "published" else None,
+            }
+        ).execute()
+        return {"id": batch_id, "subject_id": subject_id, "topic_id": topic_id, "batch_type": batch_type, "status": status, "questions": questions, "created_at": now}
+
+    def list_generated_quiz_batches(self, status: str | None = None, limit: int = 50) -> list[dict[str, Any]]:
+        try:
+            c = self._client()
+            q = c.table("generated_quiz_batches").select("*")
+            if status:
+                q = q.eq("status", status)
+            rows = q.order("created_at", desc=True).limit(limit).execute().data or []
+            return [{**r, "questions": r.get("questions_json", [])} for r in rows]
+        except Exception:
+            return []
+
+    def review_generated_quiz_batch(
+        self, actor_user_id: str, actor_role: str, batch_id: str, decision: str
+    ) -> None:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        if decision not in ("published", "rejected"):
+            raise ValueError("Decision must be 'published' or 'rejected'.")
+        now = _utc_now_iso()
+        payload: dict[str, Any] = {"status": decision, "reviewed_by": actor_user_id}
+        if decision == "published":
+            payload["published_at"] = now
+        c = self._client()
+        c.table("generated_quiz_batches").update(payload).eq("id", batch_id).execute()
