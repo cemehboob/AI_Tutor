@@ -447,11 +447,25 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
             if new_status != act["status"]:
                 repo.update_plan_activity_status(session.user_id, act["id"], new_status)
                 st.rerun()
-            if col_c.button("📖 " + ("کھولیں" if lang == "ur" else "Open"), key=f"open_act_{act['id']}", use_container_width=True):
-                st.session_state["selected_subject_id"] = sid
-                st.session_state["selected_topic_id"] = act["topic_id"]
-                st.session_state["current_page"] = "assessments" if act["activity_type"] == "quiz" else "subjects"
-                st.rerun()
+            with col_c:
+                act_status = act["status"]
+                if act_status == "in_progress":
+                    st.markdown('<span class="plan-btn-inprogress"></span>', unsafe_allow_html=True)
+                    btn_label = "⏳ " + ("جاری — کھولیں" if lang == "ur" else "In Progress")
+                elif act_status == "completed":
+                    st.markdown('<span class="plan-btn-completed"></span>', unsafe_allow_html=True)
+                    btn_label = "✅ " + ("مکمل" if lang == "ur" else "Completed")
+                else:
+                    btn_label = "📖 " + ("کھولیں" if lang == "ur" else "Open")
+
+                if st.button(btn_label, key=f"open_act_{act['id']}", use_container_width=True):
+                    if act_status in ("pending", "skipped", "revised"):
+                        repo.update_plan_activity_status(session.user_id, act["id"], "in_progress")
+                    st.session_state["active_plan_activity_id"] = act["id"]
+                    st.session_state["selected_subject_id"] = sid
+                    st.session_state["selected_topic_id"] = act["topic_id"]
+                    st.session_state["current_page"] = "assessments" if act["activity_type"] == "quiz" else "subjects"
+                    st.rerun()
 
         with st.expander("📜 " + ("ورژن ہسٹری" if lang == "ur" else f"Version History ({sid.upper()})")):
             for v in plan.get("versions", []):

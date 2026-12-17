@@ -218,6 +218,15 @@ def render_assessments_page(ctx: dict) -> None:
                     {"percentage": summary.objective_percentage},
                     curriculum_version=int(topic.get("curriculum_version", 1)),
                 )
+                # Automatically mark any matching quiz/practice plan activity as completed
+                plan_svc = ctx.get("plan_service")
+                if plan_svc:
+                    plan_svc.mark_matching_activity_completed(
+                        session.user_id,
+                        topic["subject_id"],
+                        topic["id"],
+                        ("quiz", "practice"),
+                    )
                 st.session_state[token_key] = str(uuid.uuid4())
             except DuplicateSubmissionError:
                 st.warning("Duplicate submission prevented — this attempt was already saved.")

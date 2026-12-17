@@ -250,3 +250,27 @@ div[data-testid="stFormSubmitButton"] > button:hover {
         padding: 1.1rem;
     }
 }
+
+/* Learning Plan Activity Action Button Status Colors */
+div[data-testid="stColumn"]:has(.plan-btn-inprogress) button {
+    background-color: #D97706 !important;
+    border-color: #B45309 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+div[data-testid="stColumn"]:has(.plan-btn-inprogress) button:hover {
+    background-color: #B45309 !important;
+    border-color: #92400E !important;
+    color: #FFFFFF !important;
+}
+div[data-testid="stColumn"]:has(.plan-btn-completed) button {
+    background-color: #16A34A !important;
+    border-color: #15803D !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+div[data-testid="stColumn"]:has(.plan-btn-completed) button:hover {
+    background-color: #15803D !important;
+    border-color: #166534 !important;
+    color: #FFFFFF !important;
+}

@@ -224,9 +224,35 @@ def render_subjects_lessons(ctx: dict) -> None:
                 unsafe_allow_html=True,
             )
 
+    # Plan task completion banner when learner has a pending/in_progress lesson activity for this topic
+    plan_svc = ctx.get("plan_service")
+    active_plan_act = (
+        plan_svc.get_open_activity_for_topic(session.user_id, selected_sid, topic["id"], ("lesson", "revision"))
+        if (session and plan_svc)
+        else None
+    )
+    if active_plan_act:
+        pc1, pc2 = st.columns([2.2, 1.2])
+        pc1.info(
+            "⏳ یہ سبق آپ کے تعلیمی منصوبے میں **جاری (In Progress)** ہے۔ پڑھنے کے بعد مکمل کریں پر کلک کریں۔"
+            if lang == "ur"
+            else "⏳ This lesson is **In Progress** in your Learning Plan. Mark it completed once you finish studying!"
+        )
+        if pc2.button(
+            "✅ " + ("سبق مکمل کریں" if lang == "ur" else "Mark Lesson Completed"),
+            key=f"complete_plan_lesson_{active_plan_act['id']}",
+            type="primary",
+            use_container_width=True,
+        ):
+            repo.update_plan_activity_status(session.user_id, active_plan_act["id"], "completed")
+            st.toast("✅ Learning Plan task marked as Completed!" if lang == "en" else "✅ تعلیمی منصوبے کا سبق مکمل ہو گیا!")
+            st.rerun()
+
     # Action bar + Previous/Next Topic within Chapter
     b1, b2, b3, b4, b5 = st.columns([1.3, 1.2, 1.3, 0.9, 0.9])
     if b1.button("📝 " + ("مشق اور کوئز" if c_lang == "ur" else "Practice & Quiz"), type="primary", use_container_width=True):
+        if session and plan_svc:
+            plan_svc.mark_matching_activity_completed(session.user_id, selected_sid, topic["id"], ("lesson", "revision"))
         st.session_state["selected_topic_id"] = topic["id"]
         st.session_state["current_page"] = "assessments"
         st.rerun()

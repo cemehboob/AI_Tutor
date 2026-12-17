@@ -301,3 +301,45 @@ class LearningPlanService:
             )
             plans.append(plan)
         return plans
+
+    def get_open_activity_for_topic(
+        self,
+        actor_user_id: str,
+        subject_id: str,
+        topic_id: str,
+        activity_types: tuple[str, ...] = ("lesson", "revision"),
+    ) -> dict[str, Any] | None:
+        """Return the first pending/in_progress plan activity matching (subject, topic, activity_types)."""
+        plan = self.repo.get_learning_plan(actor_user_id, subject_id)
+        if not plan or plan.get("status") in ("archived", "rejected"):
+            return None
+        for act in plan.get("activities", []):
+            if (
+                act.get("topic_id") == topic_id
+                and act.get("activity_type") in activity_types
+                and act.get("status") in ("pending", "in_progress")
+            ):
+                return act
+        return None
+
+    def mark_matching_activity_completed(
+        self,
+        actor_user_id: str,
+        subject_id: str,
+        topic_id: str,
+        activity_types: tuple[str, ...] = ("quiz", "practice"),
+    ) -> list[str]:
+        """Automatically mark matching pending/in_progress plan activities as completed."""
+        plan = self.repo.get_learning_plan(actor_user_id, subject_id)
+        if not plan or plan.get("status") in ("archived", "rejected"):
+            return []
+        completed_ids: list[str] = []
+        for act in plan.get("activities", []):
+            if (
+                act.get("topic_id") == topic_id
+                and act.get("activity_type") in activity_types
+                and act.get("status") in ("pending", "in_progress")
+            ):
+                self.repo.update_plan_activity_status(actor_user_id, act["id"], "completed")
+                completed_ids.append(act["id"])
+        return completed_ids

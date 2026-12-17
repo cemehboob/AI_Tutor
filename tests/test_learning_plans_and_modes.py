@@ -106,3 +106,34 @@ def test_bookmark_upsert_and_resume_metadata(tmp_path):
 
     repo.remove_bookmark(user.user_id, "math_mult")
     assert repo.list_bookmarks(user.user_id) == []
+
+
+def test_plan_activity_open_to_in_progress_and_auto_complete(tmp_path):
+    repo = LocalSQLiteRepository(tmp_path / "plan_prog.db")
+    curr = CurriculumService(repo=repo)
+    plan_svc = LearningPlanService(repo, curr)
+
+    user = repo.signup("planflow@example.com", "StrongPass123", "Hina")
+    plan = plan_svc.propose_plan_from_diagnostic(user.user_id, "math")
+    lesson_act = next(a for a in plan["activities"] if a["activity_type"] == "lesson")
+    quiz_act = next(a for a in plan["activities"] if a["activity_type"] == "quiz" and a["topic_id"] == lesson_act["topic_id"])
+    assert lesson_act["status"] == "pending"
+
+    # Clicking Open transitions pending -> in_progress
+    repo.update_plan_activity_status(user.user_id, lesson_act["id"], "in_progress")
+    open_act = plan_svc.get_open_activity_for_topic(user.user_id, "math", lesson_act["topic_id"], ("lesson", "revision"))
+    assert open_act is not None
+    assert open_act["status"] == "in_progress"
+
+    # Completing the lesson marks it completed
+    done_lesson = plan_svc.mark_matching_activity_completed(user.user_id, "math", lesson_act["topic_id"], ("lesson", "revision"))
+    assert lesson_act["id"] in done_lesson
+
+    # Submitting the quiz marks the quiz activity completed automatically
+    done_quiz = plan_svc.mark_matching_activity_completed(user.user_id, "math", quiz_act["topic_id"], ("quiz", "practice"))
+    assert quiz_act["id"] in done_quiz
+
+    refreshed = repo.get_learning_plan(user.user_id, "math")
+    status_by_id = {a["id"]: a["status"] for a in refreshed["activities"]}
+    assert status_by_id[lesson_act["id"]] == "completed"
+    assert status_by_id[quiz_act["id"]] == "completed"
