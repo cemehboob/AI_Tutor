@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "phy_ch1",
+      "id": "physics_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Measurement, Motion & Forces",
-      "title_ur": "باب ۱: پیمائش، حرکت اور قوتیں",
-      "description_en": "Understand standard units, speed, and everyday forces.",
-      "description_ur": "معیاری اکائیاں، رفتار اور روزمرہ قوتوں کو سمجھیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Physics.",
+      "description_ur": "طبیعیات کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -20,7 +20,10 @@
           "estimated_minutes": 15,
           "prerequisites": [],
           "objectives": [
-            {"en": "Identify standard SI units for length, mass, and time.", "ur": "لمبائی، کمیت اور وقت کی معیاری اکائیاں پہچاننا۔"}
+            {
+              "en": "Identify standard SI units for length, mass, and time.",
+              "ur": "لمبائی، کمیت اور وقت کی معیاری اکائیاں پہچاننا۔"
+            }
           ],
           "explanation_en": "Physics relies on accurate measurement using International System (SI) units so people everywhere mean the same quantity. Length is measured in meters (m), mass in kilograms (kg), and time in seconds (s).",
           "explanation_ur": "طبیعیات میں درست پیمائش کے لیے عالمی معیاری اکائیاں (SI Units) استعمال ہوتی ہیں۔ لمبائی میٹر (m)، کمیت کلوگرام (kg) اور وقت سیکنڈ (s) میں ناپا جاتا ہے۔",
@@ -40,10 +43,26 @@
               "prompt_en": "What is the standard SI unit of mass?",
               "prompt_ur": "کمیت (Mass) کی معیاری SI اکائی کیا ہے؟",
               "options": [
-                {"key": "A", "en": "Meter", "ur": "میٹر"},
-                {"key": "B", "en": "Kilogram", "ur": "کلوگرام"},
-                {"key": "C", "en": "Second", "ur": "سیکنڈ"},
-                {"key": "D", "en": "Liter", "ur": "لیٹر"}
+                {
+                  "key": "A",
+                  "en": "Meter",
+                  "ur": "میٹر"
+                },
+                {
+                  "key": "B",
+                  "en": "Kilogram",
+                  "ur": "کلوگرام"
+                },
+                {
+                  "key": "C",
+                  "en": "Second",
+                  "ur": "سیکنڈ"
+                },
+                {
+                  "key": "D",
+                  "en": "Liter",
+                  "ur": "لیٹر"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Kilogram (kg) is the SI unit of mass.",
@@ -61,10 +80,18 @@
           "title_ur": "رفتار، حرکت اور قوتیں",
           "difficulty": "intermediate",
           "estimated_minutes": 20,
-          "prerequisites": ["phy_measurement"],
+          "prerequisites": [
+            "phy_measurement"
+          ],
           "objectives": [
-            {"en": "Calculate speed using distance divided by time.", "ur": "فاصلے کو وقت پر تقسیم کر کے رفتار معلوم کرنا۔"},
-            {"en": "Explain push, pull, friction, and gravity.", "ur": "دھکیلنا، کھینچنا، رگڑ اور کششِ ثقل کی وضاحت کرنا۔"}
+            {
+              "en": "Calculate speed using distance divided by time.",
+              "ur": "فاصلے کو وقت پر تقسیم کر کے رفتار معلوم کرنا۔"
+            },
+            {
+              "en": "Explain push, pull, friction, and gravity.",
+              "ur": "دھکیلنا، کھینچنا، رگڑ اور کششِ ثقل کی وضاحت کرنا۔"
+            }
           ],
           "explanation_en": "Speed tells us how fast an object moves: Speed = Distance ÷ Time. A force is a push or pull that can start, stop, or change the direction of motion. Gravity pulls objects toward Earth, while friction slows sliding objects down.",
           "explanation_ur": "رفتار بتاتی ہے کہ کوئی جسم کتنی تیزی سے حرکت کر رہا ہے: رفتار = فاصلہ ÷ وقت۔ قوت کسی دھکے یا کھنچاؤ کو کہتے ہیں جو حرکت شروع، بند یا تبدیل کر سکتی ہے۔ کششِ ثقل اشیاء کو زمین کی طرف کھینچتی ہے جبکہ رگڑ حرکت کو سست کرتی ہے۔",
@@ -84,16 +111,1724 @@
               "prompt_en": "A bus travels 120 km in 3 hours. What is its average speed?",
               "prompt_ur": "ایک بس 3 گھنٹوں میں 120 کلومیٹر فاصلہ طے کرتی ہے۔ اس کی اوسط رفتار کیا ہے؟",
               "options": [
-                {"key": "A", "en": "30 km/h", "ur": "30 کلومیٹر/گھنٹہ"},
-                {"key": "B", "en": "40 km/h", "ur": "40 کلومیٹر/گھنٹہ"},
-                {"key": "C", "en": "60 km/h", "ur": "60 کلومیٹر/گھنٹہ"},
-                {"key": "D", "en": "90 km/h", "ur": "90 کلومیٹر/گھنٹہ"}
+                {
+                  "key": "A",
+                  "en": "30 km/h",
+                  "ur": "30 کلومیٹر/گھنٹہ"
+                },
+                {
+                  "key": "B",
+                  "en": "40 km/h",
+                  "ur": "40 کلومیٹر/گھنٹہ"
+                },
+                {
+                  "key": "C",
+                  "en": "60 km/h",
+                  "ur": "60 کلومیٹر/گھنٹہ"
+                },
+                {
+                  "key": "D",
+                  "en": "90 km/h",
+                  "ur": "90 کلومیٹر/گھنٹہ"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Speed = 120 km ÷ 3 h = 40 km/h.",
               "explanation_ur": "رفتار = 120 ÷ 3 = 40 کلومیٹر فی گھنٹہ۔",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_gravity",
+          "title_en": "Gravity & Weight vs Mass",
+          "title_ur": "کششِ ثقل، وزن اور کمیت",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "phy_motion_forces"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Gravity & Weight vs Mass.",
+              "ur": "کششِ ثقل، وزن اور کمیت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Gravity & Weight vs Mass to practical everyday situations.",
+              "ur": "کششِ ثقل، وزن اور کمیت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Gravity & Weight vs Mass is an essential building block in Physics. Understanding the core ideas of gravity & weight vs mass helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کششِ ثقل، وزن اور کمیت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Gravity & Weight vs Mass",
+              "title_ur": "عملی مثال: کششِ ثقل، وزن اور کمیت",
+              "content_en": "Observe how gravity & weight vs mass appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کششِ ثقل، وزن اور کمیت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_gravity_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Gravity & Weight vs Mass'?",
+              "prompt_ur": "سبق 'کششِ ثقل، وزن اور کمیت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Gravity & Weight vs Mass in real-life contexts",
+                  "ur": "کششِ ثقل، وزن اور کمیت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Gravity & Weight vs Mass builds real understanding and practical application skills.",
+              "explanation_ur": "کششِ ثقل، وزن اور کمیت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_gravity_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Gravity & Weight vs Mass.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کششِ ثقل، وزن اور کمیت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Gravity & Weight vs Mass concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کششِ ثقل، وزن اور کمیت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_friction",
+          "title_en": "Friction in Daily Life",
+          "title_ur": "روزمرہ زندگی میں رگڑ",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "phy_gravity"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Friction in Daily Life.",
+              "ur": "روزمرہ زندگی میں رگڑ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Friction in Daily Life to practical everyday situations.",
+              "ur": "روزمرہ زندگی میں رگڑ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Friction in Daily Life is an essential building block in Physics. Understanding the core ideas of friction in daily life helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "روزمرہ زندگی میں رگڑ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Friction in Daily Life",
+              "title_ur": "عملی مثال: روزمرہ زندگی میں رگڑ",
+              "content_en": "Observe how friction in daily life appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں روزمرہ زندگی میں رگڑ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_friction_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Friction in Daily Life'?",
+              "prompt_ur": "سبق 'روزمرہ زندگی میں رگڑ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Friction in Daily Life in real-life contexts",
+                  "ur": "روزمرہ زندگی میں رگڑ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Friction in Daily Life builds real understanding and practical application skills.",
+              "explanation_ur": "روزمرہ زندگی میں رگڑ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_friction_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Friction in Daily Life.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے روزمرہ زندگی میں رگڑ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Friction in Daily Life concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق روزمرہ زندگی میں رگڑ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_work_energy",
+          "title_en": "Work & Forms of Energy",
+          "title_ur": "کام اور توانائی کی اقسام",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "phy_friction"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Work & Forms of Energy.",
+              "ur": "کام اور توانائی کی اقسام کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Work & Forms of Energy to practical everyday situations.",
+              "ur": "کام اور توانائی کی اقسام کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Work & Forms of Energy is an essential building block in Physics. Understanding the core ideas of work & forms of energy helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کام اور توانائی کی اقسام اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Work & Forms of Energy",
+              "title_ur": "عملی مثال: کام اور توانائی کی اقسام",
+              "content_en": "Observe how work & forms of energy appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کام اور توانائی کی اقسام کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_work_energy_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Work & Forms of Energy'?",
+              "prompt_ur": "سبق 'کام اور توانائی کی اقسام' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Work & Forms of Energy in real-life contexts",
+                  "ur": "کام اور توانائی کی اقسام کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Work & Forms of Energy builds real understanding and practical application skills.",
+              "explanation_ur": "کام اور توانائی کی اقسام کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_work_energy_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Work & Forms of Energy.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کام اور توانائی کی اقسام کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Work & Forms of Energy concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کام اور توانائی کی اقسام کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "physics_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Physics.",
+      "description_ur": "طبیعیات کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "phy_kinetic_pot",
+          "title_en": "Kinetic & Potential Energy",
+          "title_ur": "حرکی اور مخفی توانائی",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "phy_work_energy"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Kinetic & Potential Energy.",
+              "ur": "حرکی اور مخفی توانائی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Kinetic & Potential Energy to practical everyday situations.",
+              "ur": "حرکی اور مخفی توانائی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Kinetic & Potential Energy is an essential building block in Physics. Understanding the core ideas of kinetic & potential energy helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حرکی اور مخفی توانائی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Kinetic & Potential Energy",
+              "title_ur": "عملی مثال: حرکی اور مخفی توانائی",
+              "content_en": "Observe how kinetic & potential energy appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حرکی اور مخفی توانائی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_kinetic_pot_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Kinetic & Potential Energy'?",
+              "prompt_ur": "سبق 'حرکی اور مخفی توانائی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Kinetic & Potential Energy in real-life contexts",
+                  "ur": "حرکی اور مخفی توانائی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Kinetic & Potential Energy builds real understanding and practical application skills.",
+              "explanation_ur": "حرکی اور مخفی توانائی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_kinetic_pot_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Kinetic & Potential Energy.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حرکی اور مخفی توانائی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Kinetic & Potential Energy concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حرکی اور مخفی توانائی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_simple_mach",
+          "title_en": "Simple Machines: Levers & Pulleys",
+          "title_ur": "سادہ مشینیں: لیور اور پلی",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "phy_kinetic_pot"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Simple Machines: Levers & Pulleys.",
+              "ur": "سادہ مشینیں: لیور اور پلی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Simple Machines: Levers & Pulleys to practical everyday situations.",
+              "ur": "سادہ مشینیں: لیور اور پلی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Simple Machines: Levers & Pulleys is an essential building block in Physics. Understanding the core ideas of simple machines: levers & pulleys helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سادہ مشینیں: لیور اور پلی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Simple Machines: Levers & Pulleys",
+              "title_ur": "عملی مثال: سادہ مشینیں: لیور اور پلی",
+              "content_en": "Observe how simple machines: levers & pulleys appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سادہ مشینیں: لیور اور پلی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_simple_mach_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Simple Machines: Levers & Pulleys'?",
+              "prompt_ur": "سبق 'سادہ مشینیں: لیور اور پلی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Simple Machines: Levers & Pulleys in real-life contexts",
+                  "ur": "سادہ مشینیں: لیور اور پلی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Simple Machines: Levers & Pulleys builds real understanding and practical application skills.",
+              "explanation_ur": "سادہ مشینیں: لیور اور پلی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_simple_mach_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Simple Machines: Levers & Pulleys.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سادہ مشینیں: لیور اور پلی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Simple Machines: Levers & Pulleys concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سادہ مشینیں: لیور اور پلی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_heat_temp",
+          "title_en": "Heat & Temperature Scales",
+          "title_ur": "حرارت اور درجہ حرارت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_simple_mach"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Heat & Temperature Scales.",
+              "ur": "حرارت اور درجہ حرارت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Heat & Temperature Scales to practical everyday situations.",
+              "ur": "حرارت اور درجہ حرارت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Heat & Temperature Scales is an essential building block in Physics. Understanding the core ideas of heat & temperature scales helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حرارت اور درجہ حرارت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Heat & Temperature Scales",
+              "title_ur": "عملی مثال: حرارت اور درجہ حرارت",
+              "content_en": "Observe how heat & temperature scales appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حرارت اور درجہ حرارت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_heat_temp_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Heat & Temperature Scales'?",
+              "prompt_ur": "سبق 'حرارت اور درجہ حرارت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Heat & Temperature Scales in real-life contexts",
+                  "ur": "حرارت اور درجہ حرارت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Heat & Temperature Scales builds real understanding and practical application skills.",
+              "explanation_ur": "حرارت اور درجہ حرارت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_heat_temp_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Heat & Temperature Scales.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حرارت اور درجہ حرارت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Heat & Temperature Scales concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حرارت اور درجہ حرارت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_heat_transfer",
+          "title_en": "Conduction, Convection & Radiation",
+          "title_ur": "انتقالِ حرارت کے طریقے",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_heat_temp"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Conduction, Convection & Radiation.",
+              "ur": "انتقالِ حرارت کے طریقے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Conduction, Convection & Radiation to practical everyday situations.",
+              "ur": "انتقالِ حرارت کے طریقے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Conduction, Convection & Radiation is an essential building block in Physics. Understanding the core ideas of conduction, convection & radiation helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "انتقالِ حرارت کے طریقے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Conduction, Convection & Radiation",
+              "title_ur": "عملی مثال: انتقالِ حرارت کے طریقے",
+              "content_en": "Observe how conduction, convection & radiation appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں انتقالِ حرارت کے طریقے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_heat_transfer_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Conduction, Convection & Radiation'?",
+              "prompt_ur": "سبق 'انتقالِ حرارت کے طریقے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Conduction, Convection & Radiation in real-life contexts",
+                  "ur": "انتقالِ حرارت کے طریقے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Conduction, Convection & Radiation builds real understanding and practical application skills.",
+              "explanation_ur": "انتقالِ حرارت کے طریقے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_heat_transfer_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Conduction, Convection & Radiation.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے انتقالِ حرارت کے طریقے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Conduction, Convection & Radiation concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق انتقالِ حرارت کے طریقے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_light_reflect",
+          "title_en": "Reflection of Light & Mirrors",
+          "title_ur": "روشنی کا انعکاس اور آئینے",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_heat_transfer"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Reflection of Light & Mirrors.",
+              "ur": "روشنی کا انعکاس اور آئینے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Reflection of Light & Mirrors to practical everyday situations.",
+              "ur": "روشنی کا انعکاس اور آئینے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Reflection of Light & Mirrors is an essential building block in Physics. Understanding the core ideas of reflection of light & mirrors helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "روشنی کا انعکاس اور آئینے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Reflection of Light & Mirrors",
+              "title_ur": "عملی مثال: روشنی کا انعکاس اور آئینے",
+              "content_en": "Observe how reflection of light & mirrors appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں روشنی کا انعکاس اور آئینے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_light_reflect_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Reflection of Light & Mirrors'?",
+              "prompt_ur": "سبق 'روشنی کا انعکاس اور آئینے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Reflection of Light & Mirrors in real-life contexts",
+                  "ur": "روشنی کا انعکاس اور آئینے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Reflection of Light & Mirrors builds real understanding and practical application skills.",
+              "explanation_ur": "روشنی کا انعکاس اور آئینے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_light_reflect_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Reflection of Light & Mirrors.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے روشنی کا انعکاس اور آئینے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Reflection of Light & Mirrors concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق روشنی کا انعکاس اور آئینے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "physics_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Physics.",
+      "description_ur": "طبیعیات کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "phy_light_refract",
+          "title_en": "Refraction & Lenses",
+          "title_ur": "روشنی کا انعطاف اور عدسے",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_light_reflect"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Refraction & Lenses.",
+              "ur": "روشنی کا انعطاف اور عدسے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Refraction & Lenses to practical everyday situations.",
+              "ur": "روشنی کا انعطاف اور عدسے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Refraction & Lenses is an essential building block in Physics. Understanding the core ideas of refraction & lenses helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "روشنی کا انعطاف اور عدسے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Refraction & Lenses",
+              "title_ur": "عملی مثال: روشنی کا انعطاف اور عدسے",
+              "content_en": "Observe how refraction & lenses appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں روشنی کا انعطاف اور عدسے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_light_refract_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Refraction & Lenses'?",
+              "prompt_ur": "سبق 'روشنی کا انعطاف اور عدسے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Refraction & Lenses in real-life contexts",
+                  "ur": "روشنی کا انعطاف اور عدسے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Refraction & Lenses builds real understanding and practical application skills.",
+              "explanation_ur": "روشنی کا انعطاف اور عدسے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_light_refract_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Refraction & Lenses.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے روشنی کا انعطاف اور عدسے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Refraction & Lenses concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق روشنی کا انعطاف اور عدسے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_sound",
+          "title_en": "Sound Waves & Pitch",
+          "title_ur": "صوتی لہریں اور آواز کی شدت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_light_refract"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Sound Waves & Pitch.",
+              "ur": "صوتی لہریں اور آواز کی شدت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Sound Waves & Pitch to practical everyday situations.",
+              "ur": "صوتی لہریں اور آواز کی شدت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Sound Waves & Pitch is an essential building block in Physics. Understanding the core ideas of sound waves & pitch helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "صوتی لہریں اور آواز کی شدت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Sound Waves & Pitch",
+              "title_ur": "عملی مثال: صوتی لہریں اور آواز کی شدت",
+              "content_en": "Observe how sound waves & pitch appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں صوتی لہریں اور آواز کی شدت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_sound_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Sound Waves & Pitch'?",
+              "prompt_ur": "سبق 'صوتی لہریں اور آواز کی شدت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Sound Waves & Pitch in real-life contexts",
+                  "ur": "صوتی لہریں اور آواز کی شدت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Sound Waves & Pitch builds real understanding and practical application skills.",
+              "explanation_ur": "صوتی لہریں اور آواز کی شدت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_sound_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Sound Waves & Pitch.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے صوتی لہریں اور آواز کی شدت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Sound Waves & Pitch concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق صوتی لہریں اور آواز کی شدت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_circuits",
+          "title_en": "Electric Circuits & Conductors",
+          "title_ur": "برقی سرکٹ اور موصل اشیاء",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_sound"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Electric Circuits & Conductors.",
+              "ur": "برقی سرکٹ اور موصل اشیاء کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Electric Circuits & Conductors to practical everyday situations.",
+              "ur": "برقی سرکٹ اور موصل اشیاء کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Electric Circuits & Conductors is an essential building block in Physics. Understanding the core ideas of electric circuits & conductors helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "برقی سرکٹ اور موصل اشیاء اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Electric Circuits & Conductors",
+              "title_ur": "عملی مثال: برقی سرکٹ اور موصل اشیاء",
+              "content_en": "Observe how electric circuits & conductors appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں برقی سرکٹ اور موصل اشیاء کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_circuits_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Electric Circuits & Conductors'?",
+              "prompt_ur": "سبق 'برقی سرکٹ اور موصل اشیاء' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Electric Circuits & Conductors in real-life contexts",
+                  "ur": "برقی سرکٹ اور موصل اشیاء کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Electric Circuits & Conductors builds real understanding and practical application skills.",
+              "explanation_ur": "برقی سرکٹ اور موصل اشیاء کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_circuits_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Electric Circuits & Conductors.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے برقی سرکٹ اور موصل اشیاء کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Electric Circuits & Conductors concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق برقی سرکٹ اور موصل اشیاء کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_ohms_law",
+          "title_en": "Voltage, Current & Resistance",
+          "title_ur": "وولٹیج، کرنٹ اور مزاحمت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_circuits"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Voltage, Current & Resistance.",
+              "ur": "وولٹیج، کرنٹ اور مزاحمت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Voltage, Current & Resistance to practical everyday situations.",
+              "ur": "وولٹیج، کرنٹ اور مزاحمت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Voltage, Current & Resistance is an essential building block in Physics. Understanding the core ideas of voltage, current & resistance helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "وولٹیج، کرنٹ اور مزاحمت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Voltage, Current & Resistance",
+              "title_ur": "عملی مثال: وولٹیج، کرنٹ اور مزاحمت",
+              "content_en": "Observe how voltage, current & resistance appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں وولٹیج، کرنٹ اور مزاحمت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_ohms_law_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Voltage, Current & Resistance'?",
+              "prompt_ur": "سبق 'وولٹیج، کرنٹ اور مزاحمت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Voltage, Current & Resistance in real-life contexts",
+                  "ur": "وولٹیج، کرنٹ اور مزاحمت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Voltage, Current & Resistance builds real understanding and practical application skills.",
+              "explanation_ur": "وولٹیج، کرنٹ اور مزاحمت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_ohms_law_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Voltage, Current & Resistance.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے وولٹیج، کرنٹ اور مزاحمت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Voltage, Current & Resistance concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق وولٹیج، کرنٹ اور مزاحمت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_magnets",
+          "title_en": "Magnets & Magnetic Fields",
+          "title_ur": "مقناطیس اور مقناطیسی میدان",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_ohms_law"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Magnets & Magnetic Fields.",
+              "ur": "مقناطیس اور مقناطیسی میدان کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Magnets & Magnetic Fields to practical everyday situations.",
+              "ur": "مقناطیس اور مقناطیسی میدان کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Magnets & Magnetic Fields is an essential building block in Physics. Understanding the core ideas of magnets & magnetic fields helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مقناطیس اور مقناطیسی میدان اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Magnets & Magnetic Fields",
+              "title_ur": "عملی مثال: مقناطیس اور مقناطیسی میدان",
+              "content_en": "Observe how magnets & magnetic fields appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مقناطیس اور مقناطیسی میدان کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_magnets_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Magnets & Magnetic Fields'?",
+              "prompt_ur": "سبق 'مقناطیس اور مقناطیسی میدان' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Magnets & Magnetic Fields in real-life contexts",
+                  "ur": "مقناطیس اور مقناطیسی میدان کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Magnets & Magnetic Fields builds real understanding and practical application skills.",
+              "explanation_ur": "مقناطیس اور مقناطیسی میدان کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_magnets_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Magnets & Magnetic Fields.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مقناطیس اور مقناطیسی میدان کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Magnets & Magnetic Fields concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مقناطیس اور مقناطیسی میدان کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "physics_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Physics.",
+      "description_ur": "طبیعیات کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "phy_electromag",
+          "title_en": "Electromagnets & Uses",
+          "title_ur": "برقی مقناطیس اور استعمالات",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_magnets"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Electromagnets & Uses.",
+              "ur": "برقی مقناطیس اور استعمالات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Electromagnets & Uses to practical everyday situations.",
+              "ur": "برقی مقناطیس اور استعمالات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Electromagnets & Uses is an essential building block in Physics. Understanding the core ideas of electromagnets & uses helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "برقی مقناطیس اور استعمالات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Electromagnets & Uses",
+              "title_ur": "عملی مثال: برقی مقناطیس اور استعمالات",
+              "content_en": "Observe how electromagnets & uses appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں برقی مقناطیس اور استعمالات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_electromag_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Electromagnets & Uses'?",
+              "prompt_ur": "سبق 'برقی مقناطیس اور استعمالات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Electromagnets & Uses in real-life contexts",
+                  "ur": "برقی مقناطیس اور استعمالات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Electromagnets & Uses builds real understanding and practical application skills.",
+              "explanation_ur": "برقی مقناطیس اور استعمالات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_electromag_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Electromagnets & Uses.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے برقی مقناطیس اور استعمالات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Electromagnets & Uses concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق برقی مقناطیس اور استعمالات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_pressure",
+          "title_en": "Pressure in Solids & Liquids",
+          "title_ur": "ٹھوس اور مائعات میں دباؤ",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_electromag"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Pressure in Solids & Liquids.",
+              "ur": "ٹھوس اور مائعات میں دباؤ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Pressure in Solids & Liquids to practical everyday situations.",
+              "ur": "ٹھوس اور مائعات میں دباؤ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Pressure in Solids & Liquids is an essential building block in Physics. Understanding the core ideas of pressure in solids & liquids helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ٹھوس اور مائعات میں دباؤ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Pressure in Solids & Liquids",
+              "title_ur": "عملی مثال: ٹھوس اور مائعات میں دباؤ",
+              "content_en": "Observe how pressure in solids & liquids appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ٹھوس اور مائعات میں دباؤ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_pressure_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Pressure in Solids & Liquids'?",
+              "prompt_ur": "سبق 'ٹھوس اور مائعات میں دباؤ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Pressure in Solids & Liquids in real-life contexts",
+                  "ur": "ٹھوس اور مائعات میں دباؤ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Pressure in Solids & Liquids builds real understanding and practical application skills.",
+              "explanation_ur": "ٹھوس اور مائعات میں دباؤ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_pressure_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Pressure in Solids & Liquids.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ٹھوس اور مائعات میں دباؤ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Pressure in Solids & Liquids concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ٹھوس اور مائعات میں دباؤ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_density",
+          "title_en": "Density & Floating",
+          "title_ur": "کثافت اور تیرنے کا اصول",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_pressure"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Density & Floating.",
+              "ur": "کثافت اور تیرنے کا اصول کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Density & Floating to practical everyday situations.",
+              "ur": "کثافت اور تیرنے کا اصول کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Density & Floating is an essential building block in Physics. Understanding the core ideas of density & floating helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کثافت اور تیرنے کا اصول اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Density & Floating",
+              "title_ur": "عملی مثال: کثافت اور تیرنے کا اصول",
+              "content_en": "Observe how density & floating appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کثافت اور تیرنے کا اصول کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_density_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Density & Floating'?",
+              "prompt_ur": "سبق 'کثافت اور تیرنے کا اصول' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Density & Floating in real-life contexts",
+                  "ur": "کثافت اور تیرنے کا اصول کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Density & Floating builds real understanding and practical application skills.",
+              "explanation_ur": "کثافت اور تیرنے کا اصول کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_density_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Density & Floating.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کثافت اور تیرنے کا اصول کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Density & Floating concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کثافت اور تیرنے کا اصول کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_newtons_laws",
+          "title_en": "Newton's Laws of Motion",
+          "title_ur": "نیوٹن کے قوانینِ حرکت",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_density"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Newton's Laws of Motion.",
+              "ur": "نیوٹن کے قوانینِ حرکت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Newton's Laws of Motion to practical everyday situations.",
+              "ur": "نیوٹن کے قوانینِ حرکت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Newton's Laws of Motion is an essential building block in Physics. Understanding the core ideas of newton's laws of motion helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "نیوٹن کے قوانینِ حرکت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Newton's Laws of Motion",
+              "title_ur": "عملی مثال: نیوٹن کے قوانینِ حرکت",
+              "content_en": "Observe how newton's laws of motion appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں نیوٹن کے قوانینِ حرکت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_newtons_laws_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Newton's Laws of Motion'?",
+              "prompt_ur": "سبق 'نیوٹن کے قوانینِ حرکت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Newton's Laws of Motion in real-life contexts",
+                  "ur": "نیوٹن کے قوانینِ حرکت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Newton's Laws of Motion builds real understanding and practical application skills.",
+              "explanation_ur": "نیوٹن کے قوانینِ حرکت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_newtons_laws_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Newton's Laws of Motion.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے نیوٹن کے قوانینِ حرکت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Newton's Laws of Motion concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق نیوٹن کے قوانینِ حرکت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_renewable",
+          "title_en": "Solar & Renewable Energy",
+          "title_ur": "شمسی اور قابلِ تجدید توانائی",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "phy_newtons_laws"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Solar & Renewable Energy.",
+              "ur": "شمسی اور قابلِ تجدید توانائی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Solar & Renewable Energy to practical everyday situations.",
+              "ur": "شمسی اور قابلِ تجدید توانائی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Solar & Renewable Energy is an essential building block in Physics. Understanding the core ideas of solar & renewable energy helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "شمسی اور قابلِ تجدید توانائی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Solar & Renewable Energy",
+              "title_ur": "عملی مثال: شمسی اور قابلِ تجدید توانائی",
+              "content_en": "Observe how solar & renewable energy appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں شمسی اور قابلِ تجدید توانائی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_renewable_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Solar & Renewable Energy'?",
+              "prompt_ur": "سبق 'شمسی اور قابلِ تجدید توانائی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Solar & Renewable Energy in real-life contexts",
+                  "ur": "شمسی اور قابلِ تجدید توانائی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Solar & Renewable Energy builds real understanding and practical application skills.",
+              "explanation_ur": "شمسی اور قابلِ تجدید توانائی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_phy_renewable_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Solar & Renewable Energy.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے شمسی اور قابلِ تجدید توانائی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Solar & Renewable Energy concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق شمسی اور قابلِ تجدید توانائی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

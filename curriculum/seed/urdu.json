@@ -5,10 +5,10 @@
     {
       "id": "urdu_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Foundational Urdu Grammar & Sentences",
-      "title_ur": "باب ۱: بنیادی اردو قواعد اور جملہ سازی",
-      "description_en": "Learn words, nouns, verbs, clear sentence construction, and short Urdu comprehension.",
-      "description_ur": "الفاظ، اسم، فعل، درست جملہ سازی اور مختصر عبارت کی تفہیم سیکھیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Urdu.",
+      "description_ur": "اردو کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -47,10 +47,26 @@
               "prompt_en": "Which word is formed by joining ق + ل + م?",
               "prompt_ur": "ق + ل + م کو جوڑنے سے کون سا لفظ بنتا ہے؟",
               "options": [
-                {"key": "A", "en": "علم", "ur": "علم"},
-                {"key": "B", "en": "قلم", "ur": "قلم"},
-                {"key": "C", "en": "ملک", "ur": "ملک"},
-                {"key": "D", "en": "قدم", "ur": "قدم"}
+                {
+                  "key": "A",
+                  "en": "علم",
+                  "ur": "علم"
+                },
+                {
+                  "key": "B",
+                  "en": "قلم",
+                  "ur": "قلم"
+                },
+                {
+                  "key": "C",
+                  "en": "ملک",
+                  "ur": "ملک"
+                },
+                {
+                  "key": "D",
+                  "en": "قدم",
+                  "ur": "قدم"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Joining ق + ل + م forms قلم (pen).",
@@ -65,8 +81,16 @@
               "prompt_en": "True or False: The letter 'ا' (Alif) connects to the letter that comes after it.",
               "prompt_ur": "درست یا غلط: حرف 'ا' اپنے بعد آنے والے حرف سے جڑ جاتا ہے۔",
               "options": [
-                {"key": "TRUE", "en": "True", "ur": "درست"},
-                {"key": "FALSE", "en": "False", "ur": "غلط"}
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
               ],
               "correct_answer": "FALSE",
               "explanation_en": "Alif (ا) is one of the nine non-connector letters and does not connect to the following letter.",
@@ -84,7 +108,9 @@
           "title_ur": "اسم اور فعل کی پہچان",
           "difficulty": "beginner",
           "estimated_minutes": 20,
-          "prerequisites": ["urdu_words_sounds"],
+          "prerequisites": [
+            "urdu_words_sounds"
+          ],
           "objectives": [
             {
               "en": "Identify Ism (noun) and Fail (verb) in simple Urdu sentences.",
@@ -109,10 +135,26 @@
               "prompt_en": "In the sentence 'احمد خط لکھتا ہے', which word is the Fail (verb)?",
               "prompt_ur": "جملہ 'احمد خط لکھتا ہے' میں فعل کون سا ہے؟",
               "options": [
-                {"key": "A", "en": "احمد", "ur": "احمد"},
-                {"key": "B", "en": "خط", "ur": "خط"},
-                {"key": "C", "en": "لکھتا ہے", "ur": "لکھتا ہے"},
-                {"key": "D", "en": "کوئی نہیں", "ur": "کوئی نہیں"}
+                {
+                  "key": "A",
+                  "en": "احمد",
+                  "ur": "احمد"
+                },
+                {
+                  "key": "B",
+                  "en": "خط",
+                  "ur": "خط"
+                },
+                {
+                  "key": "C",
+                  "en": "لکھتا ہے",
+                  "ur": "لکھتا ہے"
+                },
+                {
+                  "key": "D",
+                  "en": "کوئی نہیں",
+                  "ur": "کوئی نہیں"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "'لکھتا ہے' (writes) shows the action, so it is the Fail (verb).",
@@ -130,7 +172,9 @@
           "title_ur": "جملہ سازی اور فہمِ عبارت",
           "difficulty": "intermediate",
           "estimated_minutes": 20,
-          "prerequisites": ["urdu_ism_fail"],
+          "prerequisites": [
+            "urdu_ism_fail"
+          ],
           "objectives": [
             {
               "en": "Arrange Urdu words in Subject-Object-Verb order to form clear sentences.",
@@ -155,10 +199,26 @@
               "prompt_en": "Which is the grammatically correct Urdu sentence?",
               "prompt_ur": "درج ذیل میں سے کون سا اردو جملہ درست ترتیب میں ہے؟",
               "options": [
-                {"key": "A", "en": "پیتا ہے پانی بلال۔", "ur": "پیتا ہے پانی بلال۔"},
-                {"key": "B", "en": "بلال پانی پیتا ہے۔", "ur": "بلال پانی پیتا ہے۔"},
-                {"key": "C", "en": "پانی بلال ہے پیتا۔", "ur": "پانی بلال ہے پیتا۔"},
-                {"key": "D", "en": "ہے بلال پیتا پانی۔", "ur": "ہے بلال پیتا پانی۔"}
+                {
+                  "key": "A",
+                  "en": "پیتا ہے پانی بلال۔",
+                  "ur": "پیتا ہے پانی بلال۔"
+                },
+                {
+                  "key": "B",
+                  "en": "بلال پانی پیتا ہے۔",
+                  "ur": "بلال پانی پیتا ہے۔"
+                },
+                {
+                  "key": "C",
+                  "en": "پانی بلال ہے پیتا۔",
+                  "ur": "پانی بلال ہے پیتا۔"
+                },
+                {
+                  "key": "D",
+                  "en": "ہے بلال پیتا پانی۔",
+                  "ur": "ہے بلال پیتا پانی۔"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Subject (بلال) + Object (پانی) + Verb (پیتا ہے) is the standard Urdu order.",
@@ -184,6 +244,1606 @@
                 "max_score": 2.0
               },
               "points": 2.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_wahid_jama",
+          "title_en": "Singular & Plural (واحد جمع)",
+          "title_ur": "واحد اور جمع کی پہچان",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "urdu_jumla_sazi"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Singular & Plural (واحد جمع).",
+              "ur": "واحد اور جمع کی پہچان کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Singular & Plural (واحد جمع) to practical everyday situations.",
+              "ur": "واحد اور جمع کی پہچان کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Singular & Plural (واحد جمع) is an essential building block in Urdu. Understanding the core ideas of singular & plural (واحد جمع) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "واحد اور جمع کی پہچان اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Singular & Plural (واحد جمع)",
+              "title_ur": "عملی مثال: واحد اور جمع کی پہچان",
+              "content_en": "Observe how singular & plural (واحد جمع) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں واحد اور جمع کی پہچان کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_wahid_jama_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Singular & Plural (واحد جمع)'?",
+              "prompt_ur": "سبق 'واحد اور جمع کی پہچان' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Singular & Plural (واحد جمع) in real-life contexts",
+                  "ur": "واحد اور جمع کی پہچان کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Singular & Plural (واحد جمع) builds real understanding and practical application skills.",
+              "explanation_ur": "واحد اور جمع کی پہچان کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_wahid_jama_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Singular & Plural (واحد جمع).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے واحد اور جمع کی پہچان کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Singular & Plural (واحد جمع) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق واحد اور جمع کی پہچان کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_muzakkar",
+          "title_en": "Gender in Urdu (مذکر مؤنث)",
+          "title_ur": "مذکر اور مؤنث الفاظ",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "urdu_wahid_jama"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Gender in Urdu (مذکر مؤنث).",
+              "ur": "مذکر اور مؤنث الفاظ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Gender in Urdu (مذکر مؤنث) to practical everyday situations.",
+              "ur": "مذکر اور مؤنث الفاظ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Gender in Urdu (مذکر مؤنث) is an essential building block in Urdu. Understanding the core ideas of gender in urdu (مذکر مؤنث) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مذکر اور مؤنث الفاظ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Gender in Urdu (مذکر مؤنث)",
+              "title_ur": "عملی مثال: مذکر اور مؤنث الفاظ",
+              "content_en": "Observe how gender in urdu (مذکر مؤنث) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مذکر اور مؤنث الفاظ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_muzakkar_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Gender in Urdu (مذکر مؤنث)'?",
+              "prompt_ur": "سبق 'مذکر اور مؤنث الفاظ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Gender in Urdu (مذکر مؤنث) in real-life contexts",
+                  "ur": "مذکر اور مؤنث الفاظ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Gender in Urdu (مذکر مؤنث) builds real understanding and practical application skills.",
+              "explanation_ur": "مذکر اور مؤنث الفاظ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_muzakkar_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Gender in Urdu (مذکر مؤنث).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مذکر اور مؤنث الفاظ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Gender in Urdu (مذکر مؤنث) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مذکر اور مؤنث الفاظ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "urdu_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Urdu.",
+      "description_ur": "اردو کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "urdu_sifat",
+          "title_en": "Adjectives (اسمِ صفت)",
+          "title_ur": "اسمِ صفت اور موصوف",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "urdu_muzakkar"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Adjectives (اسمِ صفت).",
+              "ur": "اسمِ صفت اور موصوف کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Adjectives (اسمِ صفت) to practical everyday situations.",
+              "ur": "اسمِ صفت اور موصوف کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Adjectives (اسمِ صفت) is an essential building block in Urdu. Understanding the core ideas of adjectives (اسمِ صفت) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اسمِ صفت اور موصوف اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Adjectives (اسمِ صفت)",
+              "title_ur": "عملی مثال: اسمِ صفت اور موصوف",
+              "content_en": "Observe how adjectives (اسمِ صفت) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اسمِ صفت اور موصوف کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_sifat_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Adjectives (اسمِ صفت)'?",
+              "prompt_ur": "سبق 'اسمِ صفت اور موصوف' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Adjectives (اسمِ صفت) in real-life contexts",
+                  "ur": "اسمِ صفت اور موصوف کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Adjectives (اسمِ صفت) builds real understanding and practical application skills.",
+              "explanation_ur": "اسمِ صفت اور موصوف کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_sifat_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Adjectives (اسمِ صفت).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اسمِ صفت اور موصوف کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Adjectives (اسمِ صفت) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اسمِ صفت اور موصوف کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_zameer",
+          "title_en": "Pronouns (اسمِ ضمیر)",
+          "title_ur": "اسمِ ضمیر کا استعمال",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "urdu_sifat"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Pronouns (اسمِ ضمیر).",
+              "ur": "اسمِ ضمیر کا استعمال کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Pronouns (اسمِ ضمیر) to practical everyday situations.",
+              "ur": "اسمِ ضمیر کا استعمال کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Pronouns (اسمِ ضمیر) is an essential building block in Urdu. Understanding the core ideas of pronouns (اسمِ ضمیر) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اسمِ ضمیر کا استعمال اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Pronouns (اسمِ ضمیر)",
+              "title_ur": "عملی مثال: اسمِ ضمیر کا استعمال",
+              "content_en": "Observe how pronouns (اسمِ ضمیر) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اسمِ ضمیر کا استعمال کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_zameer_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Pronouns (اسمِ ضمیر)'?",
+              "prompt_ur": "سبق 'اسمِ ضمیر کا استعمال' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Pronouns (اسمِ ضمیر) in real-life contexts",
+                  "ur": "اسمِ ضمیر کا استعمال کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Pronouns (اسمِ ضمیر) builds real understanding and practical application skills.",
+              "explanation_ur": "اسمِ ضمیر کا استعمال کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_zameer_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Pronouns (اسمِ ضمیر).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اسمِ ضمیر کا استعمال کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Pronouns (اسمِ ضمیر) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اسمِ ضمیر کا استعمال کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_mutazad",
+          "title_en": "Opposites (الفاظ متضاد)",
+          "title_ur": "الفاظ اور ان کے متضاد",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_zameer"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Opposites (الفاظ متضاد).",
+              "ur": "الفاظ اور ان کے متضاد کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Opposites (الفاظ متضاد) to practical everyday situations.",
+              "ur": "الفاظ اور ان کے متضاد کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Opposites (الفاظ متضاد) is an essential building block in Urdu. Understanding the core ideas of opposites (الفاظ متضاد) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "الفاظ اور ان کے متضاد اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Opposites (الفاظ متضاد)",
+              "title_ur": "عملی مثال: الفاظ اور ان کے متضاد",
+              "content_en": "Observe how opposites (الفاظ متضاد) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں الفاظ اور ان کے متضاد کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_mutazad_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Opposites (الفاظ متضاد)'?",
+              "prompt_ur": "سبق 'الفاظ اور ان کے متضاد' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Opposites (الفاظ متضاد) in real-life contexts",
+                  "ur": "الفاظ اور ان کے متضاد کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Opposites (الفاظ متضاد) builds real understanding and practical application skills.",
+              "explanation_ur": "الفاظ اور ان کے متضاد کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_mutazad_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Opposites (الفاظ متضاد).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے الفاظ اور ان کے متضاد کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Opposites (الفاظ متضاد) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق الفاظ اور ان کے متضاد کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_mutaradif",
+          "title_en": "Synonyms (الفاظ مترادف)",
+          "title_ur": "ہم معنی یا مترادف الفاظ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_mutazad"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Synonyms (الفاظ مترادف).",
+              "ur": "ہم معنی یا مترادف الفاظ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Synonyms (الفاظ مترادف) to practical everyday situations.",
+              "ur": "ہم معنی یا مترادف الفاظ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Synonyms (الفاظ مترادف) is an essential building block in Urdu. Understanding the core ideas of synonyms (الفاظ مترادف) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ہم معنی یا مترادف الفاظ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Synonyms (الفاظ مترادف)",
+              "title_ur": "عملی مثال: ہم معنی یا مترادف الفاظ",
+              "content_en": "Observe how synonyms (الفاظ مترادف) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ہم معنی یا مترادف الفاظ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_mutaradif_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Synonyms (الفاظ مترادف)'?",
+              "prompt_ur": "سبق 'ہم معنی یا مترادف الفاظ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Synonyms (الفاظ مترادف) in real-life contexts",
+                  "ur": "ہم معنی یا مترادف الفاظ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Synonyms (الفاظ مترادف) builds real understanding and practical application skills.",
+              "explanation_ur": "ہم معنی یا مترادف الفاظ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_mutaradif_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Synonyms (الفاظ مترادف).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ہم معنی یا مترادف الفاظ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Synonyms (الفاظ مترادف) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ہم معنی یا مترادف الفاظ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_mazi",
+          "title_en": "Past Tense (فعلِ ماضی)",
+          "title_ur": "فعلِ ماضی کی اقسام",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_mutaradif"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Past Tense (فعلِ ماضی).",
+              "ur": "فعلِ ماضی کی اقسام کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Past Tense (فعلِ ماضی) to practical everyday situations.",
+              "ur": "فعلِ ماضی کی اقسام کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Past Tense (فعلِ ماضی) is an essential building block in Urdu. Understanding the core ideas of past tense (فعلِ ماضی) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "فعلِ ماضی کی اقسام اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Past Tense (فعلِ ماضی)",
+              "title_ur": "عملی مثال: فعلِ ماضی کی اقسام",
+              "content_en": "Observe how past tense (فعلِ ماضی) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں فعلِ ماضی کی اقسام کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_mazi_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Past Tense (فعلِ ماضی)'?",
+              "prompt_ur": "سبق 'فعلِ ماضی کی اقسام' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Past Tense (فعلِ ماضی) in real-life contexts",
+                  "ur": "فعلِ ماضی کی اقسام کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Past Tense (فعلِ ماضی) builds real understanding and practical application skills.",
+              "explanation_ur": "فعلِ ماضی کی اقسام کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_mazi_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Past Tense (فعلِ ماضی).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے فعلِ ماضی کی اقسام کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Past Tense (فعلِ ماضی) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق فعلِ ماضی کی اقسام کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "urdu_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Urdu.",
+      "description_ur": "اردو کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "urdu_haal",
+          "title_en": "Present Tense (فعلِ حال)",
+          "title_ur": "فعلِ حال اور اس کا استعمال",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_mazi"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Present Tense (فعلِ حال).",
+              "ur": "فعلِ حال اور اس کا استعمال کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Present Tense (فعلِ حال) to practical everyday situations.",
+              "ur": "فعلِ حال اور اس کا استعمال کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Present Tense (فعلِ حال) is an essential building block in Urdu. Understanding the core ideas of present tense (فعلِ حال) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "فعلِ حال اور اس کا استعمال اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Present Tense (فعلِ حال)",
+              "title_ur": "عملی مثال: فعلِ حال اور اس کا استعمال",
+              "content_en": "Observe how present tense (فعلِ حال) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں فعلِ حال اور اس کا استعمال کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_haal_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Present Tense (فعلِ حال)'?",
+              "prompt_ur": "سبق 'فعلِ حال اور اس کا استعمال' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Present Tense (فعلِ حال) in real-life contexts",
+                  "ur": "فعلِ حال اور اس کا استعمال کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Present Tense (فعلِ حال) builds real understanding and practical application skills.",
+              "explanation_ur": "فعلِ حال اور اس کا استعمال کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_haal_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Present Tense (فعلِ حال).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے فعلِ حال اور اس کا استعمال کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Present Tense (فعلِ حال) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق فعلِ حال اور اس کا استعمال کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_mustaqbil",
+          "title_en": "Future Tense (فعلِ مستقبل)",
+          "title_ur": "فعلِ مستقبل میں جملہ سازی",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_haal"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Future Tense (فعلِ مستقبل).",
+              "ur": "فعلِ مستقبل میں جملہ سازی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Future Tense (فعلِ مستقبل) to practical everyday situations.",
+              "ur": "فعلِ مستقبل میں جملہ سازی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Future Tense (فعلِ مستقبل) is an essential building block in Urdu. Understanding the core ideas of future tense (فعلِ مستقبل) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "فعلِ مستقبل میں جملہ سازی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Future Tense (فعلِ مستقبل)",
+              "title_ur": "عملی مثال: فعلِ مستقبل میں جملہ سازی",
+              "content_en": "Observe how future tense (فعلِ مستقبل) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں فعلِ مستقبل میں جملہ سازی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_mustaqbil_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Future Tense (فعلِ مستقبل)'?",
+              "prompt_ur": "سبق 'فعلِ مستقبل میں جملہ سازی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Future Tense (فعلِ مستقبل) in real-life contexts",
+                  "ur": "فعلِ مستقبل میں جملہ سازی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Future Tense (فعلِ مستقبل) builds real understanding and practical application skills.",
+              "explanation_ur": "فعلِ مستقبل میں جملہ سازی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_mustaqbil_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Future Tense (فعلِ مستقبل).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے فعلِ مستقبل میں جملہ سازی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Future Tense (فعلِ مستقبل) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق فعلِ مستقبل میں جملہ سازی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_haroof_jar",
+          "title_en": "Prepositions (حروفِ جار)",
+          "title_ur": "حروفِ جار (میں، پر، سے، تک)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_mustaqbil"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Prepositions (حروفِ جار).",
+              "ur": "حروفِ جار (میں، پر، سے، تک) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Prepositions (حروفِ جار) to practical everyday situations.",
+              "ur": "حروفِ جار (میں، پر، سے، تک) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Prepositions (حروفِ جار) is an essential building block in Urdu. Understanding the core ideas of prepositions (حروفِ جار) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حروفِ جار (میں، پر، سے، تک) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Prepositions (حروفِ جار)",
+              "title_ur": "عملی مثال: حروفِ جار (میں، پر، سے، تک)",
+              "content_en": "Observe how prepositions (حروفِ جار) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حروفِ جار (میں، پر، سے، تک) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_haroof_jar_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Prepositions (حروفِ جار)'?",
+              "prompt_ur": "سبق 'حروفِ جار (میں، پر، سے، تک)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Prepositions (حروفِ جار) in real-life contexts",
+                  "ur": "حروفِ جار (میں، پر، سے، تک) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Prepositions (حروفِ جار) builds real understanding and practical application skills.",
+              "explanation_ur": "حروفِ جار (میں، پر، سے، تک) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_haroof_jar_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Prepositions (حروفِ جار).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حروفِ جار (میں، پر، سے، تک) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Prepositions (حروفِ جار) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حروفِ جار (میں، پر، سے، تک) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_ramooz",
+          "title_en": "Urdu Punctuation (رموزِ اوقاف)",
+          "title_ur": "ختمہ، سکتہ اور سوالیہ نشان",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_haroof_jar"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Urdu Punctuation (رموزِ اوقاف).",
+              "ur": "ختمہ، سکتہ اور سوالیہ نشان کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Urdu Punctuation (رموزِ اوقاف) to practical everyday situations.",
+              "ur": "ختمہ، سکتہ اور سوالیہ نشان کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Urdu Punctuation (رموزِ اوقاف) is an essential building block in Urdu. Understanding the core ideas of urdu punctuation (رموزِ اوقاف) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ختمہ، سکتہ اور سوالیہ نشان اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Urdu Punctuation (رموزِ اوقاف)",
+              "title_ur": "عملی مثال: ختمہ، سکتہ اور سوالیہ نشان",
+              "content_en": "Observe how urdu punctuation (رموزِ اوقاف) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ختمہ، سکتہ اور سوالیہ نشان کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_ramooz_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Urdu Punctuation (رموزِ اوقاف)'?",
+              "prompt_ur": "سبق 'ختمہ، سکتہ اور سوالیہ نشان' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Urdu Punctuation (رموزِ اوقاف) in real-life contexts",
+                  "ur": "ختمہ، سکتہ اور سوالیہ نشان کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Urdu Punctuation (رموزِ اوقاف) builds real understanding and practical application skills.",
+              "explanation_ur": "ختمہ، سکتہ اور سوالیہ نشان کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_ramooz_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Urdu Punctuation (رموزِ اوقاف).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ختمہ، سکتہ اور سوالیہ نشان کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Urdu Punctuation (رموزِ اوقاف) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ختمہ، سکتہ اور سوالیہ نشان کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_muhavrat",
+          "title_en": "Common Idioms (عام محاورات)",
+          "title_ur": "روزمرہ اردو محاورات",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_ramooz"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Common Idioms (عام محاورات).",
+              "ur": "روزمرہ اردو محاورات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Common Idioms (عام محاورات) to practical everyday situations.",
+              "ur": "روزمرہ اردو محاورات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Common Idioms (عام محاورات) is an essential building block in Urdu. Understanding the core ideas of common idioms (عام محاورات) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "روزمرہ اردو محاورات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Common Idioms (عام محاورات)",
+              "title_ur": "عملی مثال: روزمرہ اردو محاورات",
+              "content_en": "Observe how common idioms (عام محاورات) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں روزمرہ اردو محاورات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_muhavrat_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Common Idioms (عام محاورات)'?",
+              "prompt_ur": "سبق 'روزمرہ اردو محاورات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Common Idioms (عام محاورات) in real-life contexts",
+                  "ur": "روزمرہ اردو محاورات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Common Idioms (عام محاورات) builds real understanding and practical application skills.",
+              "explanation_ur": "روزمرہ اردو محاورات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_muhavrat_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Common Idioms (عام محاورات).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے روزمرہ اردو محاورات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Common Idioms (عام محاورات) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق روزمرہ اردو محاورات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "urdu_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Urdu.",
+      "description_ur": "اردو کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "urdu_darkhwast",
+          "title_en": "Application Writing (درخواست نویسی)",
+          "title_ur": "بنیادی درخواست لکھنے کا طریقہ",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_muhavrat"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Application Writing (درخواست نویسی).",
+              "ur": "بنیادی درخواست لکھنے کا طریقہ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Application Writing (درخواست نویسی) to practical everyday situations.",
+              "ur": "بنیادی درخواست لکھنے کا طریقہ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Application Writing (درخواست نویسی) is an essential building block in Urdu. Understanding the core ideas of application writing (درخواست نویسی) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "بنیادی درخواست لکھنے کا طریقہ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Application Writing (درخواست نویسی)",
+              "title_ur": "عملی مثال: بنیادی درخواست لکھنے کا طریقہ",
+              "content_en": "Observe how application writing (درخواست نویسی) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں بنیادی درخواست لکھنے کا طریقہ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_darkhwast_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Application Writing (درخواست نویسی)'?",
+              "prompt_ur": "سبق 'بنیادی درخواست لکھنے کا طریقہ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Application Writing (درخواست نویسی) in real-life contexts",
+                  "ur": "بنیادی درخواست لکھنے کا طریقہ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Application Writing (درخواست نویسی) builds real understanding and practical application skills.",
+              "explanation_ur": "بنیادی درخواست لکھنے کا طریقہ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_darkhwast_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Application Writing (درخواست نویسی).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے بنیادی درخواست لکھنے کا طریقہ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Application Writing (درخواست نویسی) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق بنیادی درخواست لکھنے کا طریقہ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_khat",
+          "title_en": "Letter Writing (خط نویسی)",
+          "title_ur": "دوست یا والدین کے نام خط",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_darkhwast"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Letter Writing (خط نویسی).",
+              "ur": "دوست یا والدین کے نام خط کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Letter Writing (خط نویسی) to practical everyday situations.",
+              "ur": "دوست یا والدین کے نام خط کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Letter Writing (خط نویسی) is an essential building block in Urdu. Understanding the core ideas of letter writing (خط نویسی) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دوست یا والدین کے نام خط اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Letter Writing (خط نویسی)",
+              "title_ur": "عملی مثال: دوست یا والدین کے نام خط",
+              "content_en": "Observe how letter writing (خط نویسی) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دوست یا والدین کے نام خط کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_khat_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Letter Writing (خط نویسی)'?",
+              "prompt_ur": "سبق 'دوست یا والدین کے نام خط' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Letter Writing (خط نویسی) in real-life contexts",
+                  "ur": "دوست یا والدین کے نام خط کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Letter Writing (خط نویسی) builds real understanding and practical application skills.",
+              "explanation_ur": "دوست یا والدین کے نام خط کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_khat_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Letter Writing (خط نویسی).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دوست یا والدین کے نام خط کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Letter Writing (خط نویسی) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دوست یا والدین کے نام خط کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_mazmoon",
+          "title_en": "Short Essay Writing (مضمون نویسی)",
+          "title_ur": "سادہ اور منظم مضمون لکھنا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_khat"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Short Essay Writing (مضمون نویسی).",
+              "ur": "سادہ اور منظم مضمون لکھنا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Short Essay Writing (مضمون نویسی) to practical everyday situations.",
+              "ur": "سادہ اور منظم مضمون لکھنا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Short Essay Writing (مضمون نویسی) is an essential building block in Urdu. Understanding the core ideas of short essay writing (مضمون نویسی) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سادہ اور منظم مضمون لکھنا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Short Essay Writing (مضمون نویسی)",
+              "title_ur": "عملی مثال: سادہ اور منظم مضمون لکھنا",
+              "content_en": "Observe how short essay writing (مضمون نویسی) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سادہ اور منظم مضمون لکھنا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_mazmoon_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Short Essay Writing (مضمون نویسی)'?",
+              "prompt_ur": "سبق 'سادہ اور منظم مضمون لکھنا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Short Essay Writing (مضمون نویسی) in real-life contexts",
+                  "ur": "سادہ اور منظم مضمون لکھنا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Short Essay Writing (مضمون نویسی) builds real understanding and practical application skills.",
+              "explanation_ur": "سادہ اور منظم مضمون لکھنا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_mazmoon_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Short Essay Writing (مضمون نویسی).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سادہ اور منظم مضمون لکھنا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Short Essay Writing (مضمون نویسی) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سادہ اور منظم مضمون لکھنا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_kahani",
+          "title_en": "Moral Story Writing (کہانی نویسی)",
+          "title_ur": "سبق آموز کہانی لکھنا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_mazmoon"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Moral Story Writing (کہانی نویسی).",
+              "ur": "سبق آموز کہانی لکھنا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Moral Story Writing (کہانی نویسی) to practical everyday situations.",
+              "ur": "سبق آموز کہانی لکھنا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Moral Story Writing (کہانی نویسی) is an essential building block in Urdu. Understanding the core ideas of moral story writing (کہانی نویسی) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سبق آموز کہانی لکھنا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Moral Story Writing (کہانی نویسی)",
+              "title_ur": "عملی مثال: سبق آموز کہانی لکھنا",
+              "content_en": "Observe how moral story writing (کہانی نویسی) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سبق آموز کہانی لکھنا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_kahani_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Moral Story Writing (کہانی نویسی)'?",
+              "prompt_ur": "سبق 'سبق آموز کہانی لکھنا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Moral Story Writing (کہانی نویسی) in real-life contexts",
+                  "ur": "سبق آموز کہانی لکھنا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Moral Story Writing (کہانی نویسی) builds real understanding and practical application skills.",
+              "explanation_ur": "سبق آموز کہانی لکھنا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_kahani_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Moral Story Writing (کہانی نویسی).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سبق آموز کہانی لکھنا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Moral Story Writing (کہانی نویسی) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سبق آموز کہانی لکھنا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "urdu_khulasa",
+          "title_en": "Passage Summary (خلاصہ نگاری)",
+          "title_ur": "عبارت کا مختصر خلاصہ بنانا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "urdu_kahani"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Passage Summary (خلاصہ نگاری).",
+              "ur": "عبارت کا مختصر خلاصہ بنانا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Passage Summary (خلاصہ نگاری) to practical everyday situations.",
+              "ur": "عبارت کا مختصر خلاصہ بنانا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Passage Summary (خلاصہ نگاری) is an essential building block in Urdu. Understanding the core ideas of passage summary (خلاصہ نگاری) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "عبارت کا مختصر خلاصہ بنانا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Passage Summary (خلاصہ نگاری)",
+              "title_ur": "عملی مثال: عبارت کا مختصر خلاصہ بنانا",
+              "content_en": "Observe how passage summary (خلاصہ نگاری) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں عبارت کا مختصر خلاصہ بنانا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_urdu_khulasa_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Passage Summary (خلاصہ نگاری)'?",
+              "prompt_ur": "سبق 'عبارت کا مختصر خلاصہ بنانا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Passage Summary (خلاصہ نگاری) in real-life contexts",
+                  "ur": "عبارت کا مختصر خلاصہ بنانا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Passage Summary (خلاصہ نگاری) builds real understanding and practical application skills.",
+              "explanation_ur": "عبارت کا مختصر خلاصہ بنانا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_urdu_khulasa_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Passage Summary (خلاصہ نگاری).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے عبارت کا مختصر خلاصہ بنانا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Passage Summary (خلاصہ نگاری) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق عبارت کا مختصر خلاصہ بنانا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
               "is_diagnostic": false
             }
           ],

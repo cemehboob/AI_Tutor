@@ -6,6 +6,7 @@ import streamlit as st
 
 from components.charts import (
     build_assessment_trend_chart,
+    build_improvement_graph,
     build_knowledge_map_chart,
     build_mastery_bar_chart,
 )
@@ -92,7 +93,7 @@ def render_progress_and_map(ctx: dict) -> None:
             )
 
         if summary["attempts"]:
-            st.plotly_chart(build_assessment_trend_chart(summary["attempts"], lang=lang), use_container_width=True)
+            st.plotly_chart(build_improvement_graph(summary["attempts"], lang=lang), use_container_width=True)
             st.subheader("🗂️ " + ("گزشتہ جائزے" if lang == "ur" else "Assessment Attempt History"))
             for a in summary["attempts"]:
                 st.write(

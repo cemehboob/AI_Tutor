@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "pak_ch1",
+      "id": "pakistan_studies_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Geography & History of Pakistan",
-      "title_ur": "باب ۱: پاکستان کا جغرافیہ اور تاریخ",
-      "description_en": "Learn about Pakistan's provinces, rivers, and independence.",
-      "description_ur": "پاکستان کے صوبے، دریا اور آزادی کی تاریخ جانیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Pakistan Studies.",
+      "description_ur": "مطالعہ پاکستان کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -20,7 +20,10 @@
           "estimated_minutes": 15,
           "prerequisites": [],
           "objectives": [
-            {"en": "Identify Pakistan's federal capital, four provinces, and the Indus River.", "ur": "پاکستان کے دارالحکومت، چار صوبوں اور دریائے سندھ کی پہچان کرنا۔"}
+            {
+              "en": "Identify Pakistan's federal capital, four provinces, and the Indus River.",
+              "ur": "پاکستان کے دارالحکومت، چار صوبوں اور دریائے سندھ کی پہچان کرنا۔"
+            }
           ],
           "explanation_en": "Pakistan is located in South Asia. Its federal capital is Islamabad, and its four provinces are Punjab, Sindh, Khyber Pakhtunkhwa, and Balochistan, alongside Gilgit-Baltistan and Azad Jammu & Kashmir. The Indus River is Pakistan's longest and most vital river for agriculture.",
           "explanation_ur": "پاکستان جنوبی ایشیا میں واقع ہے۔ اس کا دارالحکومت اسلام آباد ہے اور چار صوبے پنجاب، سندھ، خیبر پختونخوا اور بلوچستان ہیں، جبکہ گلگت بلتستان اور آزاد کشمیر بھی اہم خطے ہیں۔ دریائے سندھ پاکستان کا سب سے بڑا دریا ہے۔",
@@ -40,10 +43,26 @@
               "prompt_en": "What is the federal capital of Pakistan?",
               "prompt_ur": "پاکستان کا وفاقی دارالحکومت کون سا شہر ہے؟",
               "options": [
-                {"key": "A", "en": "Karachi", "ur": "کراچی"},
-                {"key": "B", "en": "Lahore", "ur": "لاہور"},
-                {"key": "C", "en": "Islamabad", "ur": "اسلام آباد"},
-                {"key": "D", "en": "Quetta", "ur": "کوئٹہ"}
+                {
+                  "key": "A",
+                  "en": "Karachi",
+                  "ur": "کراچی"
+                },
+                {
+                  "key": "B",
+                  "en": "Lahore",
+                  "ur": "لاہور"
+                },
+                {
+                  "key": "C",
+                  "en": "Islamabad",
+                  "ur": "اسلام آباد"
+                },
+                {
+                  "key": "D",
+                  "en": "Quetta",
+                  "ur": "کوئٹہ"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "Islamabad is the federal capital of Pakistan.",
@@ -61,9 +80,14 @@
           "title_ur": "قیامِ پاکستان اور قومی ورثہ",
           "difficulty": "intermediate",
           "estimated_minutes": 15,
-          "prerequisites": ["pak_geography"],
+          "prerequisites": [
+            "pak_geography"
+          ],
           "objectives": [
-            {"en": "Recall the date of Pakistan's independence and key founding ideals.", "ur": "قیامِ پاکستان کی تاریخ اور بانیانِ پاکستان کے بنیادی اصول جاننا۔"}
+            {
+              "en": "Recall the date of Pakistan's independence and key founding ideals.",
+              "ur": "قیامِ پاکستان کی تاریخ اور بانیانِ پاکستان کے بنیادی اصول جاننا۔"
+            }
           ],
           "explanation_en": "Pakistan achieved independence on 14 August 1947 under the leadership of Quaid-e-Azam Muhammad Ali Jinnah. His guiding motto for the nation is 'Unity, Faith, and Discipline' (ایمان، اتحاد، تنظیم).",
           "explanation_ur": "پاکستان 14 اگست 1947 کو قائدِ اعظم محمد علی جناح کی قیادت میں آزاد ہوا۔ ان کا قومی رہنما اصول 'ایمان، اتحاد اور تنظیم' ہے۔",
@@ -83,16 +107,1724 @@
               "prompt_en": "On which date did Pakistan gain independence?",
               "prompt_ur": "پاکستان کس تاریخ کو آزاد ہوا؟",
               "options": [
-                {"key": "A", "en": "23 March 1940", "ur": "23 مارچ 1940"},
-                {"key": "B", "en": "14 August 1947", "ur": "14 اگست 1947"},
-                {"key": "C", "en": "6 September 1965", "ur": "6 ستمبر 1965"},
-                {"key": "D", "en": "25 December 1876", "ur": "25 دسمبر 1876"}
+                {
+                  "key": "A",
+                  "en": "23 March 1940",
+                  "ur": "23 مارچ 1940"
+                },
+                {
+                  "key": "B",
+                  "en": "14 August 1947",
+                  "ur": "14 اگست 1947"
+                },
+                {
+                  "key": "C",
+                  "en": "6 September 1965",
+                  "ur": "6 ستمبر 1965"
+                },
+                {
+                  "key": "D",
+                  "en": "25 December 1876",
+                  "ur": "25 دسمبر 1876"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Pakistan became an independent nation on 14 August 1947.",
               "explanation_ur": "پاکستان 14 اگست 1947 کو آزاد ہوا۔",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_punjab",
+          "title_en": "Punjab: Land of Five Rivers",
+          "title_ur": "پنجاب: پانچ دریاؤں کی سرزمین",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "pak_history"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Punjab: Land of Five Rivers.",
+              "ur": "پنجاب: پانچ دریاؤں کی سرزمین کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Punjab: Land of Five Rivers to practical everyday situations.",
+              "ur": "پنجاب: پانچ دریاؤں کی سرزمین کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Punjab: Land of Five Rivers is an essential building block in Pakistan Studies. Understanding the core ideas of punjab: land of five rivers helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پنجاب: پانچ دریاؤں کی سرزمین اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Punjab: Land of Five Rivers",
+              "title_ur": "عملی مثال: پنجاب: پانچ دریاؤں کی سرزمین",
+              "content_en": "Observe how punjab: land of five rivers appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پنجاب: پانچ دریاؤں کی سرزمین کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_punjab_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Punjab: Land of Five Rivers'?",
+              "prompt_ur": "سبق 'پنجاب: پانچ دریاؤں کی سرزمین' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Punjab: Land of Five Rivers in real-life contexts",
+                  "ur": "پنجاب: پانچ دریاؤں کی سرزمین کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Punjab: Land of Five Rivers builds real understanding and practical application skills.",
+              "explanation_ur": "پنجاب: پانچ دریاؤں کی سرزمین کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_punjab_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Punjab: Land of Five Rivers.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پنجاب: پانچ دریاؤں کی سرزمین کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Punjab: Land of Five Rivers concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پنجاب: پانچ دریاؤں کی سرزمین کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_sindh",
+          "title_en": "Sindh: Indus & Coastal Heritage",
+          "title_ur": "سندھ: دریائے سندھ اور ساحلی ورثہ",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "pak_punjab"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Sindh: Indus & Coastal Heritage.",
+              "ur": "سندھ: دریائے سندھ اور ساحلی ورثہ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Sindh: Indus & Coastal Heritage to practical everyday situations.",
+              "ur": "سندھ: دریائے سندھ اور ساحلی ورثہ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Sindh: Indus & Coastal Heritage is an essential building block in Pakistan Studies. Understanding the core ideas of sindh: indus & coastal heritage helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سندھ: دریائے سندھ اور ساحلی ورثہ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Sindh: Indus & Coastal Heritage",
+              "title_ur": "عملی مثال: سندھ: دریائے سندھ اور ساحلی ورثہ",
+              "content_en": "Observe how sindh: indus & coastal heritage appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سندھ: دریائے سندھ اور ساحلی ورثہ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_sindh_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Sindh: Indus & Coastal Heritage'?",
+              "prompt_ur": "سبق 'سندھ: دریائے سندھ اور ساحلی ورثہ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Sindh: Indus & Coastal Heritage in real-life contexts",
+                  "ur": "سندھ: دریائے سندھ اور ساحلی ورثہ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Sindh: Indus & Coastal Heritage builds real understanding and practical application skills.",
+              "explanation_ur": "سندھ: دریائے سندھ اور ساحلی ورثہ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_sindh_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Sindh: Indus & Coastal Heritage.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سندھ: دریائے سندھ اور ساحلی ورثہ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Sindh: Indus & Coastal Heritage concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سندھ: دریائے سندھ اور ساحلی ورثہ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_kp",
+          "title_en": "Khyber Pakhtunkhwa: Mountains & Valleys",
+          "title_ur": "خیبر پختونخوا: پہاڑ اور وادیاں",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "pak_sindh"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Khyber Pakhtunkhwa: Mountains & Valleys.",
+              "ur": "خیبر پختونخوا: پہاڑ اور وادیاں کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Khyber Pakhtunkhwa: Mountains & Valleys to practical everyday situations.",
+              "ur": "خیبر پختونخوا: پہاڑ اور وادیاں کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Khyber Pakhtunkhwa: Mountains & Valleys is an essential building block in Pakistan Studies. Understanding the core ideas of khyber pakhtunkhwa: mountains & valleys helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "خیبر پختونخوا: پہاڑ اور وادیاں اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Khyber Pakhtunkhwa: Mountains & Valleys",
+              "title_ur": "عملی مثال: خیبر پختونخوا: پہاڑ اور وادیاں",
+              "content_en": "Observe how khyber pakhtunkhwa: mountains & valleys appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں خیبر پختونخوا: پہاڑ اور وادیاں کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_kp_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Khyber Pakhtunkhwa: Mountains & Valleys'?",
+              "prompt_ur": "سبق 'خیبر پختونخوا: پہاڑ اور وادیاں' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Khyber Pakhtunkhwa: Mountains & Valleys in real-life contexts",
+                  "ur": "خیبر پختونخوا: پہاڑ اور وادیاں کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Khyber Pakhtunkhwa: Mountains & Valleys builds real understanding and practical application skills.",
+              "explanation_ur": "خیبر پختونخوا: پہاڑ اور وادیاں کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_kp_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Khyber Pakhtunkhwa: Mountains & Valleys.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے خیبر پختونخوا: پہاڑ اور وادیاں کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Khyber Pakhtunkhwa: Mountains & Valleys concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق خیبر پختونخوا: پہاڑ اور وادیاں کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "pakistan_studies_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Pakistan Studies.",
+      "description_ur": "مطالعہ پاکستان کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "pak_balochistan",
+          "title_en": "Balochistan: Plateaus & Minerals",
+          "title_ur": "بلوچستان: سطح مرتفع اور معدنیات",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "pak_kp"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Balochistan: Plateaus & Minerals.",
+              "ur": "بلوچستان: سطح مرتفع اور معدنیات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Balochistan: Plateaus & Minerals to practical everyday situations.",
+              "ur": "بلوچستان: سطح مرتفع اور معدنیات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Balochistan: Plateaus & Minerals is an essential building block in Pakistan Studies. Understanding the core ideas of balochistan: plateaus & minerals helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "بلوچستان: سطح مرتفع اور معدنیات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Balochistan: Plateaus & Minerals",
+              "title_ur": "عملی مثال: بلوچستان: سطح مرتفع اور معدنیات",
+              "content_en": "Observe how balochistan: plateaus & minerals appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں بلوچستان: سطح مرتفع اور معدنیات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_balochistan_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Balochistan: Plateaus & Minerals'?",
+              "prompt_ur": "سبق 'بلوچستان: سطح مرتفع اور معدنیات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Balochistan: Plateaus & Minerals in real-life contexts",
+                  "ur": "بلوچستان: سطح مرتفع اور معدنیات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Balochistan: Plateaus & Minerals builds real understanding and practical application skills.",
+              "explanation_ur": "بلوچستان: سطح مرتفع اور معدنیات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_balochistan_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Balochistan: Plateaus & Minerals.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے بلوچستان: سطح مرتفع اور معدنیات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Balochistan: Plateaus & Minerals concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق بلوچستان: سطح مرتفع اور معدنیات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_gb_ajk",
+          "title_en": "Gilgit-Baltistan & Azad Kashmir",
+          "title_ur": "گلگت بلتستان اور آزاد کشمیر",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "pak_balochistan"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Gilgit-Baltistan & Azad Kashmir.",
+              "ur": "گلگت بلتستان اور آزاد کشمیر کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Gilgit-Baltistan & Azad Kashmir to practical everyday situations.",
+              "ur": "گلگت بلتستان اور آزاد کشمیر کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Gilgit-Baltistan & Azad Kashmir is an essential building block in Pakistan Studies. Understanding the core ideas of gilgit-baltistan & azad kashmir helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "گلگت بلتستان اور آزاد کشمیر اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Gilgit-Baltistan & Azad Kashmir",
+              "title_ur": "عملی مثال: گلگت بلتستان اور آزاد کشمیر",
+              "content_en": "Observe how gilgit-baltistan & azad kashmir appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں گلگت بلتستان اور آزاد کشمیر کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_gb_ajk_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Gilgit-Baltistan & Azad Kashmir'?",
+              "prompt_ur": "سبق 'گلگت بلتستان اور آزاد کشمیر' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Gilgit-Baltistan & Azad Kashmir in real-life contexts",
+                  "ur": "گلگت بلتستان اور آزاد کشمیر کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Gilgit-Baltistan & Azad Kashmir builds real understanding and practical application skills.",
+              "explanation_ur": "گلگت بلتستان اور آزاد کشمیر کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_gb_ajk_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Gilgit-Baltistan & Azad Kashmir.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے گلگت بلتستان اور آزاد کشمیر کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Gilgit-Baltistan & Azad Kashmir concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق گلگت بلتستان اور آزاد کشمیر کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_neighbors",
+          "title_en": "Neighboring Countries of Pakistan",
+          "title_ur": "پاکستان کے ہمسایہ ممالک",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_gb_ajk"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Neighboring Countries of Pakistan.",
+              "ur": "پاکستان کے ہمسایہ ممالک کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Neighboring Countries of Pakistan to practical everyday situations.",
+              "ur": "پاکستان کے ہمسایہ ممالک کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Neighboring Countries of Pakistan is an essential building block in Pakistan Studies. Understanding the core ideas of neighboring countries of pakistan helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پاکستان کے ہمسایہ ممالک اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Neighboring Countries of Pakistan",
+              "title_ur": "عملی مثال: پاکستان کے ہمسایہ ممالک",
+              "content_en": "Observe how neighboring countries of pakistan appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پاکستان کے ہمسایہ ممالک کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_neighbors_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Neighboring Countries of Pakistan'?",
+              "prompt_ur": "سبق 'پاکستان کے ہمسایہ ممالک' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Neighboring Countries of Pakistan in real-life contexts",
+                  "ur": "پاکستان کے ہمسایہ ممالک کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Neighboring Countries of Pakistan builds real understanding and practical application skills.",
+              "explanation_ur": "پاکستان کے ہمسایہ ممالک کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_neighbors_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Neighboring Countries of Pakistan.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پاکستان کے ہمسایہ ممالک کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Neighboring Countries of Pakistan concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پاکستان کے ہمسایہ ممالک کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_climate",
+          "title_en": "Seasons & Climate of Pakistan",
+          "title_ur": "پاکستان کے موسم اور آب و ہوا",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_neighbors"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Seasons & Climate of Pakistan.",
+              "ur": "پاکستان کے موسم اور آب و ہوا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Seasons & Climate of Pakistan to practical everyday situations.",
+              "ur": "پاکستان کے موسم اور آب و ہوا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Seasons & Climate of Pakistan is an essential building block in Pakistan Studies. Understanding the core ideas of seasons & climate of pakistan helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پاکستان کے موسم اور آب و ہوا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Seasons & Climate of Pakistan",
+              "title_ur": "عملی مثال: پاکستان کے موسم اور آب و ہوا",
+              "content_en": "Observe how seasons & climate of pakistan appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پاکستان کے موسم اور آب و ہوا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_climate_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Seasons & Climate of Pakistan'?",
+              "prompt_ur": "سبق 'پاکستان کے موسم اور آب و ہوا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Seasons & Climate of Pakistan in real-life contexts",
+                  "ur": "پاکستان کے موسم اور آب و ہوا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Seasons & Climate of Pakistan builds real understanding and practical application skills.",
+              "explanation_ur": "پاکستان کے موسم اور آب و ہوا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_climate_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Seasons & Climate of Pakistan.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پاکستان کے موسم اور آب و ہوا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Seasons & Climate of Pakistan concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پاکستان کے موسم اور آب و ہوا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_agriculture",
+          "title_en": "Major Crops & Canal System",
+          "title_ur": "اہم فصلیں اور نہری نظام",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_climate"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Major Crops & Canal System.",
+              "ur": "اہم فصلیں اور نہری نظام کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Major Crops & Canal System to practical everyday situations.",
+              "ur": "اہم فصلیں اور نہری نظام کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Major Crops & Canal System is an essential building block in Pakistan Studies. Understanding the core ideas of major crops & canal system helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اہم فصلیں اور نہری نظام اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Major Crops & Canal System",
+              "title_ur": "عملی مثال: اہم فصلیں اور نہری نظام",
+              "content_en": "Observe how major crops & canal system appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اہم فصلیں اور نہری نظام کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_agriculture_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Major Crops & Canal System'?",
+              "prompt_ur": "سبق 'اہم فصلیں اور نہری نظام' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Major Crops & Canal System in real-life contexts",
+                  "ur": "اہم فصلیں اور نہری نظام کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Major Crops & Canal System builds real understanding and practical application skills.",
+              "explanation_ur": "اہم فصلیں اور نہری نظام کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_agriculture_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Major Crops & Canal System.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اہم فصلیں اور نہری نظام کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Major Crops & Canal System concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اہم فصلیں اور نہری نظام کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "pakistan_studies_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Pakistan Studies.",
+      "description_ur": "مطالعہ پاکستان کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "pak_industries",
+          "title_en": "Key Industries & Crafts",
+          "title_ur": "اہم صنعتیں اور دستکاریاں",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_agriculture"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Key Industries & Crafts.",
+              "ur": "اہم صنعتیں اور دستکاریاں کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Key Industries & Crafts to practical everyday situations.",
+              "ur": "اہم صنعتیں اور دستکاریاں کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Key Industries & Crafts is an essential building block in Pakistan Studies. Understanding the core ideas of key industries & crafts helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اہم صنعتیں اور دستکاریاں اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Key Industries & Crafts",
+              "title_ur": "عملی مثال: اہم صنعتیں اور دستکاریاں",
+              "content_en": "Observe how key industries & crafts appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اہم صنعتیں اور دستکاریاں کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_industries_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Key Industries & Crafts'?",
+              "prompt_ur": "سبق 'اہم صنعتیں اور دستکاریاں' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Key Industries & Crafts in real-life contexts",
+                  "ur": "اہم صنعتیں اور دستکاریاں کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Key Industries & Crafts builds real understanding and practical application skills.",
+              "explanation_ur": "اہم صنعتیں اور دستکاریاں کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_industries_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Key Industries & Crafts.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اہم صنعتیں اور دستکاریاں کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Key Industries & Crafts concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اہم صنعتیں اور دستکاریاں کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_lahore_res",
+          "title_en": "Pakistan Resolution (23 March 1940)",
+          "title_ur": "قراردادِ پاکستان (23 مارچ 1940)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_industries"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Pakistan Resolution (23 March 1940).",
+              "ur": "قراردادِ پاکستان (23 مارچ 1940) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Pakistan Resolution (23 March 1940) to practical everyday situations.",
+              "ur": "قراردادِ پاکستان (23 مارچ 1940) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Pakistan Resolution (23 March 1940) is an essential building block in Pakistan Studies. Understanding the core ideas of pakistan resolution (23 march 1940) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "قراردادِ پاکستان (23 مارچ 1940) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Pakistan Resolution (23 March 1940)",
+              "title_ur": "عملی مثال: قراردادِ پاکستان (23 مارچ 1940)",
+              "content_en": "Observe how pakistan resolution (23 march 1940) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں قراردادِ پاکستان (23 مارچ 1940) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_lahore_res_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Pakistan Resolution (23 March 1940)'?",
+              "prompt_ur": "سبق 'قراردادِ پاکستان (23 مارچ 1940)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Pakistan Resolution (23 March 1940) in real-life contexts",
+                  "ur": "قراردادِ پاکستان (23 مارچ 1940) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Pakistan Resolution (23 March 1940) builds real understanding and practical application skills.",
+              "explanation_ur": "قراردادِ پاکستان (23 مارچ 1940) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_lahore_res_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Pakistan Resolution (23 March 1940).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے قراردادِ پاکستان (23 مارچ 1940) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Pakistan Resolution (23 March 1940) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق قراردادِ پاکستان (23 مارچ 1940) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_quaid",
+          "title_en": "Quaid-e-Azam Muhammad Ali Jinnah",
+          "title_ur": "قائدِ اعظم محمد علی جناح",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_lahore_res"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Quaid-e-Azam Muhammad Ali Jinnah.",
+              "ur": "قائدِ اعظم محمد علی جناح کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Quaid-e-Azam Muhammad Ali Jinnah to practical everyday situations.",
+              "ur": "قائدِ اعظم محمد علی جناح کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Quaid-e-Azam Muhammad Ali Jinnah is an essential building block in Pakistan Studies. Understanding the core ideas of quaid-e-azam muhammad ali jinnah helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "قائدِ اعظم محمد علی جناح اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Quaid-e-Azam Muhammad Ali Jinnah",
+              "title_ur": "عملی مثال: قائدِ اعظم محمد علی جناح",
+              "content_en": "Observe how quaid-e-azam muhammad ali jinnah appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں قائدِ اعظم محمد علی جناح کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_quaid_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Quaid-e-Azam Muhammad Ali Jinnah'?",
+              "prompt_ur": "سبق 'قائدِ اعظم محمد علی جناح' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Quaid-e-Azam Muhammad Ali Jinnah in real-life contexts",
+                  "ur": "قائدِ اعظم محمد علی جناح کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Quaid-e-Azam Muhammad Ali Jinnah builds real understanding and practical application skills.",
+              "explanation_ur": "قائدِ اعظم محمد علی جناح کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_quaid_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Quaid-e-Azam Muhammad Ali Jinnah.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے قائدِ اعظم محمد علی جناح کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Quaid-e-Azam Muhammad Ali Jinnah concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق قائدِ اعظم محمد علی جناح کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_iqbal",
+          "title_en": "Allama Iqbal's Vision",
+          "title_ur": "علامہ اقبال کا تصورِ پاکستان",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_quaid"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Allama Iqbal's Vision.",
+              "ur": "علامہ اقبال کا تصورِ پاکستان کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Allama Iqbal's Vision to practical everyday situations.",
+              "ur": "علامہ اقبال کا تصورِ پاکستان کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Allama Iqbal's Vision is an essential building block in Pakistan Studies. Understanding the core ideas of allama iqbal's vision helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "علامہ اقبال کا تصورِ پاکستان اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Allama Iqbal's Vision",
+              "title_ur": "عملی مثال: علامہ اقبال کا تصورِ پاکستان",
+              "content_en": "Observe how allama iqbal's vision appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں علامہ اقبال کا تصورِ پاکستان کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_iqbal_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Allama Iqbal's Vision'?",
+              "prompt_ur": "سبق 'علامہ اقبال کا تصورِ پاکستان' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Allama Iqbal's Vision in real-life contexts",
+                  "ur": "علامہ اقبال کا تصورِ پاکستان کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Allama Iqbal's Vision builds real understanding and practical application skills.",
+              "explanation_ur": "علامہ اقبال کا تصورِ پاکستان کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_iqbal_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Allama Iqbal's Vision.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے علامہ اقبال کا تصورِ پاکستان کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Allama Iqbal's Vision concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق علامہ اقبال کا تصورِ پاکستان کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_fatima",
+          "title_en": "Mohtarma Fatima Jinnah",
+          "title_ur": "محترمہ فاطمہ جناح",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_iqbal"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Mohtarma Fatima Jinnah.",
+              "ur": "محترمہ فاطمہ جناح کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Mohtarma Fatima Jinnah to practical everyday situations.",
+              "ur": "محترمہ فاطمہ جناح کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Mohtarma Fatima Jinnah is an essential building block in Pakistan Studies. Understanding the core ideas of mohtarma fatima jinnah helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "محترمہ فاطمہ جناح اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Mohtarma Fatima Jinnah",
+              "title_ur": "عملی مثال: محترمہ فاطمہ جناح",
+              "content_en": "Observe how mohtarma fatima jinnah appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں محترمہ فاطمہ جناح کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_fatima_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Mohtarma Fatima Jinnah'?",
+              "prompt_ur": "سبق 'محترمہ فاطمہ جناح' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Mohtarma Fatima Jinnah in real-life contexts",
+                  "ur": "محترمہ فاطمہ جناح کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Mohtarma Fatima Jinnah builds real understanding and practical application skills.",
+              "explanation_ur": "محترمہ فاطمہ جناح کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_fatima_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Mohtarma Fatima Jinnah.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے محترمہ فاطمہ جناح کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Mohtarma Fatima Jinnah concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق محترمہ فاطمہ جناح کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "pakistan_studies_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Pakistan Studies.",
+      "description_ur": "مطالعہ پاکستان کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "pak_constitution",
+          "title_en": "Constitution & Citizen Rights",
+          "title_ur": "آئینِ پاکستان اور شہری حقوق",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_fatima"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Constitution & Citizen Rights.",
+              "ur": "آئینِ پاکستان اور شہری حقوق کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Constitution & Citizen Rights to practical everyday situations.",
+              "ur": "آئینِ پاکستان اور شہری حقوق کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Constitution & Citizen Rights is an essential building block in Pakistan Studies. Understanding the core ideas of constitution & citizen rights helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "آئینِ پاکستان اور شہری حقوق اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Constitution & Citizen Rights",
+              "title_ur": "عملی مثال: آئینِ پاکستان اور شہری حقوق",
+              "content_en": "Observe how constitution & citizen rights appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں آئینِ پاکستان اور شہری حقوق کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_constitution_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Constitution & Citizen Rights'?",
+              "prompt_ur": "سبق 'آئینِ پاکستان اور شہری حقوق' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Constitution & Citizen Rights in real-life contexts",
+                  "ur": "آئینِ پاکستان اور شہری حقوق کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Constitution & Citizen Rights builds real understanding and practical application skills.",
+              "explanation_ur": "آئینِ پاکستان اور شہری حقوق کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_constitution_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Constitution & Citizen Rights.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے آئینِ پاکستان اور شہری حقوق کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Constitution & Citizen Rights concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق آئینِ پاکستان اور شہری حقوق کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_symbols",
+          "title_en": "National Flag, Anthem & Symbols",
+          "title_ur": "قومی پرچم، ترانہ اور علامات",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_constitution"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of National Flag, Anthem & Symbols.",
+              "ur": "قومی پرچم، ترانہ اور علامات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply National Flag, Anthem & Symbols to practical everyday situations.",
+              "ur": "قومی پرچم، ترانہ اور علامات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "National Flag, Anthem & Symbols is an essential building block in Pakistan Studies. Understanding the core ideas of national flag, anthem & symbols helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "قومی پرچم، ترانہ اور علامات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: National Flag, Anthem & Symbols",
+              "title_ur": "عملی مثال: قومی پرچم، ترانہ اور علامات",
+              "content_en": "Observe how national flag, anthem & symbols appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں قومی پرچم، ترانہ اور علامات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_symbols_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'National Flag, Anthem & Symbols'?",
+              "prompt_ur": "سبق 'قومی پرچم، ترانہ اور علامات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply National Flag, Anthem & Symbols in real-life contexts",
+                  "ur": "قومی پرچم، ترانہ اور علامات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying National Flag, Anthem & Symbols builds real understanding and practical application skills.",
+              "explanation_ur": "قومی پرچم، ترانہ اور علامات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_symbols_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of National Flag, Anthem & Symbols.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے قومی پرچم، ترانہ اور علامات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce National Flag, Anthem & Symbols concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق قومی پرچم، ترانہ اور علامات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_languages",
+          "title_en": "Languages & Culture of Pakistan",
+          "title_ur": "پاکستان کی زبانیں اور ثقافت",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_symbols"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Languages & Culture of Pakistan.",
+              "ur": "پاکستان کی زبانیں اور ثقافت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Languages & Culture of Pakistan to practical everyday situations.",
+              "ur": "پاکستان کی زبانیں اور ثقافت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Languages & Culture of Pakistan is an essential building block in Pakistan Studies. Understanding the core ideas of languages & culture of pakistan helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پاکستان کی زبانیں اور ثقافت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Languages & Culture of Pakistan",
+              "title_ur": "عملی مثال: پاکستان کی زبانیں اور ثقافت",
+              "content_en": "Observe how languages & culture of pakistan appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پاکستان کی زبانیں اور ثقافت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_languages_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Languages & Culture of Pakistan'?",
+              "prompt_ur": "سبق 'پاکستان کی زبانیں اور ثقافت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Languages & Culture of Pakistan in real-life contexts",
+                  "ur": "پاکستان کی زبانیں اور ثقافت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Languages & Culture of Pakistan builds real understanding and practical application skills.",
+              "explanation_ur": "پاکستان کی زبانیں اور ثقافت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_languages_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Languages & Culture of Pakistan.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پاکستان کی زبانیں اور ثقافت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Languages & Culture of Pakistan concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پاکستان کی زبانیں اور ثقافت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_archaeology",
+          "title_en": "Mohenjo-daro, Harappa & Taxila",
+          "title_ur": "موئن جو دڑو، ہڑپہ اور ٹیکسلا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_languages"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Mohenjo-daro, Harappa & Taxila.",
+              "ur": "موئن جو دڑو، ہڑپہ اور ٹیکسلا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Mohenjo-daro, Harappa & Taxila to practical everyday situations.",
+              "ur": "موئن جو دڑو، ہڑپہ اور ٹیکسلا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Mohenjo-daro, Harappa & Taxila is an essential building block in Pakistan Studies. Understanding the core ideas of mohenjo-daro, harappa & taxila helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "موئن جو دڑو، ہڑپہ اور ٹیکسلا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Mohenjo-daro, Harappa & Taxila",
+              "title_ur": "عملی مثال: موئن جو دڑو، ہڑپہ اور ٹیکسلا",
+              "content_en": "Observe how mohenjo-daro, harappa & taxila appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں موئن جو دڑو، ہڑپہ اور ٹیکسلا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_archaeology_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Mohenjo-daro, Harappa & Taxila'?",
+              "prompt_ur": "سبق 'موئن جو دڑو، ہڑپہ اور ٹیکسلا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Mohenjo-daro, Harappa & Taxila in real-life contexts",
+                  "ur": "موئن جو دڑو، ہڑپہ اور ٹیکسلا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Mohenjo-daro, Harappa & Taxila builds real understanding and practical application skills.",
+              "explanation_ur": "موئن جو دڑو، ہڑپہ اور ٹیکسلا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_archaeology_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Mohenjo-daro, Harappa & Taxila.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے موئن جو دڑو، ہڑپہ اور ٹیکسلا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Mohenjo-daro, Harappa & Taxila concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق موئن جو دڑو، ہڑپہ اور ٹیکسلا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_environment",
+          "title_en": "Protecting Pakistan's Rivers & Forests",
+          "title_ur": "پاکستان کے دریاؤں اور جنگلات کا تحفظ",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "pak_archaeology"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Protecting Pakistan's Rivers & Forests.",
+              "ur": "پاکستان کے دریاؤں اور جنگلات کا تحفظ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Protecting Pakistan's Rivers & Forests to practical everyday situations.",
+              "ur": "پاکستان کے دریاؤں اور جنگلات کا تحفظ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Protecting Pakistan's Rivers & Forests is an essential building block in Pakistan Studies. Understanding the core ideas of protecting pakistan's rivers & forests helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پاکستان کے دریاؤں اور جنگلات کا تحفظ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Protecting Pakistan's Rivers & Forests",
+              "title_ur": "عملی مثال: پاکستان کے دریاؤں اور جنگلات کا تحفظ",
+              "content_en": "Observe how protecting pakistan's rivers & forests appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پاکستان کے دریاؤں اور جنگلات کا تحفظ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_environment_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Protecting Pakistan's Rivers & Forests'?",
+              "prompt_ur": "سبق 'پاکستان کے دریاؤں اور جنگلات کا تحفظ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Protecting Pakistan's Rivers & Forests in real-life contexts",
+                  "ur": "پاکستان کے دریاؤں اور جنگلات کا تحفظ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Protecting Pakistan's Rivers & Forests builds real understanding and practical application skills.",
+              "explanation_ur": "پاکستان کے دریاؤں اور جنگلات کا تحفظ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_pak_environment_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Protecting Pakistan's Rivers & Forests.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پاکستان کے دریاؤں اور جنگلات کا تحفظ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Protecting Pakistan's Rivers & Forests concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پاکستان کے دریاؤں اور جنگلات کا تحفظ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

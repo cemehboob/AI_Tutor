@@ -66,6 +66,49 @@ def build_assessment_trend_chart(attempts: list[dict[str, Any]], lang: str = "en
     return fig
 
 
+def build_improvement_graph(attempts: list[dict[str, Any]], lang: str = "en") -> go.Figure:
+    """Plot score trajectory & improvement across Surprise Tests, Quizzes, and Diagnostics."""
+    ordered = [a for a in reversed(attempts) if float(a.get("objective_possible", 0)) > 0]
+    x_vals = [f"#{i + 1} ({a['assessment_type']})" for i, a in enumerate(ordered)]
+    y_vals = [float(a["objective_percentage"]) for a in ordered]
+    colors = [
+        "#D99B52" if a.get("assessment_type") == "test" else "#4F8A8B"
+        for a in ordered
+    ]
+    symbols = [
+        "star" if a.get("assessment_type") == "test" else "circle"
+        for a in ordered
+    ]
+
+    fig = go.Figure()
+    fig.add_trace(
+        go.Scatter(
+            x=x_vals,
+            y=y_vals,
+            mode="lines+markers+text",
+            text=[f"{v:.0f}%" for v in y_vals],
+            textposition="top center",
+            line=dict(color="#4F8A8B", width=3),
+            marker=dict(size=12, color=colors, symbol=symbols, line=dict(width=1.5, color="#FFFFFF")),
+            name="Score (%)",
+        )
+    )
+    fig.update_layout(
+        title=(
+            "طالب علم کی کارکردگی اور بہتری کا گراف (⭐ = اچانک ٹیسٹ)"
+            if lang == "ur"
+            else "Student Performance & Improvement Graph (⭐ = AI Surprise Test)"
+        ),
+        yaxis=dict(range=[0, 112], title="%"),
+        xaxis=dict(title="Attempt Timeline" if lang == "en" else "جائزوں کی ترتیب"),
+        height=320,
+        margin=dict(l=20, r=20, t=55, b=40),
+        plot_bgcolor="#FFFFFF",
+        showlegend=False,
+    )
+    return fig
+
+
 def build_knowledge_map_chart(map_data: dict[str, Any], lang: str = "en") -> go.Figure:
     """Visual directed prerequisite graph for the Knowledge and Skills Map."""
     nodes = map_data.get("nodes", [])

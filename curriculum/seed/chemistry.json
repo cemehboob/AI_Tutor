@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "chem_ch1",
+      "id": "chemistry_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Atoms, Elements & Everyday Chemistry",
-      "title_ur": "باب ۱: ایٹم، عناصر اور روزمرہ کیمیا",
-      "description_en": "Learn elements, compounds, mixtures, acids, and bases.",
-      "description_ur": "عناصر، مرکبات، آمیزے، تیزاب اور اساس کی بنیادیں سیکھیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Chemistry.",
+      "description_ur": "کیمیا کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -20,7 +20,10 @@
           "estimated_minutes": 15,
           "prerequisites": [],
           "objectives": [
-            {"en": "Tell the difference between an element, a compound, and a mixture.", "ur": "عنصر، مرکب اور آمیزے میں فرق سمجھنا۔"}
+            {
+              "en": "Tell the difference between an element, a compound, and a mixture.",
+              "ur": "عنصر، مرکب اور آمیزے میں فرق سمجھنا۔"
+            }
           ],
           "explanation_en": "An element is made of only one kind of atom (like oxygen O or iron Fe). A compound forms when elements chemically combine in a fixed ratio (like water, H2O). A mixture combines substances physically without a chemical bond (like salt water or air).",
           "explanation_ur": "عنصر صرف ایک قسم کے ایٹموں سے بنتا ہے (جیسے آکسیجن یا لوہا)۔ مرکب دو یا زیادہ عناصر کے کیمیائی ملاپ سے بنتا ہے (جیسے پانی H2O)۔ آمیزہ صرف طبعی ملاپ ہوتا ہے (جیسے نمکین پانی یا ہوا)۔",
@@ -40,10 +43,26 @@
               "prompt_en": "What is the chemical formula of pure water?",
               "prompt_ur": "خالص پانی کا کیمیائی فارمولا کیا ہے؟",
               "options": [
-                {"key": "A", "en": "CO2", "ur": "CO2"},
-                {"key": "B", "en": "H2O", "ur": "H2O"},
-                {"key": "C", "en": "NaCl", "ur": "NaCl"},
-                {"key": "D", "en": "O2", "ur": "O2"}
+                {
+                  "key": "A",
+                  "en": "CO2",
+                  "ur": "CO2"
+                },
+                {
+                  "key": "B",
+                  "en": "H2O",
+                  "ur": "H2O"
+                },
+                {
+                  "key": "C",
+                  "en": "NaCl",
+                  "ur": "NaCl"
+                },
+                {
+                  "key": "D",
+                  "en": "O2",
+                  "ur": "O2"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Water consists of 2 hydrogen atoms and 1 oxygen atom: H2O.",
@@ -61,9 +80,14 @@
           "title_ur": "تیزاب، اساس اور تعدیل",
           "difficulty": "intermediate",
           "estimated_minutes": 20,
-          "prerequisites": ["chem_elements"],
+          "prerequisites": [
+            "chem_elements"
+          ],
           "objectives": [
-            {"en": "Identify common household acids and bases and understand pH.", "ur": "گھریلو تیزاب اور اساس کی پہچان اور pH پیمانے کی سمجھ۔"}
+            {
+              "en": "Identify common household acids and bases and understand pH.",
+              "ur": "گھریلو تیزاب اور اساس کی پہچان اور pH پیمانے کی سمجھ۔"
+            }
           ],
           "explanation_en": "Acids have a pH below 7 and taste sour (like lemon juice and vinegar). Bases have a pH above 7 and feel soapy (like baking soda and soap). Pure water is neutral with a pH of 7.",
           "explanation_ur": "تیزاب کا pH سات سے کم ہوتا ہے اور ذائقہ کھٹا ہوتا ہے (جیسے لیموں کا رس اور سرکہ)۔ اساس کا pH سات سے زیادہ ہوتا ہے (جیسے بیکنگ سوڈا اور صابن)۔ خالص پانی کا pH سات (معتدل) ہوتا ہے۔",
@@ -83,16 +107,1724 @@
               "prompt_en": "What is the pH value of neutral pure water?",
               "prompt_ur": "معتدل خالص پانی کی pH قدر کتنی ہوتی ہے؟",
               "options": [
-                {"key": "A", "en": "1", "ur": "1"},
-                {"key": "B", "en": "5", "ur": "5"},
-                {"key": "C", "en": "7", "ur": "7"},
-                {"key": "D", "en": "14", "ur": "14"}
+                {
+                  "key": "A",
+                  "en": "1",
+                  "ur": "1"
+                },
+                {
+                  "key": "B",
+                  "en": "5",
+                  "ur": "5"
+                },
+                {
+                  "key": "C",
+                  "en": "7",
+                  "ur": "7"
+                },
+                {
+                  "key": "D",
+                  "en": "14",
+                  "ur": "14"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "pH 7 is neutral.",
               "explanation_ur": "pH 7 معتدل ہوتا ہے۔",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_atoms",
+          "title_en": "Structure of an Atom",
+          "title_ur": "ایٹم کی ساخت",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "chem_acids_bases"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Structure of an Atom.",
+              "ur": "ایٹم کی ساخت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Structure of an Atom to practical everyday situations.",
+              "ur": "ایٹم کی ساخت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Structure of an Atom is an essential building block in Chemistry. Understanding the core ideas of structure of an atom helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ایٹم کی ساخت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Structure of an Atom",
+              "title_ur": "عملی مثال: ایٹم کی ساخت",
+              "content_en": "Observe how structure of an atom appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ایٹم کی ساخت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_atoms_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Structure of an Atom'?",
+              "prompt_ur": "سبق 'ایٹم کی ساخت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Structure of an Atom in real-life contexts",
+                  "ur": "ایٹم کی ساخت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Structure of an Atom builds real understanding and practical application skills.",
+              "explanation_ur": "ایٹم کی ساخت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_atoms_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Structure of an Atom.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ایٹم کی ساخت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Structure of an Atom concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ایٹم کی ساخت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_periodic",
+          "title_en": "Intro to the Periodic Table",
+          "title_ur": "دوری جدول کا تعارف",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "chem_atoms"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Intro to the Periodic Table.",
+              "ur": "دوری جدول کا تعارف کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Intro to the Periodic Table to practical everyday situations.",
+              "ur": "دوری جدول کا تعارف کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Intro to the Periodic Table is an essential building block in Chemistry. Understanding the core ideas of intro to the periodic table helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دوری جدول کا تعارف اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Intro to the Periodic Table",
+              "title_ur": "عملی مثال: دوری جدول کا تعارف",
+              "content_en": "Observe how intro to the periodic table appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دوری جدول کا تعارف کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_periodic_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Intro to the Periodic Table'?",
+              "prompt_ur": "سبق 'دوری جدول کا تعارف' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Intro to the Periodic Table in real-life contexts",
+                  "ur": "دوری جدول کا تعارف کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Intro to the Periodic Table builds real understanding and practical application skills.",
+              "explanation_ur": "دوری جدول کا تعارف کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_periodic_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Intro to the Periodic Table.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دوری جدول کا تعارف کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Intro to the Periodic Table concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دوری جدول کا تعارف کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_metals",
+          "title_en": "Metals & Non-Metals",
+          "title_ur": "دھاتیں اور غیر دھاتیں",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "chem_periodic"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Metals & Non-Metals.",
+              "ur": "دھاتیں اور غیر دھاتیں کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Metals & Non-Metals to practical everyday situations.",
+              "ur": "دھاتیں اور غیر دھاتیں کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Metals & Non-Metals is an essential building block in Chemistry. Understanding the core ideas of metals & non-metals helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دھاتیں اور غیر دھاتیں اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Metals & Non-Metals",
+              "title_ur": "عملی مثال: دھاتیں اور غیر دھاتیں",
+              "content_en": "Observe how metals & non-metals appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دھاتیں اور غیر دھاتیں کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_metals_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Metals & Non-Metals'?",
+              "prompt_ur": "سبق 'دھاتیں اور غیر دھاتیں' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Metals & Non-Metals in real-life contexts",
+                  "ur": "دھاتیں اور غیر دھاتیں کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Metals & Non-Metals builds real understanding and practical application skills.",
+              "explanation_ur": "دھاتیں اور غیر دھاتیں کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_metals_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Metals & Non-Metals.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دھاتیں اور غیر دھاتیں کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Metals & Non-Metals concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دھاتیں اور غیر دھاتیں کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "chemistry_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Chemistry.",
+      "description_ur": "کیمیا کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "chem_solutions",
+          "title_en": "Solutes, Solvents & Solutions",
+          "title_ur": "منحل، محلل اور محلول",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "chem_metals"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Solutes, Solvents & Solutions.",
+              "ur": "منحل، محلل اور محلول کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Solutes, Solvents & Solutions to practical everyday situations.",
+              "ur": "منحل، محلل اور محلول کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Solutes, Solvents & Solutions is an essential building block in Chemistry. Understanding the core ideas of solutes, solvents & solutions helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "منحل، محلل اور محلول اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Solutes, Solvents & Solutions",
+              "title_ur": "عملی مثال: منحل، محلل اور محلول",
+              "content_en": "Observe how solutes, solvents & solutions appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں منحل، محلل اور محلول کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_solutions_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Solutes, Solvents & Solutions'?",
+              "prompt_ur": "سبق 'منحل، محلل اور محلول' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Solutes, Solvents & Solutions in real-life contexts",
+                  "ur": "منحل، محلل اور محلول کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Solutes, Solvents & Solutions builds real understanding and practical application skills.",
+              "explanation_ur": "منحل، محلل اور محلول کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_solutions_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Solutes, Solvents & Solutions.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے منحل، محلل اور محلول کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Solutes, Solvents & Solutions concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق منحل، محلل اور محلول کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_separation",
+          "title_en": "Filtration & Evaporation",
+          "title_ur": "تقطیر، چھاننا اور تبخیر",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "chem_solutions"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Filtration & Evaporation.",
+              "ur": "تقطیر، چھاننا اور تبخیر کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Filtration & Evaporation to practical everyday situations.",
+              "ur": "تقطیر، چھاننا اور تبخیر کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Filtration & Evaporation is an essential building block in Chemistry. Understanding the core ideas of filtration & evaporation helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "تقطیر، چھاننا اور تبخیر اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Filtration & Evaporation",
+              "title_ur": "عملی مثال: تقطیر، چھاننا اور تبخیر",
+              "content_en": "Observe how filtration & evaporation appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں تقطیر، چھاننا اور تبخیر کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_separation_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Filtration & Evaporation'?",
+              "prompt_ur": "سبق 'تقطیر، چھاننا اور تبخیر' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Filtration & Evaporation in real-life contexts",
+                  "ur": "تقطیر، چھاننا اور تبخیر کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Filtration & Evaporation builds real understanding and practical application skills.",
+              "explanation_ur": "تقطیر، چھاننا اور تبخیر کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_separation_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Filtration & Evaporation.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے تقطیر، چھاننا اور تبخیر کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Filtration & Evaporation concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق تقطیر، چھاننا اور تبخیر کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_phys_chem",
+          "title_en": "Physical vs Chemical Changes",
+          "title_ur": "طبعی اور کیمیائی تبدیلیاں",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_separation"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Physical vs Chemical Changes.",
+              "ur": "طبعی اور کیمیائی تبدیلیاں کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Physical vs Chemical Changes to practical everyday situations.",
+              "ur": "طبعی اور کیمیائی تبدیلیاں کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Physical vs Chemical Changes is an essential building block in Chemistry. Understanding the core ideas of physical vs chemical changes helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "طبعی اور کیمیائی تبدیلیاں اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Physical vs Chemical Changes",
+              "title_ur": "عملی مثال: طبعی اور کیمیائی تبدیلیاں",
+              "content_en": "Observe how physical vs chemical changes appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں طبعی اور کیمیائی تبدیلیاں کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_phys_chem_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Physical vs Chemical Changes'?",
+              "prompt_ur": "سبق 'طبعی اور کیمیائی تبدیلیاں' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Physical vs Chemical Changes in real-life contexts",
+                  "ur": "طبعی اور کیمیائی تبدیلیاں کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Physical vs Chemical Changes builds real understanding and practical application skills.",
+              "explanation_ur": "طبعی اور کیمیائی تبدیلیاں کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_phys_chem_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Physical vs Chemical Changes.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے طبعی اور کیمیائی تبدیلیاں کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Physical vs Chemical Changes concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق طبعی اور کیمیائی تبدیلیاں کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_rusting",
+          "title_en": "Oxidation & Preventing Rust",
+          "title_ur": "زنگ لگنا اور اس سے بچاؤ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_phys_chem"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Oxidation & Preventing Rust.",
+              "ur": "زنگ لگنا اور اس سے بچاؤ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Oxidation & Preventing Rust to practical everyday situations.",
+              "ur": "زنگ لگنا اور اس سے بچاؤ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Oxidation & Preventing Rust is an essential building block in Chemistry. Understanding the core ideas of oxidation & preventing rust helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "زنگ لگنا اور اس سے بچاؤ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Oxidation & Preventing Rust",
+              "title_ur": "عملی مثال: زنگ لگنا اور اس سے بچاؤ",
+              "content_en": "Observe how oxidation & preventing rust appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں زنگ لگنا اور اس سے بچاؤ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_rusting_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Oxidation & Preventing Rust'?",
+              "prompt_ur": "سبق 'زنگ لگنا اور اس سے بچاؤ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Oxidation & Preventing Rust in real-life contexts",
+                  "ur": "زنگ لگنا اور اس سے بچاؤ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Oxidation & Preventing Rust builds real understanding and practical application skills.",
+              "explanation_ur": "زنگ لگنا اور اس سے بچاؤ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_rusting_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Oxidation & Preventing Rust.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے زنگ لگنا اور اس سے بچاؤ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Oxidation & Preventing Rust concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق زنگ لگنا اور اس سے بچاؤ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_combustion",
+          "title_en": "Burning & Fire Safety",
+          "title_ur": "جلنے کا عمل اور آگ سے تحفظ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_rusting"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Burning & Fire Safety.",
+              "ur": "جلنے کا عمل اور آگ سے تحفظ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Burning & Fire Safety to practical everyday situations.",
+              "ur": "جلنے کا عمل اور آگ سے تحفظ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Burning & Fire Safety is an essential building block in Chemistry. Understanding the core ideas of burning & fire safety helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "جلنے کا عمل اور آگ سے تحفظ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Burning & Fire Safety",
+              "title_ur": "عملی مثال: جلنے کا عمل اور آگ سے تحفظ",
+              "content_en": "Observe how burning & fire safety appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں جلنے کا عمل اور آگ سے تحفظ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_combustion_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Burning & Fire Safety'?",
+              "prompt_ur": "سبق 'جلنے کا عمل اور آگ سے تحفظ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Burning & Fire Safety in real-life contexts",
+                  "ur": "جلنے کا عمل اور آگ سے تحفظ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Burning & Fire Safety builds real understanding and practical application skills.",
+              "explanation_ur": "جلنے کا عمل اور آگ سے تحفظ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_combustion_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Burning & Fire Safety.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے جلنے کا عمل اور آگ سے تحفظ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Burning & Fire Safety concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق جلنے کا عمل اور آگ سے تحفظ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "chemistry_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Chemistry.",
+      "description_ur": "کیمیا کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "chem_salts",
+          "title_en": "Common Salts & Uses",
+          "title_ur": "عام نمکیات اور ان کے استعمال",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_combustion"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Common Salts & Uses.",
+              "ur": "عام نمکیات اور ان کے استعمال کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Common Salts & Uses to practical everyday situations.",
+              "ur": "عام نمکیات اور ان کے استعمال کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Common Salts & Uses is an essential building block in Chemistry. Understanding the core ideas of common salts & uses helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "عام نمکیات اور ان کے استعمال اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Common Salts & Uses",
+              "title_ur": "عملی مثال: عام نمکیات اور ان کے استعمال",
+              "content_en": "Observe how common salts & uses appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں عام نمکیات اور ان کے استعمال کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_salts_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Common Salts & Uses'?",
+              "prompt_ur": "سبق 'عام نمکیات اور ان کے استعمال' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Common Salts & Uses in real-life contexts",
+                  "ur": "عام نمکیات اور ان کے استعمال کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Common Salts & Uses builds real understanding and practical application skills.",
+              "explanation_ur": "عام نمکیات اور ان کے استعمال کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_salts_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Common Salts & Uses.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے عام نمکیات اور ان کے استعمال کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Common Salts & Uses concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق عام نمکیات اور ان کے استعمال کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_carbon",
+          "title_en": "Carbon & Fuels in Daily Life",
+          "title_ur": "کاربن اور روزمرہ ایندھن",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_salts"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Carbon & Fuels in Daily Life.",
+              "ur": "کاربن اور روزمرہ ایندھن کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Carbon & Fuels in Daily Life to practical everyday situations.",
+              "ur": "کاربن اور روزمرہ ایندھن کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Carbon & Fuels in Daily Life is an essential building block in Chemistry. Understanding the core ideas of carbon & fuels in daily life helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کاربن اور روزمرہ ایندھن اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Carbon & Fuels in Daily Life",
+              "title_ur": "عملی مثال: کاربن اور روزمرہ ایندھن",
+              "content_en": "Observe how carbon & fuels in daily life appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کاربن اور روزمرہ ایندھن کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_carbon_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Carbon & Fuels in Daily Life'?",
+              "prompt_ur": "سبق 'کاربن اور روزمرہ ایندھن' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Carbon & Fuels in Daily Life in real-life contexts",
+                  "ur": "کاربن اور روزمرہ ایندھن کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Carbon & Fuels in Daily Life builds real understanding and practical application skills.",
+              "explanation_ur": "کاربن اور روزمرہ ایندھن کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_carbon_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Carbon & Fuels in Daily Life.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کاربن اور روزمرہ ایندھن کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Carbon & Fuels in Daily Life concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کاربن اور روزمرہ ایندھن کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_water_chem",
+          "title_en": "Hard vs Soft Water",
+          "title_ur": "بھاری اور ہلکا پانی",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_carbon"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Hard vs Soft Water.",
+              "ur": "بھاری اور ہلکا پانی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Hard vs Soft Water to practical everyday situations.",
+              "ur": "بھاری اور ہلکا پانی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Hard vs Soft Water is an essential building block in Chemistry. Understanding the core ideas of hard vs soft water helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "بھاری اور ہلکا پانی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Hard vs Soft Water",
+              "title_ur": "عملی مثال: بھاری اور ہلکا پانی",
+              "content_en": "Observe how hard vs soft water appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں بھاری اور ہلکا پانی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_water_chem_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Hard vs Soft Water'?",
+              "prompt_ur": "سبق 'بھاری اور ہلکا پانی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Hard vs Soft Water in real-life contexts",
+                  "ur": "بھاری اور ہلکا پانی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Hard vs Soft Water builds real understanding and practical application skills.",
+              "explanation_ur": "بھاری اور ہلکا پانی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_water_chem_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Hard vs Soft Water.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے بھاری اور ہلکا پانی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Hard vs Soft Water concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق بھاری اور ہلکا پانی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_gases",
+          "title_en": "Oxygen, Nitrogen & CO2",
+          "title_ur": "آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_water_chem"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Oxygen, Nitrogen & CO2.",
+              "ur": "آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Oxygen, Nitrogen & CO2 to practical everyday situations.",
+              "ur": "آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Oxygen, Nitrogen & CO2 is an essential building block in Chemistry. Understanding the core ideas of oxygen, nitrogen & co2 helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Oxygen, Nitrogen & CO2",
+              "title_ur": "عملی مثال: آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ",
+              "content_en": "Observe how oxygen, nitrogen & co2 appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_gases_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Oxygen, Nitrogen & CO2'?",
+              "prompt_ur": "سبق 'آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Oxygen, Nitrogen & CO2 in real-life contexts",
+                  "ur": "آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Oxygen, Nitrogen & CO2 builds real understanding and practical application skills.",
+              "explanation_ur": "آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_gases_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Oxygen, Nitrogen & CO2.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Oxygen, Nitrogen & CO2 concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق آکسیجن، نائٹروجن اور کاربن ڈائی آکسائیڈ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_formulas",
+          "title_en": "Reading Simple Chemical Formulas",
+          "title_ur": "کیمیائی فارمولے پڑھنا",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_gases"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Reading Simple Chemical Formulas.",
+              "ur": "کیمیائی فارمولے پڑھنا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Reading Simple Chemical Formulas to practical everyday situations.",
+              "ur": "کیمیائی فارمولے پڑھنا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Reading Simple Chemical Formulas is an essential building block in Chemistry. Understanding the core ideas of reading simple chemical formulas helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کیمیائی فارمولے پڑھنا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Reading Simple Chemical Formulas",
+              "title_ur": "عملی مثال: کیمیائی فارمولے پڑھنا",
+              "content_en": "Observe how reading simple chemical formulas appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کیمیائی فارمولے پڑھنا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_formulas_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Reading Simple Chemical Formulas'?",
+              "prompt_ur": "سبق 'کیمیائی فارمولے پڑھنا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Reading Simple Chemical Formulas in real-life contexts",
+                  "ur": "کیمیائی فارمولے پڑھنا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Reading Simple Chemical Formulas builds real understanding and practical application skills.",
+              "explanation_ur": "کیمیائی فارمولے پڑھنا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_formulas_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Reading Simple Chemical Formulas.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کیمیائی فارمولے پڑھنا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Reading Simple Chemical Formulas concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کیمیائی فارمولے پڑھنا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "chemistry_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Chemistry.",
+      "description_ur": "کیمیا کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "chem_equations",
+          "title_en": "Word Equations in Chemistry",
+          "title_ur": "لفظی کیمیائی مساوات",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_formulas"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Word Equations in Chemistry.",
+              "ur": "لفظی کیمیائی مساوات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Word Equations in Chemistry to practical everyday situations.",
+              "ur": "لفظی کیمیائی مساوات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Word Equations in Chemistry is an essential building block in Chemistry. Understanding the core ideas of word equations in chemistry helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "لفظی کیمیائی مساوات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Word Equations in Chemistry",
+              "title_ur": "عملی مثال: لفظی کیمیائی مساوات",
+              "content_en": "Observe how word equations in chemistry appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں لفظی کیمیائی مساوات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_equations_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Word Equations in Chemistry'?",
+              "prompt_ur": "سبق 'لفظی کیمیائی مساوات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Word Equations in Chemistry in real-life contexts",
+                  "ur": "لفظی کیمیائی مساوات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Word Equations in Chemistry builds real understanding and practical application skills.",
+              "explanation_ur": "لفظی کیمیائی مساوات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_equations_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Word Equations in Chemistry.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے لفظی کیمیائی مساوات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Word Equations in Chemistry concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق لفظی کیمیائی مساوات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_conservation",
+          "title_en": "Conservation of Mass",
+          "title_ur": "بقائے کمیت کا قانون",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_equations"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Conservation of Mass.",
+              "ur": "بقائے کمیت کا قانون کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Conservation of Mass to practical everyday situations.",
+              "ur": "بقائے کمیت کا قانون کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Conservation of Mass is an essential building block in Chemistry. Understanding the core ideas of conservation of mass helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "بقائے کمیت کا قانون اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Conservation of Mass",
+              "title_ur": "عملی مثال: بقائے کمیت کا قانون",
+              "content_en": "Observe how conservation of mass appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں بقائے کمیت کا قانون کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_conservation_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Conservation of Mass'?",
+              "prompt_ur": "سبق 'بقائے کمیت کا قانون' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Conservation of Mass in real-life contexts",
+                  "ur": "بقائے کمیت کا قانون کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Conservation of Mass builds real understanding and practical application skills.",
+              "explanation_ur": "بقائے کمیت کا قانون کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_conservation_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Conservation of Mass.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے بقائے کمیت کا قانون کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Conservation of Mass concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق بقائے کمیت کا قانون کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_polymers",
+          "title_en": "Plastics & Responsible Use",
+          "title_ur": "پلاسٹک اور ذمہ دارانہ استعمال",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_conservation"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Plastics & Responsible Use.",
+              "ur": "پلاسٹک اور ذمہ دارانہ استعمال کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Plastics & Responsible Use to practical everyday situations.",
+              "ur": "پلاسٹک اور ذمہ دارانہ استعمال کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Plastics & Responsible Use is an essential building block in Chemistry. Understanding the core ideas of plastics & responsible use helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پلاسٹک اور ذمہ دارانہ استعمال اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Plastics & Responsible Use",
+              "title_ur": "عملی مثال: پلاسٹک اور ذمہ دارانہ استعمال",
+              "content_en": "Observe how plastics & responsible use appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پلاسٹک اور ذمہ دارانہ استعمال کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_polymers_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Plastics & Responsible Use'?",
+              "prompt_ur": "سبق 'پلاسٹک اور ذمہ دارانہ استعمال' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Plastics & Responsible Use in real-life contexts",
+                  "ur": "پلاسٹک اور ذمہ دارانہ استعمال کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Plastics & Responsible Use builds real understanding and practical application skills.",
+              "explanation_ur": "پلاسٹک اور ذمہ دارانہ استعمال کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_polymers_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Plastics & Responsible Use.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پلاسٹک اور ذمہ دارانہ استعمال کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Plastics & Responsible Use concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پلاسٹک اور ذمہ دارانہ استعمال کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_soaps",
+          "title_en": "How Soaps & Detergents Clean",
+          "title_ur": "صابن اور صفائی کی کیمیا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_polymers"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of How Soaps & Detergents Clean.",
+              "ur": "صابن اور صفائی کی کیمیا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply How Soaps & Detergents Clean to practical everyday situations.",
+              "ur": "صابن اور صفائی کی کیمیا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "How Soaps & Detergents Clean is an essential building block in Chemistry. Understanding the core ideas of how soaps & detergents clean helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "صابن اور صفائی کی کیمیا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: How Soaps & Detergents Clean",
+              "title_ur": "عملی مثال: صابن اور صفائی کی کیمیا",
+              "content_en": "Observe how how soaps & detergents clean appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں صابن اور صفائی کی کیمیا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_soaps_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'How Soaps & Detergents Clean'?",
+              "prompt_ur": "سبق 'صابن اور صفائی کی کیمیا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply How Soaps & Detergents Clean in real-life contexts",
+                  "ur": "صابن اور صفائی کی کیمیا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying How Soaps & Detergents Clean builds real understanding and practical application skills.",
+              "explanation_ur": "صابن اور صفائی کی کیمیا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_soaps_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of How Soaps & Detergents Clean.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے صابن اور صفائی کی کیمیا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce How Soaps & Detergents Clean concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق صابن اور صفائی کی کیمیا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_lab_safety",
+          "title_en": "Chemistry Safety Rules",
+          "title_ur": "کیمیا کے حفاظتی اصول",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "chem_soaps"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Chemistry Safety Rules.",
+              "ur": "کیمیا کے حفاظتی اصول کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Chemistry Safety Rules to practical everyday situations.",
+              "ur": "کیمیا کے حفاظتی اصول کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Chemistry Safety Rules is an essential building block in Chemistry. Understanding the core ideas of chemistry safety rules helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کیمیا کے حفاظتی اصول اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Chemistry Safety Rules",
+              "title_ur": "عملی مثال: کیمیا کے حفاظتی اصول",
+              "content_en": "Observe how chemistry safety rules appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کیمیا کے حفاظتی اصول کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_lab_safety_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Chemistry Safety Rules'?",
+              "prompt_ur": "سبق 'کیمیا کے حفاظتی اصول' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Chemistry Safety Rules in real-life contexts",
+                  "ur": "کیمیا کے حفاظتی اصول کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Chemistry Safety Rules builds real understanding and practical application skills.",
+              "explanation_ur": "کیمیا کے حفاظتی اصول کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_chem_lab_safety_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Chemistry Safety Rules.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کیمیا کے حفاظتی اصول کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Chemistry Safety Rules concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کیمیا کے حفاظتی اصول کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "bio_ch1",
+      "id": "biology_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Cells, Plants & Human Health",
-      "title_ur": "باب ۱: خلیے، پودے اور انسانی صحت",
-      "description_en": "Explore living cells, photosynthesis, and balanced nutrition.",
-      "description_ur": "جاندار خلیوں، ضیائی تالیف اور متوازن غذا کے بارے میں جانیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Biology.",
+      "description_ur": "حیاتیات کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -20,7 +20,10 @@
           "estimated_minutes": 15,
           "prerequisites": [],
           "objectives": [
-            {"en": "Recognize the cell as the basic building block of all living organisms.", "ur": "خلیے کو تمام جانداروں کی بنیادی اکائی کے طور پر پہچاننا۔"}
+            {
+              "en": "Recognize the cell as the basic building block of all living organisms.",
+              "ur": "خلیے کو تمام جانداروں کی بنیادی اکائی کے طور پر پہچاننا۔"
+            }
           ],
           "explanation_en": "All living things—plants, animals, and humans—are made of tiny building blocks called cells. The nucleus controls cell activities, while plant cells also have a stiff cell wall and green chloroplasts to make food using sunlight.",
           "explanation_ur": "تمام جاندار—پودے، جانور اور انسان—باریک اکائیوں سے بنے ہیں جنہیں خلیے (Cells) کہتے ہیں۔ مرکزہ (Nucleus) خلیے کے کاموں کو کنٹرول کرتا ہے، جبکہ پودوں کے خلیوں میں خلیاتی دیوار اور کلوروپلاسٹ بھی ہوتے ہیں۔",
@@ -40,10 +43,26 @@
               "prompt_en": "Which part of a cell controls most of its activities?",
               "prompt_ur": "خلیے کا کون سا حصہ اس کے زیادہ تر کاموں کو کنٹرول کرتا ہے؟",
               "options": [
-                {"key": "A", "en": "Nucleus", "ur": "مرکزہ (Nucleus)"},
-                {"key": "B", "en": "Cell wall", "ur": "خلیاتی دیوار"},
-                {"key": "C", "en": "Vacuole", "ur": "خالیہ (Vacuole)"},
-                {"key": "D", "en": "Skin", "ur": "جلد"}
+                {
+                  "key": "A",
+                  "en": "Nucleus",
+                  "ur": "مرکزہ (Nucleus)"
+                },
+                {
+                  "key": "B",
+                  "en": "Cell wall",
+                  "ur": "خلیاتی دیوار"
+                },
+                {
+                  "key": "C",
+                  "en": "Vacuole",
+                  "ur": "خالیہ (Vacuole)"
+                },
+                {
+                  "key": "D",
+                  "en": "Skin",
+                  "ur": "جلد"
+                }
               ],
               "correct_answer": "A",
               "explanation_en": "The nucleus acts as the control center of the cell.",
@@ -61,9 +80,14 @@
           "title_ur": "ضیائی تالیف اور انسانی غذائیت",
           "difficulty": "intermediate",
           "estimated_minutes": 20,
-          "prerequisites": ["bio_cells"],
+          "prerequisites": [
+            "bio_cells"
+          ],
           "objectives": [
-            {"en": "Describe how plants make food using sunlight, water, and carbon dioxide.", "ur": "پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ سے خوراک کیسے بناتے ہیں۔"}
+            {
+              "en": "Describe how plants make food using sunlight, water, and carbon dioxide.",
+              "ur": "پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ سے خوراک کیسے بناتے ہیں۔"
+            }
           ],
           "explanation_en": "Green plants make their own food through photosynthesis using sunlight, water, and carbon dioxide, releasing oxygen into the air. Humans need a balanced diet containing carbohydrates for energy, proteins for growth, and vitamins for protection.",
           "explanation_ur": "سبز پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ کی مدد سے ضیائی تالیف کے ذریعے اپنی خوراک بناتے ہیں اور آکسیجن خارج کرتے ہیں۔ انسانوں کو توانائی کے لیے کاربوہائیڈریٹس اور نشوونما کے لیے پروٹینز درکار ہیں۔",
@@ -83,16 +107,1724 @@
               "prompt_en": "Which gas do green plants release during photosynthesis?",
               "prompt_ur": "ضیائی تالیف کے دوران سبز پودے کون سی گیس خارج کرتے ہیں؟",
               "options": [
-                {"key": "A", "en": "Oxygen", "ur": "آکسیجن"},
-                {"key": "B", "en": "Carbon monoxide", "ur": "کاربن مونو آکسائیڈ"},
-                {"key": "C", "en": "Helium", "ur": "ہیلیم"},
-                {"key": "D", "en": "Neon", "ur": "نیون"}
+                {
+                  "key": "A",
+                  "en": "Oxygen",
+                  "ur": "آکسیجن"
+                },
+                {
+                  "key": "B",
+                  "en": "Carbon monoxide",
+                  "ur": "کاربن مونو آکسائیڈ"
+                },
+                {
+                  "key": "C",
+                  "en": "Helium",
+                  "ur": "ہیلیم"
+                },
+                {
+                  "key": "D",
+                  "en": "Neon",
+                  "ur": "نیون"
+                }
               ],
               "correct_answer": "A",
               "explanation_en": "Plants absorb carbon dioxide and release oxygen during photosynthesis.",
               "explanation_ur": "پودے ضیائی تالیف میں آکسیجن خارج کرتے ہیں۔",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_microscope",
+          "title_en": "Using a Microscope",
+          "title_ur": "خوردبین کا استعمال",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "bio_nutrition"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Using a Microscope.",
+              "ur": "خوردبین کا استعمال کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Using a Microscope to practical everyday situations.",
+              "ur": "خوردبین کا استعمال کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Using a Microscope is an essential building block in Biology. Understanding the core ideas of using a microscope helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "خوردبین کا استعمال اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Using a Microscope",
+              "title_ur": "عملی مثال: خوردبین کا استعمال",
+              "content_en": "Observe how using a microscope appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں خوردبین کا استعمال کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_microscope_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Using a Microscope'?",
+              "prompt_ur": "سبق 'خوردبین کا استعمال' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Using a Microscope in real-life contexts",
+                  "ur": "خوردبین کا استعمال کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Using a Microscope builds real understanding and practical application skills.",
+              "explanation_ur": "خوردبین کا استعمال کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_microscope_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Using a Microscope.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے خوردبین کا استعمال کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Using a Microscope concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق خوردبین کا استعمال کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_tissues",
+          "title_en": "Cells, Tissues & Organs",
+          "title_ur": "خلیے، بافتیں اور اعضاء",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "bio_microscope"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Cells, Tissues & Organs.",
+              "ur": "خلیے، بافتیں اور اعضاء کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Cells, Tissues & Organs to practical everyday situations.",
+              "ur": "خلیے، بافتیں اور اعضاء کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Cells, Tissues & Organs is an essential building block in Biology. Understanding the core ideas of cells, tissues & organs helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "خلیے، بافتیں اور اعضاء اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Cells, Tissues & Organs",
+              "title_ur": "عملی مثال: خلیے، بافتیں اور اعضاء",
+              "content_en": "Observe how cells, tissues & organs appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں خلیے، بافتیں اور اعضاء کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_tissues_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Cells, Tissues & Organs'?",
+              "prompt_ur": "سبق 'خلیے، بافتیں اور اعضاء' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Cells, Tissues & Organs in real-life contexts",
+                  "ur": "خلیے، بافتیں اور اعضاء کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Cells, Tissues & Organs builds real understanding and practical application skills.",
+              "explanation_ur": "خلیے، بافتیں اور اعضاء کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_tissues_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Cells, Tissues & Organs.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے خلیے، بافتیں اور اعضاء کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Cells, Tissues & Organs concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق خلیے، بافتیں اور اعضاء کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_plant_parts",
+          "title_en": "Roots, Stems & Leaves",
+          "title_ur": "جڑیں، تنے اور پتے",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "bio_tissues"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Roots, Stems & Leaves.",
+              "ur": "جڑیں، تنے اور پتے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Roots, Stems & Leaves to practical everyday situations.",
+              "ur": "جڑیں، تنے اور پتے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Roots, Stems & Leaves is an essential building block in Biology. Understanding the core ideas of roots, stems & leaves helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "جڑیں، تنے اور پتے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Roots, Stems & Leaves",
+              "title_ur": "عملی مثال: جڑیں، تنے اور پتے",
+              "content_en": "Observe how roots, stems & leaves appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں جڑیں، تنے اور پتے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_plant_parts_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Roots, Stems & Leaves'?",
+              "prompt_ur": "سبق 'جڑیں، تنے اور پتے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Roots, Stems & Leaves in real-life contexts",
+                  "ur": "جڑیں، تنے اور پتے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Roots, Stems & Leaves builds real understanding and practical application skills.",
+              "explanation_ur": "جڑیں، تنے اور پتے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_plant_parts_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Roots, Stems & Leaves.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے جڑیں، تنے اور پتے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Roots, Stems & Leaves concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق جڑیں، تنے اور پتے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "biology_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Biology.",
+      "description_ur": "حیاتیات کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "bio_pollination",
+          "title_en": "Flowers, Pollination & Seeds",
+          "title_ur": "پھول، زیرگی اور بیج",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "bio_plant_parts"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Flowers, Pollination & Seeds.",
+              "ur": "پھول، زیرگی اور بیج کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Flowers, Pollination & Seeds to practical everyday situations.",
+              "ur": "پھول، زیرگی اور بیج کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Flowers, Pollination & Seeds is an essential building block in Biology. Understanding the core ideas of flowers, pollination & seeds helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پھول، زیرگی اور بیج اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Flowers, Pollination & Seeds",
+              "title_ur": "عملی مثال: پھول، زیرگی اور بیج",
+              "content_en": "Observe how flowers, pollination & seeds appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پھول، زیرگی اور بیج کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_pollination_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Flowers, Pollination & Seeds'?",
+              "prompt_ur": "سبق 'پھول، زیرگی اور بیج' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Flowers, Pollination & Seeds in real-life contexts",
+                  "ur": "پھول، زیرگی اور بیج کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Flowers, Pollination & Seeds builds real understanding and practical application skills.",
+              "explanation_ur": "پھول، زیرگی اور بیج کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_pollination_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Flowers, Pollination & Seeds.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پھول، زیرگی اور بیج کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Flowers, Pollination & Seeds concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پھول، زیرگی اور بیج کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_digestive",
+          "title_en": "Human Digestive System",
+          "title_ur": "انسانی نظامِ انہضام",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "bio_pollination"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Human Digestive System.",
+              "ur": "انسانی نظامِ انہضام کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Human Digestive System to practical everyday situations.",
+              "ur": "انسانی نظامِ انہضام کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Human Digestive System is an essential building block in Biology. Understanding the core ideas of human digestive system helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "انسانی نظامِ انہضام اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Human Digestive System",
+              "title_ur": "عملی مثال: انسانی نظامِ انہضام",
+              "content_en": "Observe how human digestive system appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں انسانی نظامِ انہضام کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_digestive_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Human Digestive System'?",
+              "prompt_ur": "سبق 'انسانی نظامِ انہضام' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Human Digestive System in real-life contexts",
+                  "ur": "انسانی نظامِ انہضام کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Human Digestive System builds real understanding and practical application skills.",
+              "explanation_ur": "انسانی نظامِ انہضام کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_digestive_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Human Digestive System.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے انسانی نظامِ انہضام کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Human Digestive System concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق انسانی نظامِ انہضام کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_respiratory",
+          "title_en": "Breathing & Respiratory System",
+          "title_ur": "سانس لینے کا نظام",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_digestive"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Breathing & Respiratory System.",
+              "ur": "سانس لینے کا نظام کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Breathing & Respiratory System to practical everyday situations.",
+              "ur": "سانس لینے کا نظام کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Breathing & Respiratory System is an essential building block in Biology. Understanding the core ideas of breathing & respiratory system helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سانس لینے کا نظام اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Breathing & Respiratory System",
+              "title_ur": "عملی مثال: سانس لینے کا نظام",
+              "content_en": "Observe how breathing & respiratory system appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سانس لینے کا نظام کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_respiratory_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Breathing & Respiratory System'?",
+              "prompt_ur": "سبق 'سانس لینے کا نظام' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Breathing & Respiratory System in real-life contexts",
+                  "ur": "سانس لینے کا نظام کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Breathing & Respiratory System builds real understanding and practical application skills.",
+              "explanation_ur": "سانس لینے کا نظام کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_respiratory_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Breathing & Respiratory System.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سانس لینے کا نظام کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Breathing & Respiratory System concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سانس لینے کا نظام کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_circulatory",
+          "title_en": "Heart & Blood Circulation",
+          "title_ur": "دل اور دورانِ خون",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_respiratory"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Heart & Blood Circulation.",
+              "ur": "دل اور دورانِ خون کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Heart & Blood Circulation to practical everyday situations.",
+              "ur": "دل اور دورانِ خون کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Heart & Blood Circulation is an essential building block in Biology. Understanding the core ideas of heart & blood circulation helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دل اور دورانِ خون اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Heart & Blood Circulation",
+              "title_ur": "عملی مثال: دل اور دورانِ خون",
+              "content_en": "Observe how heart & blood circulation appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دل اور دورانِ خون کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_circulatory_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Heart & Blood Circulation'?",
+              "prompt_ur": "سبق 'دل اور دورانِ خون' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Heart & Blood Circulation in real-life contexts",
+                  "ur": "دل اور دورانِ خون کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Heart & Blood Circulation builds real understanding and practical application skills.",
+              "explanation_ur": "دل اور دورانِ خون کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_circulatory_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Heart & Blood Circulation.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دل اور دورانِ خون کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Heart & Blood Circulation concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دل اور دورانِ خون کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_skeleton",
+          "title_en": "Bones, Joints & Muscles",
+          "title_ur": "ہڈیاں، جوڑ اور عضلات",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_circulatory"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Bones, Joints & Muscles.",
+              "ur": "ہڈیاں، جوڑ اور عضلات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Bones, Joints & Muscles to practical everyday situations.",
+              "ur": "ہڈیاں، جوڑ اور عضلات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Bones, Joints & Muscles is an essential building block in Biology. Understanding the core ideas of bones, joints & muscles helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ہڈیاں، جوڑ اور عضلات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Bones, Joints & Muscles",
+              "title_ur": "عملی مثال: ہڈیاں، جوڑ اور عضلات",
+              "content_en": "Observe how bones, joints & muscles appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ہڈیاں، جوڑ اور عضلات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_skeleton_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Bones, Joints & Muscles'?",
+              "prompt_ur": "سبق 'ہڈیاں، جوڑ اور عضلات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Bones, Joints & Muscles in real-life contexts",
+                  "ur": "ہڈیاں، جوڑ اور عضلات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Bones, Joints & Muscles builds real understanding and practical application skills.",
+              "explanation_ur": "ہڈیاں، جوڑ اور عضلات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_skeleton_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Bones, Joints & Muscles.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ہڈیاں، جوڑ اور عضلات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Bones, Joints & Muscles concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ہڈیاں، جوڑ اور عضلات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "biology_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Biology.",
+      "description_ur": "حیاتیات کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "bio_nervous",
+          "title_en": "Brain & Five Senses",
+          "title_ur": "دماغ اور حواسِ خمسہ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_skeleton"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Brain & Five Senses.",
+              "ur": "دماغ اور حواسِ خمسہ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Brain & Five Senses to practical everyday situations.",
+              "ur": "دماغ اور حواسِ خمسہ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Brain & Five Senses is an essential building block in Biology. Understanding the core ideas of brain & five senses helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دماغ اور حواسِ خمسہ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Brain & Five Senses",
+              "title_ur": "عملی مثال: دماغ اور حواسِ خمسہ",
+              "content_en": "Observe how brain & five senses appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دماغ اور حواسِ خمسہ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_nervous_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Brain & Five Senses'?",
+              "prompt_ur": "سبق 'دماغ اور حواسِ خمسہ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Brain & Five Senses in real-life contexts",
+                  "ur": "دماغ اور حواسِ خمسہ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Brain & Five Senses builds real understanding and practical application skills.",
+              "explanation_ur": "دماغ اور حواسِ خمسہ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_nervous_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Brain & Five Senses.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دماغ اور حواسِ خمسہ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Brain & Five Senses concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دماغ اور حواسِ خمسہ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_microbes",
+          "title_en": "Helpful & Harmful Microbes",
+          "title_ur": "مفید اور نقصان دہ جراثیم",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_nervous"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Helpful & Harmful Microbes.",
+              "ur": "مفید اور نقصان دہ جراثیم کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Helpful & Harmful Microbes to practical everyday situations.",
+              "ur": "مفید اور نقصان دہ جراثیم کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Helpful & Harmful Microbes is an essential building block in Biology. Understanding the core ideas of helpful & harmful microbes helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مفید اور نقصان دہ جراثیم اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Helpful & Harmful Microbes",
+              "title_ur": "عملی مثال: مفید اور نقصان دہ جراثیم",
+              "content_en": "Observe how helpful & harmful microbes appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مفید اور نقصان دہ جراثیم کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_microbes_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Helpful & Harmful Microbes'?",
+              "prompt_ur": "سبق 'مفید اور نقصان دہ جراثیم' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Helpful & Harmful Microbes in real-life contexts",
+                  "ur": "مفید اور نقصان دہ جراثیم کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Helpful & Harmful Microbes builds real understanding and practical application skills.",
+              "explanation_ur": "مفید اور نقصان دہ جراثیم کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_microbes_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Helpful & Harmful Microbes.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مفید اور نقصان دہ جراثیم کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Helpful & Harmful Microbes concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مفید اور نقصان دہ جراثیم کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_immunity",
+          "title_en": "Hygiene, Vaccines & Immunity",
+          "title_ur": "صفائی، ویکسین اور قوتِ مدافعت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_microbes"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Hygiene, Vaccines & Immunity.",
+              "ur": "صفائی، ویکسین اور قوتِ مدافعت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Hygiene, Vaccines & Immunity to practical everyday situations.",
+              "ur": "صفائی، ویکسین اور قوتِ مدافعت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Hygiene, Vaccines & Immunity is an essential building block in Biology. Understanding the core ideas of hygiene, vaccines & immunity helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "صفائی، ویکسین اور قوتِ مدافعت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Hygiene, Vaccines & Immunity",
+              "title_ur": "عملی مثال: صفائی، ویکسین اور قوتِ مدافعت",
+              "content_en": "Observe how hygiene, vaccines & immunity appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں صفائی، ویکسین اور قوتِ مدافعت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_immunity_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Hygiene, Vaccines & Immunity'?",
+              "prompt_ur": "سبق 'صفائی، ویکسین اور قوتِ مدافعت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Hygiene, Vaccines & Immunity in real-life contexts",
+                  "ur": "صفائی، ویکسین اور قوتِ مدافعت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Hygiene, Vaccines & Immunity builds real understanding and practical application skills.",
+              "explanation_ur": "صفائی، ویکسین اور قوتِ مدافعت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_immunity_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Hygiene, Vaccines & Immunity.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے صفائی، ویکسین اور قوتِ مدافعت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Hygiene, Vaccines & Immunity concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق صفائی، ویکسین اور قوتِ مدافعت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_classification",
+          "title_en": "Classifying Animals & Plants",
+          "title_ur": "جانوروں اور پودوں کی درجہ بندی",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_immunity"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Classifying Animals & Plants.",
+              "ur": "جانوروں اور پودوں کی درجہ بندی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Classifying Animals & Plants to practical everyday situations.",
+              "ur": "جانوروں اور پودوں کی درجہ بندی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Classifying Animals & Plants is an essential building block in Biology. Understanding the core ideas of classifying animals & plants helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "جانوروں اور پودوں کی درجہ بندی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Classifying Animals & Plants",
+              "title_ur": "عملی مثال: جانوروں اور پودوں کی درجہ بندی",
+              "content_en": "Observe how classifying animals & plants appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں جانوروں اور پودوں کی درجہ بندی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_classification_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Classifying Animals & Plants'?",
+              "prompt_ur": "سبق 'جانوروں اور پودوں کی درجہ بندی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Classifying Animals & Plants in real-life contexts",
+                  "ur": "جانوروں اور پودوں کی درجہ بندی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Classifying Animals & Plants builds real understanding and practical application skills.",
+              "explanation_ur": "جانوروں اور پودوں کی درجہ بندی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_classification_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Classifying Animals & Plants.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے جانوروں اور پودوں کی درجہ بندی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Classifying Animals & Plants concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق جانوروں اور پودوں کی درجہ بندی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_ecosystems",
+          "title_en": "Habitats & Ecosystems",
+          "title_ur": "مسکن اور ماحولیاتی نظام",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_classification"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Habitats & Ecosystems.",
+              "ur": "مسکن اور ماحولیاتی نظام کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Habitats & Ecosystems to practical everyday situations.",
+              "ur": "مسکن اور ماحولیاتی نظام کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Habitats & Ecosystems is an essential building block in Biology. Understanding the core ideas of habitats & ecosystems helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مسکن اور ماحولیاتی نظام اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Habitats & Ecosystems",
+              "title_ur": "عملی مثال: مسکن اور ماحولیاتی نظام",
+              "content_en": "Observe how habitats & ecosystems appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مسکن اور ماحولیاتی نظام کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_ecosystems_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Habitats & Ecosystems'?",
+              "prompt_ur": "سبق 'مسکن اور ماحولیاتی نظام' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Habitats & Ecosystems in real-life contexts",
+                  "ur": "مسکن اور ماحولیاتی نظام کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Habitats & Ecosystems builds real understanding and practical application skills.",
+              "explanation_ur": "مسکن اور ماحولیاتی نظام کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_ecosystems_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Habitats & Ecosystems.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مسکن اور ماحولیاتی نظام کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Habitats & Ecosystems concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مسکن اور ماحولیاتی نظام کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "biology_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Biology.",
+      "description_ur": "حیاتیات کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "bio_food_chains",
+          "title_en": "Food Chains & Food Webs",
+          "title_ur": "غذائی زنجیر اور غذائی جال",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_ecosystems"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Food Chains & Food Webs.",
+              "ur": "غذائی زنجیر اور غذائی جال کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Food Chains & Food Webs to practical everyday situations.",
+              "ur": "غذائی زنجیر اور غذائی جال کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Food Chains & Food Webs is an essential building block in Biology. Understanding the core ideas of food chains & food webs helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "غذائی زنجیر اور غذائی جال اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Food Chains & Food Webs",
+              "title_ur": "عملی مثال: غذائی زنجیر اور غذائی جال",
+              "content_en": "Observe how food chains & food webs appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں غذائی زنجیر اور غذائی جال کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_food_chains_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Food Chains & Food Webs'?",
+              "prompt_ur": "سبق 'غذائی زنجیر اور غذائی جال' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Food Chains & Food Webs in real-life contexts",
+                  "ur": "غذائی زنجیر اور غذائی جال کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Food Chains & Food Webs builds real understanding and practical application skills.",
+              "explanation_ur": "غذائی زنجیر اور غذائی جال کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_food_chains_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Food Chains & Food Webs.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے غذائی زنجیر اور غذائی جال کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Food Chains & Food Webs concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق غذائی زنجیر اور غذائی جال کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_adaptation",
+          "title_en": "Animal & Plant Adaptations",
+          "title_ur": "جانداروں کی ماحولیاتی مطابقت",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_food_chains"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Animal & Plant Adaptations.",
+              "ur": "جانداروں کی ماحولیاتی مطابقت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Animal & Plant Adaptations to practical everyday situations.",
+              "ur": "جانداروں کی ماحولیاتی مطابقت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Animal & Plant Adaptations is an essential building block in Biology. Understanding the core ideas of animal & plant adaptations helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "جانداروں کی ماحولیاتی مطابقت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Animal & Plant Adaptations",
+              "title_ur": "عملی مثال: جانداروں کی ماحولیاتی مطابقت",
+              "content_en": "Observe how animal & plant adaptations appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں جانداروں کی ماحولیاتی مطابقت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_adaptation_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Animal & Plant Adaptations'?",
+              "prompt_ur": "سبق 'جانداروں کی ماحولیاتی مطابقت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Animal & Plant Adaptations in real-life contexts",
+                  "ur": "جانداروں کی ماحولیاتی مطابقت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Animal & Plant Adaptations builds real understanding and practical application skills.",
+              "explanation_ur": "جانداروں کی ماحولیاتی مطابقت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_adaptation_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Animal & Plant Adaptations.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے جانداروں کی ماحولیاتی مطابقت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Animal & Plant Adaptations concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق جانداروں کی ماحولیاتی مطابقت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_water_plants",
+          "title_en": "Transpiration in Plants",
+          "title_ur": "پودوں میں عملِ تبخیر",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_adaptation"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Transpiration in Plants.",
+              "ur": "پودوں میں عملِ تبخیر کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Transpiration in Plants to practical everyday situations.",
+              "ur": "پودوں میں عملِ تبخیر کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Transpiration in Plants is an essential building block in Biology. Understanding the core ideas of transpiration in plants helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پودوں میں عملِ تبخیر اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Transpiration in Plants",
+              "title_ur": "عملی مثال: پودوں میں عملِ تبخیر",
+              "content_en": "Observe how transpiration in plants appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پودوں میں عملِ تبخیر کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_water_plants_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Transpiration in Plants'?",
+              "prompt_ur": "سبق 'پودوں میں عملِ تبخیر' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Transpiration in Plants in real-life contexts",
+                  "ur": "پودوں میں عملِ تبخیر کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Transpiration in Plants builds real understanding and practical application skills.",
+              "explanation_ur": "پودوں میں عملِ تبخیر کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_water_plants_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Transpiration in Plants.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پودوں میں عملِ تبخیر کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Transpiration in Plants concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پودوں میں عملِ تبخیر کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_genetics",
+          "title_en": "Traits & Inheritance Basics",
+          "title_ur": "وراثت اور خصوصیات کی منتقلی",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_water_plants"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Traits & Inheritance Basics.",
+              "ur": "وراثت اور خصوصیات کی منتقلی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Traits & Inheritance Basics to practical everyday situations.",
+              "ur": "وراثت اور خصوصیات کی منتقلی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Traits & Inheritance Basics is an essential building block in Biology. Understanding the core ideas of traits & inheritance basics helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "وراثت اور خصوصیات کی منتقلی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Traits & Inheritance Basics",
+              "title_ur": "عملی مثال: وراثت اور خصوصیات کی منتقلی",
+              "content_en": "Observe how traits & inheritance basics appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں وراثت اور خصوصیات کی منتقلی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_genetics_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Traits & Inheritance Basics'?",
+              "prompt_ur": "سبق 'وراثت اور خصوصیات کی منتقلی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Traits & Inheritance Basics in real-life contexts",
+                  "ur": "وراثت اور خصوصیات کی منتقلی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Traits & Inheritance Basics builds real understanding and practical application skills.",
+              "explanation_ur": "وراثت اور خصوصیات کی منتقلی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_genetics_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Traits & Inheritance Basics.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے وراثت اور خصوصیات کی منتقلی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Traits & Inheritance Basics concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق وراثت اور خصوصیات کی منتقلی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_conservation",
+          "title_en": "Protecting Biodiversity",
+          "title_ur": "حیاتیاتی تنوع کا تحفظ",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "bio_genetics"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Protecting Biodiversity.",
+              "ur": "حیاتیاتی تنوع کا تحفظ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Protecting Biodiversity to practical everyday situations.",
+              "ur": "حیاتیاتی تنوع کا تحفظ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Protecting Biodiversity is an essential building block in Biology. Understanding the core ideas of protecting biodiversity helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حیاتیاتی تنوع کا تحفظ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Protecting Biodiversity",
+              "title_ur": "عملی مثال: حیاتیاتی تنوع کا تحفظ",
+              "content_en": "Observe how protecting biodiversity appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حیاتیاتی تنوع کا تحفظ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_conservation_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Protecting Biodiversity'?",
+              "prompt_ur": "سبق 'حیاتیاتی تنوع کا تحفظ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Protecting Biodiversity in real-life contexts",
+                  "ur": "حیاتیاتی تنوع کا تحفظ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Protecting Biodiversity builds real understanding and practical application skills.",
+              "explanation_ur": "حیاتیاتی تنوع کا تحفظ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_bio_conservation_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Protecting Biodiversity.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حیاتیاتی تنوع کا تحفظ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Protecting Biodiversity concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حیاتیاتی تنوع کا تحفظ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

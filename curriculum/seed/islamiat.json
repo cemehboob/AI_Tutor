@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "isl_ch1",
+      "id": "islamiat_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Core Ethics, Honesty & Respect",
-      "title_ur": "باب ۱: بنیادی اخلاقیات، سچائی اور احترام",
-      "description_en": "Learn foundational Islamic values of honesty, kindness, and respect.",
-      "description_ur": "سچائی، امانت داری، حسنِ سلوک اور احترام کی بنیادی تعلیمات سیکھیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Islamiat.",
+      "description_ur": "اسلامیات کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -20,7 +20,10 @@
           "estimated_minutes": 15,
           "prerequisites": [],
           "objectives": [
-            {"en": "Understand why truthfulness (Sidq) and trustworthiness (Amanah) build strong communities.", "ur": "سچائی (صدق) اور امانت داری کی اہمیت کو سمجھنا۔"}
+            {
+              "en": "Understand why truthfulness (Sidq) and trustworthiness (Amanah) build strong communities.",
+              "ur": "سچائی (صدق) اور امانت داری کی اہمیت کو سمجھنا۔"
+            }
           ],
           "explanation_en": "Islam places great emphasis on truthfulness (Sidq) and trustworthiness (Amanah). Speaking the truth, keeping promises, and taking care of things entrusted to us earn trust and peace in society.",
           "explanation_ur": "اسلام میں سچائی (صدق) اور امانت داری (امانت) کو بہت اہمیت حاصل ہے۔ سچ بولنا، وعدہ پورا کرنا اور امانت کی حفاظت کرنا معاشرے میں اعتماد اور امن پیدا کرتا ہے۔",
@@ -40,10 +43,26 @@
               "prompt_en": "What does 'Amanah' mean?",
               "prompt_ur": "'امانت' کا کیا مطلب ہے؟",
               "options": [
-                {"key": "A", "en": "Anger", "ur": "غصہ"},
-                {"key": "B", "en": "Trustworthiness and fulfilling responsibilities", "ur": "امانت داری اور ذمہ داری نبھانا"},
-                {"key": "C", "en": "Laziness", "ur": "سستی"},
-                {"key": "D", "en": "Boasting", "ur": "فخر کرنا"}
+                {
+                  "key": "A",
+                  "en": "Anger",
+                  "ur": "غصہ"
+                },
+                {
+                  "key": "B",
+                  "en": "Trustworthiness and fulfilling responsibilities",
+                  "ur": "امانت داری اور ذمہ داری نبھانا"
+                },
+                {
+                  "key": "C",
+                  "en": "Laziness",
+                  "ur": "سستی"
+                },
+                {
+                  "key": "D",
+                  "en": "Boasting",
+                  "ur": "فخر کرنا"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Amanah means trustworthiness and safeguarding responsibilities.",
@@ -61,9 +80,14 @@
           "title_ur": "والدین و اساتذہ کا احترام اور حصولِ علم",
           "difficulty": "intermediate",
           "estimated_minutes": 15,
-          "prerequisites": ["isl_ethics"],
+          "prerequisites": [
+            "isl_ethics"
+          ],
           "objectives": [
-            {"en": "Explain the importance of kindness to parents and lifelong learning.", "ur": "والدین کے ساتھ حسنِ سلوک اور حصولِ علم کی اہمیت بیان کرنا۔"}
+            {
+              "en": "Explain the importance of kindness to parents and lifelong learning.",
+              "ur": "والدین کے ساتھ حسنِ سلوک اور حصولِ علم کی اہمیت بیان کرنا۔"
+            }
           ],
           "explanation_en": "Respecting parents, teachers, and elders is a core ethical duty. Islam also strongly encourages both men and women to seek beneficial knowledge throughout life and use it to help others.",
           "explanation_ur": "والدین، اساتذہ اور بڑوں کا احترام بنیادی اخلاقی فریضہ ہے۔ اسلام تمام مردوں اور عورتوں کو نفع بخش علم حاصل کرنے اور اسے دوسروں کی بھلائی کے لیے استعمال کرنے کی ترغیب دیتا ہے۔",
@@ -83,16 +107,1724 @@
               "prompt_en": "How should we treat parents and teachers?",
               "prompt_ur": "ہمیں والدین اور اساتذہ کے ساتھ کیسا رویہ رکھنا چاہیے؟",
               "options": [
-                {"key": "A", "en": "With kindness, respect, and polite words", "ur": "نرمی، احترام اور شائستہ الفاظ کے ساتھ"},
-                {"key": "B", "en": "By ignoring their advice", "ur": "ان کی نصیحت نظر انداز کر کے"},
-                {"key": "C", "en": "With impatience", "ur": "بے صبری کے ساتھ"},
-                {"key": "D", "en": "Only when convenient", "ur": "صرف ضرورت کے وقت"}
+                {
+                  "key": "A",
+                  "en": "With kindness, respect, and polite words",
+                  "ur": "نرمی، احترام اور شائستہ الفاظ کے ساتھ"
+                },
+                {
+                  "key": "B",
+                  "en": "By ignoring their advice",
+                  "ur": "ان کی نصیحت نظر انداز کر کے"
+                },
+                {
+                  "key": "C",
+                  "en": "With impatience",
+                  "ur": "بے صبری کے ساتھ"
+                },
+                {
+                  "key": "D",
+                  "en": "Only when convenient",
+                  "ur": "صرف ضرورت کے وقت"
+                }
               ],
               "correct_answer": "A",
               "explanation_en": "Kindness, gratitude, and polite speech are core duties toward parents and teachers.",
               "explanation_ur": "نرمی، شکر گزاری اور احترام والدین اور اساتذہ کا حق ہے۔",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_tauheed",
+          "title_en": "Belief in One God (توحید)",
+          "title_ur": "عقیدۂ توحید کا تعارف",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "isl_respect"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Belief in One God (توحید).",
+              "ur": "عقیدۂ توحید کا تعارف کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Belief in One God (توحید) to practical everyday situations.",
+              "ur": "عقیدۂ توحید کا تعارف کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Belief in One God (توحید) is an essential building block in Islamiat. Understanding the core ideas of belief in one god (توحید) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "عقیدۂ توحید کا تعارف اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Belief in One God (توحید)",
+              "title_ur": "عملی مثال: عقیدۂ توحید کا تعارف",
+              "content_en": "Observe how belief in one god (توحید) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں عقیدۂ توحید کا تعارف کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_tauheed_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Belief in One God (توحید)'?",
+              "prompt_ur": "سبق 'عقیدۂ توحید کا تعارف' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Belief in One God (توحید) in real-life contexts",
+                  "ur": "عقیدۂ توحید کا تعارف کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Belief in One God (توحید) builds real understanding and practical application skills.",
+              "explanation_ur": "عقیدۂ توحید کا تعارف کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_tauheed_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Belief in One God (توحید).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے عقیدۂ توحید کا تعارف کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Belief in One God (توحید) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق عقیدۂ توحید کا تعارف کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_risalat",
+          "title_en": "Prophethood (رسالت)",
+          "title_ur": "عقیدۂ رسالت اور انبیاء کرام",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "isl_tauheed"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Prophethood (رسالت).",
+              "ur": "عقیدۂ رسالت اور انبیاء کرام کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Prophethood (رسالت) to practical everyday situations.",
+              "ur": "عقیدۂ رسالت اور انبیاء کرام کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Prophethood (رسالت) is an essential building block in Islamiat. Understanding the core ideas of prophethood (رسالت) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "عقیدۂ رسالت اور انبیاء کرام اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Prophethood (رسالت)",
+              "title_ur": "عملی مثال: عقیدۂ رسالت اور انبیاء کرام",
+              "content_en": "Observe how prophethood (رسالت) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں عقیدۂ رسالت اور انبیاء کرام کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_risalat_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Prophethood (رسالت)'?",
+              "prompt_ur": "سبق 'عقیدۂ رسالت اور انبیاء کرام' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Prophethood (رسالت) in real-life contexts",
+                  "ur": "عقیدۂ رسالت اور انبیاء کرام کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Prophethood (رسالت) builds real understanding and practical application skills.",
+              "explanation_ur": "عقیدۂ رسالت اور انبیاء کرام کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_risalat_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Prophethood (رسالت).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے عقیدۂ رسالت اور انبیاء کرام کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Prophethood (رسالت) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق عقیدۂ رسالت اور انبیاء کرام کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_quran",
+          "title_en": "The Holy Quran: Guidance for All",
+          "title_ur": "قرآنِ مجید: انسانیت کے لیے ہدایت",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "isl_risalat"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of The Holy Quran: Guidance for All.",
+              "ur": "قرآنِ مجید: انسانیت کے لیے ہدایت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply The Holy Quran: Guidance for All to practical everyday situations.",
+              "ur": "قرآنِ مجید: انسانیت کے لیے ہدایت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "The Holy Quran: Guidance for All is an essential building block in Islamiat. Understanding the core ideas of the holy quran: guidance for all helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "قرآنِ مجید: انسانیت کے لیے ہدایت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: The Holy Quran: Guidance for All",
+              "title_ur": "عملی مثال: قرآنِ مجید: انسانیت کے لیے ہدایت",
+              "content_en": "Observe how the holy quran: guidance for all appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں قرآنِ مجید: انسانیت کے لیے ہدایت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_quran_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'The Holy Quran: Guidance for All'?",
+              "prompt_ur": "سبق 'قرآنِ مجید: انسانیت کے لیے ہدایت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply The Holy Quran: Guidance for All in real-life contexts",
+                  "ur": "قرآنِ مجید: انسانیت کے لیے ہدایت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying The Holy Quran: Guidance for All builds real understanding and practical application skills.",
+              "explanation_ur": "قرآنِ مجید: انسانیت کے لیے ہدایت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_quran_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of The Holy Quran: Guidance for All.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے قرآنِ مجید: انسانیت کے لیے ہدایت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce The Holy Quran: Guidance for All concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق قرآنِ مجید: انسانیت کے لیے ہدایت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "islamiat_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Islamiat.",
+      "description_ur": "اسلامیات کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "isl_pillars",
+          "title_en": "Five Pillars of Islam",
+          "title_ur": "اسلام کے پانچ بنیادی ارکان",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "isl_quran"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Five Pillars of Islam.",
+              "ur": "اسلام کے پانچ بنیادی ارکان کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Five Pillars of Islam to practical everyday situations.",
+              "ur": "اسلام کے پانچ بنیادی ارکان کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Five Pillars of Islam is an essential building block in Islamiat. Understanding the core ideas of five pillars of islam helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اسلام کے پانچ بنیادی ارکان اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Five Pillars of Islam",
+              "title_ur": "عملی مثال: اسلام کے پانچ بنیادی ارکان",
+              "content_en": "Observe how five pillars of islam appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اسلام کے پانچ بنیادی ارکان کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_pillars_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Five Pillars of Islam'?",
+              "prompt_ur": "سبق 'اسلام کے پانچ بنیادی ارکان' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Five Pillars of Islam in real-life contexts",
+                  "ur": "اسلام کے پانچ بنیادی ارکان کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Five Pillars of Islam builds real understanding and practical application skills.",
+              "explanation_ur": "اسلام کے پانچ بنیادی ارکان کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_pillars_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Five Pillars of Islam.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اسلام کے پانچ بنیادی ارکان کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Five Pillars of Islam concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اسلام کے پانچ بنیادی ارکان کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_namaz",
+          "title_en": "Importance of Prayer (نماز)",
+          "title_ur": "نماز کی اہمیت اور پابندی",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "isl_pillars"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Importance of Prayer (نماز).",
+              "ur": "نماز کی اہمیت اور پابندی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Importance of Prayer (نماز) to practical everyday situations.",
+              "ur": "نماز کی اہمیت اور پابندی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Importance of Prayer (نماز) is an essential building block in Islamiat. Understanding the core ideas of importance of prayer (نماز) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "نماز کی اہمیت اور پابندی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Importance of Prayer (نماز)",
+              "title_ur": "عملی مثال: نماز کی اہمیت اور پابندی",
+              "content_en": "Observe how importance of prayer (نماز) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں نماز کی اہمیت اور پابندی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_namaz_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Importance of Prayer (نماز)'?",
+              "prompt_ur": "سبق 'نماز کی اہمیت اور پابندی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Importance of Prayer (نماز) in real-life contexts",
+                  "ur": "نماز کی اہمیت اور پابندی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Importance of Prayer (نماز) builds real understanding and practical application skills.",
+              "explanation_ur": "نماز کی اہمیت اور پابندی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_namaz_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Importance of Prayer (نماز).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے نماز کی اہمیت اور پابندی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Importance of Prayer (نماز) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق نماز کی اہمیت اور پابندی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_roza",
+          "title_en": "Fasting & Self-Discipline (روزہ)",
+          "title_ur": "روزہ اور صبر و تقویٰ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_namaz"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Fasting & Self-Discipline (روزہ).",
+              "ur": "روزہ اور صبر و تقویٰ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Fasting & Self-Discipline (روزہ) to practical everyday situations.",
+              "ur": "روزہ اور صبر و تقویٰ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Fasting & Self-Discipline (روزہ) is an essential building block in Islamiat. Understanding the core ideas of fasting & self-discipline (روزہ) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "روزہ اور صبر و تقویٰ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Fasting & Self-Discipline (روزہ)",
+              "title_ur": "عملی مثال: روزہ اور صبر و تقویٰ",
+              "content_en": "Observe how fasting & self-discipline (روزہ) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں روزہ اور صبر و تقویٰ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_roza_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Fasting & Self-Discipline (روزہ)'?",
+              "prompt_ur": "سبق 'روزہ اور صبر و تقویٰ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Fasting & Self-Discipline (روزہ) in real-life contexts",
+                  "ur": "روزہ اور صبر و تقویٰ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Fasting & Self-Discipline (روزہ) builds real understanding and practical application skills.",
+              "explanation_ur": "روزہ اور صبر و تقویٰ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_roza_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Fasting & Self-Discipline (روزہ).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے روزہ اور صبر و تقویٰ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Fasting & Self-Discipline (روزہ) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق روزہ اور صبر و تقویٰ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_zakat",
+          "title_en": "Charity & Helping the Needy (زکوٰۃ و صدقہ)",
+          "title_ur": "زکوٰۃ، صدقہ اور مستحقین کی مدد",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_roza"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Charity & Helping the Needy (زکوٰۃ و صدقہ).",
+              "ur": "زکوٰۃ، صدقہ اور مستحقین کی مدد کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Charity & Helping the Needy (زکوٰۃ و صدقہ) to practical everyday situations.",
+              "ur": "زکوٰۃ، صدقہ اور مستحقین کی مدد کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Charity & Helping the Needy (زکوٰۃ و صدقہ) is an essential building block in Islamiat. Understanding the core ideas of charity & helping the needy (زکوٰۃ و صدقہ) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "زکوٰۃ، صدقہ اور مستحقین کی مدد اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Charity & Helping the Needy (زکوٰۃ و صدقہ)",
+              "title_ur": "عملی مثال: زکوٰۃ، صدقہ اور مستحقین کی مدد",
+              "content_en": "Observe how charity & helping the needy (زکوٰۃ و صدقہ) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں زکوٰۃ، صدقہ اور مستحقین کی مدد کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_zakat_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Charity & Helping the Needy (زکوٰۃ و صدقہ)'?",
+              "prompt_ur": "سبق 'زکوٰۃ، صدقہ اور مستحقین کی مدد' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Charity & Helping the Needy (زکوٰۃ و صدقہ) in real-life contexts",
+                  "ur": "زکوٰۃ، صدقہ اور مستحقین کی مدد کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Charity & Helping the Needy (زکوٰۃ و صدقہ) builds real understanding and practical application skills.",
+              "explanation_ur": "زکوٰۃ، صدقہ اور مستحقین کی مدد کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_zakat_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Charity & Helping the Needy (زکوٰۃ و صدقہ).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے زکوٰۃ، صدقہ اور مستحقین کی مدد کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Charity & Helping the Needy (زکوٰۃ و صدقہ) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق زکوٰۃ، صدقہ اور مستحقین کی مدد کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_hajj",
+          "title_en": "Hajj & Brotherhood (حج اور اخوت)",
+          "title_ur": "حج اور اسلامی اخوت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_zakat"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Hajj & Brotherhood (حج اور اخوت).",
+              "ur": "حج اور اسلامی اخوت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Hajj & Brotherhood (حج اور اخوت) to practical everyday situations.",
+              "ur": "حج اور اسلامی اخوت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Hajj & Brotherhood (حج اور اخوت) is an essential building block in Islamiat. Understanding the core ideas of hajj & brotherhood (حج اور اخوت) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حج اور اسلامی اخوت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Hajj & Brotherhood (حج اور اخوت)",
+              "title_ur": "عملی مثال: حج اور اسلامی اخوت",
+              "content_en": "Observe how hajj & brotherhood (حج اور اخوت) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حج اور اسلامی اخوت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_hajj_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Hajj & Brotherhood (حج اور اخوت)'?",
+              "prompt_ur": "سبق 'حج اور اسلامی اخوت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Hajj & Brotherhood (حج اور اخوت) in real-life contexts",
+                  "ur": "حج اور اسلامی اخوت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Hajj & Brotherhood (حج اور اخوت) builds real understanding and practical application skills.",
+              "explanation_ur": "حج اور اسلامی اخوت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_hajj_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Hajj & Brotherhood (حج اور اخوت).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حج اور اسلامی اخوت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Hajj & Brotherhood (حج اور اخوت) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حج اور اسلامی اخوت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "islamiat_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Islamiat.",
+      "description_ur": "اسلامیات کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "isl_cleanliness",
+          "title_en": "Cleanliness is Half of Faith (صفائی)",
+          "title_ur": "صفائی نصف ایمان ہے",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_hajj"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Cleanliness is Half of Faith (صفائی).",
+              "ur": "صفائی نصف ایمان ہے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Cleanliness is Half of Faith (صفائی) to practical everyday situations.",
+              "ur": "صفائی نصف ایمان ہے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Cleanliness is Half of Faith (صفائی) is an essential building block in Islamiat. Understanding the core ideas of cleanliness is half of faith (صفائی) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "صفائی نصف ایمان ہے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Cleanliness is Half of Faith (صفائی)",
+              "title_ur": "عملی مثال: صفائی نصف ایمان ہے",
+              "content_en": "Observe how cleanliness is half of faith (صفائی) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں صفائی نصف ایمان ہے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_cleanliness_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Cleanliness is Half of Faith (صفائی)'?",
+              "prompt_ur": "سبق 'صفائی نصف ایمان ہے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Cleanliness is Half of Faith (صفائی) in real-life contexts",
+                  "ur": "صفائی نصف ایمان ہے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Cleanliness is Half of Faith (صفائی) builds real understanding and practical application skills.",
+              "explanation_ur": "صفائی نصف ایمان ہے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_cleanliness_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Cleanliness is Half of Faith (صفائی).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے صفائی نصف ایمان ہے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Cleanliness is Half of Faith (صفائی) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق صفائی نصف ایمان ہے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_kindness",
+          "title_en": "Kindness to Neighbors & Animals",
+          "title_ur": "پڑوسیوں اور جانوروں سے حسنِ سلوک",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_cleanliness"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Kindness to Neighbors & Animals.",
+              "ur": "پڑوسیوں اور جانوروں سے حسنِ سلوک کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Kindness to Neighbors & Animals to practical everyday situations.",
+              "ur": "پڑوسیوں اور جانوروں سے حسنِ سلوک کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Kindness to Neighbors & Animals is an essential building block in Islamiat. Understanding the core ideas of kindness to neighbors & animals helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پڑوسیوں اور جانوروں سے حسنِ سلوک اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Kindness to Neighbors & Animals",
+              "title_ur": "عملی مثال: پڑوسیوں اور جانوروں سے حسنِ سلوک",
+              "content_en": "Observe how kindness to neighbors & animals appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پڑوسیوں اور جانوروں سے حسنِ سلوک کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_kindness_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Kindness to Neighbors & Animals'?",
+              "prompt_ur": "سبق 'پڑوسیوں اور جانوروں سے حسنِ سلوک' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Kindness to Neighbors & Animals in real-life contexts",
+                  "ur": "پڑوسیوں اور جانوروں سے حسنِ سلوک کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Kindness to Neighbors & Animals builds real understanding and practical application skills.",
+              "explanation_ur": "پڑوسیوں اور جانوروں سے حسنِ سلوک کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_kindness_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Kindness to Neighbors & Animals.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پڑوسیوں اور جانوروں سے حسنِ سلوک کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Kindness to Neighbors & Animals concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پڑوسیوں اور جانوروں سے حسنِ سلوک کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_patience",
+          "title_en": "Patience & Gratitude (صبر و شکر)",
+          "title_ur": "صبر اور شکر کی فضیلت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_kindness"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Patience & Gratitude (صبر و شکر).",
+              "ur": "صبر اور شکر کی فضیلت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Patience & Gratitude (صبر و شکر) to practical everyday situations.",
+              "ur": "صبر اور شکر کی فضیلت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Patience & Gratitude (صبر و شکر) is an essential building block in Islamiat. Understanding the core ideas of patience & gratitude (صبر و شکر) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "صبر اور شکر کی فضیلت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Patience & Gratitude (صبر و شکر)",
+              "title_ur": "عملی مثال: صبر اور شکر کی فضیلت",
+              "content_en": "Observe how patience & gratitude (صبر و شکر) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں صبر اور شکر کی فضیلت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_patience_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Patience & Gratitude (صبر و شکر)'?",
+              "prompt_ur": "سبق 'صبر اور شکر کی فضیلت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Patience & Gratitude (صبر و شکر) in real-life contexts",
+                  "ur": "صبر اور شکر کی فضیلت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Patience & Gratitude (صبر و شکر) builds real understanding and practical application skills.",
+              "explanation_ur": "صبر اور شکر کی فضیلت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_patience_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Patience & Gratitude (صبر و شکر).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے صبر اور شکر کی فضیلت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Patience & Gratitude (صبر و شکر) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق صبر اور شکر کی فضیلت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_forgiveness",
+          "title_en": "Forgiveness & Controlling Anger",
+          "title_ur": "معاف کرنا اور غصے پر قابو پانا",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_patience"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Forgiveness & Controlling Anger.",
+              "ur": "معاف کرنا اور غصے پر قابو پانا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Forgiveness & Controlling Anger to practical everyday situations.",
+              "ur": "معاف کرنا اور غصے پر قابو پانا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Forgiveness & Controlling Anger is an essential building block in Islamiat. Understanding the core ideas of forgiveness & controlling anger helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "معاف کرنا اور غصے پر قابو پانا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Forgiveness & Controlling Anger",
+              "title_ur": "عملی مثال: معاف کرنا اور غصے پر قابو پانا",
+              "content_en": "Observe how forgiveness & controlling anger appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں معاف کرنا اور غصے پر قابو پانا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_forgiveness_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Forgiveness & Controlling Anger'?",
+              "prompt_ur": "سبق 'معاف کرنا اور غصے پر قابو پانا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Forgiveness & Controlling Anger in real-life contexts",
+                  "ur": "معاف کرنا اور غصے پر قابو پانا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Forgiveness & Controlling Anger builds real understanding and practical application skills.",
+              "explanation_ur": "معاف کرنا اور غصے پر قابو پانا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_forgiveness_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Forgiveness & Controlling Anger.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے معاف کرنا اور غصے پر قابو پانا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Forgiveness & Controlling Anger concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق معاف کرنا اور غصے پر قابو پانا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_equality",
+          "title_en": "Equality & Brotherhood (مساوات)",
+          "title_ur": "اسلام میں مساوات اور بھائی چارہ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_forgiveness"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Equality & Brotherhood (مساوات).",
+              "ur": "اسلام میں مساوات اور بھائی چارہ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Equality & Brotherhood (مساوات) to practical everyday situations.",
+              "ur": "اسلام میں مساوات اور بھائی چارہ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Equality & Brotherhood (مساوات) is an essential building block in Islamiat. Understanding the core ideas of equality & brotherhood (مساوات) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اسلام میں مساوات اور بھائی چارہ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Equality & Brotherhood (مساوات)",
+              "title_ur": "عملی مثال: اسلام میں مساوات اور بھائی چارہ",
+              "content_en": "Observe how equality & brotherhood (مساوات) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اسلام میں مساوات اور بھائی چارہ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_equality_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Equality & Brotherhood (مساوات)'?",
+              "prompt_ur": "سبق 'اسلام میں مساوات اور بھائی چارہ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Equality & Brotherhood (مساوات) in real-life contexts",
+                  "ur": "اسلام میں مساوات اور بھائی چارہ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Equality & Brotherhood (مساوات) builds real understanding and practical application skills.",
+              "explanation_ur": "اسلام میں مساوات اور بھائی چارہ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_equality_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Equality & Brotherhood (مساوات).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اسلام میں مساوات اور بھائی چارہ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Equality & Brotherhood (مساوات) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اسلام میں مساوات اور بھائی چارہ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "islamiat_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Islamiat.",
+      "description_ur": "اسلامیات کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "isl_rights_people",
+          "title_en": "Rights of Fellow Humans (حقوق العباد)",
+          "title_ur": "حقوق العباد کی اہمیت",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_equality"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Rights of Fellow Humans (حقوق العباد).",
+              "ur": "حقوق العباد کی اہمیت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Rights of Fellow Humans (حقوق العباد) to practical everyday situations.",
+              "ur": "حقوق العباد کی اہمیت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Rights of Fellow Humans (حقوق العباد) is an essential building block in Islamiat. Understanding the core ideas of rights of fellow humans (حقوق العباد) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حقوق العباد کی اہمیت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Rights of Fellow Humans (حقوق العباد)",
+              "title_ur": "عملی مثال: حقوق العباد کی اہمیت",
+              "content_en": "Observe how rights of fellow humans (حقوق العباد) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حقوق العباد کی اہمیت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_rights_people_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Rights of Fellow Humans (حقوق العباد)'?",
+              "prompt_ur": "سبق 'حقوق العباد کی اہمیت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Rights of Fellow Humans (حقوق العباد) in real-life contexts",
+                  "ur": "حقوق العباد کی اہمیت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Rights of Fellow Humans (حقوق العباد) builds real understanding and practical application skills.",
+              "explanation_ur": "حقوق العباد کی اہمیت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_rights_people_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Rights of Fellow Humans (حقوق العباد).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حقوق العباد کی اہمیت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Rights of Fellow Humans (حقوق العباد) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حقوق العباد کی اہمیت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_seerah_mercy",
+          "title_en": "Mercy & Justice in Seerah",
+          "title_ur": "سیرتِ طیبہ میں رحمت اور عدل",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_rights_people"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Mercy & Justice in Seerah.",
+              "ur": "سیرتِ طیبہ میں رحمت اور عدل کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Mercy & Justice in Seerah to practical everyday situations.",
+              "ur": "سیرتِ طیبہ میں رحمت اور عدل کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Mercy & Justice in Seerah is an essential building block in Islamiat. Understanding the core ideas of mercy & justice in seerah helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سیرتِ طیبہ میں رحمت اور عدل اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Mercy & Justice in Seerah",
+              "title_ur": "عملی مثال: سیرتِ طیبہ میں رحمت اور عدل",
+              "content_en": "Observe how mercy & justice in seerah appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سیرتِ طیبہ میں رحمت اور عدل کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_seerah_mercy_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Mercy & Justice in Seerah'?",
+              "prompt_ur": "سبق 'سیرتِ طیبہ میں رحمت اور عدل' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Mercy & Justice in Seerah in real-life contexts",
+                  "ur": "سیرتِ طیبہ میں رحمت اور عدل کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Mercy & Justice in Seerah builds real understanding and practical application skills.",
+              "explanation_ur": "سیرتِ طیبہ میں رحمت اور عدل کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_seerah_mercy_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Mercy & Justice in Seerah.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سیرتِ طیبہ میں رحمت اور عدل کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Mercy & Justice in Seerah concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سیرتِ طیبہ میں رحمت اور عدل کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_promises",
+          "title_en": "Fulfilling Promises (ایفائے عہد)",
+          "title_ur": "وعدہ پورا کرنے کی اہمیت",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_seerah_mercy"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Fulfilling Promises (ایفائے عہد).",
+              "ur": "وعدہ پورا کرنے کی اہمیت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Fulfilling Promises (ایفائے عہد) to practical everyday situations.",
+              "ur": "وعدہ پورا کرنے کی اہمیت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Fulfilling Promises (ایفائے عہد) is an essential building block in Islamiat. Understanding the core ideas of fulfilling promises (ایفائے عہد) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "وعدہ پورا کرنے کی اہمیت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Fulfilling Promises (ایفائے عہد)",
+              "title_ur": "عملی مثال: وعدہ پورا کرنے کی اہمیت",
+              "content_en": "Observe how fulfilling promises (ایفائے عہد) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں وعدہ پورا کرنے کی اہمیت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_promises_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Fulfilling Promises (ایفائے عہد)'?",
+              "prompt_ur": "سبق 'وعدہ پورا کرنے کی اہمیت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Fulfilling Promises (ایفائے عہد) in real-life contexts",
+                  "ur": "وعدہ پورا کرنے کی اہمیت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Fulfilling Promises (ایفائے عہد) builds real understanding and practical application skills.",
+              "explanation_ur": "وعدہ پورا کرنے کی اہمیت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_promises_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Fulfilling Promises (ایفائے عہد).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے وعدہ پورا کرنے کی اہمیت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Fulfilling Promises (ایفائے عہد) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق وعدہ پورا کرنے کی اہمیت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_moderation",
+          "title_en": "Avoid Waste & Practice Moderation",
+          "title_ur": "اسراف سے بچنا اور میانہ روی",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_promises"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Avoid Waste & Practice Moderation.",
+              "ur": "اسراف سے بچنا اور میانہ روی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Avoid Waste & Practice Moderation to practical everyday situations.",
+              "ur": "اسراف سے بچنا اور میانہ روی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Avoid Waste & Practice Moderation is an essential building block in Islamiat. Understanding the core ideas of avoid waste & practice moderation helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اسراف سے بچنا اور میانہ روی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Avoid Waste & Practice Moderation",
+              "title_ur": "عملی مثال: اسراف سے بچنا اور میانہ روی",
+              "content_en": "Observe how avoid waste & practice moderation appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اسراف سے بچنا اور میانہ روی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_moderation_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Avoid Waste & Practice Moderation'?",
+              "prompt_ur": "سبق 'اسراف سے بچنا اور میانہ روی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Avoid Waste & Practice Moderation in real-life contexts",
+                  "ur": "اسراف سے بچنا اور میانہ روی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Avoid Waste & Practice Moderation builds real understanding and practical application skills.",
+              "explanation_ur": "اسراف سے بچنا اور میانہ روی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_moderation_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Avoid Waste & Practice Moderation.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اسراف سے بچنا اور میانہ روی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Avoid Waste & Practice Moderation concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اسراف سے بچنا اور میانہ روی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_community",
+          "title_en": "Serving Society with Good Deeds",
+          "title_ur": "نیکی اور خدمتِ خلق",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "isl_moderation"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Serving Society with Good Deeds.",
+              "ur": "نیکی اور خدمتِ خلق کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Serving Society with Good Deeds to practical everyday situations.",
+              "ur": "نیکی اور خدمتِ خلق کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Serving Society with Good Deeds is an essential building block in Islamiat. Understanding the core ideas of serving society with good deeds helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "نیکی اور خدمتِ خلق اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Serving Society with Good Deeds",
+              "title_ur": "عملی مثال: نیکی اور خدمتِ خلق",
+              "content_en": "Observe how serving society with good deeds appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں نیکی اور خدمتِ خلق کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_community_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Serving Society with Good Deeds'?",
+              "prompt_ur": "سبق 'نیکی اور خدمتِ خلق' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Serving Society with Good Deeds in real-life contexts",
+                  "ur": "نیکی اور خدمتِ خلق کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Serving Society with Good Deeds builds real understanding and practical application skills.",
+              "explanation_ur": "نیکی اور خدمتِ خلق کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_isl_community_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Serving Society with Good Deeds.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے نیکی اور خدمتِ خلق کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Serving Society with Good Deeds concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق نیکی اور خدمتِ خلق کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

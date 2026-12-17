@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "gsci_ch1",
+      "id": "general_science_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Matter, Water & Environment",
-      "title_ur": "باب ۱: مادہ، پانی اور ماحول",
-      "description_en": "Learn the three states of matter and the water cycle.",
-      "description_ur": "مادے کی تین حالتیں اور آبی چکر سیکھیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for General Science.",
+      "description_ur": "عمومی سائنس کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -20,7 +20,10 @@
           "estimated_minutes": 15,
           "prerequisites": [],
           "objectives": [
-            {"en": "Distinguish solids, liquids, and gases with everyday examples.", "ur": "ٹھوس، مائع اور گیس کی پہچان روزمرہ مثالوں سے کرنا۔"}
+            {
+              "en": "Distinguish solids, liquids, and gases with everyday examples.",
+              "ur": "ٹھوس، مائع اور گیس کی پہچان روزمرہ مثالوں سے کرنا۔"
+            }
           ],
           "explanation_en": "Matter exists mainly in three states: Solids have a fixed shape and volume (like ice or a stone), Liquids take the shape of their container (like water), and Gases spread out to fill all available space (like air or steam).",
           "explanation_ur": "مادہ عموماً تین حالتوں میں پایا جاتا ہے: ٹھوس کی شکل اور حجم مقرر ہوتا ہے (جیسے برف)، مائع برتن کی شکل اختیار کرتا ہے (جیسے پانی)، اور گیس پورے برتن یا کمرے میں پھیل جاتی ہے (جیسے ہوا)۔",
@@ -40,10 +43,26 @@
               "prompt_en": "Which state of matter has a fixed shape and fixed volume?",
               "prompt_ur": "مادے کی کس حالت کی شکل اور حجم دونوں مقرر ہوتے ہیں؟",
               "options": [
-                {"key": "A", "en": "Solid", "ur": "ٹھوس"},
-                {"key": "B", "en": "Liquid", "ur": "مائع"},
-                {"key": "C", "en": "Gas", "ur": "گیس"},
-                {"key": "D", "en": "Steam", "ur": "بھاپ"}
+                {
+                  "key": "A",
+                  "en": "Solid",
+                  "ur": "ٹھوس"
+                },
+                {
+                  "key": "B",
+                  "en": "Liquid",
+                  "ur": "مائع"
+                },
+                {
+                  "key": "C",
+                  "en": "Gas",
+                  "ur": "گیس"
+                },
+                {
+                  "key": "D",
+                  "en": "Steam",
+                  "ur": "بھاپ"
+                }
               ],
               "correct_answer": "A",
               "explanation_en": "Solids keep a fixed shape and fixed volume.",
@@ -61,9 +80,14 @@
           "title_ur": "آبی چکر اور صاف پانی",
           "difficulty": "intermediate",
           "estimated_minutes": 15,
-          "prerequisites": ["gsci_matter"],
+          "prerequisites": [
+            "gsci_matter"
+          ],
           "objectives": [
-            {"en": "Explain evaporation, condensation, and precipitation.", "ur": "تبخیر، تکثیف اور بارش کے عمل کو سمجھنا۔"}
+            {
+              "en": "Explain evaporation, condensation, and precipitation.",
+              "ur": "تبخیر، تکثیف اور بارش کے عمل کو سمجھنا۔"
+            }
           ],
           "explanation_en": "Sunlight heats water in rivers and oceans so it evaporates into vapor. High in the cool sky, vapor condenses into clouds and returns to Earth as rain or snow (precipitation). Boiling water kills harmful germs and makes it safer to drink.",
           "explanation_ur": "سورج کی گرمی سے دریاؤں اور سمندروں کا پانی بھاپ بن کر اوپر اٹھتا ہے (تبخیر)، ٹھنڈا ہو کر بادل بنتا ہے (تکثیف) اور بارش کی صورت میں زمین پر برستا ہے۔ پانی ابال کر پینے سے جراثیم ختم ہو جاتے ہیں۔",
@@ -83,16 +107,1724 @@
               "prompt_en": "What is the process of liquid water turning into water vapor called?",
               "prompt_ur": "مائع پانی کے بھاپ بن کر اڑنے کے عمل کو کیا کہتے ہیں؟",
               "options": [
-                {"key": "A", "en": "Freezing", "ur": "انجماد"},
-                {"key": "B", "en": "Evaporation", "ur": "تبخیر (Evaporation)"},
-                {"key": "C", "en": "Melting", "ur": "پگھلنا"},
-                {"key": "D", "en": "Filtering", "ur": "چھاننا"}
+                {
+                  "key": "A",
+                  "en": "Freezing",
+                  "ur": "انجماد"
+                },
+                {
+                  "key": "B",
+                  "en": "Evaporation",
+                  "ur": "تبخیر (Evaporation)"
+                },
+                {
+                  "key": "C",
+                  "en": "Melting",
+                  "ur": "پگھلنا"
+                },
+                {
+                  "key": "D",
+                  "en": "Filtering",
+                  "ur": "چھاننا"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Evaporation turns liquid water into water vapor.",
               "explanation_ur": "تبخیر (Evaporation) کے عمل میں پانی بھاپ میں تبدیل ہوتا ہے۔",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_air",
+          "title_en": "Properties of Air & Atmosphere",
+          "title_ur": "ہوا کی خصوصیات اور کرۂ ہوائی",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "gsci_water_cycle"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Properties of Air & Atmosphere.",
+              "ur": "ہوا کی خصوصیات اور کرۂ ہوائی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Properties of Air & Atmosphere to practical everyday situations.",
+              "ur": "ہوا کی خصوصیات اور کرۂ ہوائی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Properties of Air & Atmosphere is an essential building block in General Science. Understanding the core ideas of properties of air & atmosphere helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ہوا کی خصوصیات اور کرۂ ہوائی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Properties of Air & Atmosphere",
+              "title_ur": "عملی مثال: ہوا کی خصوصیات اور کرۂ ہوائی",
+              "content_en": "Observe how properties of air & atmosphere appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ہوا کی خصوصیات اور کرۂ ہوائی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_air_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Properties of Air & Atmosphere'?",
+              "prompt_ur": "سبق 'ہوا کی خصوصیات اور کرۂ ہوائی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Properties of Air & Atmosphere in real-life contexts",
+                  "ur": "ہوا کی خصوصیات اور کرۂ ہوائی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Properties of Air & Atmosphere builds real understanding and practical application skills.",
+              "explanation_ur": "ہوا کی خصوصیات اور کرۂ ہوائی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_air_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Properties of Air & Atmosphere.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ہوا کی خصوصیات اور کرۂ ہوائی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Properties of Air & Atmosphere concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ہوا کی خصوصیات اور کرۂ ہوائی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_weather",
+          "title_en": "Weather, Clouds & Seasons",
+          "title_ur": "موسم، بادل اور رتیں",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "gsci_air"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Weather, Clouds & Seasons.",
+              "ur": "موسم، بادل اور رتیں کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Weather, Clouds & Seasons to practical everyday situations.",
+              "ur": "موسم، بادل اور رتیں کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Weather, Clouds & Seasons is an essential building block in General Science. Understanding the core ideas of weather, clouds & seasons helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "موسم، بادل اور رتیں اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Weather, Clouds & Seasons",
+              "title_ur": "عملی مثال: موسم، بادل اور رتیں",
+              "content_en": "Observe how weather, clouds & seasons appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں موسم، بادل اور رتیں کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_weather_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Weather, Clouds & Seasons'?",
+              "prompt_ur": "سبق 'موسم، بادل اور رتیں' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Weather, Clouds & Seasons in real-life contexts",
+                  "ur": "موسم، بادل اور رتیں کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Weather, Clouds & Seasons builds real understanding and practical application skills.",
+              "explanation_ur": "موسم، بادل اور رتیں کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_weather_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Weather, Clouds & Seasons.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے موسم، بادل اور رتیں کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Weather, Clouds & Seasons concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق موسم، بادل اور رتیں کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_solar_system",
+          "title_en": "The Sun & Solar System",
+          "title_ur": "سورج اور نظامِ شمسی",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "gsci_weather"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of The Sun & Solar System.",
+              "ur": "سورج اور نظامِ شمسی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply The Sun & Solar System to practical everyday situations.",
+              "ur": "سورج اور نظامِ شمسی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "The Sun & Solar System is an essential building block in General Science. Understanding the core ideas of the sun & solar system helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سورج اور نظامِ شمسی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: The Sun & Solar System",
+              "title_ur": "عملی مثال: سورج اور نظامِ شمسی",
+              "content_en": "Observe how the sun & solar system appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سورج اور نظامِ شمسی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_solar_system_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'The Sun & Solar System'?",
+              "prompt_ur": "سبق 'سورج اور نظامِ شمسی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply The Sun & Solar System in real-life contexts",
+                  "ur": "سورج اور نظامِ شمسی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying The Sun & Solar System builds real understanding and practical application skills.",
+              "explanation_ur": "سورج اور نظامِ شمسی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_solar_system_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of The Sun & Solar System.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سورج اور نظامِ شمسی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce The Sun & Solar System concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سورج اور نظامِ شمسی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "general_science_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for General Science.",
+      "description_ur": "عمومی سائنس کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "gsci_earth_moon",
+          "title_en": "Day, Night & Moon Phases",
+          "title_ur": "دن، رات اور چاند کی شکلیں",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "gsci_solar_system"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Day, Night & Moon Phases.",
+              "ur": "دن، رات اور چاند کی شکلیں کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Day, Night & Moon Phases to practical everyday situations.",
+              "ur": "دن، رات اور چاند کی شکلیں کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Day, Night & Moon Phases is an essential building block in General Science. Understanding the core ideas of day, night & moon phases helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دن، رات اور چاند کی شکلیں اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Day, Night & Moon Phases",
+              "title_ur": "عملی مثال: دن، رات اور چاند کی شکلیں",
+              "content_en": "Observe how day, night & moon phases appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دن، رات اور چاند کی شکلیں کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_earth_moon_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Day, Night & Moon Phases'?",
+              "prompt_ur": "سبق 'دن، رات اور چاند کی شکلیں' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Day, Night & Moon Phases in real-life contexts",
+                  "ur": "دن، رات اور چاند کی شکلیں کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Day, Night & Moon Phases builds real understanding and practical application skills.",
+              "explanation_ur": "دن، رات اور چاند کی شکلیں کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_earth_moon_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Day, Night & Moon Phases.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دن، رات اور چاند کی شکلیں کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Day, Night & Moon Phases concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دن، رات اور چاند کی شکلیں کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_soil",
+          "title_en": "Types of Soil & Farming",
+          "title_ur": "مٹی کی اقسام اور زراعت",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "gsci_earth_moon"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Types of Soil & Farming.",
+              "ur": "مٹی کی اقسام اور زراعت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Types of Soil & Farming to practical everyday situations.",
+              "ur": "مٹی کی اقسام اور زراعت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Types of Soil & Farming is an essential building block in General Science. Understanding the core ideas of types of soil & farming helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مٹی کی اقسام اور زراعت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Types of Soil & Farming",
+              "title_ur": "عملی مثال: مٹی کی اقسام اور زراعت",
+              "content_en": "Observe how types of soil & farming appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مٹی کی اقسام اور زراعت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_soil_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Types of Soil & Farming'?",
+              "prompt_ur": "سبق 'مٹی کی اقسام اور زراعت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Types of Soil & Farming in real-life contexts",
+                  "ur": "مٹی کی اقسام اور زراعت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Types of Soil & Farming builds real understanding and practical application skills.",
+              "explanation_ur": "مٹی کی اقسام اور زراعت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_soil_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Types of Soil & Farming.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مٹی کی اقسام اور زراعت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Types of Soil & Farming concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مٹی کی اقسام اور زراعت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_rocks",
+          "title_en": "Rocks, Minerals & Fossils",
+          "title_ur": "چٹانیں، معدنیات اور رکازات",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_soil"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Rocks, Minerals & Fossils.",
+              "ur": "چٹانیں، معدنیات اور رکازات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Rocks, Minerals & Fossils to practical everyday situations.",
+              "ur": "چٹانیں، معدنیات اور رکازات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Rocks, Minerals & Fossils is an essential building block in General Science. Understanding the core ideas of rocks, minerals & fossils helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "چٹانیں، معدنیات اور رکازات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Rocks, Minerals & Fossils",
+              "title_ur": "عملی مثال: چٹانیں، معدنیات اور رکازات",
+              "content_en": "Observe how rocks, minerals & fossils appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں چٹانیں، معدنیات اور رکازات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_rocks_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Rocks, Minerals & Fossils'?",
+              "prompt_ur": "سبق 'چٹانیں، معدنیات اور رکازات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Rocks, Minerals & Fossils in real-life contexts",
+                  "ur": "چٹانیں، معدنیات اور رکازات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Rocks, Minerals & Fossils builds real understanding and practical application skills.",
+              "explanation_ur": "چٹانیں، معدنیات اور رکازات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_rocks_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Rocks, Minerals & Fossils.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے چٹانیں، معدنیات اور رکازات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Rocks, Minerals & Fossils concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق چٹانیں، معدنیات اور رکازات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_forces_basic",
+          "title_en": "Pushes, Pulls & Gravity",
+          "title_ur": "دھکا، کھنچاؤ اور کششِ ثقل",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_rocks"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Pushes, Pulls & Gravity.",
+              "ur": "دھکا، کھنچاؤ اور کششِ ثقل کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Pushes, Pulls & Gravity to practical everyday situations.",
+              "ur": "دھکا، کھنچاؤ اور کششِ ثقل کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Pushes, Pulls & Gravity is an essential building block in General Science. Understanding the core ideas of pushes, pulls & gravity helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دھکا، کھنچاؤ اور کششِ ثقل اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Pushes, Pulls & Gravity",
+              "title_ur": "عملی مثال: دھکا، کھنچاؤ اور کششِ ثقل",
+              "content_en": "Observe how pushes, pulls & gravity appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دھکا، کھنچاؤ اور کششِ ثقل کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_forces_basic_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Pushes, Pulls & Gravity'?",
+              "prompt_ur": "سبق 'دھکا، کھنچاؤ اور کششِ ثقل' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Pushes, Pulls & Gravity in real-life contexts",
+                  "ur": "دھکا، کھنچاؤ اور کششِ ثقل کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Pushes, Pulls & Gravity builds real understanding and practical application skills.",
+              "explanation_ur": "دھکا، کھنچاؤ اور کششِ ثقل کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_forces_basic_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Pushes, Pulls & Gravity.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دھکا، کھنچاؤ اور کششِ ثقل کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Pushes, Pulls & Gravity concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دھکا، کھنچاؤ اور کششِ ثقل کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_light_shadow",
+          "title_en": "Light Sources & Shadows",
+          "title_ur": "روشنی کے ذرائع اور سائے",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_forces_basic"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Light Sources & Shadows.",
+              "ur": "روشنی کے ذرائع اور سائے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Light Sources & Shadows to practical everyday situations.",
+              "ur": "روشنی کے ذرائع اور سائے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Light Sources & Shadows is an essential building block in General Science. Understanding the core ideas of light sources & shadows helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "روشنی کے ذرائع اور سائے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Light Sources & Shadows",
+              "title_ur": "عملی مثال: روشنی کے ذرائع اور سائے",
+              "content_en": "Observe how light sources & shadows appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں روشنی کے ذرائع اور سائے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_light_shadow_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Light Sources & Shadows'?",
+              "prompt_ur": "سبق 'روشنی کے ذرائع اور سائے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Light Sources & Shadows in real-life contexts",
+                  "ur": "روشنی کے ذرائع اور سائے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Light Sources & Shadows builds real understanding and practical application skills.",
+              "explanation_ur": "روشنی کے ذرائع اور سائے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_light_shadow_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Light Sources & Shadows.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے روشنی کے ذرائع اور سائے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Light Sources & Shadows concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق روشنی کے ذرائع اور سائے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "general_science_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for General Science.",
+      "description_ur": "عمومی سائنس کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "gsci_sound_basic",
+          "title_en": "How Sound Travels",
+          "title_ur": "آواز کیسے سفر کرتی ہے",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_light_shadow"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of How Sound Travels.",
+              "ur": "آواز کیسے سفر کرتی ہے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply How Sound Travels to practical everyday situations.",
+              "ur": "آواز کیسے سفر کرتی ہے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "How Sound Travels is an essential building block in General Science. Understanding the core ideas of how sound travels helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "آواز کیسے سفر کرتی ہے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: How Sound Travels",
+              "title_ur": "عملی مثال: آواز کیسے سفر کرتی ہے",
+              "content_en": "Observe how how sound travels appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں آواز کیسے سفر کرتی ہے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_sound_basic_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'How Sound Travels'?",
+              "prompt_ur": "سبق 'آواز کیسے سفر کرتی ہے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply How Sound Travels in real-life contexts",
+                  "ur": "آواز کیسے سفر کرتی ہے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying How Sound Travels builds real understanding and practical application skills.",
+              "explanation_ur": "آواز کیسے سفر کرتی ہے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_sound_basic_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of How Sound Travels.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے آواز کیسے سفر کرتی ہے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce How Sound Travels concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق آواز کیسے سفر کرتی ہے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_electricity",
+          "title_en": "Safe Use of Electricity",
+          "title_ur": "بجلی کا محفوظ استعمال",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_sound_basic"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Safe Use of Electricity.",
+              "ur": "بجلی کا محفوظ استعمال کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Safe Use of Electricity to practical everyday situations.",
+              "ur": "بجلی کا محفوظ استعمال کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Safe Use of Electricity is an essential building block in General Science. Understanding the core ideas of safe use of electricity helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "بجلی کا محفوظ استعمال اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Safe Use of Electricity",
+              "title_ur": "عملی مثال: بجلی کا محفوظ استعمال",
+              "content_en": "Observe how safe use of electricity appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں بجلی کا محفوظ استعمال کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_electricity_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Safe Use of Electricity'?",
+              "prompt_ur": "سبق 'بجلی کا محفوظ استعمال' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Safe Use of Electricity in real-life contexts",
+                  "ur": "بجلی کا محفوظ استعمال کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Safe Use of Electricity builds real understanding and practical application skills.",
+              "explanation_ur": "بجلی کا محفوظ استعمال کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_electricity_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Safe Use of Electricity.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے بجلی کا محفوظ استعمال کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Safe Use of Electricity concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق بجلی کا محفوظ استعمال کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_magnets_basic",
+          "title_en": "Attract & Repel with Magnets",
+          "title_ur": "مقناطیس کی کشش اور دفع",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_electricity"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Attract & Repel with Magnets.",
+              "ur": "مقناطیس کی کشش اور دفع کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Attract & Repel with Magnets to practical everyday situations.",
+              "ur": "مقناطیس کی کشش اور دفع کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Attract & Repel with Magnets is an essential building block in General Science. Understanding the core ideas of attract & repel with magnets helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مقناطیس کی کشش اور دفع اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Attract & Repel with Magnets",
+              "title_ur": "عملی مثال: مقناطیس کی کشش اور دفع",
+              "content_en": "Observe how attract & repel with magnets appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مقناطیس کی کشش اور دفع کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_magnets_basic_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Attract & Repel with Magnets'?",
+              "prompt_ur": "سبق 'مقناطیس کی کشش اور دفع' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Attract & Repel with Magnets in real-life contexts",
+                  "ur": "مقناطیس کی کشش اور دفع کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Attract & Repel with Magnets builds real understanding and practical application skills.",
+              "explanation_ur": "مقناطیس کی کشش اور دفع کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_magnets_basic_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Attract & Repel with Magnets.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مقناطیس کی کشش اور دفع کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Attract & Repel with Magnets concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مقناطیس کی کشش اور دفع کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_recycling",
+          "title_en": "Reduce, Reuse & Recycle",
+          "title_ur": "کمی، دوبارہ استعمال اور ری سائیکلنگ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_magnets_basic"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Reduce, Reuse & Recycle.",
+              "ur": "کمی، دوبارہ استعمال اور ری سائیکلنگ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Reduce, Reuse & Recycle to practical everyday situations.",
+              "ur": "کمی، دوبارہ استعمال اور ری سائیکلنگ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Reduce, Reuse & Recycle is an essential building block in General Science. Understanding the core ideas of reduce, reuse & recycle helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کمی، دوبارہ استعمال اور ری سائیکلنگ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Reduce, Reuse & Recycle",
+              "title_ur": "عملی مثال: کمی، دوبارہ استعمال اور ری سائیکلنگ",
+              "content_en": "Observe how reduce, reuse & recycle appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کمی، دوبارہ استعمال اور ری سائیکلنگ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_recycling_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Reduce, Reuse & Recycle'?",
+              "prompt_ur": "سبق 'کمی، دوبارہ استعمال اور ری سائیکلنگ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Reduce, Reuse & Recycle in real-life contexts",
+                  "ur": "کمی، دوبارہ استعمال اور ری سائیکلنگ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Reduce, Reuse & Recycle builds real understanding and practical application skills.",
+              "explanation_ur": "کمی، دوبارہ استعمال اور ری سائیکلنگ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_recycling_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Reduce, Reuse & Recycle.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کمی، دوبارہ استعمال اور ری سائیکلنگ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Reduce, Reuse & Recycle concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کمی، دوبارہ استعمال اور ری سائیکلنگ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_pollution",
+          "title_en": "Air & Water Pollution",
+          "title_ur": "فضائی اور آبی آلودگی",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_recycling"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Air & Water Pollution.",
+              "ur": "فضائی اور آبی آلودگی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Air & Water Pollution to practical everyday situations.",
+              "ur": "فضائی اور آبی آلودگی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Air & Water Pollution is an essential building block in General Science. Understanding the core ideas of air & water pollution helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "فضائی اور آبی آلودگی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Air & Water Pollution",
+              "title_ur": "عملی مثال: فضائی اور آبی آلودگی",
+              "content_en": "Observe how air & water pollution appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں فضائی اور آبی آلودگی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_pollution_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Air & Water Pollution'?",
+              "prompt_ur": "سبق 'فضائی اور آبی آلودگی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Air & Water Pollution in real-life contexts",
+                  "ur": "فضائی اور آبی آلودگی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Air & Water Pollution builds real understanding and practical application skills.",
+              "explanation_ur": "فضائی اور آبی آلودگی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_pollution_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Air & Water Pollution.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے فضائی اور آبی آلودگی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Air & Water Pollution concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق فضائی اور آبی آلودگی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "general_science_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for General Science.",
+      "description_ur": "عمومی سائنس کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "gsci_climate",
+          "title_en": "Climate & Saving Trees",
+          "title_ur": "آب و ہوا اور شجرکاری",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_pollution"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Climate & Saving Trees.",
+              "ur": "آب و ہوا اور شجرکاری کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Climate & Saving Trees to practical everyday situations.",
+              "ur": "آب و ہوا اور شجرکاری کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Climate & Saving Trees is an essential building block in General Science. Understanding the core ideas of climate & saving trees helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "آب و ہوا اور شجرکاری اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Climate & Saving Trees",
+              "title_ur": "عملی مثال: آب و ہوا اور شجرکاری",
+              "content_en": "Observe how climate & saving trees appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں آب و ہوا اور شجرکاری کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_climate_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Climate & Saving Trees'?",
+              "prompt_ur": "سبق 'آب و ہوا اور شجرکاری' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Climate & Saving Trees in real-life contexts",
+                  "ur": "آب و ہوا اور شجرکاری کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Climate & Saving Trees builds real understanding and practical application skills.",
+              "explanation_ur": "آب و ہوا اور شجرکاری کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_climate_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Climate & Saving Trees.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے آب و ہوا اور شجرکاری کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Climate & Saving Trees concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق آب و ہوا اور شجرکاری کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_materials",
+          "title_en": "Natural vs Man-Made Materials",
+          "title_ur": "قدرتی اور مصنوعی اشیاء",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_climate"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Natural vs Man-Made Materials.",
+              "ur": "قدرتی اور مصنوعی اشیاء کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Natural vs Man-Made Materials to practical everyday situations.",
+              "ur": "قدرتی اور مصنوعی اشیاء کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Natural vs Man-Made Materials is an essential building block in General Science. Understanding the core ideas of natural vs man-made materials helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "قدرتی اور مصنوعی اشیاء اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Natural vs Man-Made Materials",
+              "title_ur": "عملی مثال: قدرتی اور مصنوعی اشیاء",
+              "content_en": "Observe how natural vs man-made materials appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں قدرتی اور مصنوعی اشیاء کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_materials_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Natural vs Man-Made Materials'?",
+              "prompt_ur": "سبق 'قدرتی اور مصنوعی اشیاء' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Natural vs Man-Made Materials in real-life contexts",
+                  "ur": "قدرتی اور مصنوعی اشیاء کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Natural vs Man-Made Materials builds real understanding and practical application skills.",
+              "explanation_ur": "قدرتی اور مصنوعی اشیاء کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_materials_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Natural vs Man-Made Materials.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے قدرتی اور مصنوعی اشیاء کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Natural vs Man-Made Materials concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق قدرتی اور مصنوعی اشیاء کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_physical_change",
+          "title_en": "Reversible & Irreversible Changes",
+          "title_ur": "طبعی اور کیمیائی تبدیلیاں",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_materials"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Reversible & Irreversible Changes.",
+              "ur": "طبعی اور کیمیائی تبدیلیاں کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Reversible & Irreversible Changes to practical everyday situations.",
+              "ur": "طبعی اور کیمیائی تبدیلیاں کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Reversible & Irreversible Changes is an essential building block in General Science. Understanding the core ideas of reversible & irreversible changes helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "طبعی اور کیمیائی تبدیلیاں اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Reversible & Irreversible Changes",
+              "title_ur": "عملی مثال: طبعی اور کیمیائی تبدیلیاں",
+              "content_en": "Observe how reversible & irreversible changes appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں طبعی اور کیمیائی تبدیلیاں کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_physical_change_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Reversible & Irreversible Changes'?",
+              "prompt_ur": "سبق 'طبعی اور کیمیائی تبدیلیاں' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Reversible & Irreversible Changes in real-life contexts",
+                  "ur": "طبعی اور کیمیائی تبدیلیاں کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Reversible & Irreversible Changes builds real understanding and practical application skills.",
+              "explanation_ur": "طبعی اور کیمیائی تبدیلیاں کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_physical_change_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Reversible & Irreversible Changes.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے طبعی اور کیمیائی تبدیلیاں کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Reversible & Irreversible Changes concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق طبعی اور کیمیائی تبدیلیاں کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_first_aid",
+          "title_en": "Basic Health & First Aid",
+          "title_ur": "بنیادی صحت اور ابتدائی طبی امداد",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_physical_change"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Basic Health & First Aid.",
+              "ur": "بنیادی صحت اور ابتدائی طبی امداد کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Basic Health & First Aid to practical everyday situations.",
+              "ur": "بنیادی صحت اور ابتدائی طبی امداد کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Basic Health & First Aid is an essential building block in General Science. Understanding the core ideas of basic health & first aid helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "بنیادی صحت اور ابتدائی طبی امداد اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Basic Health & First Aid",
+              "title_ur": "عملی مثال: بنیادی صحت اور ابتدائی طبی امداد",
+              "content_en": "Observe how basic health & first aid appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں بنیادی صحت اور ابتدائی طبی امداد کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_first_aid_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Basic Health & First Aid'?",
+              "prompt_ur": "سبق 'بنیادی صحت اور ابتدائی طبی امداد' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Basic Health & First Aid in real-life contexts",
+                  "ur": "بنیادی صحت اور ابتدائی طبی امداد کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Basic Health & First Aid builds real understanding and practical application skills.",
+              "explanation_ur": "بنیادی صحت اور ابتدائی طبی امداد کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_first_aid_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Basic Health & First Aid.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے بنیادی صحت اور ابتدائی طبی امداد کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Basic Health & First Aid concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق بنیادی صحت اور ابتدائی طبی امداد کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_scientific_method",
+          "title_en": "Observing & Testing Ideas",
+          "title_ur": "سائنسی طریقہ کار اور مشاہدہ",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "gsci_first_aid"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Observing & Testing Ideas.",
+              "ur": "سائنسی طریقہ کار اور مشاہدہ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Observing & Testing Ideas to practical everyday situations.",
+              "ur": "سائنسی طریقہ کار اور مشاہدہ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Observing & Testing Ideas is an essential building block in General Science. Understanding the core ideas of observing & testing ideas helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سائنسی طریقہ کار اور مشاہدہ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Observing & Testing Ideas",
+              "title_ur": "عملی مثال: سائنسی طریقہ کار اور مشاہدہ",
+              "content_en": "Observe how observing & testing ideas appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سائنسی طریقہ کار اور مشاہدہ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_scientific_method_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Observing & Testing Ideas'?",
+              "prompt_ur": "سبق 'سائنسی طریقہ کار اور مشاہدہ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Observing & Testing Ideas in real-life contexts",
+                  "ur": "سائنسی طریقہ کار اور مشاہدہ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Observing & Testing Ideas builds real understanding and practical application skills.",
+              "explanation_ur": "سائنسی طریقہ کار اور مشاہدہ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_gsci_scientific_method_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Observing & Testing Ideas.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سائنسی طریقہ کار اور مشاہدہ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Observing & Testing Ideas concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سائنسی طریقہ کار اور مشاہدہ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

@@ -1,0 +1,54 @@
+"""Tests for 20-topic curriculum coverage and adaptive AI Surprise Tests + improvement metrics."""
+
+from __future__ import annotations
+
+from database.repository import LocalSQLiteRepository
+from services.curriculum_service import CurriculumService
+from services.surprise_test_service import SurpriseTestService
+
+
+def test_every_subject_has_20_published_topics():
+    curr = CurriculumService()
+    subjects = curr.list_subjects()
+    assert len(subjects) == 11
+    for subj in subjects:
+        topics = curr.list_all_topics(subject_id=subj["id"], include_unpublished=False)
+        assert len(topics) == 20, f"Subject {subj['id']} has {len(topics)} topics, expected 20"
+
+
+def test_surprise_test_adapts_to_age_subjects_and_computes_improvement(tmp_path):
+    repo = LocalSQLiteRepository(tmp_path / "surp.db")
+    curr = CurriculumService(repo=repo)
+    surp = SurpriseTestService(repo=repo, curriculum_service=curr)
+
+    user = repo.signup("surp@example.com", "StrongPass123", "Nadia")
+    repo.update_profile_and_onboarding(
+        user.user_id,
+        user.user_id,
+        {
+            "display_name": "Nadia",
+            "age_range": "14-17",
+            "preferred_language": "en",
+            "current_learning_mode": "ai_led",
+            "subjects_of_interest": ["math", "physics", "computer_fundamentals"],
+        },
+    )
+
+    pack = surp.build_surprise_test(user.user_id, count=5, attempt_nonce="run-1")
+    assert pack["age_range"] == "14-17"
+    assert len(pack["questions"]) == 5
+    assert set(pack["subjects_covered"]).issubset({"math", "physics", "computer_fundamentals"})
+
+    # Save two tests showing genuine improvement (+30%)
+    repo.save_assessment_attempt(
+        user.user_id, "surprise_math", "math", None, "test", "t1", 1, 3.0, 5.0, 60.0, 0, [], {}
+    )
+    repo.save_assessment_attempt(
+        user.user_id, "surprise_math", "math", None, "test", "t2", 1, 4.5, 5.0, 90.0, 0, [], {}
+    )
+    attempts = repo.list_assessment_attempts(user.user_id)
+    stats = surp.compute_improvement_stats(attempts)
+    assert stats["surprise_tests_count"] == 2
+    assert stats["first_pct"] == 60.0
+    assert stats["latest_pct"] == 90.0
+    assert stats["improvement_delta"] == 30.0

@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "comp_ch1",
+      "id": "computer_fundamentals_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Computer Basics & Online Safety",
-      "title_ur": "باب ۱: کمپیوٹر کی بنیادیں اور آن لائن تحفظ",
-      "description_en": "Understand hardware, software, input/output devices, and staying safe online.",
-      "description_ur": "ہارڈویئر، سافٹ ویئر، ان پٹ/آؤٹ پٹ آلات اور انٹرنیٹ کا محفوظ استعمال سیکھیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Computer Fundamentals.",
+      "description_ur": "بنیادی کمپیوٹر کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -20,7 +20,10 @@
           "estimated_minutes": 15,
           "prerequisites": [],
           "objectives": [
-            {"en": "Distinguish computer hardware from software and identify input/output devices.", "ur": "ہارڈویئر اور سافٹ ویئر میں فرق اور ان پٹ/آؤٹ پٹ آلات کی پہچان۔"}
+            {
+              "en": "Distinguish computer hardware from software and identify input/output devices.",
+              "ur": "ہارڈویئر اور سافٹ ویئر میں فرق اور ان پٹ/آؤٹ پٹ آلات کی پہچان۔"
+            }
           ],
           "explanation_en": "Hardware refers to physical parts of a computer you can touch—such as the keyboard, mouse, monitor, and CPU (the 'brain' that processes instructions). Software refers to programs and apps that tell hardware what to do. Input devices (keyboard, microphone) send data in; output devices (screen, speakers) show results.",
           "explanation_ur": "ہارڈویئر کمپیوٹر کے وہ حصے ہیں جنہیں آپ چھو سکتے ہیں، جیسے کی بورڈ، ماؤس، مانیٹر اور سی پی یو (CPU)۔ سافٹ ویئر وہ پروگرام اور ایپس ہیں جو ہارڈویئر کو ہدایات دیتے ہیں۔ ان پٹ آلات (کی بورڈ، مائیک) ڈیٹا اندر بھیجتے ہیں اور آؤٹ پٹ آلات (اسکرین، اسپیکر) نتیجہ دکھاتے ہیں۔",
@@ -40,10 +43,26 @@
               "prompt_en": "Which of the following is an input device?",
               "prompt_ur": "درج ذیل میں سے کون سا ان پٹ (Input) آلہ ہے؟",
               "options": [
-                {"key": "A", "en": "Monitor", "ur": "مانیٹر"},
-                {"key": "B", "en": "Speaker", "ur": "اسپیکر"},
-                {"key": "C", "en": "Keyboard", "ur": "کی بورڈ"},
-                {"key": "D", "en": "Printer", "ur": "پرنٹر"}
+                {
+                  "key": "A",
+                  "en": "Monitor",
+                  "ur": "مانیٹر"
+                },
+                {
+                  "key": "B",
+                  "en": "Speaker",
+                  "ur": "اسپیکر"
+                },
+                {
+                  "key": "C",
+                  "en": "Keyboard",
+                  "ur": "کی بورڈ"
+                },
+                {
+                  "key": "D",
+                  "en": "Printer",
+                  "ur": "پرنٹر"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "A keyboard sends typed input into the computer.",
@@ -61,9 +80,14 @@
           "title_ur": "مضبوط پاس ورڈ اور محفوظ انٹرنیٹ استعمال",
           "difficulty": "intermediate",
           "estimated_minutes": 15,
-          "prerequisites": ["comp_hardware_software"],
+          "prerequisites": [
+            "comp_hardware_software"
+          ],
           "objectives": [
-            {"en": "Create strong passwords and recognize unsafe links or scams.", "ur": "مضبوط پاس ورڈ بنانا اور غیر محفوظ لنکس سے بچاؤ سیکھنا۔"}
+            {
+              "en": "Create strong passwords and recognize unsafe links or scams.",
+              "ur": "مضبوط پاس ورڈ بنانا اور غیر محفوظ لنکس سے بچاؤ سیکھنا۔"
+            }
           ],
           "explanation_en": "Staying safe online protects your identity and devices. Use strong passwords (at least 8+ characters mixing letters, numbers, and symbols), never share your password or OTP code with strangers, and avoid clicking suspicious links promising free prizes.",
           "explanation_ur": "آن لائن تحفظ آپ کے اکاؤنٹ اور ڈیوائس کو محفوظ رکھتا ہے۔ ہمیشہ مضبوط پاس ورڈ (کم از کم 8 حروف، اعداد اور علامات) استعمال کریں، اپنا پاس ورڈ یا او ٹی پی (OTP) کسی اجنبی کو نہ بتائیں اور مشکوک لنکس پر کلک نہ کریں۔",
@@ -83,16 +107,1724 @@
               "prompt_en": "Which password is the strongest and safest?",
               "prompt_ur": "ان میں سے کون سا پاس ورڈ سب سے زیادہ مضبوط اور محفوظ ہے؟",
               "options": [
-                {"key": "A", "en": "123456", "ur": "123456"},
-                {"key": "B", "en": "password", "ur": "password"},
-                {"key": "C", "en": "Mango#74Sky!", "ur": "Mango#74Sky!"},
-                {"key": "D", "en": "abcdef", "ur": "abcdef"}
+                {
+                  "key": "A",
+                  "en": "123456",
+                  "ur": "123456"
+                },
+                {
+                  "key": "B",
+                  "en": "password",
+                  "ur": "password"
+                },
+                {
+                  "key": "C",
+                  "en": "Mango#74Sky!",
+                  "ur": "Mango#74Sky!"
+                },
+                {
+                  "key": "D",
+                  "en": "abcdef",
+                  "ur": "abcdef"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "A strong password mixes uppercase, lowercase, numbers, and symbols.",
               "explanation_ur": "مضبوط پاس ورڈ میں بڑے، چھوٹے حروف، اعداد اور علامات شامل ہوتی ہیں۔",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_cpu_memory",
+          "title_en": "CPU, RAM & Storage Basics",
+          "title_ur": "سی پی یو، ریم اور اسٹوریج",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "comp_online_safety"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of CPU, RAM & Storage Basics.",
+              "ur": "سی پی یو، ریم اور اسٹوریج کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply CPU, RAM & Storage Basics to practical everyday situations.",
+              "ur": "سی پی یو، ریم اور اسٹوریج کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "CPU, RAM & Storage Basics is an essential building block in Computer Fundamentals. Understanding the core ideas of cpu, ram & storage basics helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سی پی یو، ریم اور اسٹوریج اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: CPU, RAM & Storage Basics",
+              "title_ur": "عملی مثال: سی پی یو، ریم اور اسٹوریج",
+              "content_en": "Observe how cpu, ram & storage basics appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سی پی یو، ریم اور اسٹوریج کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_cpu_memory_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'CPU, RAM & Storage Basics'?",
+              "prompt_ur": "سبق 'سی پی یو، ریم اور اسٹوریج' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply CPU, RAM & Storage Basics in real-life contexts",
+                  "ur": "سی پی یو، ریم اور اسٹوریج کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying CPU, RAM & Storage Basics builds real understanding and practical application skills.",
+              "explanation_ur": "سی پی یو، ریم اور اسٹوریج کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_cpu_memory_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of CPU, RAM & Storage Basics.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سی پی یو، ریم اور اسٹوریج کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce CPU, RAM & Storage Basics concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سی پی یو، ریم اور اسٹوریج کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_os",
+          "title_en": "What is an Operating System?",
+          "title_ur": "آپریٹنگ سسٹم کیا ہوتا ہے؟",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "comp_cpu_memory"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of What is an Operating System?.",
+              "ur": "آپریٹنگ سسٹم کیا ہوتا ہے؟ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply What is an Operating System? to practical everyday situations.",
+              "ur": "آپریٹنگ سسٹم کیا ہوتا ہے؟ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "What is an Operating System? is an essential building block in Computer Fundamentals. Understanding the core ideas of what is an operating system? helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "آپریٹنگ سسٹم کیا ہوتا ہے؟ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: What is an Operating System?",
+              "title_ur": "عملی مثال: آپریٹنگ سسٹم کیا ہوتا ہے؟",
+              "content_en": "Observe how what is an operating system? appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں آپریٹنگ سسٹم کیا ہوتا ہے؟ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_os_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'What is an Operating System?'?",
+              "prompt_ur": "سبق 'آپریٹنگ سسٹم کیا ہوتا ہے؟' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply What is an Operating System? in real-life contexts",
+                  "ur": "آپریٹنگ سسٹم کیا ہوتا ہے؟ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying What is an Operating System? builds real understanding and practical application skills.",
+              "explanation_ur": "آپریٹنگ سسٹم کیا ہوتا ہے؟ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_os_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of What is an Operating System?.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے آپریٹنگ سسٹم کیا ہوتا ہے؟ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce What is an Operating System? concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق آپریٹنگ سسٹم کیا ہوتا ہے؟ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_files",
+          "title_en": "Files, Folders & Organization",
+          "title_ur": "فائلیں، فولڈرز اور ترتیب",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "comp_os"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Files, Folders & Organization.",
+              "ur": "فائلیں، فولڈرز اور ترتیب کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Files, Folders & Organization to practical everyday situations.",
+              "ur": "فائلیں، فولڈرز اور ترتیب کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Files, Folders & Organization is an essential building block in Computer Fundamentals. Understanding the core ideas of files, folders & organization helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "فائلیں، فولڈرز اور ترتیب اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Files, Folders & Organization",
+              "title_ur": "عملی مثال: فائلیں، فولڈرز اور ترتیب",
+              "content_en": "Observe how files, folders & organization appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں فائلیں، فولڈرز اور ترتیب کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_files_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Files, Folders & Organization'?",
+              "prompt_ur": "سبق 'فائلیں، فولڈرز اور ترتیب' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Files, Folders & Organization in real-life contexts",
+                  "ur": "فائلیں، فولڈرز اور ترتیب کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Files, Folders & Organization builds real understanding and practical application skills.",
+              "explanation_ur": "فائلیں، فولڈرز اور ترتیب کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_files_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Files, Folders & Organization.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے فائلیں، فولڈرز اور ترتیب کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Files, Folders & Organization concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق فائلیں، فولڈرز اور ترتیب کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "computer_fundamentals_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Computer Fundamentals.",
+      "description_ur": "بنیادی کمپیوٹر کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "comp_typing",
+          "title_en": "Keyboard Shortcuts & Typing",
+          "title_ur": "کی بورڈ شارٹ کٹس اور ٹائپنگ",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "comp_files"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Keyboard Shortcuts & Typing.",
+              "ur": "کی بورڈ شارٹ کٹس اور ٹائپنگ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Keyboard Shortcuts & Typing to practical everyday situations.",
+              "ur": "کی بورڈ شارٹ کٹس اور ٹائپنگ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Keyboard Shortcuts & Typing is an essential building block in Computer Fundamentals. Understanding the core ideas of keyboard shortcuts & typing helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کی بورڈ شارٹ کٹس اور ٹائپنگ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Keyboard Shortcuts & Typing",
+              "title_ur": "عملی مثال: کی بورڈ شارٹ کٹس اور ٹائپنگ",
+              "content_en": "Observe how keyboard shortcuts & typing appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کی بورڈ شارٹ کٹس اور ٹائپنگ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_typing_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Keyboard Shortcuts & Typing'?",
+              "prompt_ur": "سبق 'کی بورڈ شارٹ کٹس اور ٹائپنگ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Keyboard Shortcuts & Typing in real-life contexts",
+                  "ur": "کی بورڈ شارٹ کٹس اور ٹائپنگ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Keyboard Shortcuts & Typing builds real understanding and practical application skills.",
+              "explanation_ur": "کی بورڈ شارٹ کٹس اور ٹائپنگ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_typing_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Keyboard Shortcuts & Typing.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کی بورڈ شارٹ کٹس اور ٹائپنگ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Keyboard Shortcuts & Typing concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کی بورڈ شارٹ کٹس اور ٹائپنگ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_word_proc",
+          "title_en": "Creating Documents (Word Processing)",
+          "title_ur": "دستاویزات تیار کرنا",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "comp_typing"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Creating Documents (Word Processing).",
+              "ur": "دستاویزات تیار کرنا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Creating Documents (Word Processing) to practical everyday situations.",
+              "ur": "دستاویزات تیار کرنا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Creating Documents (Word Processing) is an essential building block in Computer Fundamentals. Understanding the core ideas of creating documents (word processing) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دستاویزات تیار کرنا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Creating Documents (Word Processing)",
+              "title_ur": "عملی مثال: دستاویزات تیار کرنا",
+              "content_en": "Observe how creating documents (word processing) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دستاویزات تیار کرنا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_word_proc_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Creating Documents (Word Processing)'?",
+              "prompt_ur": "سبق 'دستاویزات تیار کرنا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Creating Documents (Word Processing) in real-life contexts",
+                  "ur": "دستاویزات تیار کرنا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Creating Documents (Word Processing) builds real understanding and practical application skills.",
+              "explanation_ur": "دستاویزات تیار کرنا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_word_proc_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Creating Documents (Word Processing).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دستاویزات تیار کرنا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Creating Documents (Word Processing) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دستاویزات تیار کرنا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_spreadsheets",
+          "title_en": "Intro to Spreadsheets & Tables",
+          "title_ur": "اسپریڈشیٹس اور جدول کا تعارف",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_word_proc"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Intro to Spreadsheets & Tables.",
+              "ur": "اسپریڈشیٹس اور جدول کا تعارف کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Intro to Spreadsheets & Tables to practical everyday situations.",
+              "ur": "اسپریڈشیٹس اور جدول کا تعارف کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Intro to Spreadsheets & Tables is an essential building block in Computer Fundamentals. Understanding the core ideas of intro to spreadsheets & tables helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اسپریڈشیٹس اور جدول کا تعارف اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Intro to Spreadsheets & Tables",
+              "title_ur": "عملی مثال: اسپریڈشیٹس اور جدول کا تعارف",
+              "content_en": "Observe how intro to spreadsheets & tables appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اسپریڈشیٹس اور جدول کا تعارف کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_spreadsheets_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Intro to Spreadsheets & Tables'?",
+              "prompt_ur": "سبق 'اسپریڈشیٹس اور جدول کا تعارف' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Intro to Spreadsheets & Tables in real-life contexts",
+                  "ur": "اسپریڈشیٹس اور جدول کا تعارف کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Intro to Spreadsheets & Tables builds real understanding and practical application skills.",
+              "explanation_ur": "اسپریڈشیٹس اور جدول کا تعارف کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_spreadsheets_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Intro to Spreadsheets & Tables.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اسپریڈشیٹس اور جدول کا تعارف کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Intro to Spreadsheets & Tables concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اسپریڈشیٹس اور جدول کا تعارف کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_presentations",
+          "title_en": "Making Clear Slide Presentations",
+          "title_ur": "پریزنٹیشن سلائیڈز بنانا",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_spreadsheets"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Making Clear Slide Presentations.",
+              "ur": "پریزنٹیشن سلائیڈز بنانا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Making Clear Slide Presentations to practical everyday situations.",
+              "ur": "پریزنٹیشن سلائیڈز بنانا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Making Clear Slide Presentations is an essential building block in Computer Fundamentals. Understanding the core ideas of making clear slide presentations helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پریزنٹیشن سلائیڈز بنانا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Making Clear Slide Presentations",
+              "title_ur": "عملی مثال: پریزنٹیشن سلائیڈز بنانا",
+              "content_en": "Observe how making clear slide presentations appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پریزنٹیشن سلائیڈز بنانا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_presentations_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Making Clear Slide Presentations'?",
+              "prompt_ur": "سبق 'پریزنٹیشن سلائیڈز بنانا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Making Clear Slide Presentations in real-life contexts",
+                  "ur": "پریزنٹیشن سلائیڈز بنانا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Making Clear Slide Presentations builds real understanding and practical application skills.",
+              "explanation_ur": "پریزنٹیشن سلائیڈز بنانا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_presentations_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Making Clear Slide Presentations.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پریزنٹیشن سلائیڈز بنانا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Making Clear Slide Presentations concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پریزنٹیشن سلائیڈز بنانا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_internet",
+          "title_en": "How the Internet & Browsers Work",
+          "title_ur": "انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_presentations"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of How the Internet & Browsers Work.",
+              "ur": "انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply How the Internet & Browsers Work to practical everyday situations.",
+              "ur": "انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "How the Internet & Browsers Work is an essential building block in Computer Fundamentals. Understanding the core ideas of how the internet & browsers work helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: How the Internet & Browsers Work",
+              "title_ur": "عملی مثال: انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں",
+              "content_en": "Observe how how the internet & browsers work appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_internet_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'How the Internet & Browsers Work'?",
+              "prompt_ur": "سبق 'انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply How the Internet & Browsers Work in real-life contexts",
+                  "ur": "انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying How the Internet & Browsers Work builds real understanding and practical application skills.",
+              "explanation_ur": "انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_internet_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of How the Internet & Browsers Work.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce How the Internet & Browsers Work concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق انٹرنیٹ اور براؤزر کیسے کام کرتے ہیں کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "computer_fundamentals_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Computer Fundamentals.",
+      "description_ur": "بنیادی کمپیوٹر کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "comp_search",
+          "title_en": "Smart & Safe Web Searching",
+          "title_ur": "انٹرنیٹ پر مؤثر اور محفوظ تلاش",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_internet"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Smart & Safe Web Searching.",
+              "ur": "انٹرنیٹ پر مؤثر اور محفوظ تلاش کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Smart & Safe Web Searching to practical everyday situations.",
+              "ur": "انٹرنیٹ پر مؤثر اور محفوظ تلاش کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Smart & Safe Web Searching is an essential building block in Computer Fundamentals. Understanding the core ideas of smart & safe web searching helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "انٹرنیٹ پر مؤثر اور محفوظ تلاش اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Smart & Safe Web Searching",
+              "title_ur": "عملی مثال: انٹرنیٹ پر مؤثر اور محفوظ تلاش",
+              "content_en": "Observe how smart & safe web searching appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں انٹرنیٹ پر مؤثر اور محفوظ تلاش کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_search_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Smart & Safe Web Searching'?",
+              "prompt_ur": "سبق 'انٹرنیٹ پر مؤثر اور محفوظ تلاش' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Smart & Safe Web Searching in real-life contexts",
+                  "ur": "انٹرنیٹ پر مؤثر اور محفوظ تلاش کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Smart & Safe Web Searching builds real understanding and practical application skills.",
+              "explanation_ur": "انٹرنیٹ پر مؤثر اور محفوظ تلاش کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_search_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Smart & Safe Web Searching.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے انٹرنیٹ پر مؤثر اور محفوظ تلاش کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Smart & Safe Web Searching concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق انٹرنیٹ پر مؤثر اور محفوظ تلاش کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_email",
+          "title_en": "Writing Polite Emails",
+          "title_ur": "شائستہ ای میل لکھنے کا طریقہ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_search"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Writing Polite Emails.",
+              "ur": "شائستہ ای میل لکھنے کا طریقہ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Writing Polite Emails to practical everyday situations.",
+              "ur": "شائستہ ای میل لکھنے کا طریقہ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Writing Polite Emails is an essential building block in Computer Fundamentals. Understanding the core ideas of writing polite emails helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "شائستہ ای میل لکھنے کا طریقہ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Writing Polite Emails",
+              "title_ur": "عملی مثال: شائستہ ای میل لکھنے کا طریقہ",
+              "content_en": "Observe how writing polite emails appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں شائستہ ای میل لکھنے کا طریقہ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_email_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Writing Polite Emails'?",
+              "prompt_ur": "سبق 'شائستہ ای میل لکھنے کا طریقہ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Writing Polite Emails in real-life contexts",
+                  "ur": "شائستہ ای میل لکھنے کا طریقہ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Writing Polite Emails builds real understanding and practical application skills.",
+              "explanation_ur": "شائستہ ای میل لکھنے کا طریقہ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_email_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Writing Polite Emails.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے شائستہ ای میل لکھنے کا طریقہ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Writing Polite Emails concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق شائستہ ای میل لکھنے کا طریقہ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_cyberbullying",
+          "title_en": "Digital Citizenship & Kindness",
+          "title_ur": "ڈیجیٹل شہریت اور آن لائن اخلاقیات",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_email"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Digital Citizenship & Kindness.",
+              "ur": "ڈیجیٹل شہریت اور آن لائن اخلاقیات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Digital Citizenship & Kindness to practical everyday situations.",
+              "ur": "ڈیجیٹل شہریت اور آن لائن اخلاقیات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Digital Citizenship & Kindness is an essential building block in Computer Fundamentals. Understanding the core ideas of digital citizenship & kindness helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ڈیجیٹل شہریت اور آن لائن اخلاقیات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Digital Citizenship & Kindness",
+              "title_ur": "عملی مثال: ڈیجیٹل شہریت اور آن لائن اخلاقیات",
+              "content_en": "Observe how digital citizenship & kindness appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ڈیجیٹل شہریت اور آن لائن اخلاقیات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_cyberbullying_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Digital Citizenship & Kindness'?",
+              "prompt_ur": "سبق 'ڈیجیٹل شہریت اور آن لائن اخلاقیات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Digital Citizenship & Kindness in real-life contexts",
+                  "ur": "ڈیجیٹل شہریت اور آن لائن اخلاقیات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Digital Citizenship & Kindness builds real understanding and practical application skills.",
+              "explanation_ur": "ڈیجیٹل شہریت اور آن لائن اخلاقیات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_cyberbullying_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Digital Citizenship & Kindness.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ڈیجیٹل شہریت اور آن لائن اخلاقیات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Digital Citizenship & Kindness concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ڈیجیٹل شہریت اور آن لائن اخلاقیات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_privacy",
+          "title_en": "Protecting Personal Data Online",
+          "title_ur": "آن لائن ذاتی معلومات کا تحفظ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_cyberbullying"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Protecting Personal Data Online.",
+              "ur": "آن لائن ذاتی معلومات کا تحفظ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Protecting Personal Data Online to practical everyday situations.",
+              "ur": "آن لائن ذاتی معلومات کا تحفظ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Protecting Personal Data Online is an essential building block in Computer Fundamentals. Understanding the core ideas of protecting personal data online helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "آن لائن ذاتی معلومات کا تحفظ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Protecting Personal Data Online",
+              "title_ur": "عملی مثال: آن لائن ذاتی معلومات کا تحفظ",
+              "content_en": "Observe how protecting personal data online appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں آن لائن ذاتی معلومات کا تحفظ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_privacy_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Protecting Personal Data Online'?",
+              "prompt_ur": "سبق 'آن لائن ذاتی معلومات کا تحفظ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Protecting Personal Data Online in real-life contexts",
+                  "ur": "آن لائن ذاتی معلومات کا تحفظ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Protecting Personal Data Online builds real understanding and practical application skills.",
+              "explanation_ur": "آن لائن ذاتی معلومات کا تحفظ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_privacy_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Protecting Personal Data Online.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے آن لائن ذاتی معلومات کا تحفظ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Protecting Personal Data Online concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق آن لائن ذاتی معلومات کا تحفظ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_phishing",
+          "title_en": "Spotting Scams & Phishing Links",
+          "title_ur": "جعلی لنکس اور دھوکہ دہی کی پہچان",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_privacy"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Spotting Scams & Phishing Links.",
+              "ur": "جعلی لنکس اور دھوکہ دہی کی پہچان کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Spotting Scams & Phishing Links to practical everyday situations.",
+              "ur": "جعلی لنکس اور دھوکہ دہی کی پہچان کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Spotting Scams & Phishing Links is an essential building block in Computer Fundamentals. Understanding the core ideas of spotting scams & phishing links helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "جعلی لنکس اور دھوکہ دہی کی پہچان اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Spotting Scams & Phishing Links",
+              "title_ur": "عملی مثال: جعلی لنکس اور دھوکہ دہی کی پہچان",
+              "content_en": "Observe how spotting scams & phishing links appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں جعلی لنکس اور دھوکہ دہی کی پہچان کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_phishing_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Spotting Scams & Phishing Links'?",
+              "prompt_ur": "سبق 'جعلی لنکس اور دھوکہ دہی کی پہچان' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Spotting Scams & Phishing Links in real-life contexts",
+                  "ur": "جعلی لنکس اور دھوکہ دہی کی پہچان کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Spotting Scams & Phishing Links builds real understanding and practical application skills.",
+              "explanation_ur": "جعلی لنکس اور دھوکہ دہی کی پہچان کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_phishing_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Spotting Scams & Phishing Links.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے جعلی لنکس اور دھوکہ دہی کی پہچان کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Spotting Scams & Phishing Links concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق جعلی لنکس اور دھوکہ دہی کی پہچان کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "computer_fundamentals_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Computer Fundamentals.",
+      "description_ur": "بنیادی کمپیوٹر کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "comp_binary",
+          "title_en": "How Computers Use 0s and 1s",
+          "title_ur": "کمپیوٹر میں صفر اور ایک (Binary)",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_phishing"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of How Computers Use 0s and 1s.",
+              "ur": "کمپیوٹر میں صفر اور ایک (Binary) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply How Computers Use 0s and 1s to practical everyday situations.",
+              "ur": "کمپیوٹر میں صفر اور ایک (Binary) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "How Computers Use 0s and 1s is an essential building block in Computer Fundamentals. Understanding the core ideas of how computers use 0s and 1s helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کمپیوٹر میں صفر اور ایک (Binary) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: How Computers Use 0s and 1s",
+              "title_ur": "عملی مثال: کمپیوٹر میں صفر اور ایک (Binary)",
+              "content_en": "Observe how how computers use 0s and 1s appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کمپیوٹر میں صفر اور ایک (Binary) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_binary_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'How Computers Use 0s and 1s'?",
+              "prompt_ur": "سبق 'کمپیوٹر میں صفر اور ایک (Binary)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply How Computers Use 0s and 1s in real-life contexts",
+                  "ur": "کمپیوٹر میں صفر اور ایک (Binary) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying How Computers Use 0s and 1s builds real understanding and practical application skills.",
+              "explanation_ur": "کمپیوٹر میں صفر اور ایک (Binary) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_binary_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of How Computers Use 0s and 1s.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کمپیوٹر میں صفر اور ایک (Binary) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce How Computers Use 0s and 1s concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کمپیوٹر میں صفر اور ایک (Binary) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_algorithms",
+          "title_en": "Step-by-Step Thinking (Algorithms)",
+          "title_ur": "مرحلہ وار سوچ اور الگورتھم",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_binary"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Step-by-Step Thinking (Algorithms).",
+              "ur": "مرحلہ وار سوچ اور الگورتھم کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Step-by-Step Thinking (Algorithms) to practical everyday situations.",
+              "ur": "مرحلہ وار سوچ اور الگورتھم کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Step-by-Step Thinking (Algorithms) is an essential building block in Computer Fundamentals. Understanding the core ideas of step-by-step thinking (algorithms) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مرحلہ وار سوچ اور الگورتھم اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Step-by-Step Thinking (Algorithms)",
+              "title_ur": "عملی مثال: مرحلہ وار سوچ اور الگورتھم",
+              "content_en": "Observe how step-by-step thinking (algorithms) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مرحلہ وار سوچ اور الگورتھم کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_algorithms_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Step-by-Step Thinking (Algorithms)'?",
+              "prompt_ur": "سبق 'مرحلہ وار سوچ اور الگورتھم' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Step-by-Step Thinking (Algorithms) in real-life contexts",
+                  "ur": "مرحلہ وار سوچ اور الگورتھم کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Step-by-Step Thinking (Algorithms) builds real understanding and practical application skills.",
+              "explanation_ur": "مرحلہ وار سوچ اور الگورتھم کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_algorithms_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Step-by-Step Thinking (Algorithms).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مرحلہ وار سوچ اور الگورتھم کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Step-by-Step Thinking (Algorithms) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مرحلہ وار سوچ اور الگورتھم کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_coding_intro",
+          "title_en": "Intro to Programming Concepts",
+          "title_ur": "پروگرامنگ کے بنیادی تصورات",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_algorithms"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Intro to Programming Concepts.",
+              "ur": "پروگرامنگ کے بنیادی تصورات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Intro to Programming Concepts to practical everyday situations.",
+              "ur": "پروگرامنگ کے بنیادی تصورات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Intro to Programming Concepts is an essential building block in Computer Fundamentals. Understanding the core ideas of intro to programming concepts helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پروگرامنگ کے بنیادی تصورات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Intro to Programming Concepts",
+              "title_ur": "عملی مثال: پروگرامنگ کے بنیادی تصورات",
+              "content_en": "Observe how intro to programming concepts appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پروگرامنگ کے بنیادی تصورات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_coding_intro_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Intro to Programming Concepts'?",
+              "prompt_ur": "سبق 'پروگرامنگ کے بنیادی تصورات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Intro to Programming Concepts in real-life contexts",
+                  "ur": "پروگرامنگ کے بنیادی تصورات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Intro to Programming Concepts builds real understanding and practical application skills.",
+              "explanation_ur": "پروگرامنگ کے بنیادی تصورات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_coding_intro_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Intro to Programming Concepts.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پروگرامنگ کے بنیادی تصورات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Intro to Programming Concepts concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پروگرامنگ کے بنیادی تصورات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_ai_basics",
+          "title_en": "What is Artificial Intelligence?",
+          "title_ur": "مصنوعی ذہانت (AI) کیا ہے؟",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_coding_intro"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of What is Artificial Intelligence?.",
+              "ur": "مصنوعی ذہانت (AI) کیا ہے؟ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply What is Artificial Intelligence? to practical everyday situations.",
+              "ur": "مصنوعی ذہانت (AI) کیا ہے؟ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "What is Artificial Intelligence? is an essential building block in Computer Fundamentals. Understanding the core ideas of what is artificial intelligence? helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مصنوعی ذہانت (AI) کیا ہے؟ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: What is Artificial Intelligence?",
+              "title_ur": "عملی مثال: مصنوعی ذہانت (AI) کیا ہے؟",
+              "content_en": "Observe how what is artificial intelligence? appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مصنوعی ذہانت (AI) کیا ہے؟ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_ai_basics_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'What is Artificial Intelligence?'?",
+              "prompt_ur": "سبق 'مصنوعی ذہانت (AI) کیا ہے؟' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply What is Artificial Intelligence? in real-life contexts",
+                  "ur": "مصنوعی ذہانت (AI) کیا ہے؟ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying What is Artificial Intelligence? builds real understanding and practical application skills.",
+              "explanation_ur": "مصنوعی ذہانت (AI) کیا ہے؟ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_ai_basics_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of What is Artificial Intelligence?.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مصنوعی ذہانت (AI) کیا ہے؟ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce What is Artificial Intelligence? concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مصنوعی ذہانت (AI) کیا ہے؟ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_ai_ethics",
+          "title_en": "Using AI Responsibly for Learning",
+          "title_ur": "تعلیم میں اے آئی کا ذمہ دارانہ استعمال",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "comp_ai_basics"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Using AI Responsibly for Learning.",
+              "ur": "تعلیم میں اے آئی کا ذمہ دارانہ استعمال کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Using AI Responsibly for Learning to practical everyday situations.",
+              "ur": "تعلیم میں اے آئی کا ذمہ دارانہ استعمال کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Using AI Responsibly for Learning is an essential building block in Computer Fundamentals. Understanding the core ideas of using ai responsibly for learning helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "تعلیم میں اے آئی کا ذمہ دارانہ استعمال اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Using AI Responsibly for Learning",
+              "title_ur": "عملی مثال: تعلیم میں اے آئی کا ذمہ دارانہ استعمال",
+              "content_en": "Observe how using ai responsibly for learning appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں تعلیم میں اے آئی کا ذمہ دارانہ استعمال کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_ai_ethics_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Using AI Responsibly for Learning'?",
+              "prompt_ur": "سبق 'تعلیم میں اے آئی کا ذمہ دارانہ استعمال' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Using AI Responsibly for Learning in real-life contexts",
+                  "ur": "تعلیم میں اے آئی کا ذمہ دارانہ استعمال کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Using AI Responsibly for Learning builds real understanding and practical application skills.",
+              "explanation_ur": "تعلیم میں اے آئی کا ذمہ دارانہ استعمال کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_comp_ai_ethics_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Using AI Responsibly for Learning.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے تعلیم میں اے آئی کا ذمہ دارانہ استعمال کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Using AI Responsibly for Learning concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق تعلیم میں اے آئی کا ذمہ دارانہ استعمال کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

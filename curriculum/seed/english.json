@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "eng_ch1",
+      "id": "english_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Core Grammar & Sentence Building",
-      "title_ur": "باب ۱: بنیادی گرامر اور جملہ سازی",
-      "description_en": "Learn nouns, pronouns, verbs, and clear simple sentences.",
-      "description_ur": "اسم، ضمیر، فعل اور سادہ واضح جملے بنانا سیکھیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for English.",
+      "description_ur": "انگریزی کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -47,10 +47,26 @@
               "prompt_en": "Which word is a noun in the sentence: 'The green bird sings loudly'?",
               "prompt_ur": "جملہ 'The green bird sings loudly' میں اسم (Noun) کون سا لفظ ہے؟",
               "options": [
-                {"key": "A", "en": "green", "ur": "green"},
-                {"key": "B", "en": "bird", "ur": "bird"},
-                {"key": "C", "en": "sings", "ur": "sings"},
-                {"key": "D", "en": "loudly", "ur": "loudly"}
+                {
+                  "key": "A",
+                  "en": "green",
+                  "ur": "green"
+                },
+                {
+                  "key": "B",
+                  "en": "bird",
+                  "ur": "bird"
+                },
+                {
+                  "key": "C",
+                  "en": "sings",
+                  "ur": "sings"
+                },
+                {
+                  "key": "D",
+                  "en": "loudly",
+                  "ur": "loudly"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "'bird' is the name of an animal, so it is a noun.",
@@ -65,10 +81,26 @@
               "prompt_en": "Choose the right pronoun: 'Sana and Zara are sisters. ___ go to school together.'",
               "prompt_ur": "درست ضمیر منتخب کریں: 'Sana and Zara are sisters. ___ go to school together.'",
               "options": [
-                {"key": "A", "en": "She", "ur": "She"},
-                {"key": "B", "en": "It", "ur": "It"},
-                {"key": "C", "en": "They", "ur": "They"},
-                {"key": "D", "en": "He", "ur": "He"}
+                {
+                  "key": "A",
+                  "en": "She",
+                  "ur": "She"
+                },
+                {
+                  "key": "B",
+                  "en": "It",
+                  "ur": "It"
+                },
+                {
+                  "key": "C",
+                  "en": "They",
+                  "ur": "They"
+                },
+                {
+                  "key": "D",
+                  "en": "He",
+                  "ur": "He"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "Sana and Zara are two people (plural), so we use 'They'.",
@@ -86,7 +118,9 @@
           "title_ur": "فعل اور فعلِ حال سادہ (Simple Present)",
           "difficulty": "beginner",
           "estimated_minutes": 20,
-          "prerequisites": ["eng_nouns_pronouns"],
+          "prerequisites": [
+            "eng_nouns_pronouns"
+          ],
           "objectives": [
             {
               "en": "Identify action verbs in sentences.",
@@ -115,10 +149,26 @@
               "prompt_en": "Complete the sentence: 'Ali ___ his homework every evening.'",
               "prompt_ur": "جملہ مکمل کریں: 'Ali ___ his homework every evening.'",
               "options": [
-                {"key": "A", "en": "do", "ur": "do"},
-                {"key": "B", "en": "does", "ur": "does"},
-                {"key": "C", "en": "doing", "ur": "doing"},
-                {"key": "D", "en": "done", "ur": "done"}
+                {
+                  "key": "A",
+                  "en": "do",
+                  "ur": "do"
+                },
+                {
+                  "key": "B",
+                  "en": "does",
+                  "ur": "does"
+                },
+                {
+                  "key": "C",
+                  "en": "doing",
+                  "ur": "doing"
+                },
+                {
+                  "key": "D",
+                  "en": "done",
+                  "ur": "done"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Ali is singular (he), so we use 'does' in the simple present tense.",
@@ -156,7 +206,9 @@
           "title_ur": "انگریزی عبارت کی تفہیم",
           "difficulty": "intermediate",
           "estimated_minutes": 20,
-          "prerequisites": ["eng_verbs_present"],
+          "prerequisites": [
+            "eng_verbs_present"
+          ],
           "objectives": [
             {
               "en": "Find the main idea and key details in a short paragraph.",
@@ -181,16 +233,1632 @@
               "prompt_en": "Read: 'Tariq plants mango trees near his village canal so travelers can rest in the shade.' Why does Tariq plant trees?",
               "prompt_ur": "پڑھیں: 'Tariq plants mango trees near his village canal so travelers can rest in the shade.' طارق درخت کیوں لگاتا ہے؟",
               "options": [
-                {"key": "A", "en": "To sell wood", "ur": "لکڑی بیچنے کے لیے"},
-                {"key": "B", "en": "So travelers can rest in the shade", "ur": "تاکہ مسافر سائے میں آرام کر سکیں"},
-                {"key": "C", "en": "To build a fence", "ur": "باڑ لگانے کے لیے"},
-                {"key": "D", "en": "To block the canal", "ur": "نہر روکنے کے لیے"}
+                {
+                  "key": "A",
+                  "en": "To sell wood",
+                  "ur": "لکڑی بیچنے کے لیے"
+                },
+                {
+                  "key": "B",
+                  "en": "So travelers can rest in the shade",
+                  "ur": "تاکہ مسافر سائے میں آرام کر سکیں"
+                },
+                {
+                  "key": "C",
+                  "en": "To build a fence",
+                  "ur": "باڑ لگانے کے لیے"
+                },
+                {
+                  "key": "D",
+                  "en": "To block the canal",
+                  "ur": "نہر روکنے کے لیے"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "The sentence directly states: 'so travelers can rest in the shade.'",
               "explanation_ur": "جملے میں واضح لکھا ہے: 'so travelers can rest in the shade.'",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_articles",
+          "title_en": "Articles: A, An, and The",
+          "title_ur": "حروفِ تنکیر و تعریف (A, An, The)",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "eng_reading_comp"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Articles: A, An, and The.",
+              "ur": "حروفِ تنکیر و تعریف (A, An, The) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Articles: A, An, and The to practical everyday situations.",
+              "ur": "حروفِ تنکیر و تعریف (A, An, The) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Articles: A, An, and The is an essential building block in English. Understanding the core ideas of articles: a, an, and the helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حروفِ تنکیر و تعریف (A, An, The) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Articles: A, An, and The",
+              "title_ur": "عملی مثال: حروفِ تنکیر و تعریف (A, An, The)",
+              "content_en": "Observe how articles: a, an, and the appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حروفِ تنکیر و تعریف (A, An, The) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_articles_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Articles: A, An, and The'?",
+              "prompt_ur": "سبق 'حروفِ تنکیر و تعریف (A, An, The)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Articles: A, An, and The in real-life contexts",
+                  "ur": "حروفِ تنکیر و تعریف (A, An, The) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Articles: A, An, and The builds real understanding and practical application skills.",
+              "explanation_ur": "حروفِ تنکیر و تعریف (A, An, The) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_articles_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Articles: A, An, and The.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حروفِ تنکیر و تعریف (A, An, The) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Articles: A, An, and The concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حروفِ تنکیر و تعریف (A, An, The) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_adjectives",
+          "title_en": "Describing Words (Adjectives)",
+          "title_ur": "اسمِ صفت (Adjectives)",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "eng_articles"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Describing Words (Adjectives).",
+              "ur": "اسمِ صفت (Adjectives) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Describing Words (Adjectives) to practical everyday situations.",
+              "ur": "اسمِ صفت (Adjectives) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Describing Words (Adjectives) is an essential building block in English. Understanding the core ideas of describing words (adjectives) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اسمِ صفت (Adjectives) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Describing Words (Adjectives)",
+              "title_ur": "عملی مثال: اسمِ صفت (Adjectives)",
+              "content_en": "Observe how describing words (adjectives) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اسمِ صفت (Adjectives) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_adjectives_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Describing Words (Adjectives)'?",
+              "prompt_ur": "سبق 'اسمِ صفت (Adjectives)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Describing Words (Adjectives) in real-life contexts",
+                  "ur": "اسمِ صفت (Adjectives) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Describing Words (Adjectives) builds real understanding and practical application skills.",
+              "explanation_ur": "اسمِ صفت (Adjectives) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_adjectives_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Describing Words (Adjectives).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اسمِ صفت (Adjectives) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Describing Words (Adjectives) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اسمِ صفت (Adjectives) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "english_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for English.",
+      "description_ur": "انگریزی کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "eng_adverbs",
+          "title_en": "Adverbs of Manner & Time",
+          "title_ur": "متعلق فعل (Adverbs)",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "eng_adjectives"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Adverbs of Manner & Time.",
+              "ur": "متعلق فعل (Adverbs) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Adverbs of Manner & Time to practical everyday situations.",
+              "ur": "متعلق فعل (Adverbs) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Adverbs of Manner & Time is an essential building block in English. Understanding the core ideas of adverbs of manner & time helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "متعلق فعل (Adverbs) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Adverbs of Manner & Time",
+              "title_ur": "عملی مثال: متعلق فعل (Adverbs)",
+              "content_en": "Observe how adverbs of manner & time appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں متعلق فعل (Adverbs) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_adverbs_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Adverbs of Manner & Time'?",
+              "prompt_ur": "سبق 'متعلق فعل (Adverbs)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Adverbs of Manner & Time in real-life contexts",
+                  "ur": "متعلق فعل (Adverbs) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Adverbs of Manner & Time builds real understanding and practical application skills.",
+              "explanation_ur": "متعلق فعل (Adverbs) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_adverbs_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Adverbs of Manner & Time.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے متعلق فعل (Adverbs) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Adverbs of Manner & Time concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق متعلق فعل (Adverbs) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_prepositions",
+          "title_en": "Prepositions of Place & Time",
+          "title_ur": "حروفِ جار (Prepositions)",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "eng_adverbs"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Prepositions of Place & Time.",
+              "ur": "حروفِ جار (Prepositions) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Prepositions of Place & Time to practical everyday situations.",
+              "ur": "حروفِ جار (Prepositions) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Prepositions of Place & Time is an essential building block in English. Understanding the core ideas of prepositions of place & time helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حروفِ جار (Prepositions) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Prepositions of Place & Time",
+              "title_ur": "عملی مثال: حروفِ جار (Prepositions)",
+              "content_en": "Observe how prepositions of place & time appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حروفِ جار (Prepositions) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_prepositions_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Prepositions of Place & Time'?",
+              "prompt_ur": "سبق 'حروفِ جار (Prepositions)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Prepositions of Place & Time in real-life contexts",
+                  "ur": "حروفِ جار (Prepositions) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Prepositions of Place & Time builds real understanding and practical application skills.",
+              "explanation_ur": "حروفِ جار (Prepositions) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_prepositions_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Prepositions of Place & Time.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حروفِ جار (Prepositions) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Prepositions of Place & Time concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حروفِ جار (Prepositions) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_conjunctions",
+          "title_en": "Joining Ideas with Conjunctions",
+          "title_ur": "حروفِ عطف (Conjunctions)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_prepositions"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Joining Ideas with Conjunctions.",
+              "ur": "حروفِ عطف (Conjunctions) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Joining Ideas with Conjunctions to practical everyday situations.",
+              "ur": "حروفِ عطف (Conjunctions) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Joining Ideas with Conjunctions is an essential building block in English. Understanding the core ideas of joining ideas with conjunctions helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "حروفِ عطف (Conjunctions) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Joining Ideas with Conjunctions",
+              "title_ur": "عملی مثال: حروفِ عطف (Conjunctions)",
+              "content_en": "Observe how joining ideas with conjunctions appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں حروفِ عطف (Conjunctions) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_conjunctions_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Joining Ideas with Conjunctions'?",
+              "prompt_ur": "سبق 'حروفِ عطف (Conjunctions)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Joining Ideas with Conjunctions in real-life contexts",
+                  "ur": "حروفِ عطف (Conjunctions) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Joining Ideas with Conjunctions builds real understanding and practical application skills.",
+              "explanation_ur": "حروفِ عطف (Conjunctions) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_conjunctions_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Joining Ideas with Conjunctions.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے حروفِ عطف (Conjunctions) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Joining Ideas with Conjunctions concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق حروفِ عطف (Conjunctions) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_past_tense",
+          "title_en": "Simple Past Tense",
+          "title_ur": "فعلِ ماضی سادہ (Simple Past)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_conjunctions"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Simple Past Tense.",
+              "ur": "فعلِ ماضی سادہ (Simple Past) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Simple Past Tense to practical everyday situations.",
+              "ur": "فعلِ ماضی سادہ (Simple Past) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Simple Past Tense is an essential building block in English. Understanding the core ideas of simple past tense helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "فعلِ ماضی سادہ (Simple Past) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Simple Past Tense",
+              "title_ur": "عملی مثال: فعلِ ماضی سادہ (Simple Past)",
+              "content_en": "Observe how simple past tense appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں فعلِ ماضی سادہ (Simple Past) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_past_tense_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Simple Past Tense'?",
+              "prompt_ur": "سبق 'فعلِ ماضی سادہ (Simple Past)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Simple Past Tense in real-life contexts",
+                  "ur": "فعلِ ماضی سادہ (Simple Past) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Simple Past Tense builds real understanding and practical application skills.",
+              "explanation_ur": "فعلِ ماضی سادہ (Simple Past) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_past_tense_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Simple Past Tense.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے فعلِ ماضی سادہ (Simple Past) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Simple Past Tense concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق فعلِ ماضی سادہ (Simple Past) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_future_tense",
+          "title_en": "Simple Future Tense (Will / Going to)",
+          "title_ur": "فعلِ مستقبل سادہ (Simple Future)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_past_tense"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Simple Future Tense (Will / Going to).",
+              "ur": "فعلِ مستقبل سادہ (Simple Future) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Simple Future Tense (Will / Going to) to practical everyday situations.",
+              "ur": "فعلِ مستقبل سادہ (Simple Future) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Simple Future Tense (Will / Going to) is an essential building block in English. Understanding the core ideas of simple future tense (will / going to) helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "فعلِ مستقبل سادہ (Simple Future) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Simple Future Tense (Will / Going to)",
+              "title_ur": "عملی مثال: فعلِ مستقبل سادہ (Simple Future)",
+              "content_en": "Observe how simple future tense (will / going to) appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں فعلِ مستقبل سادہ (Simple Future) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_future_tense_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Simple Future Tense (Will / Going to)'?",
+              "prompt_ur": "سبق 'فعلِ مستقبل سادہ (Simple Future)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Simple Future Tense (Will / Going to) in real-life contexts",
+                  "ur": "فعلِ مستقبل سادہ (Simple Future) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Simple Future Tense (Will / Going to) builds real understanding and practical application skills.",
+              "explanation_ur": "فعلِ مستقبل سادہ (Simple Future) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_future_tense_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Simple Future Tense (Will / Going to).",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے فعلِ مستقبل سادہ (Simple Future) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Simple Future Tense (Will / Going to) concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق فعلِ مستقبل سادہ (Simple Future) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "english_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for English.",
+      "description_ur": "انگریزی کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "eng_present_cont",
+          "title_en": "Present Continuous Tense",
+          "title_ur": "فعلِ حال جاری (Present Continuous)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_future_tense"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Present Continuous Tense.",
+              "ur": "فعلِ حال جاری (Present Continuous) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Present Continuous Tense to practical everyday situations.",
+              "ur": "فعلِ حال جاری (Present Continuous) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Present Continuous Tense is an essential building block in English. Understanding the core ideas of present continuous tense helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "فعلِ حال جاری (Present Continuous) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Present Continuous Tense",
+              "title_ur": "عملی مثال: فعلِ حال جاری (Present Continuous)",
+              "content_en": "Observe how present continuous tense appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں فعلِ حال جاری (Present Continuous) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_present_cont_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Present Continuous Tense'?",
+              "prompt_ur": "سبق 'فعلِ حال جاری (Present Continuous)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Present Continuous Tense in real-life contexts",
+                  "ur": "فعلِ حال جاری (Present Continuous) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Present Continuous Tense builds real understanding and practical application skills.",
+              "explanation_ur": "فعلِ حال جاری (Present Continuous) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_present_cont_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Present Continuous Tense.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے فعلِ حال جاری (Present Continuous) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Present Continuous Tense concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق فعلِ حال جاری (Present Continuous) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_questions",
+          "title_en": "Asking Wh- Questions",
+          "title_ur": "سوالیہ جملے بنانا (Wh- Questions)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_present_cont"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Asking Wh- Questions.",
+              "ur": "سوالیہ جملے بنانا (Wh- Questions) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Asking Wh- Questions to practical everyday situations.",
+              "ur": "سوالیہ جملے بنانا (Wh- Questions) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Asking Wh- Questions is an essential building block in English. Understanding the core ideas of asking wh- questions helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سوالیہ جملے بنانا (Wh- Questions) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Asking Wh- Questions",
+              "title_ur": "عملی مثال: سوالیہ جملے بنانا (Wh- Questions)",
+              "content_en": "Observe how asking wh- questions appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سوالیہ جملے بنانا (Wh- Questions) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_questions_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Asking Wh- Questions'?",
+              "prompt_ur": "سبق 'سوالیہ جملے بنانا (Wh- Questions)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Asking Wh- Questions in real-life contexts",
+                  "ur": "سوالیہ جملے بنانا (Wh- Questions) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Asking Wh- Questions builds real understanding and practical application skills.",
+              "explanation_ur": "سوالیہ جملے بنانا (Wh- Questions) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_questions_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Asking Wh- Questions.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سوالیہ جملے بنانا (Wh- Questions) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Asking Wh- Questions concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سوالیہ جملے بنانا (Wh- Questions) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_negatives",
+          "title_en": "Making Negative Sentences",
+          "title_ur": "منفی جملے بنانا",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_questions"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Making Negative Sentences.",
+              "ur": "منفی جملے بنانا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Making Negative Sentences to practical everyday situations.",
+              "ur": "منفی جملے بنانا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Making Negative Sentences is an essential building block in English. Understanding the core ideas of making negative sentences helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "منفی جملے بنانا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Making Negative Sentences",
+              "title_ur": "عملی مثال: منفی جملے بنانا",
+              "content_en": "Observe how making negative sentences appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں منفی جملے بنانا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_negatives_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Making Negative Sentences'?",
+              "prompt_ur": "سبق 'منفی جملے بنانا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Making Negative Sentences in real-life contexts",
+                  "ur": "منفی جملے بنانا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Making Negative Sentences builds real understanding and practical application skills.",
+              "explanation_ur": "منفی جملے بنانا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_negatives_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Making Negative Sentences.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے منفی جملے بنانا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Making Negative Sentences concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق منفی جملے بنانا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_plurals",
+          "title_en": "Singular & Plural Nouns",
+          "title_ur": "واحد اور جمع (Singular & Plural)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_negatives"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Singular & Plural Nouns.",
+              "ur": "واحد اور جمع (Singular & Plural) کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Singular & Plural Nouns to practical everyday situations.",
+              "ur": "واحد اور جمع (Singular & Plural) کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Singular & Plural Nouns is an essential building block in English. Understanding the core ideas of singular & plural nouns helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "واحد اور جمع (Singular & Plural) اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Singular & Plural Nouns",
+              "title_ur": "عملی مثال: واحد اور جمع (Singular & Plural)",
+              "content_en": "Observe how singular & plural nouns appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں واحد اور جمع (Singular & Plural) کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_plurals_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Singular & Plural Nouns'?",
+              "prompt_ur": "سبق 'واحد اور جمع (Singular & Plural)' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Singular & Plural Nouns in real-life contexts",
+                  "ur": "واحد اور جمع (Singular & Plural) کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Singular & Plural Nouns builds real understanding and practical application skills.",
+              "explanation_ur": "واحد اور جمع (Singular & Plural) کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_plurals_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Singular & Plural Nouns.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے واحد اور جمع (Singular & Plural) کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Singular & Plural Nouns concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق واحد اور جمع (Singular & Plural) کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_punctuation",
+          "title_en": "Capital Letters & Punctuation",
+          "title_ur": "بڑے حروف اور رموزِ اوقاف",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_plurals"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Capital Letters & Punctuation.",
+              "ur": "بڑے حروف اور رموزِ اوقاف کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Capital Letters & Punctuation to practical everyday situations.",
+              "ur": "بڑے حروف اور رموزِ اوقاف کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Capital Letters & Punctuation is an essential building block in English. Understanding the core ideas of capital letters & punctuation helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "بڑے حروف اور رموزِ اوقاف اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Capital Letters & Punctuation",
+              "title_ur": "عملی مثال: بڑے حروف اور رموزِ اوقاف",
+              "content_en": "Observe how capital letters & punctuation appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں بڑے حروف اور رموزِ اوقاف کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_punctuation_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Capital Letters & Punctuation'?",
+              "prompt_ur": "سبق 'بڑے حروف اور رموزِ اوقاف' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Capital Letters & Punctuation in real-life contexts",
+                  "ur": "بڑے حروف اور رموزِ اوقاف کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Capital Letters & Punctuation builds real understanding and practical application skills.",
+              "explanation_ur": "بڑے حروف اور رموزِ اوقاف کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_punctuation_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Capital Letters & Punctuation.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے بڑے حروف اور رموزِ اوقاف کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Capital Letters & Punctuation concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق بڑے حروف اور رموزِ اوقاف کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "english_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for English.",
+      "description_ur": "انگریزی کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "eng_synonyms",
+          "title_en": "Synonyms & Antonyms",
+          "title_ur": "مترادف اور متضاد الفاظ",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_punctuation"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Synonyms & Antonyms.",
+              "ur": "مترادف اور متضاد الفاظ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Synonyms & Antonyms to practical everyday situations.",
+              "ur": "مترادف اور متضاد الفاظ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Synonyms & Antonyms is an essential building block in English. Understanding the core ideas of synonyms & antonyms helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مترادف اور متضاد الفاظ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Synonyms & Antonyms",
+              "title_ur": "عملی مثال: مترادف اور متضاد الفاظ",
+              "content_en": "Observe how synonyms & antonyms appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مترادف اور متضاد الفاظ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_synonyms_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Synonyms & Antonyms'?",
+              "prompt_ur": "سبق 'مترادف اور متضاد الفاظ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Synonyms & Antonyms in real-life contexts",
+                  "ur": "مترادف اور متضاد الفاظ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Synonyms & Antonyms builds real understanding and practical application skills.",
+              "explanation_ur": "مترادف اور متضاد الفاظ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_synonyms_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Synonyms & Antonyms.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مترادف اور متضاد الفاظ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Synonyms & Antonyms concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مترادف اور متضاد الفاظ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_paragraphs",
+          "title_en": "Writing a Clear Paragraph",
+          "title_ur": "واضح پیراگراف لکھنا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_synonyms"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Writing a Clear Paragraph.",
+              "ur": "واضح پیراگراف لکھنا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Writing a Clear Paragraph to practical everyday situations.",
+              "ur": "واضح پیراگراف لکھنا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Writing a Clear Paragraph is an essential building block in English. Understanding the core ideas of writing a clear paragraph helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "واضح پیراگراف لکھنا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Writing a Clear Paragraph",
+              "title_ur": "عملی مثال: واضح پیراگراف لکھنا",
+              "content_en": "Observe how writing a clear paragraph appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں واضح پیراگراف لکھنا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_paragraphs_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Writing a Clear Paragraph'?",
+              "prompt_ur": "سبق 'واضح پیراگراف لکھنا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Writing a Clear Paragraph in real-life contexts",
+                  "ur": "واضح پیراگراف لکھنا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Writing a Clear Paragraph builds real understanding and practical application skills.",
+              "explanation_ur": "واضح پیراگراف لکھنا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_paragraphs_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Writing a Clear Paragraph.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے واضح پیراگراف لکھنا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Writing a Clear Paragraph concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق واضح پیراگراف لکھنا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_letters",
+          "title_en": "Writing Simple Letters & Messages",
+          "title_ur": "سادہ خط اور پیغام لکھنا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_paragraphs"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Writing Simple Letters & Messages.",
+              "ur": "سادہ خط اور پیغام لکھنا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Writing Simple Letters & Messages to practical everyday situations.",
+              "ur": "سادہ خط اور پیغام لکھنا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Writing Simple Letters & Messages is an essential building block in English. Understanding the core ideas of writing simple letters & messages helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "سادہ خط اور پیغام لکھنا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Writing Simple Letters & Messages",
+              "title_ur": "عملی مثال: سادہ خط اور پیغام لکھنا",
+              "content_en": "Observe how writing simple letters & messages appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں سادہ خط اور پیغام لکھنا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_letters_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Writing Simple Letters & Messages'?",
+              "prompt_ur": "سبق 'سادہ خط اور پیغام لکھنا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Writing Simple Letters & Messages in real-life contexts",
+                  "ur": "سادہ خط اور پیغام لکھنا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Writing Simple Letters & Messages builds real understanding and practical application skills.",
+              "explanation_ur": "سادہ خط اور پیغام لکھنا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_letters_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Writing Simple Letters & Messages.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے سادہ خط اور پیغام لکھنا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Writing Simple Letters & Messages concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق سادہ خط اور پیغام لکھنا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_dialogue",
+          "title_en": "Everyday Spoken Dialogues",
+          "title_ur": "روزمرہ مکالمے",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_letters"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Everyday Spoken Dialogues.",
+              "ur": "روزمرہ مکالمے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Everyday Spoken Dialogues to practical everyday situations.",
+              "ur": "روزمرہ مکالمے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Everyday Spoken Dialogues is an essential building block in English. Understanding the core ideas of everyday spoken dialogues helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "روزمرہ مکالمے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Everyday Spoken Dialogues",
+              "title_ur": "عملی مثال: روزمرہ مکالمے",
+              "content_en": "Observe how everyday spoken dialogues appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں روزمرہ مکالمے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_dialogue_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Everyday Spoken Dialogues'?",
+              "prompt_ur": "سبق 'روزمرہ مکالمے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Everyday Spoken Dialogues in real-life contexts",
+                  "ur": "روزمرہ مکالمے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Everyday Spoken Dialogues builds real understanding and practical application skills.",
+              "explanation_ur": "روزمرہ مکالمے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_dialogue_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Everyday Spoken Dialogues.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے روزمرہ مکالمے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Everyday Spoken Dialogues concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق روزمرہ مکالمے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "eng_summary",
+          "title_en": "Summarizing Short Stories",
+          "title_ur": "مختصر کہانی کا خلاصہ لکھنا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "eng_dialogue"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Summarizing Short Stories.",
+              "ur": "مختصر کہانی کا خلاصہ لکھنا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Summarizing Short Stories to practical everyday situations.",
+              "ur": "مختصر کہانی کا خلاصہ لکھنا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Summarizing Short Stories is an essential building block in English. Understanding the core ideas of summarizing short stories helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مختصر کہانی کا خلاصہ لکھنا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Summarizing Short Stories",
+              "title_ur": "عملی مثال: مختصر کہانی کا خلاصہ لکھنا",
+              "content_en": "Observe how summarizing short stories appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مختصر کہانی کا خلاصہ لکھنا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_eng_summary_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Summarizing Short Stories'?",
+              "prompt_ur": "سبق 'مختصر کہانی کا خلاصہ لکھنا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Summarizing Short Stories in real-life contexts",
+                  "ur": "مختصر کہانی کا خلاصہ لکھنا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Summarizing Short Stories builds real understanding and practical application skills.",
+              "explanation_ur": "مختصر کہانی کا خلاصہ لکھنا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_eng_summary_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Summarizing Short Stories.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مختصر کہانی کا خلاصہ لکھنا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Summarizing Short Stories concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مختصر کہانی کا خلاصہ لکھنا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

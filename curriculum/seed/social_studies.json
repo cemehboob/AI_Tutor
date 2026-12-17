@@ -3,12 +3,12 @@
   "curriculum_version": 1,
   "chapters": [
     {
-      "id": "soc_ch1",
+      "id": "social_studies_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Communities, Citizenship & Maps",
-      "title_ur": "باب ۱: معاشرہ، شہریت اور نقشہ خوانی",
-      "description_en": "Learn civic responsibility and how to read basic maps.",
-      "description_ur": "شہری ذمہ داریاں اور بنیادی نقشہ خوانی سیکھیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Social Studies.",
+      "description_ur": "معاشرتی علوم کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -20,7 +20,10 @@
           "estimated_minutes": 15,
           "prerequisites": [],
           "objectives": [
-            {"en": "Describe rights and responsibilities of members in a community.", "ur": "معاشرے میں شہریوں کے حقوق اور فرائض کی وضاحت کرنا۔"}
+            {
+              "en": "Describe rights and responsibilities of members in a community.",
+              "ur": "معاشرے میں شہریوں کے حقوق اور فرائض کی وضاحت کرنا۔"
+            }
           ],
           "explanation_en": "A community is a group of people living together and supporting one another. Good citizens respect rules, keep public spaces clean, treat everyone fairly, and help neighbors in need.",
           "explanation_ur": "معاشرہ ان لوگوں کے گروہ کو کہتے ہیں جو مل جل کر رہتے اور ایک دوسرے کی مدد کرتے ہیں۔ اچھے شہری قوانین کا احترام کرتے، صفائی کا خیال رکھتے اور پڑوسیوں کی مدد کرتے ہیں۔",
@@ -40,10 +43,26 @@
               "prompt_en": "Which action shows responsible citizenship?",
               "prompt_ur": "کون سا عمل ذمہ دار شہریت کو ظاہر کرتا ہے؟",
               "options": [
-                {"key": "A", "en": "Wasting clean water", "ur": "صاف پانی ضائع کرنا"},
-                {"key": "B", "en": "Keeping streets clean and obeying traffic rules", "ur": "گلیوں کو صاف رکھنا اور ٹریفک قوانین پر عمل کرنا"},
-                {"key": "C", "en": "Damaging public benches", "ur": "عوامی بینچوں کو نقصان پہنچانا"},
-                {"key": "D", "en": "Ignoring safety signs", "ur": "حفاظتی اشاروں کو نظر انداز کرنا"}
+                {
+                  "key": "A",
+                  "en": "Wasting clean water",
+                  "ur": "صاف پانی ضائع کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "Keeping streets clean and obeying traffic rules",
+                  "ur": "گلیوں کو صاف رکھنا اور ٹریفک قوانین پر عمل کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "Damaging public benches",
+                  "ur": "عوامی بینچوں کو نقصان پہنچانا"
+                },
+                {
+                  "key": "D",
+                  "en": "Ignoring safety signs",
+                  "ur": "حفاظتی اشاروں کو نظر انداز کرنا"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Protecting shared spaces and following safety rules are key civic responsibilities.",
@@ -61,9 +80,14 @@
           "title_ur": "سمتیں اور نقشہ خوانی",
           "difficulty": "intermediate",
           "estimated_minutes": 15,
-          "prerequisites": ["soc_citizenship"],
+          "prerequisites": [
+            "soc_citizenship"
+          ],
           "objectives": [
-            {"en": "Use North, South, East, and West to read a map.", "ur": "شمال، جنوب، مشرق اور مغرب کی مدد سے نقشہ پڑھنا۔"}
+            {
+              "en": "Use North, South, East, and West to read a map.",
+              "ur": "شمال، جنوب، مشرق اور مغرب کی مدد سے نقشہ پڑھنا۔"
+            }
           ],
           "explanation_en": "Maps represent places from above using symbols, a legend (key), and a compass rose. The four cardinal directions are North (top of most maps), South (bottom), East (right), and West (left).",
           "explanation_ur": "نقشہ کسی علاقے کو اوپر سے علامتوں اور سمتوں کی مدد سے دکھاتا ہے۔ چار بنیادی سمتیں شمال (اوپر)، جنوب (نیچے)، مشرق (دائیں) اور مغرب (بائیں) ہیں۔",
@@ -83,16 +107,1724 @@
               "prompt_en": "Which direction is opposite to North on a compass?",
               "prompt_ur": "قطب نما پر شمال کے مخالف کون سی سمت ہوتی ہے؟",
               "options": [
-                {"key": "A", "en": "East", "ur": "مشرق"},
-                {"key": "B", "en": "West", "ur": "مغرب"},
-                {"key": "C", "en": "South", "ur": "جنوب"},
-                {"key": "D", "en": "North-East", "ur": "شمال مشرق"}
+                {
+                  "key": "A",
+                  "en": "East",
+                  "ur": "مشرق"
+                },
+                {
+                  "key": "B",
+                  "en": "West",
+                  "ur": "مغرب"
+                },
+                {
+                  "key": "C",
+                  "en": "South",
+                  "ur": "جنوب"
+                },
+                {
+                  "key": "D",
+                  "en": "North-East",
+                  "ur": "شمال مشرق"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "South is directly opposite to North.",
               "explanation_ur": "جنوب، شمال کے بالکل مخالف سمت ہے۔",
               "points": 1.0,
               "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_family",
+          "title_en": "Family & Neighborhood Roles",
+          "title_ur": "خاندان اور پڑوس کے کردار",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "soc_maps"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Family & Neighborhood Roles.",
+              "ur": "خاندان اور پڑوس کے کردار کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Family & Neighborhood Roles to practical everyday situations.",
+              "ur": "خاندان اور پڑوس کے کردار کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Family & Neighborhood Roles is an essential building block in Social Studies. Understanding the core ideas of family & neighborhood roles helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "خاندان اور پڑوس کے کردار اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Family & Neighborhood Roles",
+              "title_ur": "عملی مثال: خاندان اور پڑوس کے کردار",
+              "content_en": "Observe how family & neighborhood roles appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں خاندان اور پڑوس کے کردار کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_family_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Family & Neighborhood Roles'?",
+              "prompt_ur": "سبق 'خاندان اور پڑوس کے کردار' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Family & Neighborhood Roles in real-life contexts",
+                  "ur": "خاندان اور پڑوس کے کردار کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Family & Neighborhood Roles builds real understanding and practical application skills.",
+              "explanation_ur": "خاندان اور پڑوس کے کردار کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_family_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Family & Neighborhood Roles.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے خاندان اور پڑوس کے کردار کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Family & Neighborhood Roles concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق خاندان اور پڑوس کے کردار کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_rules_laws",
+          "title_en": "Why Rules & Laws Matter",
+          "title_ur": "قواعد و قوانین کی اہمیت",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "soc_family"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Why Rules & Laws Matter.",
+              "ur": "قواعد و قوانین کی اہمیت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Why Rules & Laws Matter to practical everyday situations.",
+              "ur": "قواعد و قوانین کی اہمیت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Why Rules & Laws Matter is an essential building block in Social Studies. Understanding the core ideas of why rules & laws matter helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "قواعد و قوانین کی اہمیت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Why Rules & Laws Matter",
+              "title_ur": "عملی مثال: قواعد و قوانین کی اہمیت",
+              "content_en": "Observe how why rules & laws matter appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں قواعد و قوانین کی اہمیت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_rules_laws_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Why Rules & Laws Matter'?",
+              "prompt_ur": "سبق 'قواعد و قوانین کی اہمیت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Why Rules & Laws Matter in real-life contexts",
+                  "ur": "قواعد و قوانین کی اہمیت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Why Rules & Laws Matter builds real understanding and practical application skills.",
+              "explanation_ur": "قواعد و قوانین کی اہمیت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_rules_laws_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Why Rules & Laws Matter.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے قواعد و قوانین کی اہمیت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Why Rules & Laws Matter concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق قواعد و قوانین کی اہمیت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_professions",
+          "title_en": "Community Helpers & Jobs",
+          "title_ur": "معاشرے کے مددگار اور پیشے",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "soc_rules_laws"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Community Helpers & Jobs.",
+              "ur": "معاشرے کے مددگار اور پیشے کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Community Helpers & Jobs to practical everyday situations.",
+              "ur": "معاشرے کے مددگار اور پیشے کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Community Helpers & Jobs is an essential building block in Social Studies. Understanding the core ideas of community helpers & jobs helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "معاشرے کے مددگار اور پیشے اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Community Helpers & Jobs",
+              "title_ur": "عملی مثال: معاشرے کے مددگار اور پیشے",
+              "content_en": "Observe how community helpers & jobs appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں معاشرے کے مددگار اور پیشے کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_professions_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Community Helpers & Jobs'?",
+              "prompt_ur": "سبق 'معاشرے کے مددگار اور پیشے' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Community Helpers & Jobs in real-life contexts",
+                  "ur": "معاشرے کے مددگار اور پیشے کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Community Helpers & Jobs builds real understanding and practical application skills.",
+              "explanation_ur": "معاشرے کے مددگار اور پیشے کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_professions_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Community Helpers & Jobs.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے معاشرے کے مددگار اور پیشے کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Community Helpers & Jobs concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق معاشرے کے مددگار اور پیشے کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "social_studies_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Social Studies.",
+      "description_ur": "معاشرتی علوم کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "soc_trade",
+          "title_en": "Goods, Services & Markets",
+          "title_ur": "اشیاء، خدمات اور بازار",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "soc_professions"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Goods, Services & Markets.",
+              "ur": "اشیاء، خدمات اور بازار کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Goods, Services & Markets to practical everyday situations.",
+              "ur": "اشیاء، خدمات اور بازار کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Goods, Services & Markets is an essential building block in Social Studies. Understanding the core ideas of goods, services & markets helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "اشیاء، خدمات اور بازار اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Goods, Services & Markets",
+              "title_ur": "عملی مثال: اشیاء، خدمات اور بازار",
+              "content_en": "Observe how goods, services & markets appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں اشیاء، خدمات اور بازار کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_trade_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Goods, Services & Markets'?",
+              "prompt_ur": "سبق 'اشیاء، خدمات اور بازار' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Goods, Services & Markets in real-life contexts",
+                  "ur": "اشیاء، خدمات اور بازار کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Goods, Services & Markets builds real understanding and practical application skills.",
+              "explanation_ur": "اشیاء، خدمات اور بازار کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_trade_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Goods, Services & Markets.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے اشیاء، خدمات اور بازار کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Goods, Services & Markets concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق اشیاء، خدمات اور بازار کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_saving",
+          "title_en": "Earning, Spending & Saving",
+          "title_ur": "کمائی، خرچ اور بچت",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "soc_trade"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Earning, Spending & Saving.",
+              "ur": "کمائی، خرچ اور بچت کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Earning, Spending & Saving to practical everyday situations.",
+              "ur": "کمائی، خرچ اور بچت کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Earning, Spending & Saving is an essential building block in Social Studies. Understanding the core ideas of earning, spending & saving helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "کمائی، خرچ اور بچت اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Earning, Spending & Saving",
+              "title_ur": "عملی مثال: کمائی، خرچ اور بچت",
+              "content_en": "Observe how earning, spending & saving appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں کمائی، خرچ اور بچت کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_saving_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the primary purpose of studying 'Earning, Spending & Saving'?",
+              "prompt_ur": "سبق 'کمائی، خرچ اور بچت' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Earning, Spending & Saving in real-life contexts",
+                  "ur": "کمائی، خرچ اور بچت کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Earning, Spending & Saving builds real understanding and practical application skills.",
+              "explanation_ur": "کمائی، خرچ اور بچت کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_saving_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Earning, Spending & Saving.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے کمائی، خرچ اور بچت کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Earning, Spending & Saving concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق کمائی، خرچ اور بچت کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_transport",
+          "title_en": "Transport & Communication",
+          "title_ur": "ذرائع آمدورفت اور مواصلات",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_saving"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Transport & Communication.",
+              "ur": "ذرائع آمدورفت اور مواصلات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Transport & Communication to practical everyday situations.",
+              "ur": "ذرائع آمدورفت اور مواصلات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Transport & Communication is an essential building block in Social Studies. Understanding the core ideas of transport & communication helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ذرائع آمدورفت اور مواصلات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Transport & Communication",
+              "title_ur": "عملی مثال: ذرائع آمدورفت اور مواصلات",
+              "content_en": "Observe how transport & communication appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ذرائع آمدورفت اور مواصلات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_transport_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Transport & Communication'?",
+              "prompt_ur": "سبق 'ذرائع آمدورفت اور مواصلات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Transport & Communication in real-life contexts",
+                  "ur": "ذرائع آمدورفت اور مواصلات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Transport & Communication builds real understanding and practical application skills.",
+              "explanation_ur": "ذرائع آمدورفت اور مواصلات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_transport_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Transport & Communication.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ذرائع آمدورفت اور مواصلات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Transport & Communication concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ذرائع آمدورفت اور مواصلات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_continents",
+          "title_en": "Continents & Oceans of the World",
+          "title_ur": "دنیا کے براعظم اور سمندر",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_transport"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Continents & Oceans of the World.",
+              "ur": "دنیا کے براعظم اور سمندر کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Continents & Oceans of the World to practical everyday situations.",
+              "ur": "دنیا کے براعظم اور سمندر کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Continents & Oceans of the World is an essential building block in Social Studies. Understanding the core ideas of continents & oceans of the world helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "دنیا کے براعظم اور سمندر اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Continents & Oceans of the World",
+              "title_ur": "عملی مثال: دنیا کے براعظم اور سمندر",
+              "content_en": "Observe how continents & oceans of the world appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں دنیا کے براعظم اور سمندر کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_continents_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Continents & Oceans of the World'?",
+              "prompt_ur": "سبق 'دنیا کے براعظم اور سمندر' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Continents & Oceans of the World in real-life contexts",
+                  "ur": "دنیا کے براعظم اور سمندر کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Continents & Oceans of the World builds real understanding and practical application skills.",
+              "explanation_ur": "دنیا کے براعظم اور سمندر کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_continents_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Continents & Oceans of the World.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے دنیا کے براعظم اور سمندر کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Continents & Oceans of the World concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق دنیا کے براعظم اور سمندر کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_landforms",
+          "title_en": "Mountains, Plains & Deserts",
+          "title_ur": "پہاڑ، میدان اور صحرا",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_continents"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Mountains, Plains & Deserts.",
+              "ur": "پہاڑ، میدان اور صحرا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Mountains, Plains & Deserts to practical everyday situations.",
+              "ur": "پہاڑ، میدان اور صحرا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Mountains, Plains & Deserts is an essential building block in Social Studies. Understanding the core ideas of mountains, plains & deserts helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "پہاڑ، میدان اور صحرا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Mountains, Plains & Deserts",
+              "title_ur": "عملی مثال: پہاڑ، میدان اور صحرا",
+              "content_en": "Observe how mountains, plains & deserts appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں پہاڑ، میدان اور صحرا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_landforms_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Mountains, Plains & Deserts'?",
+              "prompt_ur": "سبق 'پہاڑ، میدان اور صحرا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Mountains, Plains & Deserts in real-life contexts",
+                  "ur": "پہاڑ، میدان اور صحرا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Mountains, Plains & Deserts builds real understanding and practical application skills.",
+              "explanation_ur": "پہاڑ، میدان اور صحرا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_landforms_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Mountains, Plains & Deserts.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے پہاڑ، میدان اور صحرا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Mountains, Plains & Deserts concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق پہاڑ، میدان اور صحرا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "social_studies_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Social Studies.",
+      "description_ur": "معاشرتی علوم کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "soc_climate_zones",
+          "title_en": "Climate & How People Live",
+          "title_ur": "آب و ہوا اور انسانی زندگی",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_landforms"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Climate & How People Live.",
+              "ur": "آب و ہوا اور انسانی زندگی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Climate & How People Live to practical everyday situations.",
+              "ur": "آب و ہوا اور انسانی زندگی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Climate & How People Live is an essential building block in Social Studies. Understanding the core ideas of climate & how people live helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "آب و ہوا اور انسانی زندگی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Climate & How People Live",
+              "title_ur": "عملی مثال: آب و ہوا اور انسانی زندگی",
+              "content_en": "Observe how climate & how people live appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں آب و ہوا اور انسانی زندگی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_climate_zones_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Climate & How People Live'?",
+              "prompt_ur": "سبق 'آب و ہوا اور انسانی زندگی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Climate & How People Live in real-life contexts",
+                  "ur": "آب و ہوا اور انسانی زندگی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Climate & How People Live builds real understanding and practical application skills.",
+              "explanation_ur": "آب و ہوا اور انسانی زندگی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_climate_zones_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Climate & How People Live.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے آب و ہوا اور انسانی زندگی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Climate & How People Live concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق آب و ہوا اور انسانی زندگی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_resources",
+          "title_en": "Natural Resources & Conservation",
+          "title_ur": "قدرتی وسائل اور تحفظ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_climate_zones"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Natural Resources & Conservation.",
+              "ur": "قدرتی وسائل اور تحفظ کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Natural Resources & Conservation to practical everyday situations.",
+              "ur": "قدرتی وسائل اور تحفظ کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Natural Resources & Conservation is an essential building block in Social Studies. Understanding the core ideas of natural resources & conservation helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "قدرتی وسائل اور تحفظ اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Natural Resources & Conservation",
+              "title_ur": "عملی مثال: قدرتی وسائل اور تحفظ",
+              "content_en": "Observe how natural resources & conservation appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں قدرتی وسائل اور تحفظ کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_resources_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Natural Resources & Conservation'?",
+              "prompt_ur": "سبق 'قدرتی وسائل اور تحفظ' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Natural Resources & Conservation in real-life contexts",
+                  "ur": "قدرتی وسائل اور تحفظ کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Natural Resources & Conservation builds real understanding and practical application skills.",
+              "explanation_ur": "قدرتی وسائل اور تحفظ کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_resources_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Natural Resources & Conservation.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے قدرتی وسائل اور تحفظ کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Natural Resources & Conservation concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق قدرتی وسائل اور تحفظ کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_culture",
+          "title_en": "Cultural Diversity & Harmony",
+          "title_ur": "ثقافتی تنوع اور ہم آہنگی",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_resources"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Cultural Diversity & Harmony.",
+              "ur": "ثقافتی تنوع اور ہم آہنگی کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Cultural Diversity & Harmony to practical everyday situations.",
+              "ur": "ثقافتی تنوع اور ہم آہنگی کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Cultural Diversity & Harmony is an essential building block in Social Studies. Understanding the core ideas of cultural diversity & harmony helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ثقافتی تنوع اور ہم آہنگی اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Cultural Diversity & Harmony",
+              "title_ur": "عملی مثال: ثقافتی تنوع اور ہم آہنگی",
+              "content_en": "Observe how cultural diversity & harmony appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ثقافتی تنوع اور ہم آہنگی کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_culture_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Cultural Diversity & Harmony'?",
+              "prompt_ur": "سبق 'ثقافتی تنوع اور ہم آہنگی' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Cultural Diversity & Harmony in real-life contexts",
+                  "ur": "ثقافتی تنوع اور ہم آہنگی کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Cultural Diversity & Harmony builds real understanding and practical application skills.",
+              "explanation_ur": "ثقافتی تنوع اور ہم آہنگی کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_culture_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Cultural Diversity & Harmony.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ثقافتی تنوع اور ہم آہنگی کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Cultural Diversity & Harmony concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ثقافتی تنوع اور ہم آہنگی کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_festivals",
+          "title_en": "National & Cultural Festivals",
+          "title_ur": "قومی اور ثقافتی تہوار",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_culture"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of National & Cultural Festivals.",
+              "ur": "قومی اور ثقافتی تہوار کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply National & Cultural Festivals to practical everyday situations.",
+              "ur": "قومی اور ثقافتی تہوار کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "National & Cultural Festivals is an essential building block in Social Studies. Understanding the core ideas of national & cultural festivals helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "قومی اور ثقافتی تہوار اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: National & Cultural Festivals",
+              "title_ur": "عملی مثال: قومی اور ثقافتی تہوار",
+              "content_en": "Observe how national & cultural festivals appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں قومی اور ثقافتی تہوار کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_festivals_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'National & Cultural Festivals'?",
+              "prompt_ur": "سبق 'قومی اور ثقافتی تہوار' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply National & Cultural Festivals in real-life contexts",
+                  "ur": "قومی اور ثقافتی تہوار کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying National & Cultural Festivals builds real understanding and practical application skills.",
+              "explanation_ur": "قومی اور ثقافتی تہوار کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_festivals_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of National & Cultural Festivals.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے قومی اور ثقافتی تہوار کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce National & Cultural Festivals concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق قومی اور ثقافتی تہوار کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_rights",
+          "title_en": "Children's Rights & Education",
+          "title_ur": "بچوں کے حقوق اور تعلیم",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_festivals"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Children's Rights & Education.",
+              "ur": "بچوں کے حقوق اور تعلیم کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Children's Rights & Education to practical everyday situations.",
+              "ur": "بچوں کے حقوق اور تعلیم کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Children's Rights & Education is an essential building block in Social Studies. Understanding the core ideas of children's rights & education helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "بچوں کے حقوق اور تعلیم اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Children's Rights & Education",
+              "title_ur": "عملی مثال: بچوں کے حقوق اور تعلیم",
+              "content_en": "Observe how children's rights & education appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں بچوں کے حقوق اور تعلیم کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_rights_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the primary purpose of studying 'Children's Rights & Education'?",
+              "prompt_ur": "سبق 'بچوں کے حقوق اور تعلیم' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Children's Rights & Education in real-life contexts",
+                  "ur": "بچوں کے حقوق اور تعلیم کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Children's Rights & Education builds real understanding and practical application skills.",
+              "explanation_ur": "بچوں کے حقوق اور تعلیم کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_rights_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Children's Rights & Education.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے بچوں کے حقوق اور تعلیم کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Children's Rights & Education concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق بچوں کے حقوق اور تعلیم کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "social_studies_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Social Studies.",
+      "description_ur": "معاشرتی علوم کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "soc_democracy",
+          "title_en": "Local Government & Services",
+          "title_ur": "مقامی حکومت اور عوامی خدمات",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_rights"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Local Government & Services.",
+              "ur": "مقامی حکومت اور عوامی خدمات کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Local Government & Services to practical everyday situations.",
+              "ur": "مقامی حکومت اور عوامی خدمات کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Local Government & Services is an essential building block in Social Studies. Understanding the core ideas of local government & services helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "مقامی حکومت اور عوامی خدمات اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Local Government & Services",
+              "title_ur": "عملی مثال: مقامی حکومت اور عوامی خدمات",
+              "content_en": "Observe how local government & services appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں مقامی حکومت اور عوامی خدمات کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_democracy_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Local Government & Services'?",
+              "prompt_ur": "سبق 'مقامی حکومت اور عوامی خدمات' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Local Government & Services in real-life contexts",
+                  "ur": "مقامی حکومت اور عوامی خدمات کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Local Government & Services builds real understanding and practical application skills.",
+              "explanation_ur": "مقامی حکومت اور عوامی خدمات کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_democracy_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Local Government & Services.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے مقامی حکومت اور عوامی خدمات کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Local Government & Services concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق مقامی حکومت اور عوامی خدمات کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_media_lit",
+          "title_en": "Fact vs Opinion in News",
+          "title_ur": "خبروں میں حقیقت اور رائے کا فرق",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_democracy"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Fact vs Opinion in News.",
+              "ur": "خبروں میں حقیقت اور رائے کا فرق کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Fact vs Opinion in News to practical everyday situations.",
+              "ur": "خبروں میں حقیقت اور رائے کا فرق کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Fact vs Opinion in News is an essential building block in Social Studies. Understanding the core ideas of fact vs opinion in news helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "خبروں میں حقیقت اور رائے کا فرق اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Fact vs Opinion in News",
+              "title_ur": "عملی مثال: خبروں میں حقیقت اور رائے کا فرق",
+              "content_en": "Observe how fact vs opinion in news appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں خبروں میں حقیقت اور رائے کا فرق کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_media_lit_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Fact vs Opinion in News'?",
+              "prompt_ur": "سبق 'خبروں میں حقیقت اور رائے کا فرق' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Fact vs Opinion in News in real-life contexts",
+                  "ur": "خبروں میں حقیقت اور رائے کا فرق کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Fact vs Opinion in News builds real understanding and practical application skills.",
+              "explanation_ur": "خبروں میں حقیقت اور رائے کا فرق کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_media_lit_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Fact vs Opinion in News.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے خبروں میں حقیقت اور رائے کا فرق کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Fact vs Opinion in News concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق خبروں میں حقیقت اور رائے کا فرق کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_peace",
+          "title_en": "Conflict Resolution & Peace",
+          "title_ur": "تنازعات کا پرامن حل",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_media_lit"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Conflict Resolution & Peace.",
+              "ur": "تنازعات کا پرامن حل کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Conflict Resolution & Peace to practical everyday situations.",
+              "ur": "تنازعات کا پرامن حل کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Conflict Resolution & Peace is an essential building block in Social Studies. Understanding the core ideas of conflict resolution & peace helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "تنازعات کا پرامن حل اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Conflict Resolution & Peace",
+              "title_ur": "عملی مثال: تنازعات کا پرامن حل",
+              "content_en": "Observe how conflict resolution & peace appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں تنازعات کا پرامن حل کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_peace_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Conflict Resolution & Peace'?",
+              "prompt_ur": "سبق 'تنازعات کا پرامن حل' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Conflict Resolution & Peace in real-life contexts",
+                  "ur": "تنازعات کا پرامن حل کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Conflict Resolution & Peace builds real understanding and practical application skills.",
+              "explanation_ur": "تنازعات کا پرامن حل کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_peace_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Conflict Resolution & Peace.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے تنازعات کا پرامن حل کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Conflict Resolution & Peace concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق تنازعات کا پرامن حل کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_volunteering",
+          "title_en": "Helping Others & Volunteering",
+          "title_ur": "رضاکارانہ خدمت اور امداد",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_peace"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Helping Others & Volunteering.",
+              "ur": "رضاکارانہ خدمت اور امداد کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Helping Others & Volunteering to practical everyday situations.",
+              "ur": "رضاکارانہ خدمت اور امداد کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Helping Others & Volunteering is an essential building block in Social Studies. Understanding the core ideas of helping others & volunteering helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "رضاکارانہ خدمت اور امداد اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Helping Others & Volunteering",
+              "title_ur": "عملی مثال: رضاکارانہ خدمت اور امداد",
+              "content_en": "Observe how helping others & volunteering appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں رضاکارانہ خدمت اور امداد کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_volunteering_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Helping Others & Volunteering'?",
+              "prompt_ur": "سبق 'رضاکارانہ خدمت اور امداد' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Helping Others & Volunteering in real-life contexts",
+                  "ur": "رضاکارانہ خدمت اور امداد کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Helping Others & Volunteering builds real understanding and practical application skills.",
+              "explanation_ur": "رضاکارانہ خدمت اور امداد کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_volunteering_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Helping Others & Volunteering.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے رضاکارانہ خدمت اور امداد کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Helping Others & Volunteering concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق رضاکارانہ خدمت اور امداد کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_global",
+          "title_en": "Our Connected World",
+          "title_ur": "ہماری باہم جڑی ہوئی دنیا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "soc_volunteering"
+          ],
+          "objectives": [
+            {
+              "en": "Explain the main concepts of Our Connected World.",
+              "ur": "ہماری باہم جڑی ہوئی دنیا کے بنیادی نکات واضح کرنا۔"
+            },
+            {
+              "en": "Apply Our Connected World to practical everyday situations.",
+              "ur": "ہماری باہم جڑی ہوئی دنیا کو عملی زندگی کی مثالوں پر لاگو کرنا۔"
+            }
+          ],
+          "explanation_en": "Our Connected World is an essential building block in Social Studies. Understanding the core ideas of our connected world helps learners connect theory to everyday life and prepare for higher lessons.",
+          "explanation_ur": "ہماری باہم جڑی ہوئی دنیا اس مضمون کا ایک نہایت اہم اور بنیادی موضوع ہے۔ اس سبق کے بنیادی اصولوں کو سمجھنے سے طالب علم روزمرہ زندگی کی مثالوں کو علم سے جوڑ سکتا ہے اور اگلے اسباق کے لیے مضبوط بنیاد بنا سکتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Practical Example: Our Connected World",
+              "title_ur": "عملی مثال: ہماری باہم جڑی ہوئی دنیا",
+              "content_en": "Observe how our connected world appears in daily study, home life, or your community, and explain it in your own words.",
+              "content_ur": "روزمرہ زندگی، گھر یا معاشرے میں ہماری باہم جڑی ہوئی دنیا کی ایک عملی مثال دیکھیں اور اسے اپنے الفاظ میں بیان کریں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_global_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the primary purpose of studying 'Our Connected World'?",
+              "prompt_ur": "سبق 'ہماری باہم جڑی ہوئی دنیا' پڑھنے کا بنیادی مقصد کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "To understand and apply Our Connected World in real-life contexts",
+                  "ur": "ہماری باہم جڑی ہوئی دنیا کو سمجھنا اور عملی زندگی میں لاگو کرنا"
+                },
+                {
+                  "key": "B",
+                  "en": "To skip foundational concepts",
+                  "ur": "بنیادی تصورات کو نظر انداز کرنا"
+                },
+                {
+                  "key": "C",
+                  "en": "To memorize without understanding",
+                  "ur": "سمجھے بغیر رٹا لگانا"
+                },
+                {
+                  "key": "D",
+                  "en": "To avoid practicing examples",
+                  "ur": "مثالوں کی مشق سے بچنا"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Studying Our Connected World builds real understanding and practical application skills.",
+              "explanation_ur": "ہماری باہم جڑی ہوئی دنیا کا مطالعہ حقیقی فہم اور عملی صلاحیت پیدا کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_soc_global_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Practicing examples strengthens understanding of Our Connected World.",
+              "prompt_ur": "درست یا غلط: مثالوں کی مشق کرنے سے ہماری باہم جڑی ہوئی دنیا کی سمجھ مضبوط ہوتی ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Worked examples reinforce Our Connected World concepts effectively.",
+              "explanation_ur": "عملی مثالوں کی مشق ہماری باہم جڑی ہوئی دنیا کو مضبوط بناتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
             }
           ],
           "curriculum_version": 1,

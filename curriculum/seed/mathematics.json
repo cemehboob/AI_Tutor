@@ -5,10 +5,10 @@
     {
       "id": "math_ch1",
       "education_level_id": "foundational",
-      "title_en": "Chapter 1: Whole Numbers & Core Operations",
-      "title_ur": "باب ۱: مکمل اعداد اور بنیادی عمل",
-      "description_en": "Build strong foundations in place value, multiplication, and division.",
-      "description_ur": "مقامی قیمت، ضرب اور تقسیم میں مضبوط بنیاد بنائیں۔",
+      "title_en": "Chapter 1: Core Foundations",
+      "title_ur": "باب ۱: بنیادی تصورات",
+      "description_en": "Chapter 1: Core Foundations for Foundational Mathematics.",
+      "description_ur": "بنیادی ریاضی کا باب ۱: بنیادی تصورات۔",
       "sort_order": 1,
       "status": "published",
       "topics": [
@@ -47,10 +47,26 @@
               "prompt_en": "What is the place value of 7 in the number 472?",
               "prompt_ur": "عدد 472 میں ہندسہ 7 کی مقامی قیمت کیا ہے؟",
               "options": [
-                {"key": "A", "en": "7", "ur": "7"},
-                {"key": "B", "en": "70", "ur": "70"},
-                {"key": "C", "en": "700", "ur": "700"},
-                {"key": "D", "en": "47", "ur": "47"}
+                {
+                  "key": "A",
+                  "en": "7",
+                  "ur": "7"
+                },
+                {
+                  "key": "B",
+                  "en": "70",
+                  "ur": "70"
+                },
+                {
+                  "key": "C",
+                  "en": "700",
+                  "ur": "700"
+                },
+                {
+                  "key": "D",
+                  "en": "47",
+                  "ur": "47"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "7 is in the tens place, so its value is 7 × 10 = 70.",
@@ -65,10 +81,26 @@
               "prompt_en": "What is 128 + 54?",
               "prompt_ur": "128 + 54 کتنا ہوتا ہے؟",
               "options": [
-                {"key": "A", "en": "172", "ur": "172"},
-                {"key": "B", "en": "182", "ur": "182"},
-                {"key": "C", "en": "174", "ur": "174"},
-                {"key": "D", "en": "192", "ur": "192"}
+                {
+                  "key": "A",
+                  "en": "172",
+                  "ur": "172"
+                },
+                {
+                  "key": "B",
+                  "en": "182",
+                  "ur": "182"
+                },
+                {
+                  "key": "C",
+                  "en": "174",
+                  "ur": "174"
+                },
+                {
+                  "key": "D",
+                  "en": "192",
+                  "ur": "192"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "8 + 4 = 12 (carry 1); 2 + 5 + 1 = 8; 1 stays 1. Answer: 182.",
@@ -86,7 +118,9 @@
           "title_ur": "ضرب کی بنیادیں",
           "difficulty": "beginner",
           "estimated_minutes": 20,
-          "prerequisites": ["math_place_value"],
+          "prerequisites": [
+            "math_place_value"
+          ],
           "objectives": [
             {
               "en": "Understand multiplication as repeated addition of equal groups.",
@@ -115,10 +149,26 @@
               "prompt_en": "A tailor sews 7 shirts each day. How many shirts does the tailor sew in 6 days?",
               "prompt_ur": "ایک درزی روزانہ 7 قمیضیں سیتا ہے۔ وہ 6 دنوں میں کتنی قمیضیں سیے گا؟",
               "options": [
-                {"key": "A", "en": "13", "ur": "13"},
-                {"key": "B", "en": "36", "ur": "36"},
-                {"key": "C", "en": "42", "ur": "42"},
-                {"key": "D", "en": "48", "ur": "48"}
+                {
+                  "key": "A",
+                  "en": "13",
+                  "ur": "13"
+                },
+                {
+                  "key": "B",
+                  "en": "36",
+                  "ur": "36"
+                },
+                {
+                  "key": "C",
+                  "en": "42",
+                  "ur": "42"
+                },
+                {
+                  "key": "D",
+                  "en": "48",
+                  "ur": "48"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "6 equal groups of 7 is 6 × 7 = 42.",
@@ -133,8 +183,16 @@
               "prompt_en": "True or False: 8 × 5 has the same value as 5 × 8.",
               "prompt_ur": "درست یا غلط: 8 × 5 کی قیمت 5 × 8 کے برابر ہے۔",
               "options": [
-                {"key": "TRUE", "en": "True", "ur": "درست"},
-                {"key": "FALSE", "en": "False", "ur": "غلط"}
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
               ],
               "correct_answer": "TRUE",
               "explanation_en": "Both 8 × 5 and 5 × 8 equal 40.",
@@ -152,7 +210,9 @@
           "title_ur": "تقسیم اور برابر بانٹنا",
           "difficulty": "beginner",
           "estimated_minutes": 20,
-          "prerequisites": ["math_mult"],
+          "prerequisites": [
+            "math_mult"
+          ],
           "objectives": [
             {
               "en": "Understand division as splitting a total into equal groups.",
@@ -181,10 +241,26 @@
               "prompt_en": "If 48 pencils are packed equally into 6 boxes, how many pencils are in each box?",
               "prompt_ur": "اگر 48 پنسلیں 6 ڈبوں میں برابر رکھی جائیں تو ہر ڈبے میں کتنی پنسلیں ہوں گی؟",
               "options": [
-                {"key": "A", "en": "6", "ur": "6"},
-                {"key": "B", "en": "7", "ur": "7"},
-                {"key": "C", "en": "8", "ur": "8"},
-                {"key": "D", "en": "9", "ur": "9"}
+                {
+                  "key": "A",
+                  "en": "6",
+                  "ur": "6"
+                },
+                {
+                  "key": "B",
+                  "en": "7",
+                  "ur": "7"
+                },
+                {
+                  "key": "C",
+                  "en": "8",
+                  "ur": "8"
+                },
+                {
+                  "key": "D",
+                  "en": "9",
+                  "ur": "9"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "48 ÷ 6 = 8 because 8 × 6 = 48.",
@@ -215,26 +291,16 @@
           ],
           "curriculum_version": 1,
           "status": "published"
-        }
-      ]
-    },
-    {
-      "id": "math_ch2",
-      "education_level_id": "foundational",
-      "title_en": "Chapter 2: Fractions & Percentages",
-      "title_ur": "باب ۲: کسور اور فیصد",
-      "description_en": "Connect division to parts of a whole, equivalent fractions, and everyday percentages.",
-      "description_ur": "تقسیم کو کل کے حصوں، مساوی کسور اور روزمرہ فیصد سے جوڑیں۔",
-      "sort_order": 2,
-      "status": "published",
-      "topics": [
+        },
         {
           "id": "math_frac",
           "title_en": "Understanding Fractions",
           "title_ur": "کسور کی سمجھ",
           "difficulty": "intermediate",
           "estimated_minutes": 25,
-          "prerequisites": ["math_div"],
+          "prerequisites": [
+            "math_div"
+          ],
           "objectives": [
             {
               "en": "Identify numerator and denominator in a fraction.",
@@ -263,10 +329,26 @@
               "prompt_en": "A water tank is divided into 5 equal levels and 2 levels are full. What fraction is full?",
               "prompt_ur": "پانی کی ٹینکی کو 5 برابر حصوں میں بانٹا گیا ہے اور 2 حصے بھرے ہیں۔ کتنا حصہ بھرا ہے؟",
               "options": [
-                {"key": "A", "en": "5/2", "ur": "5/2"},
-                {"key": "B", "en": "2/5", "ur": "2/5"},
-                {"key": "C", "en": "2/3", "ur": "2/3"},
-                {"key": "D", "en": "3/5", "ur": "3/5"}
+                {
+                  "key": "A",
+                  "en": "5/2",
+                  "ur": "5/2"
+                },
+                {
+                  "key": "B",
+                  "en": "2/5",
+                  "ur": "2/5"
+                },
+                {
+                  "key": "C",
+                  "en": "2/3",
+                  "ur": "2/3"
+                },
+                {
+                  "key": "D",
+                  "en": "3/5",
+                  "ur": "3/5"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "2 full parts out of 5 total equal parts is written as 2/5.",
@@ -281,10 +363,26 @@
               "prompt_en": "What is 1/6 + 4/6?",
               "prompt_ur": "1/6 + 4/6 کس کے برابر ہے؟",
               "options": [
-                {"key": "A", "en": "5/12", "ur": "5/12"},
-                {"key": "B", "en": "5/6", "ur": "5/6"},
-                {"key": "C", "en": "4/6", "ur": "4/6"},
-                {"key": "D", "en": "3/6", "ur": "3/6"}
+                {
+                  "key": "A",
+                  "en": "5/12",
+                  "ur": "5/12"
+                },
+                {
+                  "key": "B",
+                  "en": "5/6",
+                  "ur": "5/6"
+                },
+                {
+                  "key": "C",
+                  "en": "4/6",
+                  "ur": "4/6"
+                },
+                {
+                  "key": "D",
+                  "en": "3/6",
+                  "ur": "3/6"
+                }
               ],
               "correct_answer": "B",
               "explanation_en": "Add numerators (1 + 4 = 5) and keep the denominator 6: 5/6.",
@@ -302,7 +400,9 @@
           "title_ur": "روزمرہ زندگی میں فیصد",
           "difficulty": "intermediate",
           "estimated_minutes": 25,
-          "prerequisites": ["math_frac"],
+          "prerequisites": [
+            "math_frac"
+          ],
           "objectives": [
             {
               "en": "Understand percent as 'out of 100'.",
@@ -331,10 +431,26 @@
               "prompt_en": "What is 50% of 120?",
               "prompt_ur": "120 کا 50% کتنا ہوگا؟",
               "options": [
-                {"key": "A", "en": "30", "ur": "30"},
-                {"key": "B", "en": "50", "ur": "50"},
-                {"key": "C", "en": "60", "ur": "60"},
-                {"key": "D", "en": "70", "ur": "70"}
+                {
+                  "key": "A",
+                  "en": "30",
+                  "ur": "30"
+                },
+                {
+                  "key": "B",
+                  "en": "50",
+                  "ur": "50"
+                },
+                {
+                  "key": "C",
+                  "en": "60",
+                  "ur": "60"
+                },
+                {
+                  "key": "D",
+                  "en": "70",
+                  "ur": "70"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "50% is half. Half of 120 is 120 ÷ 2 = 60.",
@@ -349,15 +465,1387 @@
               "prompt_en": "A shirt costs Rs. 400 and has a 10% discount. How much is the discount?",
               "prompt_ur": "ایک قمیض 400 روپے کی ہے اور اس پر 10% رعایت ہے۔ رعایت کتنے روپے ہوگی؟",
               "options": [
-                {"key": "A", "en": "Rs. 10", "ur": "10 روپے"},
-                {"key": "B", "en": "Rs. 20", "ur": "20 روپے"},
-                {"key": "C", "en": "Rs. 40", "ur": "40 روپے"},
-                {"key": "D", "en": "Rs. 80", "ur": "80 روپے"}
+                {
+                  "key": "A",
+                  "en": "Rs. 10",
+                  "ur": "10 روپے"
+                },
+                {
+                  "key": "B",
+                  "en": "Rs. 20",
+                  "ur": "20 روپے"
+                },
+                {
+                  "key": "C",
+                  "en": "Rs. 40",
+                  "ur": "40 روپے"
+                },
+                {
+                  "key": "D",
+                  "en": "Rs. 80",
+                  "ur": "80 روپے"
+                }
               ],
               "correct_answer": "C",
               "explanation_en": "10% of 400 is 400 ÷ 10 = Rs. 40.",
               "explanation_ur": "400 کا 10% یعنی 400 ÷ 10 = 40 روپے۔",
               "points": 1.5,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "math_ch2",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 2: Building Skills",
+      "title_ur": "باب ۲: مہارتوں کی تعمیر",
+      "description_en": "Chapter 2: Building Skills for Foundational Mathematics.",
+      "description_ur": "بنیادی ریاضی کا باب ۲: مہارتوں کی تعمیر۔",
+      "sort_order": 2,
+      "status": "published",
+      "topics": [
+        {
+          "id": "math_sub",
+          "title_en": "Subtraction with Borrowing",
+          "title_ur": "حاصل کے ساتھ تفریق",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "math_pct"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply subtraction with borrowing in everyday problems.",
+              "ur": "حاصل کے ساتھ تفریق کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "Subtraction finds the difference between two numbers. When a top digit is smaller than the bottom digit, borrow 10 from the next place value to the left.",
+          "explanation_ur": "تفریق دو اعداد کے درمیان فرق معلوم کرتی ہے۔ جب اوپر والا ہندسہ نیچے والے سے چھوٹا ہو تو بائیں مقام سے 10 ادھار (حاصل) لیا جاتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Subtraction with Borrowing",
+              "title_ur": "مثالی حل: حاصل کے ساتھ تفریق",
+              "content_en": "Practice step-by-step: What is 72 - 38? Correct answer is option A.",
+              "content_ur": "مرحلہ وار مشق: 72 - 38 کتنا ہوتا ہے؟ درست جواب آپشن A ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_sub_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is 72 - 38?",
+              "prompt_ur": "72 - 38 کتنا ہوتا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "34",
+                  "ur": "34"
+                },
+                {
+                  "key": "B",
+                  "en": "44",
+                  "ur": "44"
+                },
+                {
+                  "key": "C",
+                  "en": "36",
+                  "ur": "36"
+                },
+                {
+                  "key": "D",
+                  "en": "24",
+                  "ur": "24"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Subtraction finds the difference between two numbers. When a top digit is smaller than the bottom digit, borrow 10 from the next place value to the left.",
+              "explanation_ur": "تفریق دو اعداد کے درمیان فرق معلوم کرتی ہے۔ جب اوپر والا ہندسہ نیچے والے سے چھوٹا ہو تو بائیں مقام سے 10 ادھار (حاصل) لیا جاتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_sub_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in subtraction with borrowing.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے حاصل کے ساتھ تفریق میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Subtraction with Borrowing.",
+              "explanation_ur": "مرحلہ وار پڑتال حاصل کے ساتھ تفریق میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_even_odd",
+          "title_en": "Even & Odd Numbers",
+          "title_ur": "جفت اور طاق اعداد",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "math_sub"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply even & odd numbers in everyday problems.",
+              "ur": "جفت اور طاق اعداد کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "Even numbers can be divided equally by 2 (ending in 0, 2, 4, 6, 8). Odd numbers leave a remainder of 1 when divided by 2 (ending in 1, 3, 5, 7, 9).",
+          "explanation_ur": "جفت اعداد 2 پر پورا تقسیم ہوتے ہیں (ان کے آخر میں 0, 2, 4, 6, 8 آتا ہے)۔ طاق اعداد 2 پر تقسیم کرنے پر 1 باقی چھوڑتے ہیں۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Even & Odd Numbers",
+              "title_ur": "مثالی حل: جفت اور طاق اعداد",
+              "content_en": "Practice step-by-step: Which of these numbers is odd? Correct answer is option B.",
+              "content_ur": "مرحلہ وار مشق: ان میں سے کون سا عدد طاق ہے؟ درست جواب آپشن B ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_even_odd_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Which of these numbers is odd?",
+              "prompt_ur": "ان میں سے کون سا عدد طاق ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "24",
+                  "ur": "24"
+                },
+                {
+                  "key": "B",
+                  "en": "37",
+                  "ur": "37"
+                },
+                {
+                  "key": "C",
+                  "en": "50",
+                  "ur": "50"
+                },
+                {
+                  "key": "D",
+                  "en": "88",
+                  "ur": "88"
+                }
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Even numbers can be divided equally by 2 (ending in 0, 2, 4, 6, 8). Odd numbers leave a remainder of 1 when divided by 2 (ending in 1, 3, 5, 7, 9).",
+              "explanation_ur": "جفت اعداد 2 پر پورا تقسیم ہوتے ہیں (ان کے آخر میں 0, 2, 4, 6, 8 آتا ہے)۔ طاق اعداد 2 پر تقسیم کرنے پر 1 باقی چھوڑتے ہیں۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_even_odd_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in even & odd numbers.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے جفت اور طاق اعداد میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Even & Odd Numbers.",
+              "explanation_ur": "مرحلہ وار پڑتال جفت اور طاق اعداد میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_rounding",
+          "title_en": "Rounding & Estimation",
+          "title_ur": "تخمینہ اور قربت",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "math_even_odd"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply rounding & estimation in everyday problems.",
+              "ur": "تخمینہ اور قربت کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "Rounding simplifies numbers to the nearest ten or hundred. If the next digit is 5 or more, round up; if 4 or less, round down.",
+          "explanation_ur": "تخمینہ اعداد کو قریبی دہائی یا سینکڑے تک آسان بناتا ہے۔ اگر اگلا ہندسہ 5 یا زیادہ ہو تو اوپر اور 4 یا کم ہو تو نیچے گول کریں۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Rounding & Estimation",
+              "title_ur": "مثالی حل: تخمینہ اور قربت",
+              "content_en": "Practice step-by-step: What is 67 rounded to the nearest ten? Correct answer is option C.",
+              "content_ur": "مرحلہ وار مشق: 67 کو قریبی دہائی تک گول کرنے سے کیا ملتا ہے؟ درست جواب آپشن C ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_rounding_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is 67 rounded to the nearest ten?",
+              "prompt_ur": "67 کو قریبی دہائی تک گول کرنے سے کیا ملتا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "60",
+                  "ur": "60"
+                },
+                {
+                  "key": "B",
+                  "en": "65",
+                  "ur": "65"
+                },
+                {
+                  "key": "C",
+                  "en": "70",
+                  "ur": "70"
+                },
+                {
+                  "key": "D",
+                  "en": "80",
+                  "ur": "80"
+                }
+              ],
+              "correct_answer": "C",
+              "explanation_en": "Rounding simplifies numbers to the nearest ten or hundred. If the next digit is 5 or more, round up; if 4 or less, round down.",
+              "explanation_ur": "تخمینہ اعداد کو قریبی دہائی یا سینکڑے تک آسان بناتا ہے۔ اگر اگلا ہندسہ 5 یا زیادہ ہو تو اوپر اور 4 یا کم ہو تو نیچے گول کریں۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_rounding_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in rounding & estimation.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے تخمینہ اور قربت میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Rounding & Estimation.",
+              "explanation_ur": "مرحلہ وار پڑتال تخمینہ اور قربت میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_factors",
+          "title_en": "Factors & Multiples",
+          "title_ur": "اجزائے ضربی اور اضعاف",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "math_rounding"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply factors & multiples in everyday problems.",
+              "ur": "اجزائے ضربی اور اضعاف کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "Factors divide a number evenly without remainder (factors of 12 are 1, 2, 3, 4, 6, 12). Multiples are formed by multiplying a number by 1, 2, 3, and so on.",
+          "explanation_ur": "اجزائے ضربی کسی عدد کو پورا تقسیم کرتے ہیں (12 کے اجزائے ضربی 1, 2, 3, 4, 6, 12 ہیں)۔ اضعاف کسی عدد کو 1, 2, 3 سے ضرب دے کر بنتے ہیں۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Factors & Multiples",
+              "title_ur": "مثالی حل: اجزائے ضربی اور اضعاف",
+              "content_en": "Practice step-by-step: Which number is a factor of 18? Correct answer is option C.",
+              "content_ur": "مرحلہ وار مشق: کون سا عدد 18 کا جزوِ ضربی ہے؟ درست جواب آپشن C ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_factors_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Which number is a factor of 18?",
+              "prompt_ur": "کون سا عدد 18 کا جزوِ ضربی ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "4",
+                  "ur": "4"
+                },
+                {
+                  "key": "B",
+                  "en": "5",
+                  "ur": "5"
+                },
+                {
+                  "key": "C",
+                  "en": "6",
+                  "ur": "6"
+                },
+                {
+                  "key": "D",
+                  "en": "7",
+                  "ur": "7"
+                }
+              ],
+              "correct_answer": "C",
+              "explanation_en": "Factors divide a number evenly without remainder (factors of 12 are 1, 2, 3, 4, 6, 12). Multiples are formed by multiplying a number by 1, 2, 3, and so on.",
+              "explanation_ur": "اجزائے ضربی کسی عدد کو پورا تقسیم کرتے ہیں (12 کے اجزائے ضربی 1, 2, 3, 4, 6, 12 ہیں)۔ اضعاف کسی عدد کو 1, 2, 3 سے ضرب دے کر بنتے ہیں۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_factors_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in factors & multiples.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے اجزائے ضربی اور اضعاف میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Factors & Multiples.",
+              "explanation_ur": "مرحلہ وار پڑتال اجزائے ضربی اور اضعاف میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_primes",
+          "title_en": "Prime & Composite Numbers",
+          "title_ur": "مفرد اور مرکب اعداد",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_factors"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply prime & composite numbers in everyday problems.",
+              "ur": "مفرد اور مرکب اعداد کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "A prime number has exactly two factors: 1 and itself (such as 2, 3, 5, 7, 11). Composite numbers have more than two factors.",
+          "explanation_ur": "مفرد عدد کے صرف دو اجزائے ضربی ہوتے ہیں: 1 اور وہ خود (جیسے 2, 3, 5, 7, 11)۔ مرکب اعداد کے دو سے زیادہ اجزائے ضربی ہوتے ہیں۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Prime & Composite Numbers",
+              "title_ur": "مثالی حل: مفرد اور مرکب اعداد",
+              "content_en": "Practice step-by-step: Which of these is a prime number? Correct answer is option B.",
+              "content_ur": "مرحلہ وار مشق: ان میں سے کون سا عدد مفرد ہے؟ درست جواب آپشن B ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_primes_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "Which of these is a prime number?",
+              "prompt_ur": "ان میں سے کون سا عدد مفرد ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "9",
+                  "ur": "9"
+                },
+                {
+                  "key": "B",
+                  "en": "11",
+                  "ur": "11"
+                },
+                {
+                  "key": "C",
+                  "en": "15",
+                  "ur": "15"
+                },
+                {
+                  "key": "D",
+                  "en": "21",
+                  "ur": "21"
+                }
+              ],
+              "correct_answer": "B",
+              "explanation_en": "A prime number has exactly two factors: 1 and itself (such as 2, 3, 5, 7, 11). Composite numbers have more than two factors.",
+              "explanation_ur": "مفرد عدد کے صرف دو اجزائے ضربی ہوتے ہیں: 1 اور وہ خود (جیسے 2, 3, 5, 7, 11)۔ مرکب اعداد کے دو سے زیادہ اجزائے ضربی ہوتے ہیں۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_primes_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in prime & composite numbers.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے مفرد اور مرکب اعداد میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Prime & Composite Numbers.",
+              "explanation_ur": "مرحلہ وار پڑتال مفرد اور مرکب اعداد میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "math_ch3",
+      "education_level_id": "middle",
+      "title_en": "Chapter 3: Intermediate Concepts",
+      "title_ur": "باب ۳: درمیانی سطح کے تصورات",
+      "description_en": "Chapter 3: Intermediate Concepts for Foundational Mathematics.",
+      "description_ur": "بنیادی ریاضی کا باب ۳: درمیانی سطح کے تصورات۔",
+      "sort_order": 3,
+      "status": "published",
+      "topics": [
+        {
+          "id": "math_decimals",
+          "title_en": "Decimals & Place Value",
+          "title_ur": "اعشاری اعداد اور مقامی قیمت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_primes"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply decimals & place value in everyday problems.",
+              "ur": "اعشاری اعداد اور مقامی قیمت کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "Decimals express parts of a whole using tenths (0.1) and hundredths (0.01). In 4.35, 3 is in the tenths place and 5 is in the hundredths place.",
+          "explanation_ur": "اعشاری اعداد کل کے حصوں کو دسویں (0.1) اور سوویں (0.01) میں ظاہر کرتے ہیں۔ 4.35 میں 3 دسویں اور 5 سوویں مقام پر ہے۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Decimals & Place Value",
+              "title_ur": "مثالی حل: اعشاری اعداد اور مقامی قیمت",
+              "content_en": "Practice step-by-step: What is 0.4 + 0.5? Correct answer is option A.",
+              "content_ur": "مرحلہ وار مشق: 0.4 + 0.5 کتنا ہوتا ہے؟ درست جواب آپشن A ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_decimals_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is 0.4 + 0.5?",
+              "prompt_ur": "0.4 + 0.5 کتنا ہوتا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "0.9",
+                  "ur": "0.9"
+                },
+                {
+                  "key": "B",
+                  "en": "0.09",
+                  "ur": "0.09"
+                },
+                {
+                  "key": "C",
+                  "en": "9.0",
+                  "ur": "9.0"
+                },
+                {
+                  "key": "D",
+                  "en": "0.45",
+                  "ur": "0.45"
+                }
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Decimals express parts of a whole using tenths (0.1) and hundredths (0.01). In 4.35, 3 is in the tenths place and 5 is in the hundredths place.",
+              "explanation_ur": "اعشاری اعداد کل کے حصوں کو دسویں (0.1) اور سوویں (0.01) میں ظاہر کرتے ہیں۔ 4.35 میں 3 دسویں اور 5 سوویں مقام پر ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_decimals_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in decimals & place value.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے اعشاری اعداد اور مقامی قیمت میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Decimals & Place Value.",
+              "explanation_ur": "مرحلہ وار پڑتال اعشاری اعداد اور مقامی قیمت میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_ratios",
+          "title_en": "Ratios & Proportions",
+          "title_ur": "نسبت اور تناسب",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_decimals"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply ratios & proportions in everyday problems.",
+              "ur": "نسبت اور تناسب کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "A ratio compares two quantities, such as 2 cups of water to 1 cup of rice (2:1). Proportions show that two ratios are equal.",
+          "explanation_ur": "نسبت دو مقداروں کا موازنہ کرتی ہے، جیسے 2 کپ پانی اور 1 کپ چاول (2:1)۔ تناسب دو برابر نسبتوں کو ظاہر کرتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Ratios & Proportions",
+              "title_ur": "مثالی حل: نسبت اور تناسب",
+              "content_en": "Practice step-by-step: Simplify the ratio 6:9. Correct answer is option B.",
+              "content_ur": "مرحلہ وار مشق: نسبت 6:9 کو مختصر کریں۔ درست جواب آپشن B ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_ratios_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "Simplify the ratio 6:9.",
+              "prompt_ur": "نسبت 6:9 کو مختصر کریں۔",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "1:3",
+                  "ur": "1:3"
+                },
+                {
+                  "key": "B",
+                  "en": "2:3",
+                  "ur": "2:3"
+                },
+                {
+                  "key": "C",
+                  "en": "3:2",
+                  "ur": "3:2"
+                },
+                {
+                  "key": "D",
+                  "en": "2:4",
+                  "ur": "2:4"
+                }
+              ],
+              "correct_answer": "B",
+              "explanation_en": "A ratio compares two quantities, such as 2 cups of water to 1 cup of rice (2:1). Proportions show that two ratios are equal.",
+              "explanation_ur": "نسبت دو مقداروں کا موازنہ کرتی ہے، جیسے 2 کپ پانی اور 1 کپ چاول (2:1)۔ تناسب دو برابر نسبتوں کو ظاہر کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_ratios_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in ratios & proportions.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے نسبت اور تناسب میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Ratios & Proportions.",
+              "explanation_ur": "مرحلہ وار پڑتال نسبت اور تناسب میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_order_ops",
+          "title_en": "Order of Operations (BODMAS)",
+          "title_ur": "عملیات کی ترتیب (BODMAS)",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_ratios"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply order of operations (bodmas) in everyday problems.",
+              "ur": "عملیات کی ترتیب (BODMAS) کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "Evaluate Brackets first, then Orders/Exponents, Division & Multiplication (left to right), and finally Addition & Subtraction.",
+          "explanation_ur": "حساب میں پہلے قوسین، پھر قوت نما، پھر تقسیم و ضرب اور آخر میں جمع و تفریق حل کی جاتی ہے۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Order of Operations (BODMAS)",
+              "title_ur": "مثالی حل: عملیات کی ترتیب (BODMAS)",
+              "content_en": "Practice step-by-step: What is 3 + 4 × 2? Correct answer is option B.",
+              "content_ur": "مرحلہ وار مشق: 3 + 4 × 2 کی قیمت کیا ہے؟ درست جواب آپشن B ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_order_ops_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is 3 + 4 × 2?",
+              "prompt_ur": "3 + 4 × 2 کی قیمت کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "14",
+                  "ur": "14"
+                },
+                {
+                  "key": "B",
+                  "en": "11",
+                  "ur": "11"
+                },
+                {
+                  "key": "C",
+                  "en": "10",
+                  "ur": "10"
+                },
+                {
+                  "key": "D",
+                  "en": "9",
+                  "ur": "9"
+                }
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Evaluate Brackets first, then Orders/Exponents, Division & Multiplication (left to right), and finally Addition & Subtraction.",
+              "explanation_ur": "حساب میں پہلے قوسین، پھر قوت نما، پھر تقسیم و ضرب اور آخر میں جمع و تفریق حل کی جاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_order_ops_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in order of operations (bodmas).",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے عملیات کی ترتیب (BODMAS) میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Order of Operations (BODMAS).",
+              "explanation_ur": "مرحلہ وار پڑتال عملیات کی ترتیب (BODMAS) میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_perimeter",
+          "title_en": "Perimeter of Shapes",
+          "title_ur": "اشکال کا احاطہ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_order_ops"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply perimeter of shapes in everyday problems.",
+              "ur": "اشکال کا احاطہ کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "Perimeter is the total distance around the outside boundary of a 2D shape. For a rectangle, Perimeter = 2 × (length + width).",
+          "explanation_ur": "احاطہ کسی شکل کے بیرونی کناروں کی کل لمبائی ہوتا ہے۔ مستطیل کا احاطہ = 2 × (لمبائی + چوڑائی)۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Perimeter of Shapes",
+              "title_ur": "مثالی حل: اشکال کا احاطہ",
+              "content_en": "Practice step-by-step: What is the perimeter of a square with side 5 cm? Correct answer is option C.",
+              "content_ur": "مرحلہ وار مشق: 5 سینٹی میٹر ضلع والے مربع کا احاطہ کیا ہے؟ درست جواب آپشن C ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_perimeter_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the perimeter of a square with side 5 cm?",
+              "prompt_ur": "5 سینٹی میٹر ضلع والے مربع کا احاطہ کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "10 cm",
+                  "ur": "10 سینٹی میٹر"
+                },
+                {
+                  "key": "B",
+                  "en": "15 cm",
+                  "ur": "15 سینٹی میٹر"
+                },
+                {
+                  "key": "C",
+                  "en": "20 cm",
+                  "ur": "20 سینٹی میٹر"
+                },
+                {
+                  "key": "D",
+                  "en": "25 cm",
+                  "ur": "25 سینٹی میٹر"
+                }
+              ],
+              "correct_answer": "C",
+              "explanation_en": "Perimeter is the total distance around the outside boundary of a 2D shape. For a rectangle, Perimeter = 2 × (length + width).",
+              "explanation_ur": "احاطہ کسی شکل کے بیرونی کناروں کی کل لمبائی ہوتا ہے۔ مستطیل کا احاطہ = 2 × (لمبائی + چوڑائی)۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_perimeter_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in perimeter of shapes.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے اشکال کا احاطہ میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Perimeter of Shapes.",
+              "explanation_ur": "مرحلہ وار پڑتال اشکال کا احاطہ میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_area",
+          "title_en": "Area of Rectangles & Squares",
+          "title_ur": "مستطیل اور مربع کا رقبہ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_perimeter"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply area of rectangles & squares in everyday problems.",
+              "ur": "مستطیل اور مربع کا رقبہ کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "Area measures the space inside a shape. For a rectangle, Area = length × width, measured in square units.",
+          "explanation_ur": "رقبہ کسی شکل کے اندر کی جگہ کو ناپتا ہے۔ مستطیل کا رقبہ = لمبائی × چوڑائی، جو مربع اکائیوں میں ناپا جاتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Area of Rectangles & Squares",
+              "title_ur": "مثالی حل: مستطیل اور مربع کا رقبہ",
+              "content_en": "Practice step-by-step: What is the area of a rectangle 6 m long and 4 m wide? Correct answer is option C.",
+              "content_ur": "مرحلہ وار مشق: 6 میٹر لمبی اور 4 میٹر چوڑی مستطیل کا رقبہ کیا ہے؟ درست جواب آپشن C ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_area_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the area of a rectangle 6 m long and 4 m wide?",
+              "prompt_ur": "6 میٹر لمبی اور 4 میٹر چوڑی مستطیل کا رقبہ کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "10 sq m",
+                  "ur": "10 مربع میٹر"
+                },
+                {
+                  "key": "B",
+                  "en": "20 sq m",
+                  "ur": "20 مربع میٹر"
+                },
+                {
+                  "key": "C",
+                  "en": "24 sq m",
+                  "ur": "24 مربع میٹر"
+                },
+                {
+                  "key": "D",
+                  "en": "12 sq m",
+                  "ur": "12 مربع میٹر"
+                }
+              ],
+              "correct_answer": "C",
+              "explanation_en": "Area measures the space inside a shape. For a rectangle, Area = length × width, measured in square units.",
+              "explanation_ur": "رقبہ کسی شکل کے اندر کی جگہ کو ناپتا ہے۔ مستطیل کا رقبہ = لمبائی × چوڑائی، جو مربع اکائیوں میں ناپا جاتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_area_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in area of rectangles & squares.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے مستطیل اور مربع کا رقبہ میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Area of Rectangles & Squares.",
+              "explanation_ur": "مرحلہ وار پڑتال مستطیل اور مربع کا رقبہ میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "math_ch4",
+      "education_level_id": "secondary",
+      "title_en": "Chapter 4: Applied Mastery",
+      "title_ur": "باب ۴: عملی اطلاق اور مہارت",
+      "description_en": "Chapter 4: Applied Mastery for Foundational Mathematics.",
+      "description_ur": "بنیادی ریاضی کا باب ۴: عملی اطلاق اور مہارت۔",
+      "sort_order": 4,
+      "status": "published",
+      "topics": [
+        {
+          "id": "math_angles",
+          "title_en": "Angles & Triangles",
+          "title_ur": "زاویے اور مثلث",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_area"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply angles & triangles in everyday problems.",
+              "ur": "زاویے اور مثلث کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "A right angle measures 90°, an acute angle is less than 90°, and an obtuse angle is between 90° and 180°. The angles of a triangle always add up to 180°.",
+          "explanation_ur": "قائمہ زاویہ 90 ڈگری، حادہ زاویہ 90 سے کم اور منفرجہ زاویہ 90 سے 180 کے درمیان ہوتا ہے۔ مثلث کے تینوں زاویوں کا مجموعہ 180 ڈگری ہوتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Angles & Triangles",
+              "title_ur": "مثالی حل: زاویے اور مثلث",
+              "content_en": "Practice step-by-step: What is the sum of interior angles in any triangle? Correct answer is option B.",
+              "content_ur": "مرحلہ وار مشق: کسی بھی مثلث کے اندرونی زاویوں کا مجموعہ کتنا ہوتا ہے؟ درست جواب آپشن B ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_angles_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the sum of interior angles in any triangle?",
+              "prompt_ur": "کسی بھی مثلث کے اندرونی زاویوں کا مجموعہ کتنا ہوتا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "90°",
+                  "ur": "90°"
+                },
+                {
+                  "key": "B",
+                  "en": "180°",
+                  "ur": "180°"
+                },
+                {
+                  "key": "C",
+                  "en": "270°",
+                  "ur": "270°"
+                },
+                {
+                  "key": "D",
+                  "en": "360°",
+                  "ur": "360°"
+                }
+              ],
+              "correct_answer": "B",
+              "explanation_en": "A right angle measures 90°, an acute angle is less than 90°, and an obtuse angle is between 90° and 180°. The angles of a triangle always add up to 180°.",
+              "explanation_ur": "قائمہ زاویہ 90 ڈگری، حادہ زاویہ 90 سے کم اور منفرجہ زاویہ 90 سے 180 کے درمیان ہوتا ہے۔ مثلث کے تینوں زاویوں کا مجموعہ 180 ڈگری ہوتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_angles_2",
+              "question_type": "true_false",
+              "difficulty": "intermediate",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in angles & triangles.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے زاویے اور مثلث میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Angles & Triangles.",
+              "explanation_ur": "مرحلہ وار پڑتال زاویے اور مثلث میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_time_money",
+          "title_en": "Time, Clocks & Money Math",
+          "title_ur": "وقت، گھڑی اور پیسوں کا حساب",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [
+            "math_angles"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply time, clocks & money math in everyday problems.",
+              "ur": "وقت، گھڑی اور پیسوں کا حساب کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "1 hour equals 60 minutes, and 1 minute equals 60 seconds. Money math helps calculate bills, savings, and change accurately.",
+          "explanation_ur": "1 گھنٹے میں 60 منٹ اور 1 منٹ میں 60 سیکنڈ ہوتے ہیں۔ پیسوں کا حساب بل، بچت اور بقایا معلوم کرنے میں مدد دیتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Time, Clocks & Money Math",
+              "title_ur": "مثالی حل: وقت، گھڑی اور پیسوں کا حساب",
+              "content_en": "Practice step-by-step: How many minutes are in 2 hours? Correct answer is option C.",
+              "content_ur": "مرحلہ وار مشق: 2 گھنٹوں میں کتنے منٹ ہوتے ہیں؟ درست جواب آپشن C ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_time_money_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "How many minutes are in 2 hours?",
+              "prompt_ur": "2 گھنٹوں میں کتنے منٹ ہوتے ہیں؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "60",
+                  "ur": "60"
+                },
+                {
+                  "key": "B",
+                  "en": "90",
+                  "ur": "90"
+                },
+                {
+                  "key": "C",
+                  "en": "120",
+                  "ur": "120"
+                },
+                {
+                  "key": "D",
+                  "en": "150",
+                  "ur": "150"
+                }
+              ],
+              "correct_answer": "C",
+              "explanation_en": "1 hour equals 60 minutes, and 1 minute equals 60 seconds. Money math helps calculate bills, savings, and change accurately.",
+              "explanation_ur": "1 گھنٹے میں 60 منٹ اور 1 منٹ میں 60 سیکنڈ ہوتے ہیں۔ پیسوں کا حساب بل، بچت اور بقایا معلوم کرنے میں مدد دیتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_time_money_2",
+              "question_type": "true_false",
+              "difficulty": "beginner",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in time, clocks & money math.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے وقت، گھڑی اور پیسوں کا حساب میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Time, Clocks & Money Math.",
+              "explanation_ur": "مرحلہ وار پڑتال وقت، گھڑی اور پیسوں کا حساب میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_averages",
+          "title_en": "Mean, Median & Mode",
+          "title_ur": "اوسط، وسطانیہ اور عادہ",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_time_money"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply mean, median & mode in everyday problems.",
+              "ur": "اوسط، وسطانیہ اور عادہ کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "The mean (average) is the sum of all values divided by how many values there are. The median is the middle value when sorted.",
+          "explanation_ur": "اوسط تمام اعداد کے مجموعے کو ان کی تعداد پر تقسیم کر کے معلوم ہوتی ہے۔ وسطانیہ ترتیب دیے گئے اعداد کی درمیانی قیمت ہے۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Mean, Median & Mode",
+              "title_ur": "مثالی حل: اوسط، وسطانیہ اور عادہ",
+              "content_en": "Practice step-by-step: What is the mean (average) of 4, 6, and 8? Correct answer is option B.",
+              "content_ur": "مرحلہ وار مشق: 4، 6 اور 8 کا اوسط کیا ہے؟ درست جواب آپشن B ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_averages_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "What is the mean (average) of 4, 6, and 8?",
+              "prompt_ur": "4، 6 اور 8 کا اوسط کیا ہے؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "5",
+                  "ur": "5"
+                },
+                {
+                  "key": "B",
+                  "en": "6",
+                  "ur": "6"
+                },
+                {
+                  "key": "C",
+                  "en": "7",
+                  "ur": "7"
+                },
+                {
+                  "key": "D",
+                  "en": "9",
+                  "ur": "9"
+                }
+              ],
+              "correct_answer": "B",
+              "explanation_en": "The mean (average) is the sum of all values divided by how many values there are. The median is the middle value when sorted.",
+              "explanation_ur": "اوسط تمام اعداد کے مجموعے کو ان کی تعداد پر تقسیم کر کے معلوم ہوتی ہے۔ وسطانیہ ترتیب دیے گئے اعداد کی درمیانی قیمت ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_averages_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in mean, median & mode.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے اوسط، وسطانیہ اور عادہ میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Mean, Median & Mode.",
+              "explanation_ur": "مرحلہ وار پڑتال اوسط، وسطانیہ اور عادہ میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_algebra_intro",
+          "title_en": "Intro to Variables & Expressions",
+          "title_ur": "متغیرات اور الجبری جملے",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_averages"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply intro to variables & expressions in everyday problems.",
+              "ur": "متغیرات اور الجبری جملے کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "A variable like x represents an unknown number. For example, if x = 5, then 2x + 3 = 2(5) + 3 = 13.",
+          "explanation_ur": "متغیر (جیسے x) کسی نامعلوم عدد کو ظاہر کرتا ہے۔ اگر x = 5 ہو تو 2x + 3 = 13 ہوگا۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Intro to Variables & Expressions",
+              "title_ur": "مثالی حل: متغیرات اور الجبری جملے",
+              "content_en": "Practice step-by-step: If x = 4, what is the value of 3x + 2? Correct answer is option C.",
+              "content_ur": "مرحلہ وار مشق: اگر x = 4 ہو تو 3x + 2 کی قیمت کیا ہوگی؟ درست جواب آپشن C ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_algebra_intro_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "If x = 4, what is the value of 3x + 2?",
+              "prompt_ur": "اگر x = 4 ہو تو 3x + 2 کی قیمت کیا ہوگی؟",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "10",
+                  "ur": "10"
+                },
+                {
+                  "key": "B",
+                  "en": "12",
+                  "ur": "12"
+                },
+                {
+                  "key": "C",
+                  "en": "14",
+                  "ur": "14"
+                },
+                {
+                  "key": "D",
+                  "en": "16",
+                  "ur": "16"
+                }
+              ],
+              "correct_answer": "C",
+              "explanation_en": "A variable like x represents an unknown number. For example, if x = 5, then 2x + 3 = 2(5) + 3 = 13.",
+              "explanation_ur": "متغیر (جیسے x) کسی نامعلوم عدد کو ظاہر کرتا ہے۔ اگر x = 5 ہو تو 2x + 3 = 13 ہوگا۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_algebra_intro_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in intro to variables & expressions.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے متغیرات اور الجبری جملے میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Intro to Variables & Expressions.",
+              "explanation_ur": "مرحلہ وار پڑتال متغیرات اور الجبری جملے میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": false
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "math_linear_eq",
+          "title_en": "Solving Simple Equations",
+          "title_ur": "سادہ مساوات حل کرنا",
+          "difficulty": "advanced",
+          "estimated_minutes": 20,
+          "prerequisites": [
+            "math_algebra_intro"
+          ],
+          "objectives": [
+            {
+              "en": "Understand and apply solving simple equations in everyday problems.",
+              "ur": "سادہ مساوات حل کرنا کو سمجھنا اور روزمرہ مسائل میں استعمال کرنا۔"
+            }
+          ],
+          "explanation_en": "To solve an equation like x + 7 = 15, perform the same inverse operation on both sides: subtract 7 from both sides to get x = 8.",
+          "explanation_ur": "مساوات x + 7 = 15 حل کرنے کے لیے دونوں طرف سے 7 تفریق کریں تاکہ x = 8 حاصل ہو۔",
+          "examples": [
+            {
+              "title_en": "Worked Example: Solving Simple Equations",
+              "title_ur": "مثالی حل: سادہ مساوات حل کرنا",
+              "content_en": "Practice step-by-step: Solve for x: x + 9 = 14 Correct answer is option C.",
+              "content_ur": "مرحلہ وار مشق: x کی قیمت معلوم کریں: x + 9 = 14 درست جواب آپشن C ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_math_linear_eq_1",
+              "question_type": "mcq",
+              "difficulty": "advanced",
+              "prompt_en": "Solve for x: x + 9 = 14",
+              "prompt_ur": "x کی قیمت معلوم کریں: x + 9 = 14",
+              "options": [
+                {
+                  "key": "A",
+                  "en": "3",
+                  "ur": "3"
+                },
+                {
+                  "key": "B",
+                  "en": "4",
+                  "ur": "4"
+                },
+                {
+                  "key": "C",
+                  "en": "5",
+                  "ur": "5"
+                },
+                {
+                  "key": "D",
+                  "en": "6",
+                  "ur": "6"
+                }
+              ],
+              "correct_answer": "C",
+              "explanation_en": "To solve an equation like x + 7 = 15, perform the same inverse operation on both sides: subtract 7 from both sides to get x = 8.",
+              "explanation_ur": "مساوات x + 7 = 15 حل کرنے کے لیے دونوں طرف سے 7 تفریق کریں تاکہ x = 8 حاصل ہو۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            },
+            {
+              "id": "q_math_linear_eq_2",
+              "question_type": "true_false",
+              "difficulty": "advanced",
+              "prompt_en": "True or False: Checking your steps helps avoid mistakes in solving simple equations.",
+              "prompt_ur": "درست یا غلط: مراحل کی پڑتال کرنے سے سادہ مساوات حل کرنا میں غلطیوں سے بچا جا سکتا ہے۔",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "en": "True",
+                  "ur": "درست"
+                },
+                {
+                  "key": "FALSE",
+                  "en": "False",
+                  "ur": "غلط"
+                }
+              ],
+              "correct_answer": "TRUE",
+              "explanation_en": "Careful step-by-step verification improves accuracy in Solving Simple Equations.",
+              "explanation_ur": "مرحلہ وار پڑتال سادہ مساوات حل کرنا میں درستگی بڑھاتی ہے۔",
+              "points": 1.0,
               "is_diagnostic": false
             }
           ],
