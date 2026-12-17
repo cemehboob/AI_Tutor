@@ -228,9 +228,9 @@ def _render_sidebar(ctx: dict) -> None:
         if icon_uri:
             st.markdown(
                 f"""
-                <div style="display:flex;align-items:center;gap:9px;margin-bottom:0.2rem;">
+                <div style="display:flex;align-items:center;gap:9px;padding:0.15rem 0 0.45rem 0;">
                     <img src="{icon_uri}" width="34" height="34" style="border-radius:9px;" alt="AI Tutor" />
-                    <span style="font-size:1.3rem;font-weight:700;color:var(--text-main);">{t('app_title', lang)}</span>
+                    <span style="font-size:1.3rem;font-weight:700;color:var(--text-main);line-height:1.2;">{t('app_title', lang)}</span>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -264,7 +264,7 @@ def _render_sidebar(ctx: dict) -> None:
 
         # Compact 3-Level Display Font Size Pill (directly under Language toggle)
         st.markdown(
-            f'<div style="font-size:0.78rem;color:var(--text-muted);margin:0.15rem 0 0.25rem 0.25rem;font-weight:600;">'
+            f'<div style="font-size:0.78rem;color:var(--text-muted);padding:0.2rem 0 0.2rem 0.25rem;font-weight:600;line-height:1.2;">'
             f'{"فونٹ سائز" if lang == "ur" else "Text Size"}</div>',
             unsafe_allow_html=True,
         )
@@ -308,9 +308,9 @@ def _render_sidebar(ctx: dict) -> None:
         if session:
             role_badge = "🛡️ Admin" if session.role == "admin" else "🎒 Student"
             st.markdown(
-                f'<div style="display:flex;align-items:center;justify-content:space-between;padding:0.15rem 0.1rem;font-size:0.88rem;">'
+                f'<div style="display:flex;align-items:center;justify-content:space-between;padding:0.2rem 0.1rem 0.5rem 0.1rem;font-size:0.88rem;line-height:1.35;">'
                 f'<strong>{session.display_name}</strong>'
-                f'<span class="status-pill status-populated" style="font-size:0.75rem;padding:0.1rem 0.5rem;">{role_badge}</span>'
+                f'<span class="status-pill status-populated" style="font-size:0.75rem;padding:0.12rem 0.55rem;">{role_badge}</span>'
                 f'</div>',
                 unsafe_allow_html=True,
             )

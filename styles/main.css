@@ -29,11 +29,11 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
 }
 
 section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
-    gap: 0.32rem !important;
+    gap: 0.48rem !important;
 }
 
 section[data-testid="stSidebar"] hr {
-    margin: 0.4rem 0 !important;
+    margin: 0.45rem 0 !important;
 }
 
 section[data-testid="stSidebar"] .stButton > button {
@@ -148,7 +148,8 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     border-radius: 999px;
     padding: 3px 4px;
     box-shadow: 0 1px 5px rgba(36, 52, 59, 0.06);
-    margin-bottom: 0.15rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.2rem;
 }
 
 .st-key-lang_pill_toggle [data-testid="stHorizontalBlock"] {
@@ -191,7 +192,8 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     border-radius: 999px;
     padding: 2px 3px;
     box-shadow: 0 1px 4px rgba(36, 52, 59, 0.05);
-    margin-bottom: 0.15rem;
+    margin-top: 0.15rem;
+    margin-bottom: 0.2rem;
 }
 
 .st-key-font_pill_toggle [data-testid="stHorizontalBlock"] {
