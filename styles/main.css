@@ -116,6 +116,49 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     margin: 0.75rem 0;
 }
 
+/* Pill-style EN / اُردو Language Toggle */
+.st-key-lang_pill_toggle {
+    direction: ltr !important;
+    background: #F4F7F8;
+    border: 1.5px solid var(--border-soft, #DCE5E1);
+    border-radius: 999px;
+    padding: 4px 5px;
+    box-shadow: 0 2px 8px rgba(36, 52, 59, 0.07);
+    margin-bottom: 0.65rem;
+}
+
+.st-key-lang_pill_toggle [data-testid="stHorizontalBlock"] {
+    gap: 4px !important;
+    align-items: center;
+}
+
+.st-key-lang_pill_toggle .stButton > button {
+    border-radius: 999px !important;
+    min-height: 2.35rem !important;
+    padding: 0.25rem 0.6rem !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+}
+
+.st-key-lang_pill_toggle .stButton > button[kind="primary"] {
+    background-color: var(--brand-primary, #4F8A8B) !important;
+    border-color: var(--brand-primary, #4F8A8B) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 5px rgba(79, 138, 139, 0.28) !important;
+}
+
+.st-key-lang_pill_toggle .stButton > button[kind="secondary"] {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--brand-primary, #4F8A8B) !important;
+}
+
+.st-key-lang_pill_toggle .stButton > button[kind="secondary"]:hover {
+    background-color: rgba(79, 138, 139, 0.08) !important;
+}
+
 @media (max-width: 768px) {
     .block-container {
         padding-left: 0.8rem;

@@ -192,18 +192,29 @@ def _render_sidebar(ctx: dict) -> None:
     with st.sidebar:
         st.title(f"🎓 {t('app_title', lang)}")
 
-        # Language Selector (English / Urdu RTL)
-        selected_lang = st.radio(
-            "Language / زبان",
-            options=["en", "ur"],
-            format_func=lambda x: "English" if x == "en" else "اردو (RTL)",
-            index=0 if lang == "en" else 1,
-            horizontal=True,
-            key="sidebar_lang_radio",
-        )
-        if selected_lang != lang:
-            st.session_state["lang"] = selected_lang
-            st.rerun()
+        # Pill-style Language Toggle (EN | اُردو)
+        with st.container(key="lang_pill_toggle"):
+            lcol1, lcol2 = st.columns(2)
+            with lcol1:
+                if st.button(
+                    "EN",
+                    key="lang_btn_en",
+                    type="primary" if lang == "en" else "secondary",
+                    use_container_width=True,
+                ):
+                    if lang != "en":
+                        st.session_state["lang"] = "en"
+                        st.rerun()
+            with lcol2:
+                if st.button(
+                    "اُردو",
+                    key="lang_btn_ur",
+                    type="primary" if lang == "ur" else "secondary",
+                    use_container_width=True,
+                ):
+                    if lang != "ur":
+                        st.session_state["lang"] = "ur"
+                        st.rerun()
 
         # Soft Color Theme Selector (clearly positioned in sidebar)
         theme_keys = list(SOFT_THEMES.keys())
