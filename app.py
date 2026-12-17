@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import time
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 import streamlit as st
@@ -432,6 +433,7 @@ def _render_sidebar(ctx: dict) -> None:
                 st.session_state["auth_session"] = None
                 st.session_state["active_study_session_id"] = None
                 st.session_state["active_study_user_id"] = None
+                st.session_state["active_study_date"] = None
                 st.session_state["session_start_epoch_ms"] = int(time.time() * 1000)
                 st.session_state["is_guest"] = False
                 st.session_state["current_page"] = "welcome"
@@ -456,11 +458,18 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
     daily_goal_minutes = 30
 
     if session:
-        # Initialize a fresh study session row whenever a user logs in
-        if st.session_state.get("active_study_user_id") != session.user_id or not st.session_state.get("active_study_session_id"):
+        today_str = datetime.now(timezone.utc).date().isoformat()
+        # Start a fresh daily study session whenever the user logs in OR the calendar date changes
+        if (
+            st.session_state.get("active_study_user_id") != session.user_id
+            or not st.session_state.get("active_study_session_id")
+            or st.session_state.get("active_study_date") != today_str
+        ):
             st.session_state["active_study_user_id"] = session.user_id
             st.session_state["active_study_session_id"] = str(uuid.uuid4())
+            st.session_state["active_study_date"] = today_str
             st.session_state["session_start_epoch_ms"] = int(time.time() * 1000)
+            st.session_state["surprise_prompt_dismissed"] = False
 
         active_sid = st.session_state["active_study_session_id"]
         start_ms = int(st.session_state["session_start_epoch_ms"])
@@ -526,15 +535,23 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
                 <span id="aitutor-status" style="font-size:12.5px;font-weight:700;"></span>
             </div>
             <script>
-                const startMs = {start_ms};
-                const priorSec = {prior_today_seconds};
+                let curStartMs = {start_ms};
+                let curPriorSec = {prior_today_seconds};
+                let activeDayStr = new Date().toLocaleDateString();
                 const goalSec = {goal_seconds};
                 const approachingTxt = "{approaching_msg}";
                 const reachedTxt = "{reached_msg}";
 
                 function updateTimer() {{
-                    const sessionSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
-                    const totalSec = priorSec + sessionSec;
+                    // Automatically reset daily timer to 00:00:00 as soon as the calendar date changes
+                    const nowDayStr = new Date().toLocaleDateString();
+                    if (nowDayStr !== activeDayStr) {{
+                        activeDayStr = nowDayStr;
+                        curStartMs = Date.now();
+                        curPriorSec = 0;
+                    }}
+                    const sessionSec = Math.max(0, Math.floor((Date.now() - curStartMs) / 1000));
+                    const totalSec = curPriorSec + sessionSec;
                     const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
                     const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
                     const s = String(totalSec % 60).padStart(2, '0');
