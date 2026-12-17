@@ -136,3 +136,19 @@ def test_simulation_generator_process_uses_subject_chapter_topic_and_auto_genera
     assert bp["chapter_id"] == "ch_new_human"
     assert bp["subject_id"] == "biology"
     assert (tmp_path / "sim_registry.json").exists()
+
+
+def test_interactive_graphical_demo_only_shows_where_applicable():
+    from components.interactive_graph_demo import get_graphical_demo_type
+
+    curr = CurriculumService()
+    math_topics = {t["id"]: t for t in curr.list_all_topics(subject_id="math")}
+    assert get_graphical_demo_type("math", math_topics["math_frac"]) == "fractions"
+    assert get_graphical_demo_type("math", math_topics["math_pct"]) == "percentages"
+    assert get_graphical_demo_type("math", math_topics["math_mult"]) == "multiplication"
+
+    # Non-quantitative topics should return None so no irrelevant graph is shown
+    urdu_topics = curr.list_all_topics(subject_id="urdu")
+    assert get_graphical_demo_type("urdu", urdu_topics[0]) is None
+    isl_topics = curr.list_all_topics(subject_id="islamiat")
+    assert get_graphical_demo_type("islamiat", isl_topics[0]) is None

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import streamlit as st
 
+from components.interactive_graph_demo import render_interactive_graphical_demo
 from components.math_solver_widget import render_math_solver_frame
 from components.simulation_studio import render_simulation_studio
 from services.i18n import is_rtl_subject, pick_lang, subject_content_lang, t
@@ -257,6 +258,11 @@ def render_subjects_lessons(ctx: dict) -> None:
         st.rerun()
 
     st.divider()
+    render_interactive_graphical_demo(
+        topic=topic,
+        subject=active_subj,
+        ui_lang=lang,
+    )
     render_simulation_studio(
         topic=topic,
         subject=active_subj,
