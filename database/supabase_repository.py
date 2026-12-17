@@ -1,0 +1,830 @@
+"""Full Supabase Auth + PostgreSQL Repository (Per-User JWT, RLS Enforced).
+
+Implements the same repository interface as LocalSQLiteRepository so all domain
+services work identically against Supabase in production and SQLite in offline tests.
+"""
+
+from __future__ import annotations
+
+import json
+import uuid
+from datetime import datetime, timezone
+from typing import Any
+
+from config import AppSettings
+from database.repository import AuthSession, AuthorizationError, DuplicateSubmissionError, RepositoryError
+from database.supabase_client import create_anon_supabase_client, create_user_supabase_client
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class SupabaseRepository:
+    """Supabase Auth + PostgreSQL repository using per-user JWT clients (RLS enforced)."""
+
+    def __init__(self, settings: AppSettings, access_token: str = ""):
+        self.settings = settings
+        self._access_token = access_token
+
+    def set_access_token(self, access_token: str) -> None:
+        self._access_token = access_token
+
+    def _client(self) -> Any:
+        if not self._access_token:
+            raise AuthorizationError("Authenticated Supabase session token is required.")
+        return create_user_supabase_client(self.settings, self._access_token)
+
+    # --- Auth ---
+    def signup(self, email: str, password: str, display_name: str, preferred_language: str = "en") -> AuthSession:
+        email_clean = email.strip().lower()
+        if not email_clean or "@" not in email_clean:
+            raise RepositoryError("Please enter a valid email address.")
+        if len(password) < 8:
+            raise RepositoryError("Password must be at least 8 characters long.")
+        lang = "ur" if preferred_language == "ur" else "en"
+
+        client = create_anon_supabase_client(self.settings)
+        try:
+            res = client.auth.sign_up(
+                {
+                    "email": email_clean,
+                    "password": password,
+                    "options": {
+                        "data": {
+                            "display_name": display_name.strip() or "Learner",
+                            "preferred_language": lang,
+                        }
+                    },
+                }
+            )
+        except Exception as exc:
+            raise RepositoryError(f"Registration failed: {exc}") from exc
+
+        if not res or not res.user:
+            raise RepositoryError("Registration failed. Please check your details.")
+
+        # Supabase returns an empty identities list when email already exists and confirmation is enabled
+        identities = getattr(res.user, "identities", None)
+        if identities is not None and len(identities) == 0:
+            raise RepositoryError("An account with this email already exists. Please log in instead.")
+
+        if not res.session:
+            raise RepositoryError(
+                "Account created in Supabase! Please check your email inbox to confirm your address, then log in."
+            )
+
+        self._access_token = res.session.access_token
+        return AuthSession(
+            user_id=res.user.id,
+            email=res.user.email or email_clean,
+            display_name=display_name.strip() or "Learner",
+            role="student",
+            access_token=res.session.access_token,
+            refresh_token=res.session.refresh_token or "",
+            preferred_language=lang,
+            onboarding_completed=False,
+        )
+
+    def login(self, email: str, password: str) -> AuthSession:
+        email_clean = email.strip().lower()
+        client = create_anon_supabase_client(self.settings)
+        try:
+            res = client.auth.sign_in_with_password({"email": email_clean, "password": password})
+        except Exception as exc:
+            raise RepositoryError(f"Login failed: {exc}") from exc
+
+        if not res or not res.user or not res.session:
+            raise RepositoryError("Invalid email or password.")
+
+        self._access_token = res.session.access_token
+        c = self._client()
+        prof_resp = c.table("profiles").select("*").eq("id", res.user.id).maybe_single().execute()
+        prof = (prof_resp.data if prof_resp else None) or {}
+
+        return AuthSession(
+            user_id=res.user.id,
+            email=prof.get("email") or res.user.email or email_clean,
+            display_name=prof.get("display_name") or "Learner",
+            role=prof.get("role") or "student",
+            access_token=res.session.access_token,
+            refresh_token=res.session.refresh_token or "",
+            preferred_language=prof.get("preferred_language") or "en",
+            onboarding_completed=bool(prof.get("onboarding_completed", False)),
+        )
+
+    def request_password_reset(self, email: str) -> str:
+        client = create_anon_supabase_client(self.settings)
+        try:
+            client.auth.reset_password_for_email(email.strip().lower())
+        except Exception:
+            pass
+        return "If an account exists for that email, a password reset link has been sent."
+
+    # --- Profile & Onboarding ---
+    def get_profile_bundle(self, actor_user_id: str, target_user_id: str) -> dict[str, Any]:
+        if actor_user_id != target_user_id:
+            raise AuthorizationError("Cross-user profile access is prohibited.")
+        c = self._client()
+        p = (c.table("profiles").select("*").eq("id", target_user_id).maybe_single().execute().data) or {}
+        sp = (c.table("student_profiles").select("*").eq("user_id", target_user_id).maybe_single().execute().data) or {}
+        lp = (c.table("learning_preferences").select("*").eq("user_id", target_user_id).maybe_single().execute().data) or {}
+        return {
+            "profile": p,
+            "student_profile": sp,
+            "preferences": {
+                **lp,
+                "subjects_of_interest": lp.get("subjects_of_interest") or [],
+            },
+        }
+
+    def update_profile_and_onboarding(
+        self, actor_user_id: str, target_user_id: str, data: dict[str, Any]
+    ) -> dict[str, Any]:
+        if actor_user_id != target_user_id:
+            raise AuthorizationError("Cannot modify another learner's profile.")
+        if "role" in data:
+            raise AuthorizationError("Role self-modification is strictly prohibited.")
+        c = self._client()
+        lang = "ur" if data.get("preferred_language") == "ur" else "en"
+        mode = data.get("current_learning_mode", "ai_led")
+        if mode not in ("student_led", "ai_led"):
+            mode = "ai_led"
+
+        c.table("profiles").update(
+            {
+                "display_name": data.get("display_name"),
+                "preferred_language": lang,
+                "onboarding_completed": True,
+            }
+        ).eq("id", target_user_id).execute()
+
+        c.table("student_profiles").upsert(
+            {
+                "user_id": target_user_id,
+                "age_range": data.get("age_range", "10-13"),
+                "education_background": data.get("education_background", ""),
+                "previous_schooling": data.get("previous_schooling", ""),
+                "learning_goals": data.get("learning_goals", ""),
+                "learning_challenges": data.get("learning_challenges", ""),
+                "current_learning_mode": mode,
+                "updated_at": _utc_now_iso(),
+            }
+        ).execute()
+
+        c.table("learning_preferences").upsert(
+            {
+                "user_id": target_user_id,
+                "preferred_language": lang,
+                "subjects_of_interest": data.get("subjects_of_interest", ["math", "english", "urdu"]),
+                "daily_study_minutes": int(data.get("daily_study_minutes", 30)),
+                "study_days_per_week": int(data.get("study_days_per_week", 5)),
+                "preferred_time_of_day": data.get("preferred_time_of_day", "afternoon"),
+                "updated_at": _utc_now_iso(),
+            }
+        ).execute()
+        return self.get_profile_bundle(actor_user_id, target_user_id)
+
+    def update_learning_mode(self, actor_user_id: str, mode: str) -> None:
+        if mode not in ("student_led", "ai_led"):
+            raise ValueError("Invalid learning mode.")
+        c = self._client()
+        c.table("student_profiles").update(
+            {"current_learning_mode": mode, "updated_at": _utc_now_iso()}
+        ).eq("user_id", actor_user_id).execute()
+        self.record_history(actor_user_id, None, None, "mode_switched", mode, {"new_mode": mode})
+
+    # --- Learning Plans ---
+    def save_learning_plan(
+        self,
+        actor_user_id: str,
+        subject_id: str,
+        status: str,
+        rationale_en: str,
+        rationale_ur: str,
+        activities: list[dict[str, Any]],
+        learner_note: str = "",
+        plan_id: str | None = None,
+    ) -> dict[str, Any]:
+        c = self._client()
+        now = _utc_now_iso()
+        if plan_id:
+            existing = c.table("learning_plans").select("*").eq("id", plan_id).maybe_single().execute().data
+            if not existing or existing["user_id"] != actor_user_id:
+                raise AuthorizationError("Cannot edit another learner's plan.")
+            version = int(existing["active_version"]) + 1
+            c.table("learning_plans").update(
+                {"active_version": version, "status": status, "updated_at": now}
+            ).eq("id", plan_id).eq("user_id", actor_user_id).execute()
+            c.table("learning_plan_activities").delete().eq("plan_id", plan_id).eq("user_id", actor_user_id).execute()
+        else:
+            plan_id = str(uuid.uuid4())
+            version = 1
+            c.table("learning_plans").insert(
+                {
+                    "id": plan_id,
+                    "user_id": actor_user_id,
+                    "subject_id": subject_id,
+                    "active_version": version,
+                    "status": status,
+                    "created_at": now,
+                    "updated_at": now,
+                }
+            ).execute()
+
+        c.table("learning_plan_versions").insert(
+            {
+                "id": str(uuid.uuid4()),
+                "plan_id": plan_id,
+                "user_id": actor_user_id,
+                "version_number": version,
+                "status": status,
+                "rationale_en": rationale_en,
+                "rationale_ur": rationale_ur,
+                "plan_snapshot_json": activities,
+                "learner_note": learner_note,
+                "created_at": now,
+            }
+        ).execute()
+
+        rows = [
+            {
+                "id": act.get("id") or str(uuid.uuid4()),
+                "plan_id": plan_id,
+                "user_id": actor_user_id,
+                "topic_id": act["topic_id"],
+                "activity_type": act.get("activity_type", "lesson"),
+                "sequence_order": idx,
+                "recommended_date": act.get("recommended_date"),
+                "status": act.get("status", "pending"),
+                "updated_at": now,
+            }
+            for idx, act in enumerate(activities, start=1)
+        ]
+        if rows:
+            c.table("learning_plan_activities").insert(rows).execute()
+
+        return self.get_learning_plan(actor_user_id, subject_id)  # type: ignore[return-value]
+
+    def get_learning_plan(self, actor_user_id: str, subject_id: str) -> dict[str, Any] | None:
+        c = self._client()
+        plans = (
+            c.table("learning_plans")
+            .select("*")
+            .eq("user_id", actor_user_id)
+            .eq("subject_id", subject_id)
+            .order("updated_at", desc=True)
+            .limit(1)
+            .execute()
+            .data
+        )
+        if not plans:
+            return None
+        plan = plans[0]
+        acts = (
+            c.table("learning_plan_activities")
+            .select("*")
+            .eq("plan_id", plan["id"])
+            .eq("user_id", actor_user_id)
+            .order("sequence_order", desc=False)
+            .execute()
+            .data
+        ) or []
+        versions = (
+            c.table("learning_plan_versions")
+            .select("*")
+            .eq("plan_id", plan["id"])
+            .eq("user_id", actor_user_id)
+            .order("version_number", desc=True)
+            .execute()
+            .data
+        ) or []
+        latest_v = versions[0] if versions else {}
+        return {
+            **plan,
+            "rationale_en": latest_v.get("rationale_en", ""),
+            "rationale_ur": latest_v.get("rationale_ur", ""),
+            "learner_note": latest_v.get("learner_note", ""),
+            "activities": acts,
+            "versions": versions,
+        }
+
+    def list_user_plans(self, actor_user_id: str) -> list[dict[str, Any]]:
+        c = self._client()
+        rows = c.table("learning_plans").select("subject_id").eq("user_id", actor_user_id).execute().data or []
+        seen: set[str] = set()
+        plans = []
+        for r in rows:
+            sid = r["subject_id"]
+            if sid not in seen:
+                seen.add(sid)
+                p = self.get_learning_plan(actor_user_id, sid)
+                if p:
+                    plans.append(p)
+        return plans
+
+    def update_plan_activity_status(self, actor_user_id: str, activity_id: str, status: str) -> None:
+        if status not in ("pending", "in_progress", "completed", "skipped", "revised"):
+            raise ValueError("Invalid activity status.")
+        now = _utc_now_iso()
+        payload: dict[str, Any] = {"status": status, "updated_at": now}
+        if status == "completed":
+            payload["completed_at"] = now
+        c = self._client()
+        c.table("learning_plan_activities").update(payload).eq("id", activity_id).eq("user_id", actor_user_id).execute()
+
+    # --- Assessments & Scoring ---
+    def save_assessment_attempt(
+        self,
+        actor_user_id: str,
+        assessment_id: str,
+        subject_id: str,
+        topic_id: str | None,
+        assessment_type: str,
+        submission_token: str,
+        curriculum_version: int,
+        objective_earned: float,
+        objective_possible: float,
+        objective_percentage: float,
+        subjective_count: int,
+        answers: list[dict[str, Any]],
+        summary: dict[str, Any],
+    ) -> dict[str, Any]:
+        c = self._client()
+        attempt_id = str(uuid.uuid4())
+        now = _utc_now_iso()
+        try:
+            c.table("student_assessments").insert(
+                {
+                    "id": attempt_id,
+                    "user_id": actor_user_id,
+                    "assessment_id": assessment_id,
+                    "subject_id": subject_id,
+                    "topic_id": topic_id,
+                    "assessment_type": assessment_type,
+                    "submission_token": submission_token,
+                    "curriculum_version": curriculum_version,
+                    "status": "scored",
+                    "submitted_at": now,
+                }
+            ).execute()
+        except Exception as exc:
+            if "duplicate key" in str(exc).lower() or "23505" in str(exc):
+                raise DuplicateSubmissionError("This assessment submission was already recorded.") from exc
+            raise RepositoryError(f"Could not save assessment attempt: {exc}") from exc
+
+        c.table("assessment_results").insert(
+            {
+                "id": str(uuid.uuid4()),
+                "student_assessment_id": attempt_id,
+                "user_id": actor_user_id,
+                "objective_earned": objective_earned,
+                "objective_possible": objective_possible,
+                "objective_percentage": objective_percentage,
+                "subjective_count": subjective_count,
+                "summary_json": summary,
+            }
+        ).execute()
+
+        if answers:
+            ans_rows = [
+                {
+                    "id": str(uuid.uuid4()),
+                    "student_assessment_id": attempt_id,
+                    "user_id": actor_user_id,
+                    "question_id": a["question_id"],
+                    "topic_id": a["topic_id"],
+                    "question_type": a["question_type"],
+                    "submitted_answer": a.get("submitted_answer", ""),
+                    "is_correct": a.get("is_correct"),
+                    "objective_score": a.get("objective_score"),
+                    "max_score": a.get("max_score", 1.0),
+                    "advisory_feedback_json": a.get("advisory_feedback"),
+                    "is_advisory_only": bool(a.get("is_advisory_only", False)),
+                }
+                for a in answers
+            ]
+            c.table("student_answers").insert(ans_rows).execute()
+
+        return {"id": attempt_id, "submitted_at": now}
+
+    def list_assessment_attempts(self, actor_user_id: str, target_user_id: str | None = None) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if actor_user_id != uid:
+            raise AuthorizationError("Cannot view another learner's assessment attempts.")
+        c = self._client()
+        attempts = (
+            c.table("student_assessments")
+            .select("*, assessment_results(*)")
+            .eq("user_id", uid)
+            .order("submitted_at", desc=True)
+            .execute()
+            .data
+        ) or []
+        results = []
+        for a in attempts:
+            res_obj = a.pop("assessment_results", None)
+            if isinstance(res_obj, list):
+                res_obj = res_obj[0] if res_obj else {}
+            res_obj = res_obj or {}
+            results.append(
+                {
+                    **a,
+                    "objective_earned": float(res_obj.get("objective_earned", 0)),
+                    "objective_possible": float(res_obj.get("objective_possible", 0)),
+                    "objective_percentage": float(res_obj.get("objective_percentage", 0)),
+                    "subjective_count": int(res_obj.get("subjective_count", 0)),
+                    "summary": res_obj.get("summary_json", {}),
+                }
+            )
+        return results
+
+    # --- Mastery & Evidence ---
+    def add_mastery_evidence(
+        self,
+        actor_user_id: str,
+        topic_id: str,
+        source_type: str,
+        source_id: str | None,
+        difficulty: str,
+        score_ratio: float,
+        weight: float = 1.0,
+        notes: str = "",
+    ) -> None:
+        c = self._client()
+        c.table("mastery_evidence").insert(
+            {
+                "id": str(uuid.uuid4()),
+                "user_id": actor_user_id,
+                "topic_id": topic_id,
+                "source_type": source_type,
+                "source_id": source_id,
+                "difficulty": difficulty,
+                "score_ratio": max(0.0, min(1.0, float(score_ratio))),
+                "weight": float(weight),
+                "notes": notes,
+                "recorded_at": _utc_now_iso(),
+            }
+        ).execute()
+
+    def list_mastery_evidence(self, actor_user_id: str, topic_id: str | None = None) -> list[dict[str, Any]]:
+        c = self._client()
+        q = c.table("mastery_evidence").select("*").eq("user_id", actor_user_id)
+        if topic_id:
+            q = q.eq("topic_id", topic_id)
+        return q.order("recorded_at", desc=True).execute().data or []
+
+    def upsert_topic_mastery(self, actor_user_id: str, record: dict[str, Any]) -> None:
+        c = self._client()
+        c.table("topic_mastery").upsert(
+            {
+                "user_id": actor_user_id,
+                "subject_id": record["subject_id"],
+                "topic_id": record["topic_id"],
+                "status": record["status"],
+                "mastery_score": record["mastery_score"],
+                "attempts_count": record["attempts_count"],
+                "correct_count": record["correct_count"],
+                "total_questions": record["total_questions"],
+                "consistency_score": record["consistency_score"],
+                "last_studied_at": record.get("last_studied_at", _utc_now_iso()),
+                "recommended_next_action": record.get("recommended_next_action", ""),
+                "updated_at": _utc_now_iso(),
+            },
+            on_conflict="user_id,topic_id",
+        ).execute()
+
+    def list_topic_mastery(self, actor_user_id: str, target_user_id: str | None = None) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if actor_user_id != uid:
+            raise AuthorizationError("Cannot access another learner's mastery records.")
+        c = self._client()
+        return c.table("topic_mastery").select("*").eq("user_id", uid).order("updated_at", desc=True).execute().data or []
+
+    # --- Learning History & Bookmarks ---
+    def record_history(
+        self,
+        actor_user_id: str,
+        subject_id: str | None,
+        topic_id: str | None,
+        activity_type: str,
+        learning_mode: str = "student_led",
+        metadata: dict[str, Any] | None = None,
+        curriculum_version: int = 1,
+    ) -> None:
+        c = self._client()
+        c.table("learning_history").insert(
+            {
+                "id": str(uuid.uuid4()),
+                "user_id": actor_user_id,
+                "subject_id": subject_id,
+                "topic_id": topic_id,
+                "activity_type": activity_type,
+                "learning_mode": learning_mode,
+                "curriculum_version": curriculum_version,
+                "metadata_json": metadata or {},
+                "created_at": _utc_now_iso(),
+            }
+        ).execute()
+
+    def list_history(self, actor_user_id: str, limit: int = 50) -> list[dict[str, Any]]:
+        c = self._client()
+        rows = (
+            c.table("learning_history")
+            .select("*")
+            .eq("user_id", actor_user_id)
+            .order("created_at", desc=True)
+            .limit(limit)
+            .execute()
+            .data
+        ) or []
+        return [{**r, "metadata": r.get("metadata_json", {})} for r in rows]
+
+    def toggle_bookmark(self, actor_user_id: str, topic_id: str, note: str = "") -> bool:
+        c = self._client()
+        existing = (
+            c.table("bookmarks")
+            .select("id")
+            .eq("user_id", actor_user_id)
+            .eq("topic_id", topic_id)
+            .execute()
+            .data
+        )
+        if existing:
+            c.table("bookmarks").delete().eq("id", existing[0]["id"]).execute()
+            return False
+        c.table("bookmarks").insert(
+            {"id": str(uuid.uuid4()), "user_id": actor_user_id, "topic_id": topic_id, "note": note}
+        ).execute()
+        return True
+
+    def list_bookmarks(self, actor_user_id: str) -> list[dict[str, Any]]:
+        c = self._client()
+        return c.table("bookmarks").select("*").eq("user_id", actor_user_id).order("created_at", desc=True).execute().data or []
+
+    # --- AI Conversations & Mentor ---
+    def _get_or_create_conversation(self, actor_user_id: str, subject_id: str | None, topic_id: str | None, language: str) -> str:
+        c = self._client()
+        q = c.table("ai_conversations").select("id").eq("user_id", actor_user_id).eq("conversation_type", "tutor")
+        if topic_id:
+            q = q.eq("topic_id", topic_id)
+        existing = q.order("updated_at", desc=True).limit(1).execute().data
+        if existing:
+            return existing[0]["id"]
+        conv_id = str(uuid.uuid4())
+        c.table("ai_conversations").insert(
+            {
+                "id": conv_id,
+                "user_id": actor_user_id,
+                "subject_id": subject_id,
+                "topic_id": topic_id,
+                "conversation_type": "tutor",
+                "language": language,
+            }
+        ).execute()
+        return conv_id
+
+    def save_ai_message(
+        self,
+        actor_user_id: str,
+        subject_id: str | None,
+        topic_id: str | None,
+        sender: str,
+        content: str,
+        language: str = "en",
+        provider_used: str | None = None,
+        model_used: str | None = None,
+        retrieved_topic_ids: list[str] | None = None,
+        conversation_type: str = "tutor",
+    ) -> None:
+        conv_id = self._get_or_create_conversation(actor_user_id, subject_id, topic_id, language)
+        c = self._client()
+        c.table("ai_messages").insert(
+            {
+                "id": str(uuid.uuid4()),
+                "conversation_id": conv_id,
+                "user_id": actor_user_id,
+                "sender": sender,
+                "content": content,
+                "provider_used": provider_used,
+                "model_used": model_used,
+                "retrieved_topic_ids": retrieved_topic_ids or [],
+            }
+        ).execute()
+
+    def list_ai_messages(
+        self, actor_user_id: str, target_user_id: str | None = None, topic_id: str | None = None, limit: int = 30
+    ) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if actor_user_id != uid:
+            raise AuthorizationError("Private learner conversations cannot be accessed by another user.")
+        c = self._client()
+        if topic_id:
+            convs = (
+                c.table("ai_conversations")
+                .select("id, language")
+                .eq("user_id", uid)
+                .eq("topic_id", topic_id)
+                .execute()
+                .data
+            ) or []
+            if not convs:
+                return []
+            conv_ids = [cv["id"] for cv in convs]
+            rows = (
+                c.table("ai_messages")
+                .select("*")
+                .eq("user_id", uid)
+                .in_("conversation_id", conv_ids)
+                .order("created_at", desc=False)
+                .limit(limit)
+                .execute()
+                .data
+            ) or []
+            return rows
+        return (
+            c.table("ai_messages")
+            .select("*")
+            .eq("user_id", uid)
+            .order("created_at", desc=True)
+            .limit(limit)
+            .execute()
+            .data
+        ) or []
+
+    def save_mentor_interaction(
+        self,
+        actor_user_id: str,
+        language: str,
+        evidence_snapshot: dict[str, Any],
+        guidance_text: str,
+        recommendations: list[str],
+        provider_used: str = "deterministic",
+    ) -> None:
+        c = self._client()
+        c.table("mentor_interactions").insert(
+            {
+                "id": str(uuid.uuid4()),
+                "user_id": actor_user_id,
+                "language": language,
+                "evidence_snapshot_json": evidence_snapshot,
+                "guidance_text": guidance_text,
+                "recommendations_json": recommendations,
+                "provider_used": provider_used,
+            }
+        ).execute()
+
+    def list_mentor_interactions(self, actor_user_id: str, limit: int = 10) -> list[dict[str, Any]]:
+        c = self._client()
+        rows = (
+            c.table("mentor_interactions")
+            .select("*")
+            .eq("user_id", actor_user_id)
+            .order("created_at", desc=True)
+            .limit(limit)
+            .execute()
+            .data
+        ) or []
+        return [
+            {
+                **r,
+                "recommendations": r.get("recommendations_json", []),
+                "evidence_snapshot": r.get("evidence_snapshot_json", {}),
+            }
+            for r in rows
+        ]
+
+    # --- AI Usage Ledger ---
+    def log_ai_usage(self, event: Any) -> None:
+        if not self._access_token or not event.user_id or event.user_id == "guest_transient":
+            return
+        try:
+            c = self._client()
+            c.table("ai_usage_ledger").insert(
+                {
+                    "id": str(uuid.uuid4()),
+                    "user_id": event.user_id,
+                    "provider": event.provider,
+                    "model": event.model,
+                    "feature": event.feature,
+                    "prompt_tokens": event.prompt_tokens,
+                    "completion_tokens": event.completion_tokens,
+                    "total_tokens": event.total_tokens,
+                    "latency_ms": event.latency_ms,
+                    "status": event.status,
+                    "error_code": event.error_code,
+                    "created_at": event.created_at.isoformat(),
+                }
+            ).execute()
+        except Exception:
+            pass
+
+    def count_ai_usage_since(self, user_id: str, since: datetime) -> int:
+        if not self._access_token or user_id == "guest_transient":
+            return 0
+        try:
+            c = self._client()
+            resp = (
+                c.table("ai_usage_ledger")
+                .select("id", count="exact")
+                .eq("user_id", user_id)
+                .eq("status", "success")
+                .gte("created_at", since.isoformat())
+                .execute()
+            )
+            return int(resp.count or 0)
+        except Exception:
+            return 0
+
+    # --- Curriculum & Admin Governance ---
+    def list_curriculum_overrides(self) -> dict[str, dict[str, Any]]:
+        return {}
+
+    def save_curriculum_topic_override(
+        self,
+        actor_user_id: str,
+        actor_role: str,
+        subject_id: str,
+        chapter_id: str,
+        topic_data: dict[str, Any],
+        status: str,
+        change_summary: str = "",
+    ) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        tid = topic_data["id"]
+        next_ver = int(topic_data.get("curriculum_version", 1)) + 1
+        updated = {**topic_data, "status": status, "curriculum_version": next_ver}
+        c.table("topics").update(
+            {
+                "title_en": updated["title_en"],
+                "title_ur": updated["title_ur"],
+                "status": status,
+                "curriculum_version": next_ver,
+                "updated_at": _utc_now_iso(),
+            }
+        ).eq("id", tid).execute()
+        c.table("curriculum_versions").insert(
+            {
+                "id": str(uuid.uuid4()),
+                "topic_id": tid,
+                "version_number": next_ver,
+                "status": status,
+                "snapshot_json": updated,
+                "change_summary": change_summary,
+                "authored_by": actor_user_id,
+            }
+        ).execute()
+        c.table("curriculum_audit_logs").insert(
+            {
+                "id": str(uuid.uuid4()),
+                "actor_id": actor_user_id,
+                "entity_type": "topic",
+                "entity_id": tid,
+                "action": "publish" if status == "published" else ("archive" if status == "archived" else "update"),
+                "after_json": updated,
+            }
+        ).execute()
+        return updated
+
+    def list_curriculum_audit_logs(self, actor_user_id: str, actor_role: str, limit: int = 30) -> list[dict[str, Any]]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        return c.table("curriculum_audit_logs").select("*").order("created_at", desc=True).limit(limit).execute().data or []
+
+    def get_admin_aggregate_analytics(self, actor_user_id: str, actor_role: str) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        data = c.rpc("get_admin_aggregate_analytics", {}).execute().data or {}
+        return {
+            "total_students": data.get("total_students", 0),
+            "onboarded_students": data.get("onboarded_students", 0),
+            "total_assessments_taken": data.get("total_assessments_taken", 0),
+            "total_ai_requests": data.get("total_ai_requests_24h", 0),
+            "ai_quota_events": data.get("ai_quota_exhausted_24h", 0),
+        }
+
+    def get_provider_configs(self) -> list[dict[str, Any]]:
+        c = self._client()
+        return c.table("ai_provider_config").select("*").order("priority_order", desc=False).execute().data or []
+
+    def update_provider_config(
+        self, actor_user_id: str, actor_role: str, provider_name: str, enabled: bool, priority_order: int, daily_limit: int, model_id: str
+    ) -> None:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        c = self._client()
+        c.table("ai_provider_config").update(
+            {
+                "enabled": enabled,
+                "priority_order": int(priority_order),
+                "daily_request_limit": int(daily_limit),
+                "free_model_id": model_id.strip(),
+                "allow_paid_fallback": False,
+                "updated_by": actor_user_id,
+                "updated_at": _utc_now_iso(),
+            }
+        ).eq("provider_name", provider_name).execute()

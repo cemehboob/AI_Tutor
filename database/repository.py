@@ -1132,119 +1132,15 @@ class LocalSQLiteRepository:
             )
 
 
-class SupabaseRepository:
-    """Supabase Auth + PostgreSQL repository using per-user JWT clients (RLS enforced)."""
-
-    def __init__(self, settings: AppSettings):
-        self.settings = settings
-
-    def _user_client(self, access_token: str) -> Any:
-        return create_user_supabase_client(self.settings, access_token)
-
-    def signup(self, email: str, password: str, display_name: str, preferred_language: str = "en") -> AuthSession:
-        client = create_anon_supabase_client(self.settings)
-        res = client.auth.sign_up(
-            {
-                "email": email.strip().lower(),
-                "password": password,
-                "options": {
-                    "data": {
-                        "display_name": display_name.strip() or "Learner",
-                        "preferred_language": "ur" if preferred_language == "ur" else "en",
-                    }
-                },
-            }
-        )
-        if not res.user:
-            raise RepositoryError("Registration failed. Please check your details.")
-        access_token = res.session.access_token if res.session else ""
-        refresh_token = res.session.refresh_token if res.session else ""
-        return AuthSession(
-            user_id=res.user.id,
-            email=res.user.email or email,
-            display_name=display_name.strip() or "Learner",
-            role="student",
-            access_token=access_token,
-            refresh_token=refresh_token,
-            preferred_language="ur" if preferred_language == "ur" else "en",
-            onboarding_completed=False,
-        )
-
-    def login(self, email: str, password: str) -> AuthSession:
-        client = create_anon_supabase_client(self.settings)
-        res = client.auth.sign_in_with_password({"email": email.strip().lower(), "password": password})
-        if not res.user or not res.session:
-            raise RepositoryError("Invalid email or password.")
-        user_client = self._user_client(res.session.access_token)
-        prof = user_client.table("profiles").select("*").eq("id", res.user.id).single().execute().data
-        return AuthSession(
-            user_id=res.user.id,
-            email=prof.get("email") or res.user.email or email,
-            display_name=prof.get("display_name") or "Learner",
-            role=prof.get("role") or "student",
-            access_token=res.session.access_token,
-            refresh_token=res.session.refresh_token,
-            preferred_language=prof.get("preferred_language") or "en",
-            onboarding_completed=bool(prof.get("onboarding_completed")),
-        )
-
-    def request_password_reset(self, email: str) -> str:
-        client = create_anon_supabase_client(self.settings)
-        client.auth.reset_password_for_email(email.strip().lower())
-        return "If an account exists for that email, a password reset link has been sent."
-
-    def get_profile_bundle(self, access_token: str, user_id: str) -> dict[str, Any]:
-        c = self._user_client(access_token)
-        p = c.table("profiles").select("*").eq("id", user_id).single().execute().data
-        sp = c.table("student_profiles").select("*").eq("user_id", user_id).maybe_single().execute().data or {}
-        lp = c.table("learning_preferences").select("*").eq("user_id", user_id).maybe_single().execute().data or {}
-        return {"profile": p, "student_profile": sp, "preferences": lp}
-
-    def update_profile_and_onboarding(self, access_token: str, user_id: str, data: dict[str, Any]) -> dict[str, Any]:
-        if "role" in data:
-            raise AuthorizationError("Role self-modification is prohibited.")
-        c = self._user_client(access_token)
-        lang = "ur" if data.get("preferred_language") == "ur" else "en"
-        c.table("profiles").update(
-            {
-                "display_name": data.get("display_name"),
-                "preferred_language": lang,
-                "onboarding_completed": True,
-            }
-        ).eq("id", user_id).execute()
-        c.table("student_profiles").upsert(
-            {
-                "user_id": user_id,
-                "age_range": data.get("age_range", "10-13"),
-                "education_background": data.get("education_background", ""),
-                "previous_schooling": data.get("previous_schooling", ""),
-                "learning_goals": data.get("learning_goals", ""),
-                "learning_challenges": data.get("learning_challenges", ""),
-                "current_learning_mode": data.get("current_learning_mode", "ai_led"),
-            }
-        ).execute()
-        c.table("learning_preferences").upsert(
-            {
-                "user_id": user_id,
-                "preferred_language": lang,
-                "subjects_of_interest": data.get("subjects_of_interest", ["math", "english", "urdu"]),
-                "daily_study_minutes": int(data.get("daily_study_minutes", 30)),
-                "study_days_per_week": int(data.get("study_days_per_week", 5)),
-                "preferred_time_of_day": data.get("preferred_time_of_day", "afternoon"),
-            }
-        ).execute()
-        return self.get_profile_bundle(access_token, user_id)
-
-    def get_admin_aggregate_analytics(self, access_token: str) -> dict[str, Any]:
-        c = self._user_client(access_token)
-        return c.rpc("get_admin_aggregate_analytics", {}).execute().data or {}
-
-
-def get_repository(settings: AppSettings) -> LocalSQLiteRepository:
+def get_repository(settings: AppSettings, access_token: str = "") -> Any:
     """Return the active repository instance for application services.
 
-    When Supabase credentials are configured, auth & analytics can also run via
-    SupabaseRepository; LocalSQLiteRepository provides full end-to-end persistence
-    for offline/hackathon local evaluation and automated test suites.
+    - Uses SupabaseRepository (real Supabase Auth + PostgreSQL with per-user JWT RLS)
+      whenever AI_TUTOR_STORAGE_MODE=supabase and credentials are configured.
+    - Uses LocalSQLiteRepository for offline local evaluation and automated tests.
     """
+    if settings.effective_storage_mode() == "supabase":
+        from database.supabase_repository import SupabaseRepository
+
+        return SupabaseRepository(settings=settings, access_token=access_token)
     return LocalSQLiteRepository(settings.local_sqlite_path)

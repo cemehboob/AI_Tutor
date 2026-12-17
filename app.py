@@ -147,7 +147,9 @@ def _init_session_state() -> None:
 def _build_services() -> dict:
     """Build per-request/per-session services (never globally caching authenticated clients)."""
     settings = load_settings()
-    repo = get_repository(settings)
+    session = st.session_state.get("auth_session")
+    access_token = session.access_token if session else ""
+    repo = get_repository(settings, access_token=access_token)
     curriculum = CurriculumService(repo=repo)
     rag = CurriculumRAGService(curriculum)
     mastery_svc = MasteryService(repo=repo, curriculum_service=curriculum)

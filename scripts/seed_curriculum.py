@@ -67,6 +67,20 @@ def main() -> int:
         if not seed_file or not (SEED_DIR / seed_file).exists():
             continue
 
+        # Seed subject-level diagnostic assessment master row
+        client.table("assessments").upsert(
+            {
+                "id": f"diagnostic_{subj['id']}",
+                "subject_id": subj["id"],
+                "topic_id": None,
+                "assessment_type": "diagnostic",
+                "title_en": f"{subj['name_en']} Diagnostic Assessment",
+                "title_ur": f"{subj['name_ur']} تشخیصی جائزہ",
+                "curriculum_version": 1,
+                "status": "published",
+            }
+        ).execute()
+
         with (SEED_DIR / seed_file).open("r", encoding="utf-8") as fh:
             data = json.load(fh)
 
