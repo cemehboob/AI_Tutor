@@ -1,4 +1,4 @@
-"""Subjects Library (all 11 subjects) and Bilingual Lesson Viewer."""
+"""Subjects & Lessons — Clean Searchable Cascading Selectors (Subject -> Chapter -> Topic)."""
 
 from __future__ import annotations
 
@@ -28,11 +28,14 @@ def render_subjects_lessons(ctx: dict) -> None:
             else "🔖 Resumed directly at your bookmarked lesson!"
         )
 
-    # Quick Bookmarks bar on Subjects & Lessons page
+    # Quick Bookmarks bar
     if session:
         user_bookmarks = repo.list_bookmarks(session.user_id)
         if user_bookmarks:
-            with st.expander("🔖 " + (f"آپ کے محفوظ شدہ اسباق ({len(user_bookmarks)})" if lang == "ur" else f"Your Bookmarks ({len(user_bookmarks)}) — Jump Directly"), expanded=False):
+            with st.expander(
+                "🔖 " + (f"آپ کے محفوظ شدہ اسباق ({len(user_bookmarks)})" if lang == "ur" else f"Your Bookmarks ({len(user_bookmarks)}) — Jump Directly"),
+                expanded=False,
+            ):
                 for bm in user_bookmarks:
                     b_tid = bm["topic_id"]
                     b_topic = curriculum.get_topic(b_tid, include_unpublished=False)
@@ -60,141 +63,182 @@ def render_subjects_lessons(ctx: dict) -> None:
                         st.rerun()
 
     subjects = curriculum.list_subjects()
-    selected_sid = st.session_state.get("selected_subject_id") or "math"
+    subj_ids = [s["id"] for s in subjects]
+    subj_labels = {
+        s["id"]: f"{s.get('icon', '📘')} {pick_lang(s, 'name', subject_content_lang(s['id'], lang))}"
+        for s in subjects
+    }
 
-    # Subject selector grid (Urdu, Pakistan Studies, Islamiat show Urdu script title)
-    cols = st.columns(4)
-    for idx, subj in enumerate(subjects):
-        with cols[idx % 4]:
-            s_lang = subject_content_lang(subj["id"], lang)
-            label = f"{subj.get('icon', '📘')} {pick_lang(subj, 'name', s_lang)}"
-            btn_type = "primary" if subj["id"] == selected_sid else "secondary"
-            if st.button(label, key=f"subj_btn_{subj['id']}", type=btn_type, use_container_width=True):
-                st.session_state["selected_subject_id"] = subj["id"]
-                st.session_state["selected_topic_id"] = None
-                st.rerun()
+    current_sid = st.session_state.get("selected_subject_id")
+    if current_sid not in subj_ids:
+        current_sid = subj_ids[0]
 
-    st.divider()
-    active_subj = curriculum.get_subject(selected_sid)
-    if not active_subj:
-        return
+    # --- Cascading Searchable Dropdowns: 1. Subject -> 2. Chapter -> 3. Topic ---
+    col_s, col_c, col_t = st.columns([1.15, 1.25, 1.4])
+
+    with col_s:
+        selected_sid = st.selectbox(
+            "1. " + ("مضمون تلاش / منتخب کریں" if lang == "ur" else "Select Subject (searchable)"),
+            options=subj_ids,
+            index=subj_ids.index(current_sid),
+            format_func=lambda sid: subj_labels[sid],
+            key="lesson_subject_select",
+        )
+
+    if selected_sid != st.session_state.get("selected_subject_id"):
+        st.session_state["selected_subject_id"] = selected_sid
+        st.session_state["selected_chapter_id"] = None
+        st.session_state["selected_topic_id"] = None
 
     c_lang = subject_content_lang(selected_sid, lang)
     rtl = is_rtl_subject(selected_sid, lang)
     rtl_cls = " rtl-urdu-block" if rtl else ""
 
-    if rtl:
-        st.markdown(
-            f'<div class="rtl-urdu-block">'
-            f'<h3>{active_subj.get("icon", "📘")} {pick_lang(active_subj, "name", c_lang)}</h3>'
-            f'<p>{pick_lang(active_subj, "description", c_lang)}</p>'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
-    else:
-        st.subheader(f"{active_subj.get('icon', '📘')} {pick_lang(active_subj, 'name', c_lang)}")
-        st.write(pick_lang(active_subj, "description", c_lang))
-
     chapters = curriculum.get_chapters_for_subject(selected_sid, include_unpublished=False)
-    all_topics = [topic for ch in chapters for topic in ch.get("topics", [])]
-    if not all_topics:
-        st.info("No published lessons found for this subject yet.")
+    if not chapters:
+        st.info("No published chapters found for this subject yet.")
         return
 
-    selected_tid = st.session_state.get("selected_topic_id")
-    if selected_tid not in {t_item["id"] for t_item in all_topics}:
-        selected_tid = all_topics[0]["id"]
-        st.session_state["selected_topic_id"] = selected_tid
+    chapter_ids = [ch["id"] for ch in chapters]
+    chapter_map = {ch["id"]: ch for ch in chapters}
+    chapter_labels = {ch["id"]: pick_lang(ch, "title", c_lang) for ch in chapters}
 
-    left, right = st.columns([1, 2.2], gap="large")
-    with left:
-        st.markdown(
-            f'<div class="{rtl_cls}"><strong>{"ابواب اور اسباق" if c_lang == "ur" else "Chapters & Topics"}</strong></div>',
-            unsafe_allow_html=True,
-        )
+    # If a specific topic was pre-selected (e.g. from Dashboard, Plan, or Bookmark), sync its chapter automatically
+    pre_tid = st.session_state.get("selected_topic_id")
+    if pre_tid:
         for ch in chapters:
-            st.markdown(f'<div class="{rtl_cls}"><em>{pick_lang(ch, "title", c_lang)}</em></div>', unsafe_allow_html=True)
-            for topic in ch.get("topics", []):
-                is_active = topic["id"] == selected_tid
-                prefix = "👉 " if is_active else "• "
-                if st.button(
-                    f"{prefix}{pick_lang(topic, 'title', c_lang)}",
-                    key=f"topic_btn_{topic['id']}",
-                    use_container_width=True,
-                ):
-                    st.session_state["selected_topic_id"] = topic["id"]
-                    if session:
-                        repo.record_history(
-                            session.user_id, selected_sid, topic["id"], "lesson_viewed", "student_led"
-                        )
-                    st.rerun()
+            if any(t_item["id"] == pre_tid for t_item in ch.get("topics", [])):
+                st.session_state["selected_chapter_id"] = ch["id"]
+                break
 
-    with right:
-        topic = curriculum.get_topic(selected_tid, include_unpublished=False)
-        if not topic:
-            return
-        st.markdown(f'<div class="{rtl_cls}"><h3>{pick_lang(topic, "title", c_lang)}</h3></div>', unsafe_allow_html=True)
-        st.caption(
-            f"Difficulty: {topic['difficulty']} | Est. {topic['estimated_minutes']} min | Version v{topic.get('curriculum_version', 1)}"
+    current_cid = st.session_state.get("selected_chapter_id")
+    if current_cid not in chapter_ids:
+        current_cid = chapter_ids[0]
+
+    with col_c:
+        selected_cid = st.selectbox(
+            "2. " + ("باب منتخب کریں" if c_lang == "ur" else "Select Chapter (searchable)"),
+            options=chapter_ids,
+            index=chapter_ids.index(current_cid),
+            format_func=lambda cid: chapter_labels[cid],
+            key="lesson_chapter_select",
         )
 
-        # Objectives
-        st.markdown(
-            f'<div class="{rtl_cls}"><strong>{"تعلیمی مقاصد" if c_lang == "ur" else "Learning Objectives"}</strong></div>',
-            unsafe_allow_html=True,
-        )
-        for obj in topic.get("objectives", []):
-            obj_txt = obj["ur"] if c_lang == "ur" else obj["en"]
-            st.markdown(f'<div class="{rtl_cls}">✅ {obj_txt}</div>', unsafe_allow_html=True)
+    if selected_cid != st.session_state.get("selected_chapter_id"):
+        st.session_state["selected_chapter_id"] = selected_cid
+        st.session_state["selected_topic_id"] = None
 
-        # Explanation
-        st.markdown(
-            f'<div class="{rtl_cls}" style="margin-top:0.6rem;"><strong>{"وضاحت" if c_lang == "ur" else "Explanation"}</strong></div>',
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            f'<div class="aitutor-card{rtl_cls}">{pick_lang(topic, "explanation", c_lang)}</div>',
-            unsafe_allow_html=True,
+    chapter_topics = chapter_map[selected_cid].get("topics", [])
+    if not chapter_topics:
+        st.info("No published topics in this chapter.")
+        return
+
+    topic_ids = [t_item["id"] for t_item in chapter_topics]
+    topic_labels = {t_item["id"]: pick_lang(t_item, "title", c_lang) for t_item in chapter_topics}
+
+    current_tid = st.session_state.get("selected_topic_id")
+    if current_tid not in topic_ids:
+        current_tid = topic_ids[0]
+
+    with col_t:
+        selected_tid = st.selectbox(
+            "3. " + ("سبق / موضوع منتخب کریں" if c_lang == "ur" else "Select Topic (filtered by chapter)"),
+            options=topic_ids,
+            index=topic_ids.index(current_tid),
+            format_func=lambda tid: topic_labels[tid],
+            key="lesson_topic_select",
         )
 
-        # Examples
-        st.markdown(
-            f'<div class="{rtl_cls}"><strong>{"مثالیں" if c_lang == "ur" else "Worked Examples"}</strong></div>',
-            unsafe_allow_html=True,
-        )
-        for ex in topic.get("examples", []):
-            with st.expander(pick_lang(ex, "title", c_lang), expanded=True):
-                st.markdown(
-                    f'<div class="{rtl_cls}">{pick_lang(ex, "content", c_lang)}</div>',
-                    unsafe_allow_html=True,
-                )
-
-        # Action bar
-        b1, b2, b3 = st.columns(3)
-        if b1.button("📝 " + ("مشق اور کوئز" if c_lang == "ur" else "Practice & Quiz"), type="primary", use_container_width=True):
-            st.session_state["selected_topic_id"] = topic["id"]
-            st.session_state["current_page"] = "assessments"
-            st.rerun()
-        if b2.button("🤖 " + ("اے آئی استاد سے پوچھیں" if c_lang == "ur" else "Ask AI Tutor"), use_container_width=True):
-            st.session_state["selected_topic_id"] = topic["id"]
-            st.session_state["current_page"] = "tutor"
-            st.rerun()
+    if selected_tid != st.session_state.get("selected_topic_id"):
+        st.session_state["selected_topic_id"] = selected_tid
         if session:
-            bookmarks = {b["topic_id"] for b in repo.list_bookmarks(session.user_id)}
-            is_bookmarked = topic["id"] in bookmarks
-            bm_label = (
-                ("🔖 محفوظ شدہ (ہٹائیں)" if c_lang == "ur" else "🔖 Bookmarked (Remove)")
-                if is_bookmarked
-                else ("🔖 سبق محفوظ کریں" if c_lang == "ur" else "🔖 Bookmark Lesson")
+            repo.record_history(session.user_id, selected_sid, selected_tid, "lesson_viewed", "student_led")
+
+    st.divider()
+
+    # --- Full-Width Bilingual Lesson Display ---
+    active_subj = curriculum.get_subject(selected_sid)
+    topic = curriculum.get_topic(selected_tid, include_unpublished=False)
+    if not topic or not active_subj:
+        return
+
+    topic_idx = topic_ids.index(selected_tid)
+
+    st.markdown(
+        f'<div class="{rtl_cls}">'
+        f'<small style="color:var(--text-muted);">{active_subj.get("icon", "📘")} {pick_lang(active_subj, "name", c_lang)} › {chapter_labels[selected_cid]} ({topic_idx + 1}/{len(topic_ids)})</small>'
+        f'<h2 style="margin-top:0.2rem;">{pick_lang(topic, "title", c_lang)}</h2>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+    st.caption(
+        f"Difficulty: {topic['difficulty']} | Est. {topic['estimated_minutes']} min | Version v{topic.get('curriculum_version', 1)}"
+    )
+
+    # Objectives
+    st.markdown(
+        f'<div class="{rtl_cls}"><strong>{"تعلیمی مقاصد" if c_lang == "ur" else "Learning Objectives"}</strong></div>',
+        unsafe_allow_html=True,
+    )
+    for obj in topic.get("objectives", []):
+        obj_txt = obj["ur"] if c_lang == "ur" else obj["en"]
+        st.markdown(f'<div class="{rtl_cls}">✅ {obj_txt}</div>', unsafe_allow_html=True)
+
+    # Explanation
+    st.markdown(
+        f'<div class="{rtl_cls}" style="margin-top:0.6rem;"><strong>{"وضاحت" if c_lang == "ur" else "Explanation"}</strong></div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f'<div class="aitutor-card{rtl_cls}">{pick_lang(topic, "explanation", c_lang)}</div>',
+        unsafe_allow_html=True,
+    )
+
+    # Worked Examples
+    st.markdown(
+        f'<div class="{rtl_cls}"><strong>{"مثالیں" if c_lang == "ur" else "Worked Examples"}</strong></div>',
+        unsafe_allow_html=True,
+    )
+    for ex in topic.get("examples", []):
+        with st.expander(pick_lang(ex, "title", c_lang), expanded=True):
+            st.markdown(
+                f'<div class="{rtl_cls}">{pick_lang(ex, "content", c_lang)}</div>',
+                unsafe_allow_html=True,
             )
-            if b3.button(bm_label, use_container_width=True):
-                if is_bookmarked:
-                    repo.remove_bookmark(session.user_id, topic["id"])
-                    st.toast("Bookmark removed." if lang == "en" else "بک مارک ہٹا دیا گیا۔")
-                else:
-                    note_payload = json.dumps(
-                        {"section": "lesson", "subject_id": selected_sid, "topic_id": topic["id"]}
-                    )
-                    repo.upsert_bookmark(session.user_id, topic["id"], note=note_payload)
-                    st.toast("Lesson bookmarked! Resume anytime from Dashboard." if lang == "en" else "سبق محفوظ کر لیا گیا!")
-                st.rerun()
+
+    # Action bar + Previous/Next Topic within Chapter
+    b1, b2, b3, b4, b5 = st.columns([1.3, 1.2, 1.3, 0.9, 0.9])
+    if b1.button("📝 " + ("مشق اور کوئز" if c_lang == "ur" else "Practice & Quiz"), type="primary", use_container_width=True):
+        st.session_state["selected_topic_id"] = topic["id"]
+        st.session_state["current_page"] = "assessments"
+        st.rerun()
+    if b2.button("🤖 " + ("اے آئی استاد" if c_lang == "ur" else "Ask AI Tutor"), use_container_width=True):
+        st.session_state["selected_topic_id"] = topic["id"]
+        st.session_state["current_page"] = "tutor"
+        st.rerun()
+    if session:
+        bookmarks = {b["topic_id"] for b in repo.list_bookmarks(session.user_id)}
+        is_bookmarked = topic["id"] in bookmarks
+        bm_label = (
+            ("🔖 محفوظ شدہ" if c_lang == "ur" else "🔖 Bookmarked")
+            if is_bookmarked
+            else ("🔖 محفوظ کریں" if c_lang == "ur" else "🔖 Bookmark")
+        )
+        if b3.button(bm_label, use_container_width=True):
+            if is_bookmarked:
+                repo.remove_bookmark(session.user_id, topic["id"])
+                st.toast("Bookmark removed." if lang == "en" else "بک مارک ہٹا دیا گیا۔")
+            else:
+                note_payload = json.dumps(
+                    {"section": "lesson", "subject_id": selected_sid, "topic_id": topic["id"]}
+                )
+                repo.upsert_bookmark(session.user_id, topic["id"], note=note_payload)
+                st.toast("Lesson bookmarked!" if lang == "en" else "سبق محفوظ کر لیا گیا!")
+            st.rerun()
+
+    if b4.button("← Prev", disabled=(topic_idx == 0), use_container_width=True):
+        st.session_state["selected_topic_id"] = topic_ids[topic_idx - 1]
+        st.rerun()
+    if b5.button("Next →", disabled=(topic_idx >= len(topic_ids) - 1), use_container_width=True):
+        st.session_state["selected_topic_id"] = topic_ids[topic_idx + 1]
+        st.rerun()
