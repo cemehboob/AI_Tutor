@@ -251,9 +251,9 @@ def _render_sidebar(ctx: dict) -> None:
         if icon_uri:
             st.markdown(
                 f"""
-                <div style="display:flex;align-items:center;gap:9px;padding:0.15rem 0 0.45rem 0;">
-                    <img src="{icon_uri}" width="34" height="34" style="border-radius:9px;" alt="AI Tutor" />
-                    <span style="font-size:1.3rem;font-weight:700;color:var(--text-main);line-height:1.2;">{t('app_title', lang)}</span>
+                <div style="display:flex;align-items:center;gap:11px;padding:0.15rem 0 0.85rem 0;border-bottom:1px solid var(--border-soft);margin-bottom:0.35rem;">
+                    <img src="{icon_uri}" width="42" height="42" style="border-radius:11px;box-shadow:0 2px 6px rgba(36,52,59,0.12);" alt="AI Tutor" />
+                    <span style="font-size:1.65rem;font-weight:800;letter-spacing:-0.02em;color:var(--text-main);line-height:1.15;">{t('app_title', lang)}</span>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -285,46 +285,58 @@ def _render_sidebar(ctx: dict) -> None:
                         st.session_state["lang"] = "ur"
                         st.rerun()
 
-        # Compact 3-Level Display Font Size Pill (directly under Language toggle)
-        st.markdown(
-            f'<div style="font-size:0.78rem;color:var(--text-muted);padding:0.2rem 0 0.2rem 0.25rem;font-weight:600;line-height:1.2;">'
-            f'{"فونٹ سائز" if lang == "ur" else "Text Size"}</div>',
-            unsafe_allow_html=True,
-        )
-        current_font = st.session_state.get("font_level", "normal")
-        with st.container(key="font_pill_toggle"):
-            fcol1, fcol2, fcol3 = st.columns(3)
-            for col, level_key, label in (
-                (fcol1, "normal", "A"),
-                (fcol2, "large", "A+"),
-                (fcol3, "xlarge", "A++"),
-            ):
-                with col:
-                    if st.button(
-                        label,
-                        key=f"font_btn_{level_key}",
-                        type="primary" if current_font == level_key else "secondary",
-                        use_container_width=True,
-                    ):
-                        if current_font != level_key:
-                            st.session_state["font_level"] = level_key
-                            st.rerun()
+        # Inline Parallel Row: Text Size | [ A | A+ | A++ ]
+        ts_lbl, ts_ctrl = st.columns([1.0, 2.1], vertical_alignment="center")
+        with ts_lbl:
+            st.markdown(
+                f'<div style="font-size:0.84rem;color:var(--text-main);font-weight:600;white-space:nowrap;">'
+                f'{"فونٹ" if lang == "ur" else "Text Size"}</div>',
+                unsafe_allow_html=True,
+            )
+        with ts_ctrl:
+            current_font = st.session_state.get("font_level", "normal")
+            with st.container(key="font_pill_toggle"):
+                fcol1, fcol2, fcol3 = st.columns(3)
+                for col, level_key, label in (
+                    (fcol1, "normal", "A"),
+                    (fcol2, "large", "A+"),
+                    (fcol3, "xlarge", "A++"),
+                ):
+                    with col:
+                        if st.button(
+                            label,
+                            key=f"font_btn_{level_key}",
+                            type="primary" if current_font == level_key else "secondary",
+                            use_container_width=True,
+                        ):
+                            if current_font != level_key:
+                                st.session_state["font_level"] = level_key
+                                st.rerun()
 
-        # Soft Color Theme Selector (clearly positioned in sidebar)
-        theme_keys = list(SOFT_THEMES.keys())
-        current_theme = st.session_state.get("theme", "sage")
-        if current_theme not in theme_keys:
-            current_theme = "sage"
-        selected_theme = st.selectbox(
-            "🎨 Theme / رنگ",
-            options=theme_keys,
-            index=theme_keys.index(current_theme),
-            format_func=lambda k: SOFT_THEMES[k]["label_ur" if lang == "ur" else "label_en"],
-            key="sidebar_theme_select",
-        )
-        if selected_theme != current_theme:
-            st.session_state["theme"] = selected_theme
-            st.rerun()
+        # Inline Parallel Row: 🎨 Theme | [ Soft Sage v ]
+        th_lbl, th_ctrl = st.columns([1.0, 2.1], vertical_alignment="center")
+        with th_lbl:
+            st.markdown(
+                f'<div style="font-size:0.84rem;color:var(--text-main);font-weight:600;white-space:nowrap;">'
+                f'🎨 {"رنگ" if lang == "ur" else "Theme"}</div>',
+                unsafe_allow_html=True,
+            )
+        with th_ctrl:
+            theme_keys = list(SOFT_THEMES.keys())
+            current_theme = st.session_state.get("theme", "sage")
+            if current_theme not in theme_keys:
+                current_theme = "sage"
+            selected_theme = st.selectbox(
+                "Theme",
+                options=theme_keys,
+                index=theme_keys.index(current_theme),
+                format_func=lambda k: SOFT_THEMES[k]["label_ur" if lang == "ur" else "label_en"],
+                label_visibility="collapsed",
+                key="sidebar_theme_select",
+            )
+            if selected_theme != current_theme:
+                st.session_state["theme"] = selected_theme
+                st.rerun()
 
         st.divider()
 
