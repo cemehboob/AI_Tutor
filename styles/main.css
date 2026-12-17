@@ -23,15 +23,15 @@ section[data-testid="stSidebar"] {
 }
 
 .block-container {
-    padding-top: 1.5rem;
+    padding-top: 2.5rem;
     padding-bottom: 3rem;
     max-width: 1120px;
 }
 
 .aitutor-hero {
-    background: linear-gradient(135deg, #E3F0EE 0%, #EEF6F1 55%, #F6EFE6 100%);
-    color: #1F3A3D;
-    border: 1px solid #CFE3E0;
+    background: var(--hero-bg, linear-gradient(135deg, #E3F0EE 0%, #EEF6F1 55%, #F6EFE6 100%));
+    color: var(--hero-text, #1F3A3D);
+    border: 1px solid var(--hero-border, #CFE3E0);
     padding: 1.5rem 1.75rem;
     border-radius: 16px;
     margin-bottom: 1.25rem;
@@ -39,12 +39,12 @@ section[data-testid="stSidebar"] {
 }
 
 .aitutor-hero h1, .aitutor-hero p {
-    color: #1F3A3D !important;
+    color: var(--hero-text, #1F3A3D) !important;
     margin: 0;
 }
 
 .aitutor-hero p {
-    color: #466366 !important;
+    color: var(--text-muted, #466366) !important;
     margin-top: 0.35rem;
 }
 
@@ -74,8 +74,8 @@ div[data-testid="stFormSubmitButton"] > button {
 
 .stButton > button[kind="primary"]:hover,
 div[data-testid="stFormSubmitButton"] > button:hover {
-    background-color: #3F7677 !important;
-    border-color: #3F7677 !important;
+    background-color: var(--brand-hover, #3F7677) !important;
+    border-color: var(--brand-hover, #3F7677) !important;
 }
 
 .stButton > button[kind="secondary"] {
@@ -107,12 +107,12 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .status-populated { background: #E2F2F0; color: #285E61; }
 
 .privacy-box {
-    background: #EFF7F6;
-    border-left: 4px solid #68A3A4;
+    background: var(--brand-soft-bg, #EFF7F6);
+    border-left: 4px solid var(--brand-primary, #68A3A4);
     padding: 0.9rem 1.05rem;
     border-radius: 10px;
     font-size: 0.92rem;
-    color: #2E4A4D;
+    color: var(--text-main, #2E4A4D);
     margin: 0.75rem 0;
 }
 

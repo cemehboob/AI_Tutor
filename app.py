@@ -40,8 +40,79 @@ st.set_page_config(
 )
 
 
-def _inject_styles(lang: str) -> None:
+SOFT_THEMES: dict[str, dict[str, str]] = {
+    "sage": {
+        "label_en": "🌿 Soft Sage",
+        "label_ur": "🌿 ہلکا سبز (Sage)",
+        "primary": "#4F8A8B",
+        "hover": "#3F7677",
+        "soft_bg": "#EAF3F2",
+        "bg": "#F7F9F7",
+        "sidebar": "#EEF3F0",
+        "border": "#DCE5E1",
+        "hero_bg": "linear-gradient(135deg, #E3F0EE 0%, #EEF6F1 55%, #F6EFE6 100%)",
+        "hero_border": "#CFE3E0",
+        "hero_text": "#1F3A3D",
+    },
+    "sky": {
+        "label_en": "☁️ Calm Sky",
+        "label_ur": "☁️ ہلکا آسمانی (Sky)",
+        "primary": "#4A7FA7",
+        "hover": "#3B6B8F",
+        "soft_bg": "#EAF2F9",
+        "bg": "#F6F9FC",
+        "sidebar": "#ECF2F8",
+        "border": "#D8E3EE",
+        "hero_bg": "linear-gradient(135deg, #E3EFFA 0%, #EEF5FC 60%, #F4F1FA 100%)",
+        "hero_border": "#CCDFEE",
+        "hero_text": "#1E364D",
+    },
+    "sand": {
+        "label_en": "🌾 Warm Sand",
+        "label_ur": "🌾 ہلکا ریتیلا (Sand)",
+        "primary": "#9E7454",
+        "hover": "#855F43",
+        "soft_bg": "#F5EFE7",
+        "bg": "#FAF8F4",
+        "sidebar": "#F2ECE3",
+        "border": "#E5DDD1",
+        "hero_bg": "linear-gradient(135deg, #F3E9DC 0%, #F9F3EA 60%, #EEF4EC 100%)",
+        "hero_border": "#E2D4C1",
+        "hero_text": "#3D2E22",
+    },
+    "lavender": {
+        "label_en": "🌸 Soft Lavender",
+        "label_ur": "🌸 ہلکا جامنی (Lavender)",
+        "primary": "#7A6D9E",
+        "hover": "#655887",
+        "soft_bg": "#F0ECF8",
+        "bg": "#F8F7FC",
+        "sidebar": "#EFEBF7",
+        "border": "#DFD9EC",
+        "hero_bg": "linear-gradient(135deg, #ECE6F8 0%, #F4F0FA 60%, #F8EEF3 100%)",
+        "hero_border": "#D8CEEC",
+        "hero_text": "#2F2647",
+    },
+}
+
+
+def _inject_styles(lang: str, theme_key: str = "sage") -> None:
+    theme = SOFT_THEMES.get(theme_key, SOFT_THEMES["sage"])
     css = (ROOT_DIR / "styles" / "main.css").read_text(encoding="utf-8")
+    theme_override = f"""
+    :root {{
+        --brand-primary: {theme['primary']};
+        --brand-hover: {theme['hover']};
+        --brand-soft-bg: {theme['soft_bg']};
+        --bg-soft: {theme['bg']};
+        --sidebar-bg: {theme['sidebar']};
+        --border-soft: {theme['border']};
+        --hero-bg: {theme['hero_bg']};
+        --hero-border: {theme['hero_border']};
+        --hero-text: {theme['hero_text']};
+    }}
+    """
+    css = css + "\n" + theme_override
     if lang == "ur":
         css += "\n" + (ROOT_DIR / "styles" / "rtl.css").read_text(encoding="utf-8")
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
@@ -50,6 +121,7 @@ def _inject_styles(lang: str) -> None:
 def _init_session_state() -> None:
     defaults = {
         "lang": "en",
+        "theme": "sage",
         "auth_session": None,
         "is_guest": False,
         "current_page": "welcome",
@@ -133,6 +205,22 @@ def _render_sidebar(ctx: dict) -> None:
             st.session_state["lang"] = selected_lang
             st.rerun()
 
+        # Soft Color Theme Selector (clearly positioned in sidebar)
+        theme_keys = list(SOFT_THEMES.keys())
+        current_theme = st.session_state.get("theme", "sage")
+        if current_theme not in theme_keys:
+            current_theme = "sage"
+        selected_theme = st.selectbox(
+            "🎨 Theme / رنگ",
+            options=theme_keys,
+            index=theme_keys.index(current_theme),
+            format_func=lambda k: SOFT_THEMES[k]["label_ur" if lang == "ur" else "label_en"],
+            key="sidebar_theme_select",
+        )
+        if selected_theme != current_theme:
+            st.session_state["theme"] = selected_theme
+            st.rerun()
+
         st.divider()
 
         if session:
@@ -187,7 +275,7 @@ def _render_sidebar(ctx: dict) -> None:
 
 def main() -> None:
     _init_session_state()
-    _inject_styles(st.session_state["lang"])
+    _inject_styles(st.session_state["lang"], st.session_state.get("theme", "sage"))
     ctx = _build_services()
     _render_sidebar(ctx)
 
