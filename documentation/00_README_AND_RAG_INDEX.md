@@ -33,6 +33,7 @@ Every document in this folder is written directly from the live production codeb
 | 08 | `08_USER_GUIDE.md` | End-User Guide | Students, Parents | Step-by-step instructions for every student-facing screen & feature |
 | 09 | `09_ADMIN_AND_OPERATIONS_GUIDE.md` | Admin & Ops Guide | Admins, SRE | Admin panel, nightly 00:00 quiz job, limits, logs, deployment runbook |
 | 10 | `10_SECURITY_PRIVACY_AND_COMPLIANCE.md` | Security & Privacy | Security, Admins | RLS policies, anti-escalation, prompt-injection defense, zero-cost policy |
+| 11 | `11_COMPLETE_USER_MANUAL.md` | Complete User Manual (with Screenshots) | Students, Admins, RAG | Object-by-object reference with 12 screenshots covering every Student, Guest, and Admin Curriculum Panel feature & control |
 
 ## 3. Recommended RAG Ingestion & Chunking Settings
 When indexing `documentation/*.md` into a vector database or keyword RAG retriever for a chatbot:
