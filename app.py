@@ -21,7 +21,7 @@ from pages.onboarding import render_onboarding
 from pages.progress_and_map import render_progress_and_map
 from pages.subjects_lessons import render_subjects_lessons
 from pages.tutor_page import render_tutor_page
-from pages.welcome_auth import render_welcome_auth
+from pages.welcome_auth import render_password_reset_complete, render_welcome_auth
 from services.ai_orchestrator import AIOrchestrator
 from services.curriculum_service import CurriculumService
 from services.i18n import t
@@ -398,6 +398,17 @@ def _render_sidebar(ctx: dict) -> None:
 
 def main() -> None:
     _init_session_state()
+
+    # Automatically detect Supabase password-reset redirect query params (?code=... or ?token_hash=...)
+    q_code = st.query_params.get("code")
+    q_token_hash = st.query_params.get("token_hash")
+    if q_code or q_token_hash:
+        if q_code:
+            st.session_state["recovery_code"] = str(q_code)
+        if q_token_hash:
+            st.session_state["recovery_token_hash"] = str(q_token_hash)
+        st.session_state["current_page"] = "reset_password"
+
     _inject_styles(
         st.session_state["lang"],
         st.session_state.get("theme", "sage"),
@@ -409,6 +420,7 @@ def main() -> None:
     page = st.session_state.get("current_page", "welcome")
     routes = {
         "welcome": render_welcome_auth,
+        "reset_password": render_password_reset_complete,
         "onboarding": render_onboarding,
         "dashboard": render_dashboard,
         "subjects": render_subjects_lessons,

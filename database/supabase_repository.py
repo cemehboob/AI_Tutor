@@ -7,6 +7,7 @@ services work identically against Supabase in production and SQLite in offline t
 from __future__ import annotations
 
 import json
+import time
 import uuid
 from datetime import datetime, timezone
 from typing import Any
@@ -14,6 +15,11 @@ from typing import Any
 from config import AppSettings
 from database.repository import AuthSession, AuthorizationError, DuplicateSubmissionError, RepositoryError
 from database.supabase_client import create_anon_supabase_client, create_user_supabase_client
+
+# Short-lived in-process PKCE code_verifier store (TTL 30 min) so password-reset links
+# opened in a new browser tab on Streamlit Cloud can complete exchange_code_for_session.
+_PKCE_VERIFIERS: list[tuple[float, str]] = []
+_PKCE_TTL_SECONDS = 1800
 
 
 def _utc_now_iso() -> str:
@@ -119,9 +125,72 @@ class SupabaseRepository:
         client = create_anon_supabase_client(self.settings)
         try:
             client.auth.reset_password_for_email(email.strip().lower())
+            # Capture the generated PKCE code_verifier so a new tab clicking ?code=... can exchange it
+            storage = getattr(client.auth, "_storage", None)
+            storage_key = getattr(client.auth, "_storage_key", "")
+            verifier = None
+            if storage is not None and storage_key:
+                verifier = storage.get_item(f"{storage_key}-code-verifier")
+            if verifier:
+                now = time.time()
+                _PKCE_VERIFIERS[:] = [(ts, v) for ts, v in _PKCE_VERIFIERS if now - ts < _PKCE_TTL_SECONDS]
+                _PKCE_VERIFIERS.append((now, str(verifier)))
         except Exception:
             pass
         return "If an account exists for that email, a password reset link has been sent."
+
+    def complete_password_reset(
+        self,
+        new_password: str,
+        auth_code: str | None = None,
+        token_hash: str | None = None,
+    ) -> str:
+        if len(new_password) < 8:
+            raise RepositoryError("Password must be at least 8 characters long.")
+
+        client = create_anon_supabase_client(self.settings)
+        session_established = False
+        last_err: Exception | None = None
+
+        if token_hash:
+            try:
+                res = client.auth.verify_otp({"token_hash": token_hash, "type": "recovery"})
+                session_established = bool(res and res.session)
+            except Exception as exc:
+                last_err = exc
+        elif auth_code:
+            now = time.time()
+            candidates = [v for ts, v in reversed(_PKCE_VERIFIERS) if now - ts < _PKCE_TTL_SECONDS]
+            for verifier in candidates:
+                try:
+                    res = client.auth.exchange_code_for_session(
+                        {"auth_code": auth_code, "code_verifier": verifier}
+                    )
+                    if res and res.session:
+                        session_established = True
+                        break
+                except Exception as exc:
+                    last_err = exc
+            if not session_established:
+                try:
+                    res = client.auth.exchange_code_for_session({"auth_code": auth_code})
+                    session_established = bool(res and res.session)
+                except Exception as exc:
+                    last_err = exc
+
+        if not session_established:
+            raise RepositoryError(
+                "This password reset link is expired or was generated before the app restarted. "
+                "Please request a fresh password reset link from the Reset Password tab."
+                + (f" ({last_err})" if last_err else "")
+            )
+
+        try:
+            client.auth.update_user({"password": new_password})
+        except Exception as exc:
+            raise RepositoryError(f"Could not update password: {exc}") from exc
+
+        return "Your password has been updated successfully! You can now log in with your new password."
 
     # --- Profile & Onboarding ---
     def get_profile_bundle(self, actor_user_id: str, target_user_id: str) -> dict[str, Any]:

@@ -8,9 +8,86 @@ from database.repository import RepositoryError
 from services.i18n import t
 
 
+def render_password_reset_complete(ctx: dict) -> None:
+    """Dedicated Set New Password screen when a learner arrives via email recovery link."""
+    lang = st.session_state["lang"]
+    repo = ctx["repo"]
+
+    auth_code = st.session_state.get("recovery_code")
+    token_hash = st.session_state.get("recovery_token_hash")
+
+    icon_uri = ctx.get("icon_uri", "")
+    icon_html = (
+        f'<img src="{icon_uri}" width="50" height="50" style="border-radius:12px;" alt="AI Tutor" />'
+        if icon_uri
+        else "🔐"
+    )
+    st.markdown(
+        f"""
+        <div class="aitutor-hero" style="display:flex;align-items:center;gap:14px;">
+            {icon_html}
+            <div>
+                <h1>{"نیا پاس ورڈ مقرر کریں" if lang == "ur" else "Set Your New Password"}</h1>
+                <p>{"اپنے اکاؤنٹ کے لیے نیا اور محفوظ پاس ورڈ درج کریں۔" if lang == "ur" else "Enter a strong new password for your AI Tutor account."}</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    with st.form("complete_password_reset_form"):
+        new_pwd = st.text_input(
+            "نیا پاس ورڈ (کم از کم 8 حروف)" if lang == "ur" else "New Password (min 8 characters)",
+            type="password",
+            key="reset_new_pwd",
+        )
+        confirm_pwd = st.text_input(
+            "نئے پاس ورڈ کی تصدیق کریں" if lang == "ur" else "Confirm New Password",
+            type="password",
+            key="reset_confirm_pwd",
+        )
+        submitted = st.form_submit_button(
+            "پاس ورڈ تبدیل کریں" if lang == "ur" else "Update Password",
+            type="primary",
+            use_container_width=True,
+        )
+
+    if submitted:
+        if len(new_pwd) < 8:
+            st.error("Password must be at least 8 characters long." if lang == "en" else "پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے۔")
+        elif new_pwd != confirm_pwd:
+            st.error("Passwords do not match." if lang == "en" else "دونوں پاس ورڈ ایک جیسے نہیں ہیں۔")
+        else:
+            try:
+                msg = repo.complete_password_reset(
+                    new_password=new_pwd,
+                    auth_code=auth_code,
+                    token_hash=token_hash,
+                )
+                st.session_state.pop("recovery_code", None)
+                st.session_state.pop("recovery_token_hash", None)
+                st.query_params.clear()
+                st.session_state["password_reset_success_msg"] = msg
+                st.session_state["current_page"] = "welcome"
+                st.rerun()
+            except RepositoryError as exc:
+                st.error(str(exc))
+
+    if st.button("← " + ("لاگ ان پر واپس جائیں" if lang == "ur" else "Back to Log In")):
+        st.session_state.pop("recovery_code", None)
+        st.session_state.pop("recovery_token_hash", None)
+        st.query_params.clear()
+        st.session_state["current_page"] = "welcome"
+        st.rerun()
+
+
 def render_welcome_auth(ctx: dict) -> None:
     lang = st.session_state["lang"]
     repo = ctx["repo"]
+
+    reset_ok = st.session_state.pop("password_reset_success_msg", None)
+    if reset_ok:
+        st.success(reset_ok)
 
     icon_uri = ctx.get("icon_uri", "")
     icon_html = (

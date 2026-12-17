@@ -429,6 +429,27 @@ class LocalSQLiteRepository:
             conn.execute("UPDATE users_auth SET reset_token = ? WHERE email = ?", (token, email))
         return "If an account exists for that email, password reset instructions have been issued."
 
+    def complete_password_reset(
+        self,
+        new_password: str,
+        auth_code: str | None = None,
+        token_hash: str | None = None,
+    ) -> str:
+        if len(new_password) < 8:
+            raise RepositoryError("Password must be at least 8 characters long.")
+        token = auth_code or token_hash
+        if not token:
+            raise RepositoryError("Invalid or missing reset token.")
+        with self._connect() as conn:
+            row = conn.execute("SELECT id FROM users_auth WHERE reset_token = ?", (token,)).fetchone()
+            if not row:
+                raise RepositoryError("Invalid or expired password reset link.")
+            conn.execute(
+                "UPDATE users_auth SET password_hash = ?, reset_token = NULL WHERE id = ?",
+                (_hash_password(new_password), row["id"]),
+            )
+        return "Your password has been updated successfully! You can now log in with your new password."
+
     def provision_admin_trusted(self, email: str) -> bool:
         """Trusted administrative operation only (never exposed to student UI)."""
         email = email.strip().lower()
