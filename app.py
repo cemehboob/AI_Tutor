@@ -19,6 +19,7 @@ from pages.admin_panel import render_admin_panel
 from pages.assessments_page import render_assessments_page
 from pages.dashboard import render_dashboard
 from pages.diagnostic_and_plan import render_diagnostic_and_plan
+from pages.help_tutor_page import render_help_tutor_page
 from pages.mentor_page import render_mentor_page
 from pages.onboarding import render_onboarding
 from pages.progress_and_map import render_progress_and_map
@@ -362,9 +363,10 @@ def _render_sidebar(ctx: dict) -> None:
         elif is_guest:
             st.markdown("👀 **Guest Mode**")
 
+        help_item = ("help_tutor", "💬 " + ("ٹیوٹر (ایپ مدد)" if lang == "ur" else "Tutor (App Help)"))
         nav_items: list[tuple[str, str]] = []
         if not session and not is_guest:
-            nav_items = [("welcome", "🏠 " + t("nav_welcome", lang))]
+            nav_items = [("welcome", "🏠 " + t("nav_welcome", lang)), help_item]
         elif is_guest:
             nav_items = [
                 ("subjects", "📚 " + t("nav_subjects", lang)),
@@ -372,6 +374,7 @@ def _render_sidebar(ctx: dict) -> None:
                 ("surprise_test", "⚡ " + ("اچانک ٹیسٹ" if lang == "ur" else "AI Surprise Test")),
                 ("tutor", "🤖 " + t("nav_tutor", lang)),
                 ("progress_map", "🗺️ " + t("nav_knowledge_map", lang)),
+                help_item,
                 ("welcome", "🔑 " + t("login", lang) + " / " + t("signup", lang)),
             ]
         else:
@@ -385,6 +388,7 @@ def _render_sidebar(ctx: dict) -> None:
                 ("tutor", "🤖 " + t("nav_tutor", lang)),
                 ("progress_map", "📊 " + t("nav_knowledge_map", lang)),
                 ("mentor", "🌱 " + t("nav_mentor", lang)),
+                help_item,
             ]
             if session.role == "admin":
                 nav_items.append(("admin", "🛡️ " + t("nav_admin", lang)))
@@ -654,6 +658,7 @@ def main() -> None:
         "assessments": render_assessments_page,
         "surprise_test": render_surprise_test_page,
         "tutor": render_tutor_page,
+        "help_tutor": render_help_tutor_page,
         "progress_map": render_progress_and_map,
         "mentor": render_mentor_page,
         "admin": render_admin_panel,
