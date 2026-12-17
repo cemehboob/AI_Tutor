@@ -1660,37 +1660,42 @@ function drawScienceSolarLab(cx, cy, t) {{
 }}
 
 function drawComputerLab(cx, cy, t) {{
+  const allOn = (state.step === 0 || state.step === 5);
+  const inOn = allOn || state.step === 1;
+  const cpuOn = allOn || state.step === 2 || state.step === 3;
+  const outOn = allOn || state.step === 4;
+
   ctx.save();
   const boxes = [
-    {{ x: cx - 195, y: cy - 34, w: 102, h: 64, lbl: SIM.isUrdu ? "ان پٹ" : "Input", col: "#4299e1" }},
-    {{ x: cx - 55, y: cy - 44, w: 118, h: 84, lbl: SIM.isUrdu ? "سی پی یو" : "CPU / Logic", col: "#805ad5" }},
-    {{ x: cx + 98, y: cy - 34, w: 102, h: 64, lbl: SIM.isUrdu ? "آؤٹ پٹ" : "Output", col: "#38b2ac" }}
+    {{ x: cx - 195, y: cy - 34, w: 102, h: 64, lbl: SIM.isUrdu ? "ان پٹ" : "Input", col: "#4299e1", on: inOn }},
+    {{ x: cx - 55, y: cy - 44, w: 118, h: 84, lbl: SIM.isUrdu ? "سی پی یو" : "CPU / Logic", col: "#805ad5", on: cpuOn || inOn || outOn }},
+    {{ x: cx + 98, y: cy - 34, w: 102, h: 64, lbl: SIM.isUrdu ? "آؤٹ پٹ" : "Output", col: "#38b2ac", on: outOn }}
   ];
+  drawDashedArrow(cx - 91, cy - 2, cx - 57, cy - 2, "#63b3ed", t, inOn);
+  drawDashedArrow(cx + 65, cy - 2, cx + 96, cy - 2, "#4fd1c5", t, outOn);
   boxes.forEach((b, i) => {{
-    roundRect(ctx, b.x, b.y, b.w, b.h, 12);
-    ctx.fillStyle = b.col + (state.step % 3 === i ? "cc" : "55");
-    ctx.fill();
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = state.step % 3 === i ? 2.4 : 1.2;
-    ctx.stroke();
-    if (state.labels) {{
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "700 12px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(b.lbl, b.x + b.w / 2, b.y + b.h / 2 - 2);
-    }}
+    withFocus(b.on, () => {{
+      roundRect(ctx, b.x, b.y, b.w, b.h, 12);
+      ctx.fillStyle = b.col + "cc";
+      ctx.fill();
+      ctx.strokeStyle = b.on ? "#ffffff" : "rgba(226,232,240,0.35)";
+      ctx.lineWidth = b.on ? 2.4 : 1.2;
+      ctx.stroke();
+      if (state.labels) {{
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(b.lbl, b.x + b.w / 2, b.y + b.h / 2 - 2);
+      }}
+    }});
   }});
-  // Blinking binary stream inside CPU
-  const bits = ((Math.floor(t * 4) % 2) === 0) ? "0101 1010" : "1011 0100";
-  ctx.fillStyle = "#fbd38d";
-  ctx.font = "700 11px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText(bits, cx + 4, cy + 20);
-  const p = (t * 0.65) % 1;
-  ctx.beginPath();
-  ctx.arc(cx - 93 + p * 191, cy - 2, 6, 0, Math.PI * 2);
-  ctx.fillStyle = "#fbd38d";
-  ctx.fill();
+  withFocus(cpuOn, () => {{
+    const bits = ((Math.floor(t * 4) % 2) === 0) ? "0101 1010" : "1011 0100";
+    ctx.fillStyle = "#fbd38d";
+    ctx.font = "700 11px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(bits, cx + 4, cy + 20);
+  }});
   ctx.restore();
 }}
 
@@ -1844,31 +1849,64 @@ function drawQuickRecallStyle(cardX, cardY, cardW, cardH, t) {{
   ctx.restore();
 }}
 
-function drawDashedArrow(x1, y1, x2, y2, color, t) {{
+function withFocus(isActive, drawFn) {{
   ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2.2;
+  ctx.globalAlpha = isActive ? 1.0 : 0.24;
+  drawFn();
+  ctx.restore();
+}}
+
+function drawDashedArrow(x1, y1, x2, y2, color, t, isActive = true) {{
+  ctx.save();
+  const strokeCol = isActive ? color : "rgba(148, 163, 184, 0.32)";
+  ctx.strokeStyle = strokeCol;
+  ctx.lineWidth = isActive ? 2.8 : 1.5;
   ctx.setLineDash([6, 5]);
-  ctx.lineDashOffset = -t * 28;
+  ctx.lineDashOffset = isActive ? -t * 32 : 0;
+  if (isActive) {{
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 10;
+  }}
   ctx.beginPath();
   ctx.moveTo(x1, y1);
   ctx.lineTo(x2, y2);
   ctx.stroke();
   ctx.setLineDash([]);
+  ctx.shadowBlur = 0;
+
   // Arrowhead
   const ang = Math.atan2(y2 - y1, x2 - x1);
-  ctx.fillStyle = color;
+  ctx.fillStyle = strokeCol;
   ctx.beginPath();
   ctx.moveTo(x2, y2);
   ctx.lineTo(x2 - 9 * Math.cos(ang - 0.45), y2 - 9 * Math.sin(ang - 0.45));
   ctx.lineTo(x2 - 9 * Math.cos(ang + 0.45), y2 - 9 * Math.sin(ang + 0.45));
   ctx.closePath();
   ctx.fill();
+
+  // Animated glowing flow bead only when this direction line is active
+  if (isActive) {{
+    const p = (t * 0.75) % 1;
+    const bx = x1 + (x2 - x1) * p;
+    const by = y1 + (y2 - y1) * p;
+    ctx.beginPath();
+    ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 8;
+    ctx.fill();
+  }}
   ctx.restore();
 }}
 
 function drawPhotosynthesisLab(cx, cy, t) {{
-  // Illustrated Sunflower Plant + Glowing Sun + CO2 + H2O Soil Pool + O2 + Glucose Cubes!
+  // Step-synchronized Photosynthesis diagram (only active step's object & direction line glow!)
+  const allOn = (state.step === 0 || state.step === 5);
+  const sunOn = allOn || state.step === 1;
+  const co2On = allOn || state.step === 2 || state.step === 3;
+  const h2oOn = allOn || state.step === 2 || state.step === 3;
+  const outOn = allOn || state.step === 4;
+
   ctx.save();
   const skyX = cx - 260, skyY = cy - 95, skyW = 520, skyH = 135;
   const skyGrad = ctx.createLinearGradient(skyX, skyY, skyX, skyY + skyH);
@@ -1888,15 +1926,17 @@ function drawPhotosynthesisLab(cx, cy, t) {{
   ctx.stroke();
 
   // Blue Water (H2O) Pool in Soil
-  ctx.beginPath();
-  ctx.ellipse(cx - 125, soilY + 24, 34, 13, 0, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(56, 178, 246, 0.78)";
-  ctx.fill();
-  ctx.strokeStyle = "#90cdf4";
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
+  withFocus(h2oOn, () => {{
+    ctx.beginPath();
+    ctx.ellipse(cx - 125, soilY + 24, 34, 13, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(56, 178, 246, 0.85)";
+    ctx.fill();
+    ctx.strokeStyle = "#90cdf4";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }});
 
-  // Plant Roots
+  // Plant Roots + Stem + Leaves + Sunflower (always visible as central organism)
   ctx.strokeStyle = "#d6b28e";
   ctx.lineWidth = 2.2;
   [[0, 0, -24, 30], [0, 0, 0, 34], [0, 0, 24, 30], [-10, 12, -26, 20], [10, 12, 26, 20]].forEach(r => {{
@@ -1906,7 +1946,6 @@ function drawPhotosynthesisLab(cx, cy, t) {{
     ctx.stroke();
   }});
 
-  // Green Stem
   ctx.strokeStyle = "#2f9e44";
   ctx.lineWidth = 6;
   ctx.beginPath();
@@ -1914,7 +1953,6 @@ function drawPhotosynthesisLab(cx, cy, t) {{
   ctx.lineTo(cx, cy - 46);
   ctx.stroke();
 
-  // 4 Vibrant Leaves (gentle breeze sway)
   const sway = Math.sin(t * 2.2) * 2.5;
   const leaves = [
     {{ x: cx - 32, y: cy - 6 + sway, rx: 30, ry: 12, rot: -0.22 }},
@@ -1926,6 +1964,7 @@ function drawPhotosynthesisLab(cx, cy, t) {{
     ctx.save();
     ctx.translate(lf.x, lf.y);
     ctx.rotate(lf.rot);
+    if (state.step === 3) {{ ctx.shadowColor = "#69db7c"; ctx.shadowBlur = 14; }}
     ctx.beginPath();
     ctx.ellipse(0, 0, lf.rx, lf.ry, 0, 0, Math.PI * 2);
     ctx.fillStyle = "#37b24d";
@@ -1936,100 +1975,104 @@ function drawPhotosynthesisLab(cx, cy, t) {{
     ctx.restore();
   }});
 
-  // Sunflower Head
-  ctx.beginPath();
-  ctx.arc(cx, cy - 58, 20, 0, Math.PI * 2);
-  ctx.fillStyle = "#f59f00";
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(cx, cy - 58, 11, 0, Math.PI * 2);
-  ctx.fillStyle = "#5c3a1e";
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy - 58, 20, 0, Math.PI * 2); ctx.fillStyle = "#f59f00"; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy - 58, 11, 0, Math.PI * 2); ctx.fillStyle = "#5c3a1e"; ctx.fill();
 
   // Glowing Sun (Top Left)
   const sunX = cx - 195, sunY = cy - 60;
-  const sunR = 22 + Math.sin(t * 3) * 1.8;
-  const sunGrad = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, sunR + 12);
-  sunGrad.addColorStop(0, "#fff3bf");
-  sunGrad.addColorStop(0.55, "#fcc419");
-  sunGrad.addColorStop(1, "rgba(252, 196, 25, 0)");
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, sunR + 12, 0, Math.PI * 2);
-  ctx.fillStyle = sunGrad;
-  ctx.fill();
+  withFocus(sunOn, () => {{
+    const sunR = 22 + (sunOn ? Math.sin(t * 3) * 2 : 0);
+    const sunGrad = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, sunR + 14);
+    sunGrad.addColorStop(0, "#fff3bf");
+    sunGrad.addColorStop(0.55, "#fcc419");
+    sunGrad.addColorStop(1, "rgba(252, 196, 25, 0)");
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR + 14, 0, Math.PI * 2);
+    ctx.fillStyle = sunGrad;
+    ctx.fill();
+  }});
 
   // CO2 Molecule (Left Mid)
-  ctx.beginPath(); ctx.arc(cx - 205, cy - 4, 8, 0, Math.PI * 2); ctx.fillStyle = "#fa5252"; ctx.fill();
-  ctx.beginPath(); ctx.arc(cx - 191, cy - 4, 9, 0, Math.PI * 2); ctx.fillStyle = "#495057"; ctx.fill();
-  ctx.beginPath(); ctx.arc(cx - 177, cy - 4, 8, 0, Math.PI * 2); ctx.fillStyle = "#fa5252"; ctx.fill();
+  withFocus(co2On, () => {{
+    ctx.beginPath(); ctx.arc(cx - 205, cy - 4, 8, 0, Math.PI * 2); ctx.fillStyle = "#fa5252"; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx - 191, cy - 4, 9, 0, Math.PI * 2); ctx.fillStyle = "#495057"; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx - 177, cy - 4, 8, 0, Math.PI * 2); ctx.fillStyle = "#fa5252"; ctx.fill();
+  }});
 
   // O2 Molecule (Right Top)
-  ctx.beginPath(); ctx.arc(cx + 168, cy - 56, 9, 0, Math.PI * 2); ctx.fillStyle = "#20c997"; ctx.fill();
-  ctx.beginPath(); ctx.arc(cx + 185, cy - 56, 9, 0, Math.PI * 2); ctx.fillStyle = "#20c997"; ctx.fill();
+  withFocus(outOn, () => {{
+    ctx.beginPath(); ctx.arc(cx + 168, cy - 56, 9, 0, Math.PI * 2); ctx.fillStyle = "#20c997"; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 185, cy - 56, 9, 0, Math.PI * 2); ctx.fillStyle = "#20c997"; ctx.fill();
+  }});
 
   // Glucose / Sugar Cubes (Right Mid)
-  roundRect(ctx, cx + 164, cy - 4, 18, 18, 4); ctx.fillStyle = "#f8f9fa"; ctx.fill();
-  roundRect(ctx, cx + 185, cy + 2, 16, 16, 4); ctx.fillStyle = "#e9ecef"; ctx.fill();
+  withFocus(outOn, () => {{
+    roundRect(ctx, cx + 164, cy - 4, 18, 18, 4); ctx.fillStyle = "#f8f9fa"; ctx.fill();
+    roundRect(ctx, cx + 185, cy + 2, 16, 16, 4); ctx.fillStyle = "#e9ecef"; ctx.fill();
+  }});
 
-  // Animated Dashed Arrows
-  drawDashedArrow(sunX + 26, sunY + 12, cx - 55, cy - 22, "#ffd43b", t);
-  drawDashedArrow(cx - 160, cy - 4, cx - 64, cy - 4, "#74c0fc", t);
-  drawDashedArrow(cx - 88, soilY + 22, cx - 18, soilY + 22, "#74c0fc", t);
-  drawDashedArrow(cx + 58, cy - 18, cx + 152, cy - 52, "#63e6be", t);
-  drawDashedArrow(cx + 62, cy + 2, cx + 154, cy + 10, "#ffd43b", t);
+  // Step-Synchronized Direction Arrows (glowing when active, muted gray when inactive!)
+  drawDashedArrow(sunX + 26, sunY + 12, cx - 55, cy - 22, "#ffd43b", t, sunOn);
+  drawDashedArrow(cx - 160, cy - 4, cx - 64, cy - 4, "#74c0fc", t, co2On);
+  drawDashedArrow(cx - 88, soilY + 22, cx - 18, soilY + 22, "#74c0fc", t, h2oOn);
+  drawDashedArrow(cx + 58, cy - 18, cx + 152, cy - 52, "#63e6be", t, outOn);
+  drawDashedArrow(cx + 62, cy + 2, cx + 154, cy + 10, "#ffd43b", t, outOn);
 
   if (state.labels) {{
-    ctx.fillStyle = "#fff3bf";
     ctx.font = "700 11.5px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(SIM.isUrdu ? "سورج کی روشنی" : "Sunlight", sunX, sunY + 34);
-    ctx.fillStyle = "#a5d8ff";
-    ctx.fillText(SIM.isUrdu ? "کاربن ڈائی آکسائیڈ (CO₂)" : "Carbon Dioxide (CO₂)", cx - 190, cy + 18);
-    ctx.fillText(SIM.isUrdu ? "پانی (H₂O)" : "Water (H₂O)", cx - 125, soilY + 46);
-    ctx.fillStyle = "#96f2d7";
-    ctx.fillText(SIM.isUrdu ? "آکسیجن (O₂)" : "Oxygen (O₂)", cx + 178, cy - 34);
-    ctx.fillStyle = "#ffe066";
-    ctx.fillText(SIM.isUrdu ? "گلوکوز / خوراک" : "Sugars (Glucose)", cx + 182, cy + 32);
+    withFocus(sunOn, () => {{ ctx.fillStyle = "#fff3bf"; ctx.fillText(SIM.isUrdu ? "سورج کی روشنی" : "Sunlight", sunX, sunY + 34); }});
+    withFocus(co2On, () => {{ ctx.fillStyle = "#a5d8ff"; ctx.fillText(SIM.isUrdu ? "کاربن ڈائی آکسائیڈ (CO₂)" : "Carbon Dioxide (CO₂)", cx - 190, cy + 18); }});
+    withFocus(h2oOn, () => {{ ctx.fillStyle = "#a5d8ff"; ctx.fillText(SIM.isUrdu ? "پانی (H₂O)" : "Water (H₂O)", cx - 125, soilY + 46); }});
+    withFocus(outOn, () => {{
+      ctx.fillStyle = "#96f2d7"; ctx.fillText(SIM.isUrdu ? "آکسیجن (O₂)" : "Oxygen (O₂)", cx + 178, cy - 34);
+      ctx.fillStyle = "#ffe066"; ctx.fillText(SIM.isUrdu ? "گلوکوز / خوراک" : "Sugars (Glucose)", cx + 182, cy + 32);
+    }});
   }}
   ctx.restore();
 }}
 
 function drawWaterCycleLab(cx, cy, t) {{
+  const allOn = (state.step === 0 || state.step === 5);
+  const evapOn = allOn || state.step === 1;
+  const condOn = allOn || state.step === 2;
+  const rainOn = allOn || state.step === 3;
+  const collOn = allOn || state.step === 4;
+
   ctx.save();
-  // Sun top-left
-  ctx.beginPath(); ctx.arc(cx - 185, cy - 64, 22, 0, Math.PI * 2); ctx.fillStyle = "#fcc419"; ctx.fill();
-  // Ocean left-bottom
+  withFocus(evapOn, () => {{ ctx.beginPath(); ctx.arc(cx - 185, cy - 64, 22, 0, Math.PI * 2); ctx.fillStyle = "#fcc419"; ctx.fill(); }});
   roundRect(ctx, cx - 235, cy + 32, 230, 44, 8); ctx.fillStyle = "#1971c2"; ctx.fill();
-  // Green Mountain right-bottom
   ctx.beginPath();
   ctx.moveTo(cx - 10, cy + 76); ctx.lineTo(cx + 115, cy - 20); ctx.lineTo(cx + 235, cy + 76);
   ctx.closePath(); ctx.fillStyle = "#2b8a3e"; ctx.fill();
-  // Fluffy Clouds top-right
+
   const clX = cx + 45 + Math.sin(t * 0.9) * 8;
-  ctx.fillStyle = "#dee2e6";
-  [[0, 0, 24], [24, -6, 26], [50, 0, 22], [25, 10, 22]].forEach(c => {{
-    ctx.beginPath(); ctx.arc(clX + c[0], cy - 58 + c[1], c[2], 0, Math.PI * 2); ctx.fill();
+  withFocus(condOn || rainOn, () => {{
+    ctx.fillStyle = "#dee2e6";
+    [[0, 0, 24], [24, -6, 26], [50, 0, 22], [25, 10, 22]].forEach(c => {{
+      ctx.beginPath(); ctx.arc(clX + c[0], cy - 58 + c[1], c[2], 0, Math.PI * 2); ctx.fill();
+    }});
   }});
-  // Falling rain drops
-  for (let r = 0; r < 5; r++) {{
-    const prog = (t * 1.4 + r * 0.2) % 1;
-    const rx = clX + 4 + r * 14;
-    const ry = cy - 30 + prog * 54;
-    ctx.beginPath(); ctx.arc(rx, ry, 3, 0, Math.PI * 2); ctx.fillStyle = "#74c0fc"; ctx.fill();
-  }}
-  // Evaporation & Collection arrows
-  drawDashedArrow(cx - 125, cy + 28, cx - 105, cy - 42, "#ffd43b", t);
-  drawDashedArrow(cx - 80, cy - 56, clX - 24, cy - 56, "#a5d8ff", t);
-  drawDashedArrow(cx + 68, cy + 44, cx - 4, cy + 52, "#4dabf7", t);
+  withFocus(rainOn, () => {{
+    for (let r = 0; r < 5; r++) {{
+      const prog = (t * 1.4 + r * 0.2) % 1;
+      const rx = clX + 4 + r * 14;
+      const ry = cy - 30 + prog * 54;
+      ctx.beginPath(); ctx.arc(rx, ry, 3.2, 0, Math.PI * 2); ctx.fillStyle = "#74c0fc"; ctx.fill();
+    }}
+  }});
+
+  drawDashedArrow(cx - 125, cy + 28, cx - 105, cy - 42, "#ffd43b", t, evapOn);
+  drawDashedArrow(cx - 80, cy - 56, clX - 24, cy - 56, "#a5d8ff", t, condOn);
+  drawDashedArrow(cx + 68, cy + 44, cx - 4, cy + 52, "#4dabf7", t, collOn);
 
   if (state.labels) {{
-    ctx.fillStyle = "#ffffff";
     ctx.font = "700 11.5px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(SIM.isUrdu ? "تبخیر (Evaporation)" : "Evaporation ↑", cx - 140, cy - 10);
-    ctx.fillText(SIM.isUrdu ? "تکثیف (Condensation)" : "Condensation", clX + 25, cy - 88);
-    ctx.fillText(SIM.isUrdu ? "بارش (Precipitation)" : "Precipitation ↓", clX + 90, cy - 6);
-    ctx.fillText(SIM.isUrdu ? "ذخیرہ (Collection)" : "Ocean / Collection", cx - 120, cy + 58);
+    withFocus(evapOn, () => {{ ctx.fillStyle = "#fff3bf"; ctx.fillText(SIM.isUrdu ? "تبخیر (Evaporation)" : "Evaporation ↑", cx - 140, cy - 10); }});
+    withFocus(condOn, () => {{ ctx.fillStyle = "#ffffff"; ctx.fillText(SIM.isUrdu ? "تکثیف (Condensation)" : "Condensation", clX + 25, cy - 88); }});
+    withFocus(rainOn, () => {{ ctx.fillStyle = "#a5d8ff"; ctx.fillText(SIM.isUrdu ? "بارش (Precipitation)" : "Precipitation ↓", clX + 90, cy - 6); }});
+    withFocus(collOn, () => {{ ctx.fillStyle = "#90cdf4"; ctx.fillText(SIM.isUrdu ? "ذخیرہ (Collection)" : "Ocean / Collection", cx - 120, cy + 58); }});
   }}
   ctx.restore();
 }}
@@ -2075,67 +2118,76 @@ function drawStatesOfMatterLab(cx, cy, t) {{
 }}
 
 function drawPhysicsMotionLab(cx, cy, t) {{
+  const allOn = (state.step === 0 || state.step === 5);
+  const forceOn = allOn || state.step === 1 || state.step === 2;
+  const fricOn = allOn || state.step === 3;
+  const keOn = allOn || state.step === 4;
+
   ctx.save();
-  // Track
   const trackY = cy + 28;
   ctx.strokeStyle = "#7cc4fa"; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(cx - 220, trackY); ctx.lineTo(cx + 220, trackY); ctx.stroke();
-  // Animated moving block
   const bx = cx - 150 + ((t * 55) % 260);
   roundRect(ctx, bx, trackY - 52, 74, 50, 8);
   ctx.fillStyle = "#3182ce"; ctx.fill();
   ctx.strokeStyle = "#90cdf4"; ctx.lineWidth = 2; ctx.stroke();
-  // Force arrow (right) & Friction arrow (left)
-  drawDashedArrow(bx + 76, trackY - 27, bx + 136, trackY - 27, "#48bb78", t);
-  drawDashedArrow(bx - 2, trackY - 12, bx - 52, trackY - 12, "#fc8181", t);
-  // Kinetic / Potential Energy bars top-right
+
+  drawDashedArrow(bx + 76, trackY - 27, bx + 136, trackY - 27, "#48bb78", t, forceOn);
+  drawDashedArrow(bx - 2, trackY - 12, bx - 52, trackY - 12, "#fc8181", t, fricOn);
+
   const ke = (bx - (cx - 150)) / 260;
-  roundRect(ctx, cx - 210, cy - 76, 160, 14, 6); ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fill();
-  roundRect(ctx, cx - 210, cy - 76, 160 * Math.max(0.15, ke), 14, 6); ctx.fillStyle = "#48bb78"; ctx.fill();
+  withFocus(keOn, () => {{
+    roundRect(ctx, cx - 210, cy - 76, 160, 14, 6); ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fill();
+    roundRect(ctx, cx - 210, cy - 76, 160 * Math.max(0.15, ke), 14, 6); ctx.fillStyle = "#48bb78"; ctx.fill();
+  }});
   if (state.labels) {{
-    ctx.fillStyle = "#ffffff"; ctx.font = "700 11.5px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(SIM.isUrdu ? "جسم (Mass)" : "Object", bx + 37, trackY - 24);
-    ctx.fillStyle = "#68d391";
-    ctx.fillText(SIM.isUrdu ? "قوت (Force) →" : "Applied Force →", bx + 108, trackY - 40);
-    ctx.fillStyle = "#feb2b2";
-    ctx.fillText(SIM.isUrdu ? "← رگڑ (Friction)" : "← Friction", bx - 28, trackY - 26);
-    ctx.fillStyle = "#90cdf4"; ctx.textAlign = "left";
-    ctx.fillText(SIM.isUrdu ? "توانائی / رفتار" : "Kinetic Energy & Speed", cx - 210, cy - 82);
+    ctx.font = "700 11.5px sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff"; ctx.fillText(SIM.isUrdu ? "جسم (Mass)" : "Object", bx + 37, trackY - 24);
+    withFocus(forceOn, () => {{ ctx.fillStyle = "#68d391"; ctx.fillText(SIM.isUrdu ? "قوت (Force) →" : "Applied Force →", bx + 108, trackY - 40); }});
+    withFocus(fricOn, () => {{ ctx.fillStyle = "#feb2b2"; ctx.fillText(SIM.isUrdu ? "← رگڑ (Friction)" : "← Friction", bx - 28, trackY - 26); }});
+    withFocus(keOn, () => {{ ctx.fillStyle = "#90cdf4"; ctx.textAlign = "left"; ctx.fillText(SIM.isUrdu ? "توانائی / رفتار" : "Kinetic Energy & Speed", cx - 210, cy - 82); }});
   }}
   ctx.restore();
 }}
 
 function drawChemistryPhLab(cx, cy, t) {{
+  const allOn = (state.step === 0 || state.step === 5);
+  const acidOn = allOn || state.step === 1;
+  const baseOn = allOn || state.step === 2;
+  const neutOn = allOn || state.step === 3 || state.step === 4;
+
   ctx.save();
-  // Rainbow pH strip 1..14
   const stripW = 420, sx = cx - stripW / 2, sy = cy + 20;
   const cols = ["#e53e3e","#dd6b20","#ed8936","#ecc94b","#9ae6b4","#48bb78","#38a169","#38b2ac","#4299e1","#3182ce","#5a67d8","#6b46c1","#805ad5","#553c9a"];
   const seg = stripW / 14;
-  cols.forEach((c, i) => {{
-    ctx.fillStyle = c;
-    ctx.fillRect(sx + i * seg, sy, seg - 1, 24);
-    if (state.labels && (i === 0 || i === 6 || i === 13)) {{
-      ctx.fillStyle = "#ffffff"; ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(String(i + 1), sx + i * seg + seg / 2, sy + 38);
-    }}
+  withFocus(neutOn || allOn, () => {{
+    cols.forEach((c, i) => {{
+      ctx.fillStyle = c;
+      ctx.fillRect(sx + i * seg, sy, seg - 1, 24);
+      if (state.labels && (i === 0 || i === 6 || i === 13)) {{
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(String(i + 1), sx + i * seg + seg / 2, sy + 38);
+      }}
+    }});
   }});
-  // Acid + Base -> Neutral Beakers above
   const beakers = [
-    {{ x: cx - 155, col: "#e53e3e", lbl: SIM.isUrdu ? "تیزاب (Acid)" : "Acid (pH < 7)" }},
-    {{ x: cx,       col: "#38a169", lbl: SIM.isUrdu ? "معتدل (Neutral)" : "Neutral (pH = 7)" }},
-    {{ x: cx + 155, col: "#5a67d8", lbl: SIM.isUrdu ? "اساس (Base)" : "Base (pH > 7)" }},
+    {{ x: cx - 155, col: "#e53e3e", lbl: SIM.isUrdu ? "تیزاب (Acid)" : "Acid (pH < 7)", on: acidOn }},
+    {{ x: cx,       col: "#38a169", lbl: SIM.isUrdu ? "معتدل (Neutral)" : "Neutral (pH = 7)", on: neutOn }},
+    {{ x: cx + 155, col: "#5a67d8", lbl: SIM.isUrdu ? "اساس (Base)" : "Base (pH > 7)", on: baseOn }},
   ];
   beakers.forEach(bk => {{
-    roundRect(ctx, bk.x - 32, cy - 72, 64, 68, 8);
-    ctx.fillStyle = bk.col + "55"; ctx.fill();
-    ctx.strokeStyle = bk.col; ctx.lineWidth = 2; ctx.stroke();
-    if (state.labels) {{
-      ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(bk.lbl, bk.x, cy - 80);
-    }}
+    withFocus(bk.on, () => {{
+      roundRect(ctx, bk.x - 32, cy - 72, 64, 68, 8);
+      ctx.fillStyle = bk.col + "55"; ctx.fill();
+      ctx.strokeStyle = bk.col; ctx.lineWidth = 2; ctx.stroke();
+      if (state.labels) {{
+        ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(bk.lbl, bk.x, cy - 80);
+      }}
+    }});
   }});
-  drawDashedArrow(cx - 118, cy - 38, cx - 38, cy - 38, "#fc8181", t);
-  drawDashedArrow(cx + 118, cy - 38, cx + 38, cy - 38, "#7f9cf5", t);
+  drawDashedArrow(cx - 118, cy - 38, cx - 38, cy - 38, "#fc8181", t, acidOn || neutOn);
+  drawDashedArrow(cx + 118, cy - 38, cx + 38, cy - 38, "#7f9cf5", t, baseOn || neutOn);
   ctx.restore();
 }}
 
@@ -2251,7 +2303,9 @@ function drawIslamicPillarsLab(cx, cy, t) {{
 }}
 
 function drawHumanDigestiveLab(cx, cy, t) {{
-  // Animated Digestive System: Mouth -> Esophagus -> Stomach -> Small Intestine -> Nutrients!
+  // Step-synchronized Digestive System: ONLY active organ-to-organ flow glows while others stay muted gray!
+  const allOn = (state.step === 0 || state.step === 5);
+  const activeSeg = Math.max(0, Math.min(3, state.step - 1));
   ctx.save();
   const stages = [
     {{ x: cx - 195, y: cy - 34, col: "#f6ad55", lbl: SIM.isUrdu ? "منہ (چبانا)" : "1. Mouth" }},
@@ -2260,63 +2314,54 @@ function drawHumanDigestiveLab(cx, cy, t) {{
     {{ x: cx + 102, y: cy + 16, col: "#48bb78", lbl: SIM.isUrdu ? "چھوٹی آنت" : "4. Intestine" }},
     {{ x: cx + 200, y: cy - 12, col: "#4299e1", lbl: SIM.isUrdu ? "توانائی جذب" : "5. Nutrients" }},
   ];
-  // Digestive tract tube
-  ctx.strokeStyle = "rgba(252, 129, 129, 0.45)";
-  ctx.lineWidth = 14;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.beginPath();
-  stages.forEach((s, i) => i === 0 ? ctx.moveTo(s.x, s.y) : ctx.lineTo(s.x, s.y));
-  ctx.stroke();
-
-  // Animated glowing food bolus moving along tract
-  const seg = Math.floor((t * 0.75) % 4);
-  const frac = (t * 0.75) % 1;
-  const bx = stages[seg].x + (stages[seg + 1].x - stages[seg].x) * frac;
-  const by = stages[seg].y + (stages[seg + 1].y - stages[seg].y) * frac;
-  ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fillStyle = "#fefcbf"; ctx.fill();
-  ctx.strokeStyle = "#f6e05e"; ctx.lineWidth = 2; ctx.stroke();
-
+  for (let i = 0; i < stages.length - 1; i++) {{
+    const segOn = allOn || i === activeSeg;
+    drawDashedArrow(stages[i].x, stages[i].y, stages[i + 1].x, stages[i + 1].y, stages[i].col, t, segOn);
+  }}
   stages.forEach((s, i) => {{
-    const active = Math.min(4, state.step) === i;
-    const rad = (i === 2 ? 28 : 22) * (active ? 1.12 : 1);
-    ctx.beginPath(); ctx.arc(s.x, s.y, rad, 0, Math.PI * 2);
-    ctx.fillStyle = s.col + (active ? "ee" : "99"); ctx.fill();
-    ctx.strokeStyle = active ? "#ffffff" : "rgba(255,255,255,0.4)"; ctx.lineWidth = active ? 2.5 : 1.3; ctx.stroke();
-    if (state.labels) {{
-      ctx.fillStyle = "#ffffff"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(s.lbl, s.x, s.y + rad + 16);
-    }}
+    const nodeOn = allOn || i === activeSeg || i === activeSeg + 1;
+    withFocus(nodeOn, () => {{
+      const rad = (i === 2 ? 28 : 22) * (nodeOn && !allOn ? 1.08 : 1);
+      ctx.beginPath(); ctx.arc(s.x, s.y, rad, 0, Math.PI * 2);
+      ctx.fillStyle = s.col; ctx.fill();
+      ctx.strokeStyle = nodeOn ? "#ffffff" : "rgba(255,255,255,0.3)"; ctx.lineWidth = nodeOn ? 2.4 : 1.2; ctx.stroke();
+      if (state.labels) {{
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(s.lbl, s.x, s.y + rad + 16);
+      }}
+    }});
   }});
   ctx.restore();
 }}
 
 function drawHumanRespiratoryLab(cx, cy, t) {{
-  // Animated Breathing Lungs + Trachea + O2 In / CO2 Out!
+  const allOn = (state.step === 0 || state.step === 5);
+  const inOn = allOn || state.step === 1 || state.step === 2;
+  const lungOn = allOn || state.step === 3;
+  const outOn = allOn || state.step === 4;
+
   ctx.save();
   const breath = 1 + 0.08 * Math.sin(t * 2.4);
-  // Trachea
   ctx.strokeStyle = "#90cdf4"; ctx.lineWidth = 10; ctx.lineCap = "round";
   ctx.beginPath(); ctx.moveTo(cx, cy - 82); ctx.lineTo(cx, cy - 22); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx, cy - 24); ctx.lineTo(cx - 46, cy - 4); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx, cy - 24); ctx.lineTo(cx + 46, cy - 4); ctx.stroke();
 
-  // Left & Right Lungs expanding/contracting
-  [-62, 62].forEach(dx => {{
-    ctx.beginPath();
-    ctx.ellipse(cx + dx, cy + 12, 42 * breath, 58 * breath, dx < 0 ? 0.14 : -0.14, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(237, 100, 166, 0.55)"; ctx.fill();
-    ctx.strokeStyle = "#fbb6ce"; ctx.lineWidth = 2.4; ctx.stroke();
+  withFocus(lungOn || allOn, () => {{
+    [-62, 62].forEach(dx => {{
+      ctx.beginPath();
+      ctx.ellipse(cx + dx, cy + 12, 42 * breath, 58 * breath, dx < 0 ? 0.14 : -0.14, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(237, 100, 166, 0.55)"; ctx.fill();
+      ctx.strokeStyle = "#fbb6ce"; ctx.lineWidth = 2.4; ctx.stroke();
+    }});
   }});
-  drawDashedArrow(cx - 170, cy - 52, cx - 18, cy - 62, "#63b3ed", t);
-  drawDashedArrow(cx + 18, cy - 62, cx + 170, cy - 52, "#f6ad55", t);
+  drawDashedArrow(cx - 170, cy - 52, cx - 18, cy - 62, "#63b3ed", t, inOn);
+  drawDashedArrow(cx + 18, cy - 62, cx + 170, cy - 52, "#f6ad55", t, outOn);
   if (state.labels) {{
-    ctx.fillStyle = "#90cdf4"; ctx.font = "700 11.5px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(SIM.isUrdu ? "آکسیجن اندر (O₂)" : "O₂ Inhale →", cx - 145, cy - 66);
-    ctx.fillStyle = "#fbd38d";
-    ctx.fillText(SIM.isUrdu ? "CO₂ باہر" : "→ CO₂ Exhale", cx + 145, cy - 66);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(SIM.isUrdu ? "پھیپھڑے (Lungs)" : "Lungs (Expand & Contract)", cx, cy + 84);
+    ctx.font = "700 11.5px sans-serif"; ctx.textAlign = "center";
+    withFocus(inOn, () => {{ ctx.fillStyle = "#90cdf4"; ctx.fillText(SIM.isUrdu ? "آکسیجن اندر (O₂)" : "O₂ Inhale →", cx - 145, cy - 66); }});
+    withFocus(outOn, () => {{ ctx.fillStyle = "#fbd38d"; ctx.fillText(SIM.isUrdu ? "CO₂ باہر" : "→ CO₂ Exhale", cx + 145, cy - 66); }});
+    withFocus(lungOn || allOn, () => {{ ctx.fillStyle = "#ffffff"; ctx.fillText(SIM.isUrdu ? "پھیپھڑے (Lungs)" : "Lungs (Expand & Contract)", cx, cy + 84); }});
   }}
   ctx.restore();
 }}
@@ -2352,20 +2397,23 @@ function drawHumanCirculatoryLab(cx, cy, t) {{
 }}
 
 function drawHumanNervousLab(cx, cy, t) {{
+  const allOn = (state.step === 0 || state.step === 5);
   ctx.save();
-  // Glowing Brain in center + 5 Senses radial nodes
   const senses = SIM.isUrdu ? ["بینائی", "سماعت", "لمس", "ذائقہ", "سونگھنا"] : ["Sight", "Hearing", "Touch", "Taste", "Smell"];
   for (let i = 0; i < 5; i++) {{
     const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
     const sx = cx + Math.cos(ang) * 115;
     const sy = cy - 2 + Math.sin(ang) * 70;
-    drawDashedArrow(sx, sy, cx, cy - 2, "#a3bffa", t);
-    ctx.beginPath(); ctx.arc(sx, sy, 22, 0, Math.PI * 2);
-    ctx.fillStyle = "#4c51bf"; ctx.fill(); ctx.strokeStyle = "#c3dafe"; ctx.lineWidth = 1.6; ctx.stroke();
-    if (state.labels) {{
-      ctx.fillStyle = "#ffffff"; ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(senses[i], sx, sy + 4);
-    }}
+    const sOn = allOn || ((state.step - 1) % 5 === i);
+    drawDashedArrow(sx, sy, cx, cy - 2, "#a3bffa", t, sOn);
+    withFocus(sOn, () => {{
+      ctx.beginPath(); ctx.arc(sx, sy, 22, 0, Math.PI * 2);
+      ctx.fillStyle = "#4c51bf"; ctx.fill(); ctx.strokeStyle = "#c3dafe"; ctx.lineWidth = 1.6; ctx.stroke();
+      if (state.labels) {{
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(senses[i], sx, sy + 4);
+      }}
+    }});
   }}
   ctx.beginPath(); ctx.arc(cx, cy - 2, 34, 0, Math.PI * 2);
   ctx.fillStyle = "#805ad5"; ctx.fill(); ctx.strokeStyle = "#e9d8fd"; ctx.lineWidth = 2.4; ctx.stroke();
@@ -2402,6 +2450,8 @@ function drawHumanSkeletonLab(cx, cy, t) {{
 }}
 
 function drawFoodChainLab(cx, cy, t) {{
+  const allOn = (state.step === 0 || state.step === 5);
+  const activeSeg = Math.max(0, Math.min(3, state.step - 1));
   ctx.save();
   const items = [
     {{ x: cx - 200, col: "#ecc94b", icon: "☀️", lbl: SIM.isUrdu ? "سورج" : "Sun" }},
@@ -2411,18 +2461,20 @@ function drawFoodChainLab(cx, cy, t) {{
     {{ x: cx + 200, col: "#9f7aea", icon: "🍄", lbl: SIM.isUrdu ? "تجزیہ کار" : "Decomposer" }},
   ];
   for (let i = 0; i < items.length - 1; i++) {{
-    drawDashedArrow(items[i].x + 28, cy - 6, items[i + 1].x - 28, cy - 6, "#68d391", t);
+    drawDashedArrow(items[i].x + 28, cy - 6, items[i + 1].x - 28, cy - 6, "#68d391", t, allOn || i === activeSeg);
   }}
   items.forEach((it, i) => {{
-    const active = Math.min(4, state.step) === i;
-    ctx.beginPath(); ctx.arc(it.x, cy - 6, active ? 28 : 24, 0, Math.PI * 2);
-    ctx.fillStyle = it.col + (active ? "dd" : "77"); ctx.fill();
-    ctx.strokeStyle = active ? "#ffffff" : "rgba(255,255,255,0.35)"; ctx.lineWidth = active ? 2.4 : 1.2; ctx.stroke();
-    ctx.font = "20px sans-serif"; ctx.textAlign = "center"; ctx.fillText(it.icon, it.x, cy + 1);
-    if (state.labels) {{
-      ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px sans-serif";
-      ctx.fillText(it.lbl, it.x, cy + 40);
-    }}
+    const nodeOn = allOn || i === activeSeg || i === activeSeg + 1;
+    withFocus(nodeOn, () => {{
+      ctx.beginPath(); ctx.arc(it.x, cy - 6, nodeOn && !allOn ? 28 : 24, 0, Math.PI * 2);
+      ctx.fillStyle = it.col; ctx.fill();
+      ctx.strokeStyle = nodeOn ? "#ffffff" : "rgba(255,255,255,0.3)"; ctx.lineWidth = nodeOn ? 2.4 : 1.2; ctx.stroke();
+      ctx.font = "20px sans-serif"; ctx.textAlign = "center"; ctx.fillText(it.icon, it.x, cy + 1);
+      if (state.labels) {{
+        ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px sans-serif";
+        ctx.fillText(it.lbl, it.x, cy + 40);
+      }}
+    }});
   }});
   ctx.restore();
 }}
