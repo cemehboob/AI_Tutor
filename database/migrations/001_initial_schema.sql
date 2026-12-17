@@ -577,5 +577,5 @@ CREATE TRIGGER trg_prevent_role_self_escalation
 INSERT INTO public.ai_provider_config (provider_name, enabled, priority_order, free_model_id, daily_request_limit, per_minute_request_limit, max_tokens_per_request, allow_paid_fallback)
 VALUES
     ('groq', TRUE, 1, 'openai/gpt-oss-20b', 500, 15, 800, FALSE),
-    ('gemini', TRUE, 2, 'gemini-2.5-flash', 250, 10, 800, FALSE)
+    ('gemini', TRUE, 2, 'gemini-3.5-flash-lite', 250, 10, 800, FALSE)
 ON CONFLICT (provider_name) DO NOTHING;

@@ -85,7 +85,7 @@ def load_settings() -> AppSettings:
         groq_api_key=_get_secret("GROQ_API_KEY", ""),
         groq_model=_get_secret("GROQ_MODEL", "openai/gpt-oss-20b"),
         gemini_api_key=_get_secret("GEMINI_API_KEY", ""),
-        gemini_model=_get_secret("GEMINI_MODEL", "gemini-2.5-flash"),
+        gemini_model=_get_secret("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         ai_max_requests_per_user_per_day=_get_int("AI_MAX_REQUESTS_PER_USER_PER_DAY", 30),
         ai_max_requests_per_user_per_minute=_get_int("AI_MAX_REQUESTS_PER_USER_PER_MINUTE", 5),
         ai_max_tokens_per_request=_get_int("AI_MAX_TOKENS_PER_REQUEST", 800),

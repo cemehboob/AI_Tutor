@@ -359,7 +359,7 @@ class LocalSQLiteRepository:
                 INSERT OR IGNORE INTO ai_provider_config
                 (provider_name, enabled, priority_order, free_model_id, daily_request_limit, per_minute_request_limit, max_tokens_per_request, allow_paid_fallback, updated_at)
                 VALUES ('groq', 1, 1, 'openai/gpt-oss-20b', 500, 15, 800, 0, ?),
-                       ('gemini', 1, 2, 'gemini-2.5-flash', 250, 10, 800, 0, ?)
+                       ('gemini', 1, 2, 'gemini-3.5-flash-lite', 250, 10, 800, 0, ?)
                 """,
                 (now, now),
             )

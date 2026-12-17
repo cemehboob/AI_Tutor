@@ -94,7 +94,7 @@ def _transcribe_with_gemini(
     audio_bytes: bytes,
     language: str,
     api_key: str,
-    model: str = "gemini-2.5-flash",
+    model: str = "gemini-3.5-flash-lite",
     timeout_seconds: int = 25,
     http_client: httpx.Client | None = None,
 ) -> TranscriptionResult:

@@ -17,8 +17,8 @@ from config import redact_secrets
 
 # Free-tier Flash-class models via Google AI Studio
 GEMINI_FREE_MODELS = {
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
     "gemini-2.5-flash-lite",
 }
 
@@ -30,12 +30,12 @@ class GeminiAdapter(BaseAIAdapter):
     def __init__(
         self,
         api_key: str,
-        model: str = "gemini-2.5-flash",
+        model: str = "gemini-3.5-flash-lite",
         timeout_seconds: int = 20,
         http_client: httpx.Client | None = None,
     ):
         self.api_key = (api_key or "").strip()
-        self.model = (model or "gemini-2.5-flash").strip()
+        self.model = (model or "gemini-3.5-flash-lite").strip()
         self.timeout_seconds = timeout_seconds
         self._http_client = http_client
 
