@@ -553,18 +553,21 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
                 st.session_state["current_page"] = "surprise_test"
                 st.rerun()
 
-    # Proactive friendly AI Surprise Test prompt after 3 minutes of study (never forces interruption)
+    # Proactive friendly AI Surprise Test prompt once 20% or less of daily study time remains (>= 80% elapsed)
     total_today_sec = prior_today_seconds + max(0, int((time.time() * 1000 - start_ms) / 1000))
     if (
         session
         and page not in ("welcome", "reset_password", "onboarding", "surprise_test", "admin")
         and not st.session_state.get("surprise_prompt_dismissed", False)
-        and total_today_sec >= 180
+        and goal_seconds > 0
+        and (total_today_sec / goal_seconds) >= 0.80
     ):
         st.info(
-            "⚡ **اے آئی اچانک ٹیسٹ تیار ہے!** کیا آپ اپنی عمر اور سیکھے گئے اسباق کے مطابق ایک مختصر 5 سوالات کا ٹیسٹ دینا چاہیں گے؟"
+            "⚡ **اے آئی اچانک ٹیسٹ کے لیے تیار ہو جائیں!** آپ کے آج کے مطالعے کا 20% وقت باقی ہے۔ "
+            "آج کے پڑھے گئے موضوعات، مضمون اور عمر کے مطابق اپنا اچانک کوئز، تحریری یا مطالعہ ٹیسٹ دیں۔"
             if lang == "ur"
-            else "⚡ **AI Surprise Test Ready!** Would you like to take a quick 5-question check-up tailored to your age, skill level, and recent learning?"
+            else "⚡ **Be Ready for Your AI Surprise Test!** Only 20% of your daily study time is left. "
+            "Take a quick Quiz, Written Test, or Reading Test tailored to today's study, topics, subjects, and age!"
         )
         p1, p2 = st.columns([1.2, 1])
         if p1.button("✅ " + ("ٹیسٹ شروع کریں" if lang == "ur" else "Start Surprise Test"), key="prompt_start_surprise", type="primary", use_container_width=True):

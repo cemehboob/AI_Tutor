@@ -1,4 +1,4 @@
-"""AI Surprise Test Page — Adaptive Check-Up with Result & Improvement Graph."""
+"""AI Surprise Test Page — Quiz, Written Test, or Reading Test with Improvement Graph."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import streamlit as st
 
 from components.charts import build_improvement_graph
 from database.repository import DuplicateSubmissionError, RepositoryError
-from services.i18n import is_rtl_subject, pick_lang, subject_content_lang
+from services.i18n import is_rtl_subject, pick_lang, subject_content_lang, t
 from services.scoring_service import ScoringService
 from services.surprise_test_service import SurpriseTestService
 
@@ -18,20 +18,21 @@ def render_surprise_test_page(ctx: dict) -> None:
     repo = ctx["repo"]
     curriculum = ctx["curriculum"]
     mastery_svc = ctx["mastery_service"]
+    orchestrator = ctx["ai_orchestrator"]
 
     st.header("⚡ " + ("اے آئی اچانک ٹیسٹ (AI Surprise Test)" if lang == "ur" else "AI Surprise Test"))
 
     if not session:
         st.info(
-            "اے آئی اچانک ٹیسٹ آپ کی عمر، مضامین اور مہارت کے مطابق تیار کیا جاتا ہے۔ براہِ کرم لاگ ان کریں۔"
+            "اے آئی اچانک ٹیسٹ آپ کی عمر، آج کے مطالعہ اور مہارت کے مطابق تیار کیا جاتا ہے۔ براہِ کرم لاگ ان کریں۔"
             if lang == "ur"
-            else "AI Surprise Tests adapt to your age group, selected subjects, and mastery progress. Please log in to take one."
+            else "AI Surprise Tests adapt to your age group, today's study, and mastery progress. Please log in to take one."
         )
         return
 
     surprise_svc = SurpriseTestService(repo=repo, curriculum_service=curriculum)
 
-    # Always show latest improvement summary & graph if the learner has previous attempts
+    # Show improvement metrics & graph at top (unique chart key prevents DuplicateElementId)
     attempts = repo.list_assessment_attempts(session.user_id)
     imp = surprise_svc.compute_improvement_stats(attempts)
 
@@ -42,10 +43,27 @@ def render_surprise_test_page(ctx: dict) -> None:
         m3.metric("Average Score", f"{imp['average_pct']}%" if imp["average_pct"] is not None else "—")
         delta_str = f"{imp['improvement_delta']:+.1f}%" if imp["improvement_delta"] is not None else "0.0%"
         m4.metric("Improvement", delta_str, delta=delta_str)
-        st.plotly_chart(build_improvement_graph(attempts, lang=lang), use_container_width=True)
+        st.plotly_chart(
+            build_improvement_graph(attempts, lang=lang),
+            use_container_width=True,
+            key="surprise_improvement_chart_top",
+        )
         st.divider()
 
-    # Build a fresh adaptive surprise test anchored to session nonce
+    # Format selector (Auto / Quiz / Written Test / Reading Test)
+    selected_fmt = st.radio(
+        "ٹیسٹ کی قسم" if lang == "ur" else "Surprise Test Format",
+        options=["auto", "quiz", "written", "reading"],
+        format_func=lambda f: {
+            "auto": "🎲 Auto (AI Picks)" if lang == "en" else "🎲 خودکار (اے آئی منتخب کرے)",
+            "quiz": "📝 Quiz" if lang == "en" else "📝 کوئز",
+            "written": "✍️ Written Test" if lang == "en" else "✍️ تحریری ٹیسٹ",
+            "reading": "📖 Reading Test" if lang == "en" else "📖 مطالعہ و تفہیم ٹیسٹ",
+        }[f],
+        horizontal=True,
+        key="surprise_test_format_radio",
+    )
+
     if "surprise_nonce" not in st.session_state:
         st.session_state["surprise_nonce"] = str(uuid.uuid4())
     if "surprise_token" not in st.session_state:
@@ -55,21 +73,35 @@ def render_surprise_test_page(ctx: dict) -> None:
         actor_user_id=session.user_id,
         count=5,
         attempt_nonce=st.session_state["surprise_nonce"],
+        test_format=selected_fmt,
     )
     questions = test_pack["questions"]
+    actual_fmt = test_pack["test_format"]
 
     if not questions:
         st.warning("No questions available for your selected subjects yet.")
         return
 
-    st.caption(
-        (
-            f"عمر کی حد: **{test_pack['age_range']}** | شامل مضامین: **{', '.join(s.upper() for s in test_pack['subjects_covered'])}** | "
-            "سوالات آپ کی حالیہ کارکردگی اور عمر کے مطابق منتخب کیے گئے ہیں۔"
-        )
-        if lang == "ur"
-        else f"Tailored to Age Group: **{test_pack['age_range']}** | Subjects: **{', '.join(s.upper() for s in test_pack['subjects_covered'])}** | Prioritizes areas needing revision & growth."
+    today_note = (
+        " | Grounded in today's studied topics" if test_pack.get("based_on_today_study") else ""
     )
+    st.caption(
+        f"Format: **{actual_fmt.title()}** | Age Group: **{test_pack['age_range']}** | "
+        f"Subjects: **{', '.join(s.upper() for s in test_pack['subjects_covered'])}**{today_note}"
+    )
+
+    # Reading passage card for Reading Test format
+    passage = test_pack.get("reading_passage")
+    if actual_fmt == "reading" and passage:
+        p_lang = subject_content_lang(passage["subject_id"], lang)
+        p_rtl = " rtl-urdu-block" if is_rtl_subject(passage["subject_id"], lang) else ""
+        st.markdown(
+            f'<div class="aitutor-card{p_rtl}">'
+            f'<strong>📖 {"مطالعہ کی عبارت:" if p_lang == "ur" else "Reading Passage:"} {passage["title_ur"] if p_lang == "ur" else passage["title_en"]}</strong><br/><br/>'
+            f'{passage["body_ur"] if p_lang == "ur" else passage["body_en"]}'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
     with st.form("ai_surprise_test_form"):
         answers: dict[str, str] = {}
@@ -81,17 +113,26 @@ def render_surprise_test_page(ctx: dict) -> None:
                 f'<em>({q["difficulty"]})</em></div>',
                 unsafe_allow_html=True,
             )
-            opts = q.get("options", [])
-            opt_keys = [o["key"] for o in opts]
-            opt_labels = {o["key"]: (o["ur"] if s_lang == "ur" else o["en"]) for o in opts}
-            chosen = st.radio(
-                f"surp_q_{q['id']}",
-                options=opt_keys,
-                format_func=lambda k, m=opt_labels: f"{k}: {m[k]}",
-                label_visibility="collapsed",
-                key=f"surp_ans_{st.session_state['surprise_nonce']}_{q['id']}",
-            )
-            answers[q["id"]] = chosen or ""
+            if q["question_type"] in ("mcq", "true_false"):
+                opts = q.get("options", [])
+                opt_keys = [o["key"] for o in opts]
+                opt_labels = {o["key"]: (o["ur"] if s_lang == "ur" else o["en"]) for o in opts}
+                chosen = st.radio(
+                    f"surp_q_{q['id']}",
+                    options=opt_keys,
+                    format_func=lambda k, m=opt_labels: f"{k}: {m[k]}",
+                    label_visibility="collapsed",
+                    key=f"surp_ans_{st.session_state['surprise_nonce']}_{q['id']}",
+                )
+                answers[q["id"]] = chosen or ""
+            else:
+                st.caption(t("advisory_warning", s_lang))
+                written_ans = st.text_area(
+                    "اپنا تحریری جواب لکھیں" if s_lang == "ur" else "Write your answer",
+                    key=f"surp_ans_{st.session_state['surprise_nonce']}_{q['id']}",
+                    height=100,
+                )
+                answers[q["id"]] = written_ans or ""
             st.divider()
 
         submitted = st.form_submit_button(
@@ -101,7 +142,15 @@ def render_surprise_test_page(ctx: dict) -> None:
         )
 
     if submitted:
-        summary = ScoringService.score_assessment(questions, answers, language=lang)
+        def _subj_eval(q_item: dict, text_ans: str, language: str) -> dict:
+            return orchestrator.evaluate_subjective_answer(session.user_id, q_item, text_ans, language=language)
+
+        summary = ScoringService.score_assessment(
+            questions,
+            answers,
+            subjective_evaluator=_subj_eval if actual_fmt == "written" else None,
+            language=lang,
+        )
         primary_sid = questions[0]["subject_id"]
         try:
             attempt = repo.save_assessment_attempt(
@@ -115,9 +164,9 @@ def render_surprise_test_page(ctx: dict) -> None:
                 objective_earned=summary.objective_earned,
                 objective_possible=summary.objective_possible,
                 objective_percentage=summary.objective_percentage,
-                subjective_count=0,
+                subjective_count=summary.subjective_count,
                 answers=[ga.__dict__ for ga in summary.graded_answers],
-                summary={"per_topic_scores": summary.per_topic_scores, "age_range": test_pack["age_range"], "surprise": True},
+                summary={"per_topic_scores": summary.per_topic_scores, "age_range": test_pack["age_range"], "format": actual_fmt},
             )
             for tid, tscore in summary.per_topic_scores.items():
                 ratio = (tscore["earned"] / tscore["possible"]) if tscore["possible"] > 0 else 0.0
@@ -129,7 +178,7 @@ def render_surprise_test_page(ctx: dict) -> None:
                     score_ratio=ratio,
                     correct_delta=int(tscore["correct"]),
                     total_delta=int(tscore["total"]),
-                    notes="AI Surprise Test",
+                    notes=f"AI Surprise Test ({actual_fmt})",
                 )
             repo.record_history(
                 session.user_id,
@@ -137,7 +186,7 @@ def render_surprise_test_page(ctx: dict) -> None:
                 None,
                 "quiz_completed",
                 "ai_led",
-                {"type": "surprise_test", "percentage": summary.objective_percentage},
+                {"type": f"surprise_{actual_fmt}", "percentage": summary.objective_percentage},
             )
             st.session_state["surprise_token"] = str(uuid.uuid4())
             st.session_state["surprise_nonce"] = str(uuid.uuid4())
@@ -147,15 +196,29 @@ def render_surprise_test_page(ctx: dict) -> None:
         except RepositoryError as exc:
             st.warning(f"Scored locally, but could not save to Supabase (ensure Migration 004 is run): {exc}")
 
-        st.success(
-            f"⚡ Surprise Test Result: **{summary.objective_earned} / {summary.objective_possible} ({summary.objective_percentage}%)**"
-        )
-        for idx, ga in enumerate(summary.graded_answers, start=1):
-            icon = "✅" if ga.is_correct else "❌"
-            st.markdown(f"**Q{idx} {icon}** — Score: `{ga.objective_score}/{ga.max_score}`")
-            st.caption(ga.explanation_ur if lang == "ur" else ga.explanation_en)
+        if summary.objective_possible > 0:
+            st.success(
+                f"⚡ Surprise {actual_fmt.title()} Result: **{summary.objective_earned} / {summary.objective_possible} ({summary.objective_percentage}%)**"
+            )
+        else:
+            st.success(f"⚡ Surprise Written Test Submitted! Review your advisory feedback below.")
 
-        # Immediately show updated improvement graph
+        for idx, ga in enumerate(summary.graded_answers, start=1):
+            if not ga.is_advisory_only:
+                icon = "✅" if ga.is_correct else "❌"
+                st.markdown(f"**Q{idx} {icon}** — Score: `{ga.objective_score}/{ga.max_score}`")
+                st.caption(ga.explanation_ur if lang == "ur" else ga.explanation_en)
+            else:
+                st.markdown(f"**Q{idx} (Written Response — Advisory Feedback)**")
+                fb = ga.advisory_feedback or {}
+                st.write(fb.get("feedback_text", ""))
+                st.caption(f"Model Explanation: {ga.explanation_ur if lang == 'ur' else ga.explanation_en}")
+
+        # Unique chart key prevents StreamlitDuplicateElementId!
         updated_attempts = repo.list_assessment_attempts(session.user_id)
         if updated_attempts:
-            st.plotly_chart(build_improvement_graph(updated_attempts, lang=lang), use_container_width=True)
+            st.plotly_chart(
+                build_improvement_graph(updated_attempts, lang=lang),
+                use_container_width=True,
+                key="surprise_improvement_chart_result",
+            )

@@ -34,10 +34,21 @@ def test_surprise_test_adapts_to_age_subjects_and_computes_improvement(tmp_path)
         },
     )
 
-    pack = surp.build_surprise_test(user.user_id, count=5, attempt_nonce="run-1")
+    pack = surp.build_surprise_test(user.user_id, count=5, attempt_nonce="run-1", test_format="quiz")
     assert pack["age_range"] == "14-17"
+    assert pack["test_format"] == "quiz"
     assert len(pack["questions"]) == 5
     assert set(pack["subjects_covered"]).issubset({"math", "physics", "computer_fundamentals"})
+
+    pack_written = surp.build_surprise_test(user.user_id, count=5, attempt_nonce="run-2", test_format="written")
+    assert pack_written["test_format"] == "written"
+    assert len(pack_written["questions"]) == 3
+    assert all(q["question_type"] == "short_answer" for q in pack_written["questions"])
+
+    pack_reading = surp.build_surprise_test(user.user_id, count=5, attempt_nonce="run-3", test_format="reading")
+    assert pack_reading["test_format"] == "reading"
+    assert pack_reading["reading_passage"] is not None
+    assert len(pack_reading["questions"]) == 3
 
     # Save two tests showing genuine improvement (+30%)
     repo.save_assessment_attempt(
