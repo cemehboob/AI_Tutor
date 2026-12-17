@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "diag_math_6_9_1",
+      "subject_id": "math",
+      "topic_id": "math_place_value",
+      "age_groups": ["6-9", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "What is 24 + 15?",
+      "prompt_ur": "24 + 15 کتنا ہوتا ہے؟",
+      "options": [
+        {"key": "A", "en": "38", "ur": "38"},
+        {"key": "B", "en": "39", "ur": "39"},
+        {"key": "C", "en": "40", "ur": "40"},
+        {"key": "D", "en": "35", "ur": "35"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "4 + 5 = 9 and 20 + 10 = 30, so 30 + 9 = 39.",
+      "explanation_ur": "4 + 5 = 9 اور 20 + 10 = 30، کل = 39۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_6_9_2",
+      "subject_id": "math",
+      "topic_id": "math_place_value",
+      "age_groups": ["6-9", "10-13"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "In the number 583, which digit is in the tens place?",
+      "prompt_ur": "عدد 583 میں کون سا ہندسہ دہائی کے مقام پر ہے؟",
+      "options": [
+        {"key": "A", "en": "5", "ur": "5"},
+        {"key": "B", "en": "8", "ur": "8"},
+        {"key": "C", "en": "3", "ur": "3"},
+        {"key": "D", "en": "0", "ur": "0"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "From the right: 3 is ones, 8 is tens, and 5 is hundreds.",
+      "explanation_ur": "دائیں طرف سے 3 اکائی، 8 دہائی اور 5 سینکڑہ ہے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_6_9_3",
+      "subject_id": "math",
+      "topic_id": "math_mult",
+      "age_groups": ["6-9", "10-13"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "If 1 box has 4 apples, how many apples are in 3 boxes?",
+      "prompt_ur": "اگر 1 ڈبے میں 4 سیب ہیں، تو 3 ڈبوں میں کتنے سیب ہوں گے؟",
+      "options": [
+        {"key": "A", "en": "7", "ur": "7"},
+        {"key": "B", "en": "10", "ur": "10"},
+        {"key": "C", "en": "12", "ur": "12"},
+        {"key": "D", "en": "16", "ur": "16"}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "3 groups of 4 is 3 × 4 = 12.",
+      "explanation_ur": "4 کے 3 گروہ یعنی 3 × 4 = 12۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_6_9_4",
+      "subject_id": "math",
+      "topic_id": "math_div",
+      "age_groups": ["6-9", "10-13"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "Share 15 sweets equally among 3 children. How many does each child get?",
+      "prompt_ur": "15 مٹھائیاں 3 بچوں میں برابر بانٹیں۔ ہر بچے کو کتنی ملیں گی؟",
+      "options": [
+        {"key": "A", "en": "3", "ur": "3"},
+        {"key": "B", "en": "4", "ur": "4"},
+        {"key": "C", "en": "5", "ur": "5"},
+        {"key": "D", "en": "6", "ur": "6"}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "15 ÷ 3 = 5.",
+      "explanation_ur": "15 ÷ 3 = 5۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_10_13_1",
+      "subject_id": "math",
+      "topic_id": "math_mult",
+      "age_groups": ["10-13", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "A shop sells 9 notebooks per hour. How many notebooks does it sell in 8 hours?",
+      "prompt_ur": "ایک دکان ہر گھنٹے 9 کاپیاں بیچتی ہے۔ 8 گھنٹوں میں کتنی کاپیاں بکیں گی؟",
+      "options": [
+        {"key": "A", "en": "63", "ur": "63"},
+        {"key": "B", "en": "72", "ur": "72"},
+        {"key": "C", "en": "81", "ur": "81"},
+        {"key": "D", "en": "64", "ur": "64"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "9 × 8 = 72.",
+      "explanation_ur": "9 × 8 = 72۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_10_13_2",
+      "subject_id": "math",
+      "topic_id": "math_div",
+      "age_groups": ["10-13", "14-17"],
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "prompt_en": "63 oranges are packed equally into 7 bags. How many oranges are in each bag?",
+      "prompt_ur": "63 مالٹے 7 تھیلوں میں برابر رکھے گئے۔ ہر تھیلے میں کتنے مالٹے ہیں؟",
+      "options": [
+        {"key": "A", "en": "7", "ur": "7"},
+        {"key": "B", "en": "8", "ur": "8"},
+        {"key": "C", "en": "9", "ur": "9"},
+        {"key": "D", "en": "10", "ur": "10"}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "63 ÷ 7 = 9 because 9 × 7 = 63.",
+      "explanation_ur": "63 ÷ 7 = 9 کیونکہ 9 × 7 = 63۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_10_13_3",
+      "subject_id": "math",
+      "topic_id": "math_frac",
+      "age_groups": ["10-13", "14-17", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "prompt_en": "What is 2/7 + 3/7?",
+      "prompt_ur": "2/7 + 3/7 کس کے برابر ہے؟",
+      "options": [
+        {"key": "A", "en": "5/14", "ur": "5/14"},
+        {"key": "B", "en": "5/7", "ur": "5/7"},
+        {"key": "C", "en": "6/7", "ur": "6/7"},
+        {"key": "D", "en": "1/7", "ur": "1/7"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "Add numerators (2 + 3 = 5) and keep the denominator 7: 5/7.",
+      "explanation_ur": "شمار کنندہ جمع کریں (2 + 3 = 5) اور مخرج 7 رکھیں: 5/7۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_14_18_1",
+      "subject_id": "math",
+      "topic_id": "math_pct",
+      "age_groups": ["14-17", "18+", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "prompt_en": "A book costs Rs. 600 and has a 25% discount. What is the final price?",
+      "prompt_ur": "ایک کتاب کی قیمت 600 روپے ہے اور 25% رعایت ہے۔ حتمی قیمت کیا ہوگی؟",
+      "options": [
+        {"key": "A", "en": "Rs. 400", "ur": "400 روپے"},
+        {"key": "B", "en": "Rs. 450", "ur": "450 روپے"},
+        {"key": "C", "en": "Rs. 500", "ur": "500 روپے"},
+        {"key": "D", "en": "Rs. 550", "ur": "550 روپے"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "25% of 600 is 150, so 600 - 150 = Rs. 450.",
+      "explanation_ur": "600 کا 25% برابر 150 روپے ہے، اس لیے 600 - 150 = 450 روپے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_14_18_2",
+      "subject_id": "math",
+      "topic_id": "math_pct",
+      "age_groups": ["14-17", "18+"],
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "prompt_en": "If a student scores 18 out of 20 on a quiz, what is the percentage score?",
+      "prompt_ur": "اگر ایک طالب علم 20 میں سے 18 نمبر حاصل کرے، تو یہ کتنے فیصد بنتے ہیں؟",
+      "options": [
+        {"key": "A", "en": "80%", "ur": "80%"},
+        {"key": "B", "en": "85%", "ur": "85%"},
+        {"key": "C", "en": "90%", "ur": "90%"},
+        {"key": "D", "en": "95%", "ur": "95%"}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "18/20 = 90/100 = 90%.",
+      "explanation_ur": "18/20 = 90/100 = 90%۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_math_14_18_3",
+      "subject_id": "math",
+      "topic_id": "math_frac",
+      "age_groups": ["14-17", "18+"],
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "prompt_en": "Which fraction is equivalent to 3/4?",
+      "prompt_ur": "کون سی کسر 3/4 کے مساوی ہے؟",
+      "options": [
+        {"key": "A", "en": "6/10", "ur": "6/10"},
+        {"key": "B", "en": "9/12", "ur": "9/12"},
+        {"key": "C", "en": "4/6", "ur": "4/6"},
+        {"key": "D", "en": "5/8", "ur": "5/8"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "Multiply numerator and denominator of 3/4 by 3 to get 9/12.",
+      "explanation_ur": "3/4 کے شمار کنندہ اور مخرج کو 3 سے ضرب دیں تو 9/12 ملتا ہے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_eng_6_9_1",
+      "subject_id": "english",
+      "topic_id": "eng_nouns_pronouns",
+      "age_groups": ["6-9", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "Which word is a naming word (noun)?",
+      "prompt_ur": "ان میں سے کون سا لفظ اسم (Noun) ہے؟",
+      "options": [
+        {"key": "A", "en": "run", "ur": "run"},
+        {"key": "B", "en": "happy", "ur": "happy"},
+        {"key": "C", "en": "school", "ur": "school"},
+        {"key": "D", "en": "fast", "ur": "fast"}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "'school' is the name of a place, so it is a noun.",
+      "explanation_ur": "'school' ایک جگہ کا نام ہے، اس لیے یہ اسم ہے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_eng_6_9_2",
+      "subject_id": "english",
+      "topic_id": "eng_nouns_pronouns",
+      "age_groups": ["6-9", "10-13"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "Choose the right pronoun: 'Sara is my friend. ___ likes reading.'",
+      "prompt_ur": "درست ضمیر چنیں: 'Sara is my friend. ___ likes reading.'",
+      "options": [
+        {"key": "A", "en": "He", "ur": "He"},
+        {"key": "B", "en": "She", "ur": "She"},
+        {"key": "C", "en": "They", "ur": "They"},
+        {"key": "D", "en": "It", "ur": "It"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "Sara is a girl (singular female), so we use 'She'.",
+      "explanation_ur": "سارہ واحد مونث ہے، اس لیے 'She' استعمال ہوگا۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_eng_10_13_1",
+      "subject_id": "english",
+      "topic_id": "eng_verbs_present",
+      "age_groups": ["6-9", "10-13", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "Choose the correct verb: 'The sun ___ in the east.'",
+      "prompt_ur": "درست فعل منتخب کریں: 'The sun ___ in the east.'",
+      "options": [
+        {"key": "A", "en": "rise", "ur": "rise"},
+        {"key": "B", "en": "rises", "ur": "rises"},
+        {"key": "C", "en": "rising", "ur": "rising"},
+        {"key": "D", "en": "rose", "ur": "rose"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "'The sun' is singular (it), so Simple Present Tense uses 'rises'.",
+      "explanation_ur": "'The sun' واحد ہے، اس لیے Simple Present میں 'rises' آئے گا۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_eng_10_13_2",
+      "subject_id": "english",
+      "topic_id": "eng_verbs_present",
+      "age_groups": ["10-13", "14-17"],
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "prompt_en": "Which sentence is grammatically correct?",
+      "prompt_ur": "کون سا انگریزی جملہ گرامر کے لحاظ سے درست ہے؟",
+      "options": [
+        {"key": "A", "en": "We goes to the market.", "ur": "We goes to the market."},
+        {"key": "B", "en": "He play cricket daily.", "ur": "He play cricket daily."},
+        {"key": "C", "en": "They study together every evening.", "ur": "They study together every evening."},
+        {"key": "D", "en": "She write neat notes.", "ur": "She write neat notes."}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "With plural 'They', we use the base verb 'study'.",
+      "explanation_ur": "'They' کے ساتھ اصل فعل 'study' استعمال ہوتا ہے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_eng_14_18_1",
+      "subject_id": "english",
+      "topic_id": "eng_reading_comp",
+      "age_groups": ["10-13", "14-17", "18+", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "prompt_en": "Read: 'Clean drinking water prevents many illnesses, so the village repaired its hand pump.' What was the main reason for repairing the pump?",
+      "prompt_ur": "پڑھیں: 'Clean drinking water prevents many illnesses, so the village repaired its hand pump.' ہینڈ پمپ مرمت کرنے کی اصل وجہ کیا تھی؟",
+      "options": [
+        {"key": "A", "en": "To sell water", "ur": "پانی بیچنے کے لیے"},
+        {"key": "B", "en": "To prevent illnesses with clean water", "ur": "صاف پانی کے ذریعے بیماریوں سے بچاؤ"},
+        {"key": "C", "en": "To build a road", "ur": "سڑک بنانے کے لیے"},
+        {"key": "D", "en": "To water flowers only", "ur": "صرف پھولوں کو پانی دینے کے لیے"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "The passage explains clean drinking water prevents illnesses.",
+      "explanation_ur": "عبارت میں لکھا ہے کہ صاف پانی بیماریوں سے بچاتا ہے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_eng_14_18_2",
+      "subject_id": "english",
+      "topic_id": "eng_reading_comp",
+      "age_groups": ["14-17", "18+"],
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "prompt_en": "Read: 'Although the road was muddy after rain, Farhan arrived early by leaving home twenty minutes ahead of time.' How did Farhan arrive early?",
+      "prompt_ur": "پڑھیں: 'Although the road was muddy after rain, Farhan arrived early by leaving home twenty minutes ahead of time.' فرحان جلدی کیسے پہنچا؟",
+      "options": [
+        {"key": "A", "en": "The rain stopped", "ur": "بارش رک گئی"},
+        {"key": "B", "en": "He left home twenty minutes early", "ur": "وہ گھر سے بیس منٹ پہلے نکلا"},
+        {"key": "C", "en": "He took a different city", "ur": "اس نے شہر بدل لیا"},
+        {"key": "D", "en": "He stayed at home", "ur": "وہ گھر پر رہا"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "The sentence states he arrived early 'by leaving home twenty minutes ahead of time'.",
+      "explanation_ur": "جملے میں واضح ہے کہ وہ بیس منٹ پہلے گھر سے نکلا۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_urdu_6_9_1",
+      "subject_id": "urdu",
+      "topic_id": "urdu_words_sounds",
+      "age_groups": ["6-9", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "Which word is formed by joining گ + ھ + ر?",
+      "prompt_ur": "گ + ھ + ر کو جوڑنے سے کون سا لفظ بنتا ہے؟",
+      "options": [
+        {"key": "A", "en": "گھر", "ur": "گھر"},
+        {"key": "B", "en": "شہر", "ur": "شہر"},
+        {"key": "C", "en": "نہر", "ur": "نہر"},
+        {"key": "D", "en": "بھر", "ur": "بھر"}
+      ],
+      "correct_answer": "A",
+      "explanation_en": "Joining گ + ھ + ر forms گھر (home).",
+      "explanation_ur": "گ + ھ + ر کو جوڑنے سے 'گھر' بنتا ہے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_urdu_6_9_2",
+      "subject_id": "urdu",
+      "topic_id": "urdu_words_sounds",
+      "age_groups": ["6-9", "10-13"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "Which of these is one of the nine non-connector letters (شرارتی نو)?",
+      "prompt_ur": "درج ذیل میں سے کون سا حرف 'شرارتی نو' میں شامل ہے؟",
+      "options": [
+        {"key": "A", "en": "ب", "ur": "ب"},
+        {"key": "B", "en": "س", "ur": "س"},
+        {"key": "C", "en": "ر", "ur": "ر"},
+        {"key": "D", "en": "م", "ur": "م"}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "'ر' never connects to the letter that follows it.",
+      "explanation_ur": "'ر' اپنے بعد آنے والے حرف سے نہیں جڑتا۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_urdu_10_13_1",
+      "subject_id": "urdu",
+      "topic_id": "urdu_ism_fail",
+      "age_groups": ["6-9", "10-13", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "prompt_en": "In 'بچے کتاب پڑھتے ہیں', which word is an Ism (noun)?",
+      "prompt_ur": "جملہ 'بچے کتاب پڑھتے ہیں' میں اسم کون سا ہے؟",
+      "options": [
+        {"key": "A", "en": "پڑھتے", "ur": "پڑھتے"},
+        {"key": "B", "en": "ہیں", "ur": "ہیں"},
+        {"key": "C", "en": "کتاب", "ur": "کتاب"},
+        {"key": "D", "en": "کوئی نہیں", "ur": "کوئی نہیں"}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "'کتاب' (book) is the name of a thing, so it is an Ism (noun).",
+      "explanation_ur": "'کتاب' ایک چیز کا نام ہے، اس لیے یہ اسم ہے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_urdu_10_13_2",
+      "subject_id": "urdu",
+      "topic_id": "urdu_ism_fail",
+      "age_groups": ["10-13", "14-17", "18+"],
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "prompt_en": "In 'کسان کھیت میں ہل چلاتا ہے', which phrase is the Fail (verb)?",
+      "prompt_ur": "جملہ 'کسان کھیت میں ہل چلاتا ہے' میں فعل کون سا ہے؟",
+      "options": [
+        {"key": "A", "en": "کسان", "ur": "کسان"},
+        {"key": "B", "en": "کھیت", "ur": "کھیت"},
+        {"key": "C", "en": "چلاتا ہے", "ur": "چلاتا ہے"},
+        {"key": "D", "en": "میں", "ur": "میں"}
+      ],
+      "correct_answer": "C",
+      "explanation_en": "'چلاتا ہے' shows the action, so it is the Fail (verb).",
+      "explanation_ur": "'چلاتا ہے' کام کو ظاہر کرتا ہے، اس لیے یہ فعل ہے۔",
+      "points": 1.0
+    },
+    {
+      "id": "diag_urdu_14_18_1",
+      "subject_id": "urdu",
+      "topic_id": "urdu_jumla_sazi",
+      "age_groups": ["10-13", "14-17", "18+", "prefer_not_to_say"],
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "prompt_en": "Choose the grammatically correct Urdu sentence:",
+      "prompt_ur": "درست ترتیب والا اردو جملہ منتخب کریں:",
+      "options": [
+        {"key": "A", "en": "کرتی ہے محنت آمنہ روزانہ۔", "ur": "کرتی ہے محنت آمنہ روزانہ۔"},
+        {"key": "B", "en": "آمنہ روزانہ محنت کرتی ہے۔", "ur": "آمنہ روزانہ محنت کرتی ہے۔"},
+        {"key": "C", "en": "محنت ہے آمنہ کرتی روزانہ۔", "ur": "محنت ہے آمنہ کرتی روزانہ۔"},
+        {"key": "D", "en": "روزانہ ہے کرتی محنت آمنہ۔", "ur": "روزانہ ہے کرتی محنت آمنہ۔"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "Standard Urdu follows Subject + Adverb/Object + Verb order: 'آمنہ روزانہ محنت کرتی ہے۔'",
+      "explanation_ur": "درست اردو ترتیب فاعل + مفعول + فعل ہے: 'آمنہ روزانہ محنت کرتی ہے۔'",
+      "points": 1.0
+    },
+    {
+      "id": "diag_urdu_14_18_2",
+      "subject_id": "urdu",
+      "topic_id": "urdu_jumla_sazi",
+      "age_groups": ["14-17", "18+"],
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "prompt_en": "عبارت: 'درخت ہوا کو صاف رکھتے ہیں اور گرمی میں سایہ دیتے ہیں۔' اس عبارت کا مرکزی خیال کیا ہے؟",
+      "prompt_ur": "عبارت: 'درخت ہوا کو صاف رکھتے ہیں اور گرمی میں سایہ دیتے ہیں۔' اس عبارت کا مرکزی خیال کیا ہے؟",
+      "options": [
+        {"key": "A", "en": "درخت صرف لکڑی کے لیے ہوتے ہیں", "ur": "درخت صرف لکڑی کے لیے ہوتے ہیں"},
+        {"key": "B", "en": "درخت ماحول اور انسانوں کے لیے بہت مفید ہیں", "ur": "درخت ماحول اور انسانوں کے لیے بہت مفید ہیں"},
+        {"key": "C", "en": "گرمی میں بارش نہیں ہوتی", "ur": "گرمی میں بارش نہیں ہوتی"},
+        {"key": "D", "en": "ہوا ہمیشہ تیز چلتی ہے", "ur": "ہوا ہمیشہ تیز چلتی ہے"}
+      ],
+      "correct_answer": "B",
+      "explanation_en": "The passage highlights how trees clean the air and provide shade.",
+      "explanation_ur": "عبارت میں درختوں کے ماحولیاتی اور انسانی فوائد بیان کیے گئے ہیں۔",
+      "points": 1.0
+    }
+  ]
+}

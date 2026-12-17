@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import random
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,7 @@ class CurriculumService:
         self.seed_dir = seed_dir
         self._catalog = load_subjects_catalog(seed_dir)
         self._base_subject_data: dict[str, dict[str, Any]] = {}
+        self._diagnostic_bank: list[dict[str, Any]] = []
         self._load_seed_files()
 
     def _load_seed_files(self) -> None:
@@ -27,6 +29,10 @@ class CurriculumService:
             if seed_file and (self.seed_dir / seed_file).exists():
                 with (self.seed_dir / seed_file).open("r", encoding="utf-8") as fh:
                     self._base_subject_data[subj["id"]] = json.load(fh)
+        bank_path = self.seed_dir / "diagnostic_bank.json"
+        if bank_path.exists():
+            with bank_path.open("r", encoding="utf-8") as fh:
+                self._diagnostic_bank = json.load(fh).get("questions", [])
 
     def _get_overrides(self) -> dict[str, dict[str, Any]]:
         if self.repo is None:
@@ -86,6 +92,7 @@ class CurriculumService:
             for q in topic.get("questions", []):
                 if q.get("is_diagnostic", False):
                     q_copy = copy.deepcopy(q)
+                    q_copy["subject_id"] = subject_id
                     q_copy["topic_id"] = topic["id"]
                     q_copy["topic_title_en"] = topic["title_en"]
                     q_copy["topic_title_ur"] = topic["title_ur"]
@@ -96,12 +103,100 @@ class CurriculumService:
                 for q in topic.get("questions", []):
                     if q["question_type"] in ("mcq", "true_false"):
                         q_copy = copy.deepcopy(q)
+                        q_copy["subject_id"] = subject_id
                         q_copy["topic_id"] = topic["id"]
                         q_copy["topic_title_en"] = topic["title_en"]
                         q_copy["topic_title_ur"] = topic["title_ur"]
                         questions.append(q_copy)
                         break
         return questions
+
+    def get_age_adaptive_diagnostic_questions(
+        self,
+        subject_ids: list[str],
+        age_range: str = "10-13",
+        user_seed: str = "",
+        questions_per_subject: int = 3,
+    ) -> list[dict[str, Any]]:
+        """Build a unique, age-appropriate, multi-subject diagnostic for a learner.
+
+        Combines the age-tagged diagnostic bank and published topic diagnostic items,
+        prioritizing questions matched to the learner's age_range and shuffling with a
+        user/attempt-specific seed so different learners receive different questions.
+        """
+        rng = random.Random(user_seed or None)
+        age = age_range if age_range in ("6-9", "10-13", "14-17", "18+", "prefer_not_to_say") else "10-13"
+        selected_all: list[dict[str, Any]] = []
+
+        for sid in subject_ids:
+            subj = self.get_subject(sid)
+            if not subj or subj.get("content_readiness") != "populated":
+                continue
+
+            # Gather age-matched pool from diagnostic_bank.json
+            bank_exact = [
+                copy.deepcopy(q)
+                for q in self._diagnostic_bank
+                if q.get("subject_id") == sid and age in q.get("age_groups", [])
+            ]
+            bank_other = [
+                copy.deepcopy(q)
+                for q in self._diagnostic_bank
+                if q.get("subject_id") == sid and age not in q.get("age_groups", [])
+            ]
+            # Also include published topic diagnostic questions as supplementary pool
+            topic_qs = self.get_diagnostic_questions(sid)
+            # Filter topic_qs by rough age-appropriate difficulty
+            preferred_diffs = {
+                "6-9": {"beginner"},
+                "10-13": {"beginner", "intermediate"},
+                "14-17": {"intermediate", "advanced"},
+                "18+": {"intermediate", "advanced"},
+                "prefer_not_to_say": {"beginner", "intermediate"},
+            }[age]
+            topic_exact = [q for q in topic_qs if q.get("difficulty", "beginner") in preferred_diffs]
+            topic_other = [q for q in topic_qs if q.get("difficulty", "beginner") not in preferred_diffs]
+
+            rng.shuffle(bank_exact)
+            rng.shuffle(topic_exact)
+            rng.shuffle(bank_other)
+            rng.shuffle(topic_other)
+
+            combined = bank_exact + topic_exact + bank_other + topic_other
+            chosen: list[dict[str, Any]] = []
+            seen_ids: set[str] = set()
+            seen_topics: set[str] = set()
+
+            # First pass: maximize topic diversity within the subject
+            for q in combined:
+                if q["id"] in seen_ids:
+                    continue
+                if q["topic_id"] not in seen_topics:
+                    q["subject_id"] = sid
+                    q["subject_name_en"] = subj["name_en"]
+                    q["subject_name_ur"] = subj["name_ur"]
+                    chosen.append(q)
+                    seen_ids.add(q["id"])
+                    seen_topics.add(q["topic_id"])
+                if len(chosen) >= questions_per_subject:
+                    break
+
+            # Second pass: fill remaining slots if needed
+            if len(chosen) < questions_per_subject:
+                for q in combined:
+                    if q["id"] in seen_ids:
+                        continue
+                    q["subject_id"] = sid
+                    q["subject_name_en"] = subj["name_en"]
+                    q["subject_name_ur"] = subj["name_ur"]
+                    chosen.append(q)
+                    seen_ids.add(q["id"])
+                    if len(chosen) >= questions_per_subject:
+                        break
+
+            selected_all.extend(chosen)
+
+        return selected_all
 
     def admin_update_topic(
         self,

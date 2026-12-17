@@ -169,6 +169,31 @@ def main() -> int:
                         {"topic_id": topic["id"], "prerequisite_topic_id": prereq}
                     ).execute()
 
+    # Seed age-adaptive diagnostic bank questions
+    bank_path = SEED_DIR / "diagnostic_bank.json"
+    if bank_path.exists():
+        with bank_path.open("r", encoding="utf-8") as fh:
+            bank_qs = json.load(fh).get("questions", [])
+        for idx, q in enumerate(bank_qs, start=1):
+            client.table("assessment_questions").upsert(
+                {
+                    "id": q["id"],
+                    "assessment_id": f"diagnostic_{q['subject_id']}",
+                    "topic_id": q["topic_id"],
+                    "question_type": q["question_type"],
+                    "difficulty": q["difficulty"],
+                    "prompt_en": q["prompt_en"],
+                    "prompt_ur": q["prompt_ur"],
+                    "options_json": q.get("options", []),
+                    "correct_answer": q.get("correct_answer"),
+                    "explanation_en": q.get("explanation_en", ""),
+                    "explanation_ur": q.get("explanation_ur", ""),
+                    "rubric_json": {},
+                    "points": q.get("points", 1.0),
+                    "sort_order": idx,
+                }
+            ).execute()
+
     print("Supabase curriculum seed completed successfully.")
     return 0
 

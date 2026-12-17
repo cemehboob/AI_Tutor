@@ -156,3 +156,25 @@ class LearningPlanService:
             {"action": decision, "version": plan["active_version"]},
         )
         return plan
+
+    def propose_multi_subject_plans(
+        self,
+        actor_user_id: str,
+        subject_ids: list[str],
+        per_topic_scores: dict[str, dict[str, float]] | None = None,
+        study_days_per_week: int = 5,
+    ) -> list[dict[str, Any]]:
+        """Generate personalized learning plans covering ALL selected populated subjects."""
+        plans: list[dict[str, Any]] = []
+        for sid in subject_ids:
+            subj = self.curriculum_service.get_subject(sid)
+            if not subj or subj.get("content_readiness") != "populated":
+                continue
+            plan = self.propose_plan_from_diagnostic(
+                actor_user_id=actor_user_id,
+                subject_id=sid,
+                per_topic_scores=per_topic_scores,
+                study_days_per_week=study_days_per_week,
+            )
+            plans.append(plan)
+        return plans

@@ -1,4 +1,4 @@
-"""Diagnostic Assessment & Personalized Learning Plan (Approve / Edit / Reject + Versioning)."""
+"""Age-Adaptive Multi-Subject Diagnostic Assessment & Full Personalized Learning Plan."""
 
 from __future__ import annotations
 
@@ -26,29 +26,63 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
         )
         return
 
-    st.header("🧭 " + ("تشخیصی جائزہ اور تعلیمی منصوبہ" if lang == "ur" else "Diagnostic Assessment & Learning Plan"))
+    st.header("🧭 " + ("تشخیصی جائزہ اور مکمل تعلیمی منصوبہ" if lang == "ur" else "Age-Adaptive Diagnostic & Full Learning Plan"))
 
-    populated_subjects = [s for s in curriculum.list_subjects() if s.get("content_readiness") == "populated"]
+    bundle = repo.get_profile_bundle(session.user_id, session.user_id)
+    sp = bundle.get("student_profile", {})
+    prefs = bundle.get("preferences", {})
+    age_range = sp.get("age_range") or "10-13"
+    study_days = int(prefs.get("study_days_per_week") or 5)
+    onboarding_subjects = list(prefs.get("subjects_of_interest") or ["math", "english", "urdu"])
+
+    all_subjects = curriculum.list_subjects()
+    populated_subjects = [s for s in all_subjects if s.get("content_readiness") == "populated"]
+    populated_ids = [s["id"] for s in populated_subjects]
     subj_map = {s["id"]: f"{s.get('icon', '📘')} {pick_lang(s, 'name', lang)}" for s in populated_subjects}
-    default_sid = st.session_state.get("selected_subject_id")
-    if default_sid not in subj_map:
-        default_sid = "math"
 
-    subject_id = st.selectbox(
-        "مضمون منتخب کریں" if lang == "ur" else "Select Subject",
-        options=list(subj_map.keys()),
-        index=list(subj_map.keys()).index(default_sid),
-        format_func=lambda sid: subj_map[sid],
+    # Pre-select ALL populated subjects the learner chose during onboarding
+    default_selected = [sid for sid in onboarding_subjects if sid in populated_ids]
+    if not default_selected:
+        default_selected = populated_ids  # Default to all populated MVP subjects (Math, English, Urdu)
+
+    structure_only_selected = [
+        pick_lang(s, "name", lang)
+        for s in all_subjects
+        if s["id"] in onboarding_subjects and s.get("content_readiness") != "populated"
+    ]
+
+    st.caption(
+        (f"عمر کی حد: **{age_range}** | سوالات آپ کی عمر اور منتخب مضامین کے مطابق خودکار طور پر تیار کیے جاتے ہیں۔")
+        if lang == "ur"
+        else f"Learner Age Group: **{age_range}** | Questions are tailored to your age group, randomized per learner/attempt, and cover all your selected subjects."
     )
-    st.session_state["selected_subject_id"] = subject_id
 
-    # Controlled two-step navigation so submitting the diagnostic auto-switches directly to the Plan view
+    selected_subject_ids = st.multiselect(
+        "تشخیص اور منصوبے کے مضامین" if lang == "ur" else "Subjects Included in Diagnostic & Learning Plan",
+        options=populated_ids,
+        default=st.session_state.get("diag_selected_subjects") or default_selected,
+        format_func=lambda sid: subj_map[sid],
+        key="diag_subjects_multiselect",
+    )
+    if not selected_subject_ids:
+        st.info("Please select at least one subject above." if lang == "en" else "براہِ کرم کم از کم ایک مضمون منتخب کریں۔")
+        return
+    st.session_state["diag_selected_subjects"] = selected_subject_ids
+
+    if structure_only_selected:
+        st.caption(
+            ("نوٹ: آپ کے دیگر منتخب مضامین (" + ", ".join(structure_only_selected) + ") ابھی ڈھانچے کے مرحلے میں ہیں اور اگلے نصابی مرحلے میں شامل کیے جائیں گے۔")
+            if lang == "ur"
+            else f"Note: Other subjects you picked ({', '.join(structure_only_selected)}) are currently Structure Only and will be added to diagnostics once their lessons are published."
+        )
+
+    # Controlled two-step navigation so submitting auto-opens the Personalized Learning Plan view
     if "diag_active_view" not in st.session_state:
         st.session_state["diag_active_view"] = "diagnostic"
 
     view_col1, view_col2 = st.columns(2)
     diag_label = "📝 " + ("1. تشخیصی جائزہ" if lang == "ur" else "1. Diagnostic Assessment")
-    plan_label = "📋 " + ("2. ذاتی تعلیمی منصوبہ" if lang == "ur" else "2. Personalized Learning Plan")
+    plan_label = "📋 " + ("2. مکمل تعلیمی منصوبہ" if lang == "ur" else "2. Full Personalized Learning Plan")
 
     if view_col1.button(
         diag_label,
@@ -70,24 +104,67 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
 
     st.divider()
 
-    # Show any just-completed diagnostic banner at the top of the plan view
-    just_completed = st.session_state.pop("diag_just_completed_msg", None)
-    if just_completed:
-        st.success(just_completed)
+    # Show full multi-subject diagnostic evaluation summary right at the top when transitioning to Plan view
+    eval_summary = st.session_state.pop("diag_eval_summary", None)
+    if eval_summary:
+        st.success(eval_summary["banner"])
+        per_subj = eval_summary.get("per_subject", {})
+        if per_subj:
+            cols = st.columns(len(per_subj))
+            for idx, (sid, sc) in enumerate(per_subj.items()):
+                cols[idx].metric(
+                    subj_map.get(sid, sid.upper()),
+                    f"{sc['percentage']}%",
+                    f"{sc['earned']}/{sc['possible']}",
+                )
 
+    # =========================================================================
+    # VIEW 1: AGE-ADAPTIVE MULTI-SUBJECT DIAGNOSTIC ASSESSMENT
+    # =========================================================================
     if st.session_state["diag_active_view"] == "diagnostic":
-        questions = curriculum.get_diagnostic_questions(subject_id)
-        if not questions:
-            st.info("No diagnostic questions available for this subject yet.")
-        else:
-            token_key = f"diag_token_{subject_id}"
-            if token_key not in st.session_state:
-                st.session_state[token_key] = str(uuid.uuid4())
+        attempt_nonce_key = "diag_attempt_nonce"
+        if attempt_nonce_key not in st.session_state:
+            st.session_state[attempt_nonce_key] = str(uuid.uuid4())
 
-            with st.form(f"diagnostic_form_{subject_id}"):
-                answers: dict[str, str] = {}
-                for idx, q in enumerate(questions, start=1):
-                    st.markdown(f"**Q{idx}. {pick_lang(q, 'prompt', lang)}**")
+        # Unique seed per (user_id + age_range + selected_subjects + attempt_nonce)
+        # Keeps questions stable across reruns during an attempt, but unique for every user & retake!
+        seed_str = f"{session.user_id}:{age_range}:{','.join(sorted(selected_subject_ids))}:{st.session_state[attempt_nonce_key]}"
+        questions = curriculum.get_age_adaptive_diagnostic_questions(
+            subject_ids=selected_subject_ids,
+            age_range=age_range,
+            user_seed=seed_str,
+            questions_per_subject=3,
+        )
+
+        if not questions:
+            st.info("No diagnostic questions available for the selected subjects.")
+            return
+
+        c_info, c_new = st.columns([3, 1])
+        c_info.caption(
+            f"کل سوالات: {len(questions)} ({len(selected_subject_ids)} مضامین)"
+            if lang == "ur"
+            else f"Total questions: {len(questions)} across {len(selected_subject_ids)} subject(s)"
+        )
+        if c_new.button("🔀 " + ("نئے سوالات" if lang == "ur" else "New Question Set"), use_container_width=True):
+            st.session_state[attempt_nonce_key] = str(uuid.uuid4())
+            st.rerun()
+
+        token_key = "diag_submission_token"
+        if token_key not in st.session_state:
+            st.session_state[token_key] = str(uuid.uuid4())
+
+        with st.form("multi_subject_diagnostic_form"):
+            answers: dict[str, str] = {}
+            q_num = 0
+            for sid in selected_subject_ids:
+                subj_qs = [q for q in questions if q["subject_id"] == sid]
+                if not subj_qs:
+                    continue
+                st.subheader(subj_map.get(sid, sid.upper()))
+                for q in subj_qs:
+                    q_num += 1
+                    st.markdown(f"**Q{q_num}. {pick_lang(q, 'prompt', lang)}** *(Difficulty: {q['difficulty']})*")
                     opts = q.get("options", [])
                     opt_keys = [o["key"] for o in opts]
                     opt_labels = {o["key"]: (o["ur"] if lang == "ur" else o["en"]) for o in opts}
@@ -96,38 +173,51 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
                         options=opt_keys,
                         format_func=lambda k, m=opt_labels: f"{k}: {m[k]}",
                         label_visibility="collapsed",
-                        key=f"diag_ans_{subject_id}_{q['id']}",
+                        key=f"diag_ans_{st.session_state[attempt_nonce_key]}_{q['id']}",
                     )
                     answers[q["id"]] = chosen or ""
                     st.divider()
 
-                submitted = st.form_submit_button(
-                    "تشخیصی جائزہ جمع کروائیں اور منصوبہ دیکھیں"
-                    if lang == "ur"
-                    else "Submit Diagnostic & View Personalized Plan",
-                    type="primary",
-                    use_container_width=True,
-                )
+            submitted = st.form_submit_button(
+                "مکمل تشخیص جمع کروائیں اور تعلیمی منصوبہ دیکھیں"
+                if lang == "ur"
+                else "Submit Full Diagnostic & View Complete Learning Plan",
+                type="primary",
+                use_container_width=True,
+            )
 
-            if submitted:
-                summary = ScoringService.score_assessment(questions, answers, language=lang)
-                try:
+        if submitted:
+            overall = ScoringService.score_assessment(questions, answers, language=lang)
+            base_token = st.session_state[token_key]
+            per_subject_breakdown: dict[str, dict[str, float]] = {}
+
+            try:
+                for sid in selected_subject_ids:
+                    subj_qs = [q for q in questions if q["subject_id"] == sid]
+                    if not subj_qs:
+                        continue
+                    subj_summary = ScoringService.score_assessment(subj_qs, answers, language=lang)
+                    per_subject_breakdown[sid] = {
+                        "earned": subj_summary.objective_earned,
+                        "possible": subj_summary.objective_possible,
+                        "percentage": subj_summary.objective_percentage,
+                    }
                     attempt = repo.save_assessment_attempt(
                         actor_user_id=session.user_id,
-                        assessment_id=f"diagnostic_{subject_id}",
-                        subject_id=subject_id,
+                        assessment_id=f"diagnostic_{sid}",
+                        subject_id=sid,
                         topic_id=None,
                         assessment_type="diagnostic",
-                        submission_token=st.session_state[token_key],
+                        submission_token=f"{base_token}_{sid}",
                         curriculum_version=1,
-                        objective_earned=summary.objective_earned,
-                        objective_possible=summary.objective_possible,
-                        objective_percentage=summary.objective_percentage,
+                        objective_earned=subj_summary.objective_earned,
+                        objective_possible=subj_summary.objective_possible,
+                        objective_percentage=subj_summary.objective_percentage,
                         subjective_count=0,
-                        answers=[ga.__dict__ for ga in summary.graded_answers],
-                        summary={"per_topic_scores": summary.per_topic_scores},
+                        answers=[ga.__dict__ for ga in subj_summary.graded_answers],
+                        summary={"per_topic_scores": subj_summary.per_topic_scores, "age_range": age_range},
                     )
-                    for tid, tscore in summary.per_topic_scores.items():
+                    for tid, tscore in subj_summary.per_topic_scores.items():
                         ratio = (tscore["earned"] / tscore["possible"]) if tscore["possible"] > 0 else 0.0
                         mastery_svc.record_evidence_and_recompute(
                             actor_user_id=session.user_id,
@@ -137,97 +227,120 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
                             score_ratio=ratio,
                             correct_delta=int(tscore["correct"]),
                             total_delta=int(tscore["total"]),
-                            notes="Diagnostic assessment",
+                            notes=f"Age-adaptive diagnostic ({age_range})",
                         )
                     repo.record_history(
                         session.user_id,
-                        subject_id,
+                        sid,
                         None,
                         "diagnostic_completed",
                         "ai_led",
-                        {"percentage": summary.objective_percentage},
+                        {"percentage": subj_summary.objective_percentage, "age_range": age_range},
                     )
-                    bundle = repo.get_profile_bundle(session.user_id, session.user_id)
-                    days = int(bundle["preferences"].get("study_days_per_week", 5))
-                    plan_svc.propose_plan_from_diagnostic(
-                        actor_user_id=session.user_id,
-                        subject_id=subject_id,
-                        per_topic_scores=summary.per_topic_scores,
-                        study_days_per_week=days,
-                    )
-                    # Rotate idempotency token and auto-open the Personalized Learning Plan view
-                    st.session_state[token_key] = str(uuid.uuid4())
-                    st.session_state["diag_just_completed_msg"] = (
-                        f"تشخیصی اسکور: {summary.objective_earned}/{summary.objective_possible} ({summary.objective_percentage}%) — آپ کا ذاتی تعلیمی منصوبہ نیچے تیار ہے۔"
+
+                # Generate complete personalized learning plans across ALL selected subjects
+                plan_svc.propose_multi_subject_plans(
+                    actor_user_id=session.user_id,
+                    subject_ids=selected_subject_ids,
+                    per_topic_scores=overall.per_topic_scores,
+                    study_days_per_week=study_days,
+                )
+
+                # Rotate tokens/nonce so any future retake gets brand-new questions
+                st.session_state[token_key] = str(uuid.uuid4())
+                st.session_state[attempt_nonce_key] = str(uuid.uuid4())
+                st.session_state["diag_eval_summary"] = {
+                    "banner": (
+                        f"مکمل تشخیصی نتیجہ: {overall.objective_earned}/{overall.objective_possible} ({overall.objective_percentage}%) — آپ کے تمام {len(selected_subject_ids)} منتخب مضامین کا ذاتی تعلیمی منصوبہ تیار ہے۔"
                         if lang == "ur"
-                        else f"Diagnostic Score: {summary.objective_earned}/{summary.objective_possible} ({summary.objective_percentage}%) — Your personalized learning plan is ready below."
-                    )
-                    st.session_state["diag_active_view"] = "plan"
-                    st.rerun()
-                except DuplicateSubmissionError:
-                    st.warning("This diagnostic submission was already recorded.")
+                        else f"Full Diagnostic Score: {overall.objective_earned}/{overall.objective_possible} ({overall.objective_percentage}%) — Your complete personalized learning plan across all {len(selected_subject_ids)} selected subject(s) is ready below."
+                    ),
+                    "per_subject": per_subject_breakdown,
+                }
+                st.session_state["diag_active_view"] = "plan"
+                st.rerun()
+            except DuplicateSubmissionError:
+                st.warning("This diagnostic submission was already recorded.")
         return
 
-    # --- View 2: Personalized Learning Plan ---
-    plan = repo.get_learning_plan(session.user_id, subject_id)
-    if not plan:
+    # =========================================================================
+    # VIEW 2: FULL MULTI-SUBJECT PERSONALIZED LEARNING PLAN
+    # =========================================================================
+    plans = [
+        p for sid in selected_subject_ids if (p := repo.get_learning_plan(session.user_id, sid)) is not None
+    ]
+
+    if not plans:
         st.info(
-            "ابھی کوئی تعلیمی منصوبہ نہیں بنا۔ پہلے تشخیصی جائزہ مکمل کریں یا نیا منصوبہ بنائیں۔"
+            "منتخب مضامین کے لیے ابھی تعلیمی منصوبہ نہیں بنا۔ پہلے تشخیصی جائزہ مکمل کریں یا ابتدائی منصوبہ بنائیں۔"
             if lang == "ur"
-            else "No learning plan exists yet for this subject. Complete the diagnostic assessment or generate an initial plan."
+            else "No learning plan exists yet for your selected subjects. Take the diagnostic assessment or generate plans now."
         )
         c_gen1, c_gen2 = st.columns(2)
         if c_gen1.button("📝 " + ("تشخیصی جائزہ لیں" if lang == "ur" else "Take Diagnostic First"), use_container_width=True):
             st.session_state["diag_active_view"] = "diagnostic"
             st.rerun()
-        if c_gen2.button("✨ " + ("ابتدائی منصوبہ بنائیں" if lang == "ur" else "Generate Initial Plan"), type="primary", use_container_width=True):
-            plan_svc.propose_plan_from_diagnostic(session.user_id, subject_id)
+        if c_gen2.button("✨ " + ("تمام مضامین کا منصوبہ بنائیں" if lang == "ur" else "Generate Plans for All Selected Subjects"), type="primary", use_container_width=True):
+            plan_svc.propose_multi_subject_plans(session.user_id, selected_subject_ids, study_days_per_week=study_days)
             st.rerun()
         return
 
-    st.markdown(f"**Status:** `{plan['status']}` | **Version:** `v{plan['active_version']}`")
-    st.info(plan["rationale_ur"] if lang == "ur" else plan["rationale_en"])
-
-    # Learner Approval / Edit / Reject controls
-    c1, c2, c3 = st.columns(3)
-    if c1.button("✅ " + ("منظور کریں" if lang == "ur" else "Approve Plan"), type="primary", use_container_width=True):
-        plan_svc.decide_plan(session.user_id, subject_id, "approved", learner_note="Approved by learner.")
-        st.success("Learning plan approved!")
-        st.rerun()
-    if c2.button("❌ " + ("مسترد کریں" if lang == "ur" else "Reject Plan"), use_container_width=True):
-        plan_svc.decide_plan(session.user_id, subject_id, "rejected", learner_note="Rejected by learner.")
-        st.warning("Learning plan marked as rejected. You can still learn in Student-Led mode or generate a new plan.")
-        st.rerun()
-    if c3.button("🔄 " + ("نیا منصوبہ تجویز کریں" if lang == "ur" else "Re-Generate Plan"), use_container_width=True):
-        plan_svc.propose_plan_from_diagnostic(session.user_id, subject_id)
-        st.rerun()
-
-    st.subheader("📅 " + ("منصوبے کی سرگرمیاں" if lang == "ur" else "Scheduled Activities"))
-    topic_lookup = {t_item["id"]: t_item for t_item in curriculum.list_all_topics(subject_id=subject_id)}
-
-    for act in plan.get("activities", []):
-        t_obj = topic_lookup.get(act["topic_id"], {})
-        t_title = pick_lang(t_obj, "title", lang) if t_obj else act["topic_id"]
-        col_a, col_b, col_c = st.columns([2.5, 1.2, 1.3])
-        col_a.write(
-            f"**{act['sequence_order']}. {t_title}** (`{act['activity_type']}`) — Target: `{act.get('recommended_date') or 'Flexible'}`"
-        )
-        new_status = col_b.selectbox(
-            f"status_{act['id']}",
-            options=["pending", "in_progress", "completed", "skipped", "revised"],
-            index=["pending", "in_progress", "completed", "skipped", "revised"].index(act["status"]),
-            label_visibility="collapsed",
-            key=f"act_st_{act['id']}",
-        )
-        if new_status != act["status"]:
-            repo.update_plan_activity_status(session.user_id, act["id"], new_status)
-            st.rerun()
-        if col_c.button("📖 " + ("کھولیں" if lang == "ur" else "Open"), key=f"open_act_{act['id']}", use_container_width=True):
-            st.session_state["selected_topic_id"] = act["topic_id"]
-            st.session_state["current_page"] = "assessments" if act["activity_type"] == "quiz" else "subjects"
+    # Top bar: Approve All Plans at once
+    if any(p["status"] != "approved" for p in plans):
+        if st.button(
+            "✅ " + ("تمام مضامین کے منصوبے منظور کریں" if lang == "ur" else f"Approve All {len(plans)} Subject Plans"),
+            type="primary",
+            use_container_width=True,
+            key="btn_approve_all_plans",
+        ):
+            for p in plans:
+                plan_svc.decide_plan(session.user_id, p["subject_id"], "approved", learner_note="Approved all subject plans.")
+            st.success("All learning plans approved!" if lang == "en" else "تمام تعلیمی منصوبے منظور کر لیے گئے!")
             st.rerun()
 
-    # Plan Version History
-    with st.expander("📜 " + ("منصوبے کے ورژن" if lang == "ur" else "Plan Version History")):
-        for v in plan.get("versions", []):
-            st.write(f"• **v{v['version_number']}** — `{v['status']}` ({v['created_at'][:16]}) — {v.get('learner_note', '')}")
+    for plan in plans:
+        sid = plan["subject_id"]
+        st.markdown(f"### {subj_map.get(sid, sid.upper())}")
+        st.markdown(f"**Status:** `{plan['status']}` | **Version:** `v{plan['active_version']}`")
+        st.info(plan.get("rationale_ur") if lang == "ur" else plan.get("rationale_en", ""))
+
+        c1, c2, c3 = st.columns(3)
+        if c1.button("✅ " + ("منظور کریں" if lang == "ur" else "Approve"), key=f"approve_{sid}", type="primary", use_container_width=True):
+            plan_svc.decide_plan(session.user_id, sid, "approved", learner_note="Approved by learner.")
+            st.rerun()
+        if c2.button("❌ " + ("مسترد کریں" if lang == "ur" else "Reject"), key=f"reject_{sid}", use_container_width=True):
+            plan_svc.decide_plan(session.user_id, sid, "rejected", learner_note="Rejected by learner.")
+            st.rerun()
+        if c3.button("🔄 " + ("دوبارہ بنائیں" if lang == "ur" else "Re-Generate"), key=f"regen_{sid}", use_container_width=True):
+            plan_svc.propose_plan_from_diagnostic(session.user_id, sid, study_days_per_week=study_days)
+            st.rerun()
+
+        topic_lookup = {t_item["id"]: t_item for t_item in curriculum.list_all_topics(subject_id=sid)}
+        for act in plan.get("activities", []):
+            t_obj = topic_lookup.get(act["topic_id"], {})
+            t_title = pick_lang(t_obj, "title", lang) if t_obj else act["topic_id"]
+            col_a, col_b, col_c = st.columns([2.5, 1.2, 1.3])
+            col_a.write(
+                f"**{act['sequence_order']}. {t_title}** (`{act['activity_type']}`) — Target: `{act.get('recommended_date') or 'Flexible'}`"
+            )
+            new_status = col_b.selectbox(
+                f"status_{act['id']}",
+                options=["pending", "in_progress", "completed", "skipped", "revised"],
+                index=["pending", "in_progress", "completed", "skipped", "revised"].index(act["status"]),
+                label_visibility="collapsed",
+                key=f"act_st_{act['id']}",
+            )
+            if new_status != act["status"]:
+                repo.update_plan_activity_status(session.user_id, act["id"], new_status)
+                st.rerun()
+            if col_c.button("📖 " + ("کھولیں" if lang == "ur" else "Open"), key=f"open_act_{act['id']}", use_container_width=True):
+                st.session_state["selected_subject_id"] = sid
+                st.session_state["selected_topic_id"] = act["topic_id"]
+                st.session_state["current_page"] = "assessments" if act["activity_type"] == "quiz" else "subjects"
+                st.rerun()
+
+        with st.expander("📜 " + ("ورژن ہسٹری" if lang == "ur" else f"Version History ({sid.upper()})")):
+            for v in plan.get("versions", []):
+                st.write(f"• **v{v['version_number']}** — `{v['status']}` ({str(v['created_at'])[:16]}) — {v.get('learner_note', '')}")
+
+        st.divider()
