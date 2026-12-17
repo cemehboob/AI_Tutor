@@ -86,7 +86,7 @@ def render_tutor_page(ctx: dict) -> None:
         default_tid = UNCLEAR_CONTEXT
         topic_disabled = True
     else:
-        subj_topics = curriculum.list_topics(selected_subj_id, include_unpublished=False)
+        subj_topics = curriculum.list_all_topics(subject_id=selected_subj_id, include_unpublished=False)
         t_lang = subject_content_lang(selected_subj_id, lang)
         topic_options = {UNCLEAR_CONTEXT: unclear_label}
         for t_item in subj_topics:

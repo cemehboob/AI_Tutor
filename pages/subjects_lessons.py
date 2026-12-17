@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import streamlit as st
 
+from components.simulation_studio import render_simulation_studio
 from services.i18n import is_rtl_subject, pick_lang, subject_content_lang, t
 
 
@@ -244,3 +245,6 @@ def render_subjects_lessons(ctx: dict) -> None:
     if b5.button("Next →", disabled=(topic_idx >= len(topic_ids) - 1), use_container_width=True):
         st.session_state["selected_topic_id"] = topic_ids[topic_idx + 1]
         st.rerun()
+
+    st.divider()
+    render_simulation_studio(topic=topic, subject=active_subj, ui_lang=lang)
