@@ -36,6 +36,13 @@ def test_simulation_generates_six_bilingual_scenes_for_all_styles():
             assert '<canvas id="simCanvas"></canvas>' in html_doc
             assert "speechSynthesis" in html_doc
             assert "MediaRecorder" in html_doc
+            assert "btnFullscreen" in html_doc
+            assert "drawProcessFlowStyle" in html_doc
+            assert "drawWorkedExampleStyle" in html_doc
+            assert "drawConceptCardsStyle" in html_doc
+            assert "drawQuickRecallStyle" in html_doc
+            assert "drawMathEqualGroupsLab" in html_doc
+            assert "audioB64" in html_doc
             if lang == "ur":
                 assert 'lang="ur"' in html_doc
                 assert "direction: rtl" in html_doc
@@ -50,7 +57,7 @@ def test_visual_archetype_and_style_recommendations_match_subjects():
     bio_topics = curr.list_all_topics(subject_id="biology")
     cell_topic = next((t for t in bio_topics if "cell" in t["title_en"].lower()), bio_topics[0])
     assert detect_visual_archetype("biology", cell_topic) == "cell"
-    assert recommend_style_for_topic("biology", cell_topic) == "process_flow"
+    assert recommend_style_for_topic("biology", cell_topic) == "visual_lab"
 
     # Math -> worked_example recommended
     math_topics = curr.list_all_topics(subject_id="math")

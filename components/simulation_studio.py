@@ -9,6 +9,7 @@ from services.i18n import pick_lang, subject_content_lang
 from services.simulation_service import (
     SIMULATION_STYLES,
     VISUAL_MODES,
+    attach_tts_audio_to_spec,
     build_simulation_html,
     build_simulation_spec,
     recommend_style_for_topic,
@@ -37,11 +38,20 @@ def render_simulation_studio(
         )
     with h2:
         if st.session_state[show_key]:
-            if st.button("👁️ " + ("اسٹوڈیو چھپائیں" if is_ur_ui else "Hide Studio"), key="btn_hide_sim_studio", use_container_width=True):
+            if st.button(
+                "👁️ " + ("اسٹوڈیو چھپائیں" if is_ur_ui else "Hide Studio"),
+                key="btn_hide_sim_studio",
+                use_container_width=True,
+            ):
                 st.session_state[show_key] = False
                 st.rerun()
         else:
-            if st.button("🎞️ " + ("اسٹوڈیو کھولیں" if is_ur_ui else "Open Studio"), key="btn_show_sim_studio", type="primary", use_container_width=True):
+            if st.button(
+                "🎞️ " + ("اسٹوڈیو کھولیں" if is_ur_ui else "Open Studio"),
+                key="btn_show_sim_studio",
+                type="primary",
+                use_container_width=True,
+            ):
                 st.session_state[show_key] = True
                 st.rerun()
 
@@ -58,8 +68,22 @@ def render_simulation_studio(
 
     rec_style = recommend_style_for_topic(sid, topic)
     mode_key = f"sim_mode_{tid}"
+    style_key_ss = f"sim_style_sel_{tid}"
+    lang_key_ss = f"sim_lang_sel_{tid}"
+    narr_key_ss = f"sim_narr_{tid}"
+    subs_key_ss = f"sim_subs_{tid}"
+
     if mode_key not in st.session_state:
         st.session_state[mode_key] = "2.5D"
+
+    # If user clicked a saved simulation pill on previous run, apply it cleanly before widgets mount
+    pending_restore = st.session_state.pop(f"sim_restore_{tid}", None)
+    if pending_restore:
+        st.session_state[mode_key] = pending_restore["visual_mode"]
+        st.session_state[style_key_ss] = pending_restore["style"]
+        st.session_state[lang_key_ss] = pending_restore["language"]
+        st.session_state[narr_key_ss] = pending_restore["narration"]
+        st.session_state[subs_key_ss] = pending_restore["subtitles"]
 
     # Controls container
     with st.container(border=True):
@@ -90,7 +114,7 @@ def render_simulation_studio(
                     f"{SIMULATION_STYLES[k]['ur' if is_ur_ui else 'en']}"
                     + (" ★" if k == rec_style else "")
                 ),
-                key=f"sim_style_sel_{tid}",
+                key=style_key_ss,
             )
 
         with c_lang:
@@ -100,36 +124,32 @@ def render_simulation_studio(
                 options=lang_options,
                 index=1 if default_sim_lang == "ur" else 0,
                 format_func=lambda lc: "English (English)" if lc == "en" else "اردو (Urdu)",
-                key=f"sim_lang_sel_{tid}",
+                key=lang_key_ss,
             )
 
         o1, o2, o3 = st.columns([1.2, 1.2, 1.4])
         with o1:
             narration_on = st.checkbox(
-                "آواز کی وضاحت (Browser TTS)" if is_ur_ui else "Voice Narration (Browser TTS)",
+                "آواز کی وضاحت (Natural Voice TTS)" if is_ur_ui else "Voice Narration (Natural Voice TTS)",
                 value=True,
-                key=f"sim_narr_{tid}",
+                key=narr_key_ss,
             )
         with o2:
             subtitles_on = st.checkbox(
                 "ہم وقت ساز ذیلی عنوانات" if is_ur_ui else "Synchronized Subtitles",
                 value=True,
-                key=f"sim_subs_{tid}",
+                key=subs_key_ss,
             )
         with o3:
             gen_clicked = st.button(
-                "✨ " + ("سیمولیشن تیار کریں" if is_ur_ui else "Generate Simulation"),
+                "✨ " + ("سیمولیشن تیار / محفوظ کریں" if is_ur_ui else "Generate & Save Simulation"),
                 type="primary",
                 use_container_width=True,
                 key=f"sim_gen_btn_{tid}",
             )
 
-    # Saved simulations history per topic in session state
-    saved_map: dict[str, list[dict]] = st.session_state.setdefault("saved_simulations_by_topic", {})
-    topic_saved = saved_map.setdefault(tid, [])
-    active_idx_key = f"sim_active_idx_{tid}"
-
-    current_cfg = {
+    # Current live configuration always reflects the user's selected controls immediately
+    active_cfg = {
         "visual_mode": st.session_state[mode_key],
         "style": selected_style,
         "language": selected_sim_lang,
@@ -137,36 +157,43 @@ def render_simulation_studio(
         "subtitles": subtitles_on,
     }
 
+    # Saved simulations history per topic in session state
+    saved_map: dict[str, list[dict]] = st.session_state.setdefault("saved_simulations_by_topic", {})
+    topic_saved = saved_map.setdefault(tid, [])
+
     if not topic_saved or gen_clicked:
-        # Avoid duplicate identical entry right on top
-        if not topic_saved or topic_saved[-1] != current_cfg:
-            topic_saved.append(current_cfg)
+        if not any(
+            s["visual_mode"] == active_cfg["visual_mode"]
+            and s["style"] == active_cfg["style"]
+            and s["language"] == active_cfg["language"]
+            for s in topic_saved
+        ):
+            topic_saved.append(dict(active_cfg))
             if len(topic_saved) > 6:
                 topic_saved[:] = topic_saved[-6:]
-        st.session_state[active_idx_key] = len(topic_saved) - 1
-
-    active_idx = min(st.session_state.get(active_idx_key, len(topic_saved) - 1), len(topic_saved) - 1)
-    active_cfg = topic_saved[active_idx]
 
     # Saved Simulations pills row
     if topic_saved:
-        pill_cols = st.columns([1.1] + [1.15] * len(topic_saved))
-        pill_cols[0].markdown(
-            f"**{'محفوظ شدہ:' if is_ur_ui else 'Saved Simulations:'}**"
-        )
+        pill_cols = st.columns([1.0] + [1.15] * len(topic_saved))
+        pill_cols[0].markdown(f"**{'محفوظ شدہ:' if is_ur_ui else 'Saved Simulations:'}**")
         for i, cfg in enumerate(topic_saved):
             short = SIMULATION_STYLES[cfg["style"]]["short"]
             lbl = f"#{i + 1} · {cfg['visual_mode']} · {cfg['language'].upper()} · {short}"
+            is_cur = (
+                cfg["visual_mode"] == active_cfg["visual_mode"]
+                and cfg["style"] == active_cfg["style"]
+                and cfg["language"] == active_cfg["language"]
+            )
             if pill_cols[i + 1].button(
                 lbl,
                 key=f"sim_saved_pill_{tid}_{i}",
-                type="primary" if i == active_idx else "secondary",
+                type="primary" if is_cur else "secondary",
                 use_container_width=True,
             ):
-                st.session_state[active_idx_key] = i
+                st.session_state[f"sim_restore_{tid}"] = dict(cfg)
                 st.rerun()
 
-    # Build & render HTML5 simulation
+    # Build spec and attach crisp cached gTTS MP3 audio for English & Urdu narration
     spec = build_simulation_spec(
         topic=topic,
         subject=subject,
@@ -176,8 +203,12 @@ def render_simulation_studio(
         narration_enabled=active_cfg["narration"],
         subtitles_enabled=active_cfg["subtitles"],
     )
+    if active_cfg["narration"]:
+        tts_cache: dict[str, str] = st.session_state.setdefault("sim_tts_cache", {})
+        attach_tts_audio_to_spec(spec, cache=tts_cache)
+
     sim_html = build_simulation_html(spec)
-    components.html(sim_html, height=645, scrolling=False)
+    components.html(sim_html, height=745, scrolling=False)
 
     # Download Offline Simulation (HTML)
     st.download_button(
@@ -185,5 +216,5 @@ def render_simulation_studio(
         data=sim_html.encode("utf-8"),
         file_name=f"ai_tutor_sim_{tid}_{active_cfg['language']}_{active_cfg['style']}.html",
         mime="text/html",
-        key=f"sim_dl_btn_{tid}_{active_idx}",
+        key=f"sim_dl_btn_{tid}_{active_cfg['style']}_{active_cfg['language']}_{active_cfg['visual_mode']}",
     )

@@ -1,13 +1,15 @@
-"""Bilingual Educational Simulation Studio Service (Zero-Cost, Client-Side HTML5 Canvas).
+"""Bilingual Educational Simulation Studio Service (Zero-Cost, Client-Side HTML5 Canvas + gTTS).
 
 Generates topic-tailored, interactive 2D / 2.5D / 3D animated educational simulations
-in English and Urdu (with RTL support, browser Web Speech TTS narration, synchronized
-subtitles, WebM video export, and standalone offline HTML download) for all 11 subjects
-and 220 curriculum topics.
+in English and Urdu (with RTL support, crisp gTTS MP3 narration with browser TTS fallback,
+synchronized subtitles, 5 distinct visual simulation styles, Fullscreen mode, WebM video
+export, and standalone offline HTML download) for all 11 subjects and 220 curriculum topics.
 """
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import html
 import json
 import re
@@ -20,36 +22,36 @@ SIMULATION_STYLES: dict[str, dict[str, str]] = {
         "en": "Process and Flow Sim",
         "ur": "عمل اور بہاؤ کی نقل (Process & Flow)",
         "short": "process flow",
-        "desc_en": "Step-by-step animated diagram showing how the concept works from Goal to Summary.",
-        "desc_ur": "مرحلہ وار متحرک خاکہ جو مقصد سے خلاصے تک تصور کو واضح کرتا ہے۔",
+        "desc_en": "6-stage animated flowchart pipeline showing how the concept flows from Goal to Summary.",
+        "desc_ur": "6 مراحل پر مشتمل متحرک فلو چارٹ جو مقصد سے خلاصے تک تصور کا بہاؤ دکھاتا ہے۔",
     },
     "worked_example": {
         "en": "Worked Example Walkthrough",
         "ur": "حل شدہ مثال کا مرحلہ وار جائزہ",
         "short": "worked example",
-        "desc_en": "Interactive step-by-step walkthrough of a real worked example from this lesson.",
-        "desc_ur": "سبق کی حقیقی مثال کا مرحلہ وار انٹرایکٹو حل۔",
+        "desc_en": "Split chalkboard solver walking step-by-step through a worked example from this lesson.",
+        "desc_ur": "مرحلہ وار بلیک بورڈ حل جو سبق کی مثال کو قدم بہ قدم واضح کرتا ہے۔",
     },
     "concept_cards": {
         "en": "Concept Cards",
         "ur": "تصوراتی کارڈز (Concept Cards)",
         "short": "concept cards",
-        "desc_en": "Animated visual flashcards highlighting core definitions, examples, and memory cues.",
-        "desc_ur": "متحرک فلیش کارڈز جو بنیادی تعریف، مثال اور یادداشت کے نکات دکھاتے ہیں۔",
+        "desc_en": "3D-stacked animated flashcards highlighting definitions, examples, mistakes, and memory cues.",
+        "desc_ur": "متحرک فلیش کارڈز جو بنیادی تعریف، مثال، احتیاط اور یادداشت کے نکات دکھاتے ہیں۔",
     },
     "visual_lab": {
         "en": "Interactive Visual Lab",
         "ur": "انٹرایکٹو بصری لیب (Visual Lab)",
         "short": "visual lab",
-        "desc_en": "Subject-tailored visual model (cell diagram, math bars, atom, circuit, timeline, or grammar).",
-        "desc_ur": "مضمون کے مطابق بصری ماڈل (خلیہ، ریاضی گراف، ایٹم، سرکٹ، ٹائم لائن یا گرامر)۔",
+        "desc_en": "Subject-tailored visual model (cell diagram, equal-groups math, atom, circuit, timeline, or grammar).",
+        "desc_ur": "مضمون کے مطابق بصری ماڈل (خلیہ، ریاضی گروپس، ایٹم، سرکٹ، ٹائم لائن یا گرامر)۔",
     },
     "quick_recall": {
         "en": "Story & Check-In Sim",
         "ur": "کہانی اور فوری جائزہ (Check-In Sim)",
         "short": "check-in sim",
-        "desc_en": "Guided visual story ending with an interactive self-check to lock in understanding.",
-        "desc_ur": "بصری کہانی اور آخر میں فوری خود احتسابی سوال تاکہ تصور پختہ ہو جائے۔",
+        "desc_en": "Guided storyboard walkthrough ending with a pause-and-think check-in and mastery trophy.",
+        "desc_ur": "بصری کہانی، درمیان میں سوچنے کا سوال اور آخر میں کامیابی کا خلاصہ۔",
     },
 }
 
@@ -74,10 +76,10 @@ class SimulationSpec:
 def recommend_style_for_topic(subject_id: str, topic: dict[str, Any] | None = None) -> str:
     """Return the most pedagogically effective default style for a subject/topic."""
     sid = (subject_id or "").lower()
-    if sid in ("math",):
+    if sid == "math":
         return "worked_example"
     if sid in ("biology", "chemistry", "general_science", "computer_fundamentals"):
-        return "process_flow"
+        return "visual_lab"
     if sid in ("english", "urdu", "islamiat", "pakistan_studies", "social_studies"):
         return "concept_cards"
     return "process_flow"
@@ -113,7 +115,7 @@ def detect_visual_archetype(subject_id: str, topic: dict[str, Any]) -> str:
         return "language"
     if sid in ("pakistan_studies", "social_studies", "islamiat"):
         return "timeline"
-    return "process_generic"
+    return "bio_cycle"
 
 
 def _split_sentences(text: str, max_parts: int = 4) -> list[str]:
@@ -125,14 +127,12 @@ def _split_sentences(text: str, max_parts: int = 4) -> list[str]:
         return [cleaned]
     if len(parts) <= max_parts:
         return parts
-    # Merge trailing sentences neatly
     merged = parts[: max_parts - 1]
     merged.append(" ".join(parts[max_parts - 1 :]))
     return merged
 
 
 def _extract_keywords(topic: dict[str, Any], lang: str) -> list[str]:
-    """Extract 4-6 short display labels from topic title, objectives, and explanation."""
     title = topic.get("title_ur" if lang == "ur" else "title_en", "")
     exp = topic.get("explanation_ur" if lang == "ur" else "explanation_en", "")
     objs = [
@@ -150,7 +150,6 @@ def _extract_keywords(topic: dict[str, Any], lang: str) -> list[str]:
         words = sent.split()
         if words:
             candidates.append(" ".join(words[:4])[:28])
-    # Deduplicate preserving order
     seen: set[str] = set()
     out: list[str] = []
     for c in candidates:
@@ -186,8 +185,10 @@ def build_simulation_spec(
     objectives = [o for o in objectives if o]
     examples = topic.get("examples", [])
     ex0 = examples[0] if examples else {}
-    ex_title = (ex0.get("title_ur" if sim_lang == "ur" else "title_en") or ("Worked Example" if sim_lang == "en" else "حل شدہ مثال"))
-    ex_content = (ex0.get("content_ur" if sim_lang == "ur" else "content_en") or explanation)
+    ex_title = ex0.get("title_ur" if sim_lang == "ur" else "title_en") or (
+        "حل شدہ مثال" if sim_lang == "ur" else "Worked Example"
+    )
+    ex_content = ex0.get("content_ur" if sim_lang == "ur" else "content_en") or explanation
 
     exp_parts = _split_sentences(explanation, 3)
     ex_parts = _split_sentences(ex_content, 3)
@@ -207,56 +208,56 @@ def build_simulation_spec(
 
     if sim_lang == "ur":
         pill_sets = {
-            "process_flow": ["1. مقصد", "2. اصول", "3. سیاق", "4. مثال", "5. نتیجہ", "6. خلاصہ"],
-            "worked_example": ["1. سوال", "2. اصول", "3. ترتیب", "4. حل", "5. جواب", "6. جانچ"],
-            "concept_cards": ["1. تعارف", "2. تعریف", "3. اہم نکتہ", "4. مثال", "5. احتیاط", "6. یادداشت"],
-            "visual_lab": ["1. مشاہدہ", "2. اجزاء", "3. عمل", "4. تجربہ", "5. نتیجہ", "6. خلاصہ"],
-            "quick_recall": ["1. کہانی", "2. تصور", "3. مثال", "4. سوچیں", "5. جواب", "6. مہارت"],
+            "process_flow": ["مقصد", "اصول", "سیاق", "مثال", "نتیجہ", "خلاصہ"],
+            "worked_example": ["سوال", "اصول", "ترتیب", "حل", "جواب", "جانچ"],
+            "concept_cards": ["تعارف", "تعریف", "اہم نکتہ", "مثال", "احتیاط", "یادداشت"],
+            "visual_lab": ["مشاہدہ", "اجزاء", "عمل", "تجربہ", "نتیجہ", "خلاصہ"],
+            "quick_recall": ["کہانی", "تصور", "مثال", "سوچیں", "جواب", "مہارت"],
         }
         title_prefixes = {
             "process_flow": [
-                "عمل کا جائزہ",
-                "بنیادی اصول اور ساخت",
-                "تصور کی گہرائی",
-                "عملی مثال کا آغاز",
-                "نتیجہ اور اطلاق",
-                "مکمل خلاصہ",
+                f"عمل کا جائزہ: {topic_title}",
+                f"بنیادی اصول: {topic_title}",
+                f"تصور کا سیاق: {topic_title}",
+                f"عملی مثال: {ex_title}",
+                f"نتیجہ اور اطلاق: {topic_title}",
+                f"مکمل خلاصہ: {topic_title}",
             ],
             "worked_example": [
                 f"مثال کی پہچان: {ex_title}",
-                "کون سا اصول لگے گا؟",
-                "مرحلہ 1: معلومات ترتیب دیں",
-                "مرحلہ 2: حل کا عمل",
-                "مرحلہ 3: حتمی جواب",
+                f"درست اصول کا انتخاب: {topic_title}",
+                "مرحلہ 1: دی گئی معلومات ترتیب دیں",
+                "مرحلہ 2: اصول کے مطابق حل کریں",
+                "مرحلہ 3: حتمی جواب حاصل کریں",
                 "جواب کی تصدیق اور خلاصہ",
             ],
             "concept_cards": [
-                "کارڈ 1: بنیادی مقصد",
-                "کارڈ 2: کلیدی تعریف",
-                "کارڈ 3: یہ کیوں اہم ہے؟",
-                "کارڈ 4: عملی مثال",
+                f"کارڈ 1: تعلیمی مقصد — {topic_title}",
+                f"کارڈ 2: کلیدی تعریف — {topic_title}",
+                "کارڈ 3: یہ تصور کیوں اہم ہے؟",
+                f"کارڈ 4: عملی مثال — {ex_title}",
                 "کارڈ 5: عام غلطی سے بچیں",
-                "کارڈ 6: فوری یادداشت",
+                "کارڈ 6: فوری یادداشت کا نکتہ",
             ],
             "visual_lab": [
-                "بصری لیب: تعارف",
+                f"بصری لیب: {topic_title}",
                 "اہم اجزاء کی پہچان",
-                "اجزاء کیسے کام کرتے ہیں؟",
-                "عملی مشاہدہ اور مثال",
-                "تبدیلی اور نتیجہ",
-                "لیب کا خلاصہ",
+                "اجزاء آپس میں کیسے کام کرتے ہیں؟",
+                f"عملی تجربہ: {ex_title}",
+                "مشاہدہ اور نتیجہ",
+                f"لیب کا خلاصہ: {topic_title}",
             ],
             "quick_recall": [
-                "روزمرہ زندگی سے تعلق",
-                "بنیادی تصور سمجھیں",
-                "مثال سے وضاحت",
-                "فوری سوچ کا سوال",
-                "درست وضاحت",
-                "آپ نے کیا سیکھا؟",
+                f"روزمرہ زندگی سے تعلق: {topic_title}",
+                f"بنیادی تصور سمجھیں: {topic_title}",
+                f"مثال سے وضاحت: {ex_title}",
+                "فوری سوچ کا سوال (Check-In)",
+                "درست جواب اور وضاحت",
+                f"کامیابی کا خلاصہ: {topic_title}",
             ],
         }
-        mistake_tip = f"احتیاط: {topic_title} کے مراحل کو ترتیب سے سمجھیں اور جلد بازی نہ کریں۔"
-        check_prompt = f"اپنے آپ سے پوچھیں: کیا آپ '{topic_title}' کی ایک مثال اپنے الفاظ میں بیان کر سکتے ہیں؟"
+        mistake_tip = f"احتیاط: {topic_title} کے مراحل کو ترتیب سے سمجھیں اور جلد بازی میں کوئی مرحلہ نہ چھوڑیں۔"
+        check_prompt = f"فوری سوال: کیا آپ '{topic_title}' کو اپنے الفاظ میں بیان کر کے ایک مثال دے سکتے ہیں؟"
     else:
         pill_sets = {
             "process_flow": ["1. Goal", "2. Rule", "3. Context", "4. Input", "5. Output", "6. Summary"],
@@ -307,8 +308,8 @@ def build_simulation_spec(
                 f"Mastery Summary: {topic_title}",
             ],
         }
-        mistake_tip = f"Watch out: Don't skip the core rule of {topic_title}—check each step against the worked example."
-        check_prompt = f"Quick check: Can you explain '{topic_title}' in one sentence and give your own example?"
+        mistake_tip = f"Watch out: Don't skip the core rule of {topic_title}—always check each step against the worked example."
+        check_prompt = f"Pause & Think: Can you explain '{topic_title}' in your own words and give one everyday example?"
 
     pills = pill_sets[style]
     titles = title_prefixes[style]
@@ -338,7 +339,8 @@ def build_simulation_spec(
                 "highlight_index": idx,
                 "keywords": keywords,
                 "example_title": ex_title,
-                "example_snippet": input_text[:160],
+                "example_snippet": ex_content[:180],
+                "audioB64": "",
             }
         )
 
@@ -357,8 +359,37 @@ def build_simulation_spec(
     )
 
 
+def attach_tts_audio_to_spec(
+    spec: SimulationSpec,
+    cache: dict[str, str] | None = None,
+) -> SimulationSpec:
+    """Attach free gTTS MP3 audio (base64) to each scene for reliable English & Urdu voice narration.
+
+    Falls back silently to empty string (browser Web Speech TTS) if offline or gTTS unavailable.
+    """
+    from services.voice_service import VoiceServiceError, synthesize_speech
+
+    audio_cache = cache if cache is not None else {}
+    for sc in spec.scenes:
+        text = (sc.get("narration") or "").strip()
+        if not text:
+            continue
+        ckey = f"{spec.language}:{hashlib.sha1(text.encode('utf-8')).hexdigest()[:16]}"
+        if ckey in audio_cache:
+            sc["audioB64"] = audio_cache[ckey]
+            continue
+        try:
+            mp3_bytes = synthesize_speech(text, language=spec.language)
+            b64 = base64.b64encode(mp3_bytes).decode("ascii")
+            audio_cache[ckey] = b64
+            sc["audioB64"] = b64
+        except (VoiceServiceError, Exception):
+            sc["audioB64"] = ""
+    return spec
+
+
 def build_simulation_html(spec: SimulationSpec) -> str:
-    """Build a complete, self-contained HTML5 Canvas + Web Speech TTS + WebM Export simulation."""
+    """Build a complete, self-contained HTML5 Canvas + gTTS/Web Speech + Fullscreen + WebM simulation."""
     is_ur = spec.language == "ur"
     style_meta = SIMULATION_STYLES.get(spec.style, SIMULATION_STYLES["process_flow"])
     style_short = style_meta["short"]
@@ -392,6 +423,7 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     subtitles_lbl = "ذیلی عنوان" if is_ur else "Subtitles"
     labels_lbl = "لیبلز" if is_ur else "Labels"
     export_lbl = "WebM محفوظ کریں" if is_ur else "Export WebM"
+    fs_lbl = "فل اسکرین" if is_ur else "Fullscreen"
     voice_lbl = "آواز کا انداز:" if is_ur else "VOICE PERSONA:"
     replay_lbl = "اس مرحلے کی آواز دوبارہ سنیں" if is_ur else "Replay Step Voice"
 
@@ -411,15 +443,25 @@ def build_simulation_html(spec: SimulationSpec) -> str:
   }}
   .studio-shell {{
     background: linear-gradient(180deg, #0d1b30 0%, #091426 100%);
-    border: 1px solid rgba(110, 168, 254, 0.22);
+    border: 1px solid rgba(110, 168, 254, 0.24);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 14px 36px rgba(6, 15, 32, 0.42);
+    display: flex;
+    flex-direction: column;
+  }}
+  .studio-shell:fullscreen {{
+    border-radius: 0;
+    height: 100vh;
+    justify-content: space-between;
+  }}
+  .studio-shell:fullscreen canvas#simCanvas {{
+    height: calc(100vh - 290px);
   }}
   .studio-header {{
-    padding: 14px 20px 10px 20px;
+    padding: 13px 20px 10px 20px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(12, 26, 48, 0.85);
+    background: rgba(12, 26, 48, 0.9);
   }}
   .header-meta {{
     display: flex;
@@ -429,7 +471,7 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     letter-spacing: 0.06em;
     color: #7cc4fa;
     font-weight: 700;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     flex-wrap: wrap;
     gap: 8px;
   }}
@@ -438,10 +480,10 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     font-weight: 600;
   }}
   .scene-title {{
-    font-size: 18px;
+    font-size: 17.5px;
     font-weight: 700;
     color: #ffffff;
-    line-height: 1.35;
+    line-height: 1.4;
     direction: {dir_attr};
     text-align: {"right" if is_ur else "left"};
   }}
@@ -460,7 +502,7 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 32px 6px 32px;
+    padding: 10px 32px 4px 32px;
     position: relative;
   }}
   .stepper-line {{
@@ -475,8 +517,8 @@ def build_simulation_html(spec: SimulationSpec) -> str:
   .step-dot {{
     position: relative;
     z-index: 1;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     border: 1.5px solid rgba(148, 163, 184, 0.45);
     background: #13233d;
@@ -502,28 +544,28 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     color: #e6fcf5;
   }}
   .stage-wrap {{
-    padding: 6px 18px 10px 18px;
+    padding: 6px 18px 8px 18px;
     position: relative;
   }}
   canvas#simCanvas {{
     width: 100%;
-    height: 350px;
+    height: 355px;
     display: block;
     border-radius: 12px;
     background: #0a1628;
   }}
   .subtitle-box {{
-    margin: 0 22px 12px 22px;
-    padding: 12px 18px;
+    margin: 0 20px 10px 20px;
+    padding: 11px 16px;
     border-radius: 10px;
-    background: rgba(5, 11, 22, 0.86);
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(5, 11, 22, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.2);
     color: #f1f5f9;
-    font-size: {"15px" if is_ur else "14px"};
-    line-height: {"1.85" if is_ur else "1.55"};
+    font-size: {"14.5px" if is_ur else "13.8px"};
+    line-height: {"1.85" if is_ur else "1.5"};
     text-align: center;
     direction: {dir_attr};
-    min-height: 54px;
+    min-height: 58px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -536,15 +578,15 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 10px 16px;
+    gap: 7px;
+    padding: 9px 14px;
     background: #081222;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }}
   .ctrl-group {{
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
   }}
   .cbtn {{
@@ -552,20 +594,21 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     color: #e2e8f0;
     border: 1px solid rgba(148, 163, 184, 0.25);
     border-radius: 8px;
-    padding: 6px 11px;
-    font-size: 12.5px;
+    padding: 6px 10px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     transition: all 0.18s ease;
   }}
-  .cbtn:hover {{
-    background: #223859;
-  }}
+  .cbtn:hover {{ background: #223859; }}
   .cbtn.play-btn {{
     background: #3b9eff;
     color: #05162b;
     border-color: #6bc0ff;
-    padding: 6px 16px;
+    padding: 6px 14px;
   }}
   .cbtn.mode-active {{
     background: #3b9eff;
@@ -597,8 +640,8 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     color: #e2e8f0;
     border: 1px solid rgba(148, 163, 184, 0.28);
     border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 12.5px;
+    padding: 6px 9px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
   }}
@@ -607,13 +650,13 @@ def build_simulation_html(spec: SimulationSpec) -> str:
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    padding: 9px 16px 12px 16px;
+    padding: 9px 14px 12px 14px;
     background: #060e1c;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     font-size: 12px;
     color: #7cc4fa;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }}
   .export-status {{
     font-size: 11.5px;
@@ -623,7 +666,7 @@ def build_simulation_html(spec: SimulationSpec) -> str:
 </style>
 </head>
 <body>
-<div class="studio-shell">
+<div id="studioShell" class="studio-shell">
   <div class="studio-header">
     <div class="header-meta">
       <span id="metaLeft">AI TUTOR {spec.visual_mode} SIMULATION · {subj_upper} · SCENE 1/6</span>
@@ -651,10 +694,16 @@ def build_simulation_html(spec: SimulationSpec) -> str:
 
   <div class="controls-bar">
     <div class="ctrl-group">
-      <button id="btnRestart" class="cbtn" title="Restart">↺</button>
-      <button id="btnPrev" class="cbtn" title="Previous">⏮</button>
+      <button id="btnRestart" class="cbtn" title="Restart">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button id="btnPrev" class="cbtn" title="Previous">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
       <button id="btnPlay" class="cbtn play-btn">▶ {play_lbl}</button>
-      <button id="btnNext" class="cbtn" title="Next">⏭</button>
+      <button id="btnNext" class="cbtn" title="Next">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+      </button>
     </div>
 
     <div class="ctrl-group">
@@ -674,6 +723,7 @@ def build_simulation_html(spec: SimulationSpec) -> str:
       <button id="btnSubtitles" class="cbtn pill-amber">💬 {subtitles_lbl}</button>
       <button id="btnLabels" class="cbtn pill-amber">🏷️ {labels_lbl}</button>
       <button id="btnExport" class="cbtn pill-teal">⬇ {export_lbl}</button>
+      <button id="btnFullscreen" class="cbtn" title="{fs_lbl}">⛶ {fs_lbl}</button>
     </div>
   </div>
 
@@ -703,9 +753,11 @@ const state = {{
   persona: "woman",
   t: 0,
   stepTimer: null,
+  activeAudio: null,
   recording: false
 }};
 
+const studioShell = document.getElementById("studioShell");
 const canvas = document.getElementById("simCanvas");
 const ctx = canvas.getContext("2d");
 const metaLeft = document.getElementById("metaLeft");
@@ -719,34 +771,111 @@ const btnSubtitles = document.getElementById("btnSubtitles");
 const btnLabels = document.getElementById("btnLabels");
 const exportStatus = document.getElementById("exportStatus");
 
+// Preload browser speechSynthesis voices
+if ("speechSynthesis" in window) {{
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}}
+
 function resizeCanvas() {{
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rect = canvas.getBoundingClientRect();
   canvas.width = Math.max(600, Math.floor(rect.width * dpr));
-  canvas.height = Math.floor(rect.height * dpr);
+  canvas.height = Math.max(280, Math.floor(rect.height * dpr));
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }}
 window.addEventListener("resize", resizeCanvas);
+document.addEventListener("fullscreenchange", () => setTimeout(resizeCanvas, 80));
 resizeCanvas();
 
-function speakStep(text) {{
-  if (!state.narration || !("speechSynthesis" in window)) return;
-  try {{
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = SIM.isUrdu ? "ur-PK" : "en-US";
-    const voices = window.speechSynthesis.getVoices() || [];
-    const targetPrefix = SIM.isUrdu ? "ur" : "en";
-    const matched = voices.filter(v => (v.lang || "").toLowerCase().startsWith(targetPrefix));
-    if (matched.length > 0) {{
-      if (state.persona === "man" && matched.length > 1) utter.voice = matched[1];
-      else utter.voice = matched[0];
+function stopVoice() {{
+  if (state.activeAudio) {{
+    try {{ state.activeAudio.pause(); state.activeAudio.currentTime = 0; }} catch (e) {{}}
+    state.activeAudio = null;
+  }}
+  if ("speechSynthesis" in window) {{
+    try {{ window.speechSynthesis.cancel(); }} catch (e) {{}}
+  }}
+}}
+
+function advanceAfterCurrent() {{
+  clearTimeout(state.stepTimer);
+  if (!state.playing) return;
+  state.stepTimer = setTimeout(() => {{
+    if (!state.playing) return;
+    if (state.step < SIM.scenes.length - 1) {{
+      state.step += 1;
+      syncUI(true);
+    }} else {{
+      state.playing = false;
+      syncUI(false);
     }}
-    if (state.persona === "woman") {{ utter.pitch = 1.1; utter.rate = 0.96 * state.speed; }}
-    else if (state.persona === "man") {{ utter.pitch = 0.86; utter.rate = 0.92 * state.speed; }}
-    else {{ utter.pitch = 1.18; utter.rate = 1.04 * state.speed; }}
-    window.speechSynthesis.speak(utter);
-  }} catch (e) {{}}
+  }}, 750);
+}}
+
+function speakStep(scene, autoAdvance) {{
+  stopVoice();
+  clearTimeout(state.stepTimer);
+
+  const fallbackTimer = () => {{
+    if (!autoAdvance || !state.playing) return;
+    const dur = Math.max(3000, Math.round(5400 / state.speed));
+    state.stepTimer = setTimeout(() => {{
+      if (!state.playing) return;
+      if (state.step < SIM.scenes.length - 1) {{
+        state.step += 1;
+        syncUI(true);
+      }} else {{
+        state.playing = false;
+        syncUI(false);
+      }}
+    }}, dur);
+  }};
+
+  if (!state.narration) {{
+    fallbackTimer();
+    return;
+  }}
+
+  // Primary: Crisp embedded gTTS MP3 audio (works identically for Urdu & English everywhere)
+  if (scene.audioB64) {{
+    try {{
+      const audio = new Audio("data:audio/mp3;base64," + scene.audioB64);
+      const personaMult = state.persona === "man" ? 0.93 : (state.persona === "friendly" ? 1.07 : 1.0);
+      audio.playbackRate = Math.min(2.0, Math.max(0.6, state.speed * personaMult));
+      state.activeAudio = audio;
+      audio.onended = () => {{
+        if (autoAdvance && state.playing) advanceAfterCurrent();
+      }};
+      audio.onerror = () => fallbackTimer();
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => fallbackTimer());
+      return;
+    }} catch (e) {{}}
+  }}
+
+  // Secondary fallback: Browser Web Speech API
+  if ("speechSynthesis" in window) {{
+    try {{
+      const utter = new SpeechSynthesisUtterance(scene.narration);
+      utter.lang = SIM.isUrdu ? "ur-PK" : "en-US";
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefix = SIM.isUrdu ? "ur" : "en";
+      const matched = voices.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
+      if (matched.length > 0) {{
+        utter.voice = (state.persona === "man" && matched.length > 1) ? matched[1] : matched[0];
+      }}
+      utter.pitch = state.persona === "man" ? 0.88 : (state.persona === "friendly" ? 1.15 : 1.06);
+      utter.rate = Math.min(1.8, Math.max(0.7, state.speed * 0.96));
+      utter.onend = () => {{
+        if (autoAdvance && state.playing) advanceAfterCurrent();
+      }};
+      utter.onerror = () => fallbackTimer();
+      window.speechSynthesis.speak(utter);
+      return;
+    }} catch (e) {{}}
+  }}
+  fallbackTimer();
 }}
 
 function syncUI(triggerVoice) {{
@@ -770,31 +899,13 @@ function syncUI(triggerVoice) {{
   btnLabels.className = "cbtn " + (state.labels ? "pill-amber" : "off");
   btnPlay.textContent = state.playing ? "⏸ {pause_lbl}" : "▶ {play_lbl}";
 
-  if (triggerVoice) speakStep(sc.narration);
-}}
-
-function scheduleNext() {{
-  clearTimeout(state.stepTimer);
-  if (!state.playing) return;
-  const dur = Math.max(2600, Math.round(5200 / state.speed));
-  state.stepTimer = setTimeout(() => {{
-    if (!state.playing) return;
-    if (state.step < SIM.scenes.length - 1) {{
-      state.step += 1;
-      syncUI(true);
-      scheduleNext();
-    }} else {{
-      state.playing = false;
-      syncUI(false);
-    }}
-  }}, dur);
+  if (triggerVoice) speakStep(sc, state.playing);
 }}
 
 document.querySelectorAll(".step-dot").forEach(btn => {{
   btn.addEventListener("click", () => {{
     state.step = Number(btn.dataset.step);
     syncUI(true);
-    if (state.playing) scheduleNext();
   }});
 }});
 
@@ -808,40 +919,39 @@ document.querySelectorAll(".mode-btn").forEach(btn => {{
 document.getElementById("btnRestart").addEventListener("click", () => {{
   state.step = 0;
   syncUI(true);
-  if (state.playing) scheduleNext();
 }});
 
 document.getElementById("btnPrev").addEventListener("click", () => {{
   state.step = Math.max(0, state.step - 1);
   syncUI(true);
-  if (state.playing) scheduleNext();
 }});
 
 document.getElementById("btnNext").addEventListener("click", () => {{
   state.step = Math.min(SIM.scenes.length - 1, state.step + 1);
   syncUI(true);
-  if (state.playing) scheduleNext();
 }});
 
 btnPlay.addEventListener("click", () => {{
   state.playing = !state.playing;
   if (state.playing && state.step === SIM.scenes.length - 1) state.step = 0;
   syncUI(state.playing);
-  if (state.playing) scheduleNext();
-  else {{
+  if (!state.playing) {{
     clearTimeout(state.stepTimer);
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopVoice();
   }}
 }});
 
 document.getElementById("speedSel").addEventListener("change", e => {{
   state.speed = parseFloat(e.target.value) || 1.0;
-  if (state.playing) scheduleNext();
+  if (state.activeAudio) {{
+    const personaMult = state.persona === "man" ? 0.93 : (state.persona === "friendly" ? 1.07 : 1.0);
+    state.activeAudio.playbackRate = Math.min(2.0, Math.max(0.6, state.speed * personaMult));
+  }}
 }});
 
 btnNarration.addEventListener("click", () => {{
   state.narration = !state.narration;
-  if (!state.narration && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (!state.narration) stopVoice();
   syncUI(false);
 }});
 
@@ -860,11 +970,17 @@ document.getElementById("voicePersona").addEventListener("change", e => {{
 }});
 
 document.getElementById("btnReplayVoice").addEventListener("click", () => {{
-  const wasOff = !state.narration;
   state.narration = true;
   syncUI(false);
-  speakStep(SIM.scenes[state.step].narration);
-  if (wasOff) state.narration = true;
+  speakStep(SIM.scenes[state.step], state.playing);
+}});
+
+document.getElementById("btnFullscreen").addEventListener("click", () => {{
+  if (!document.fullscreenElement) {{
+    if (studioShell.requestFullscreen) studioShell.requestFullscreen();
+  }} else {{
+    if (document.exitFullscreen) document.exitFullscreen();
+  }}
 }});
 
 document.getElementById("btnExport").addEventListener("click", () => {{
@@ -899,7 +1015,7 @@ document.getElementById("btnExport").addEventListener("click", () => {{
   }}
 }});
 
-// --- Canvas Drawing Helpers ---
+// --- Canvas Helpers ---
 function roundRect(c, x, y, w, h, r) {{
   c.beginPath();
   c.moveTo(x + r, y);
@@ -910,28 +1026,55 @@ function roundRect(c, x, y, w, h, r) {{
   c.closePath();
 }}
 
+function wrapText(text, x, y, maxWidth, lineHeight, maxLines) {{
+  const words = (text || "").split(/\\s+/);
+  let line = "";
+  let lines = [];
+  for (let i = 0; i < words.length; i++) {{
+    const testLine = line ? line + " " + words[i] : words[i];
+    if (ctx.measureText(testLine).width > maxWidth && line) {{
+      lines.push(line);
+      line = words[i];
+      if (lines.length >= maxLines - 1) {{
+        // Append remaining truncated cleanly
+        const rem = [line, ...words.slice(i + 1)].join(" ");
+        let clipped = rem;
+        while (clipped.length > 4 && ctx.measureText(clipped + "…").width > maxWidth) {{
+          clipped = clipped.slice(0, -2);
+        }}
+        lines.push(clipped + (clipped.length < rem.length ? "…" : ""));
+        line = "";
+        break;
+      }}
+    }} else {{
+      line = testLine;
+    }}
+  }}
+  if (line) lines.push(line);
+  lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineHeight));
+  return lines.length;
+}}
+
 function drawGrid(w, h) {{
   ctx.save();
   ctx.strokeStyle = "rgba(124, 196, 250, 0.06)";
   ctx.lineWidth = 1;
   const step = 28;
-  for (let x = 0; x < w; x += step) {{
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-  }}
-  for (let y = 0; y < h; y += step) {{
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-  }}
+  for (let x = 0; x < w; x += step) {{ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }}
+  for (let y = 0; y < h; y += step) {{ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }}
   ctx.restore();
 }}
 
 function drawBottomPills(cardX, cardY, cardW, cardH) {{
   const n = SIM.scenes.length;
-  const padX = 18;
-  const gap = 14;
+  const padX = 16;
+  const gap = 12;
   const pillW = (cardW - padX * 2 - gap * (n - 1)) / n;
   const pillH = 28;
-  const y = cardY + cardH - 42;
+  const y = cardY + cardH - 40;
 
+  ctx.save();
+  ctx.direction = SIM.isUrdu ? "rtl" : "ltr";
   for (let i = 0; i < n; i++) {{
     const x = cardX + padX + i * (pillW + gap);
     const active = i === state.step;
@@ -953,40 +1096,293 @@ function drawBottomPills(cardX, cardY, cardW, cardH) {{
       ctx.stroke();
     }}
     ctx.fillStyle = active ? "#061529" : "#cbd5e1";
-    ctx.font = "600 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.font = "600 11px -apple-system, BlinkMacSystemFont, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const label = SIM.scenes[i].pill;
-    ctx.fillText(label.length > 14 ? label.slice(0, 13) + "…" : label, x + pillW / 2, y + pillH / 2);
+    const lbl = SIM.scenes[i].pill;
+    ctx.fillText(lbl.length > 14 ? lbl.slice(0, 13) + "…" : lbl, x + pillW / 2, y + pillH / 2);
 
     if (i < n - 1) {{
       ctx.fillStyle = "rgba(124, 196, 250, 0.65)";
-      ctx.font = "700 12px sans-serif";
+      ctx.font = "700 11px sans-serif";
       ctx.fillText("→", x + pillW + gap / 2, y + pillH / 2);
     }}
   }}
+  ctx.restore();
 }}
 
-function drawCellDiagram(cx, cy, t) {{
-  const pulse = 1 + 0.04 * Math.sin(t * 3.2);
-  // Outer cell wall
+// =========================================================================
+// STYLE 1: PROCESS AND FLOW SIM (6-Stage Horizontal Pipeline + Spotlight)
+// =========================================================================
+function drawProcessFlowStyle(cardX, cardY, cardW, cardH, t) {{
+  const sc = SIM.scenes[state.step];
+  const cx = cardX + cardW / 2;
   ctx.save();
-  roundRect(ctx, cx - 150, cy - 82, 300, 152, 26);
-  ctx.fillStyle = "rgba(38, 92, 54, 0.72)";
+  ctx.direction = SIM.isUrdu ? "rtl" : "ltr";
+
+  // Top Spotlight Box
+  const boxW = Math.min(cardW - 60, 620);
+  const boxH = 104;
+  const boxX = cx - boxW / 2;
+  const boxY = cardY + 20;
+  roundRect(ctx, boxX, boxY, boxW, boxH, 14);
+  const bg = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+  bg.addColorStop(0, "rgba(37, 99, 235, 0.28)");
+  bg.addColorStop(1, "rgba(20, 184, 166, 0.22)");
+  ctx.fillStyle = bg;
   ctx.fill();
-  ctx.strokeStyle = state.step === 0 || state.step === 1 ? "#68d391" : "#38a169";
+  ctx.strokeStyle = "#52b2ff";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // Stage Badge
+  roundRect(ctx, cx - 80, boxY - 12, 160, 24, 12);
+  ctx.fillStyle = "#52b2ff";
+  ctx.fill();
+  ctx.fillStyle = "#061529";
+  ctx.font = "700 11px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(`STAGE ${{state.step + 1}} · ${{sc.pill}}`, cx, boxY + 2);
+
+  // Spotlight text
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "600 13.5px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.textAlign = "center";
+  wrapText(sc.subtitle, cx, boxY + 34, boxW - 36, 22, 3);
+
+  // Horizontal 6-Box Flow Pipeline
+  const n = 6;
+  const gap = 16;
+  const nodeW = Math.min(92, (cardW - 54 - gap * (n - 1)) / n);
+  const nodeH = 54;
+  const totalW = n * nodeW + (n - 1) * gap;
+  const startX = cx - totalW / 2;
+  const flowY = boxY + boxH + 34;
+
+  // Connecting rail
+  ctx.strokeStyle = "rgba(124, 196, 250, 0.35)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(startX + nodeW / 2, flowY + nodeH / 2);
+  ctx.lineTo(startX + totalW - nodeW / 2, flowY + nodeH / 2);
+  ctx.stroke();
+
+  // Active energy flow line up to current step
+  if (state.step > 0) {{
+    ctx.strokeStyle = "#38d9a9";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(startX + nodeW / 2, flowY + nodeH / 2);
+    ctx.lineTo(startX + state.step * (nodeW + gap) + nodeW / 2, flowY + nodeH / 2);
+    ctx.stroke();
+  }}
+
+  // Animated glowing packet
+  const segCount = Math.max(1, state.step);
+  const p = (t * 0.55) % 1;
+  const px = startX + nodeW / 2 + p * (segCount * (nodeW + gap));
+  ctx.beginPath();
+  ctx.arc(px, flowY + nodeH / 2, 5.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#fbd38d";
+  ctx.fill();
+
+  for (let i = 0; i < n; i++) {{
+    const nx = startX + i * (nodeW + gap);
+    const active = i === state.step;
+    const done = i < state.step;
+    const bob = active ? Math.sin(t * 4) * 3 : 0;
+    roundRect(ctx, nx, flowY + bob, nodeW, nodeH, 10);
+    ctx.fillStyle = active ? "#2b6cb0" : (done ? "#1e4e5f" : "#15253d");
+    ctx.fill();
+    ctx.strokeStyle = active ? "#90cdf4" : (done ? "#38d9a9" : "rgba(148,163,184,0.3)");
+    ctx.lineWidth = active ? 2.4 : 1.2;
+    ctx.stroke();
+
+    if (state.labels) {{
+      ctx.fillStyle = active ? "#ffffff" : "#cbd5e1";
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(SIM.scenes[i].pill.slice(0, 12), nx + nodeW / 2, flowY + bob + 32);
+    }}
+  }}
+  ctx.restore();
+}}
+
+// =========================================================================
+// STYLE 2: WORKED EXAMPLE WALKTHROUGH (Split Chalkboard Problem + Steps)
+// =========================================================================
+function drawWorkedExampleStyle(cardX, cardY, cardW, cardH, t) {{
+  const sc = SIM.scenes[state.step];
+  const pad = 22;
+  const boardY = cardY + 18;
+  const boardH = cardH - 72;
+  const leftW = Math.floor((cardW - pad * 3) * 0.42);
+  const rightW = cardW - pad * 3 - leftW;
+  const leftX = cardX + pad;
+  const rightX = leftX + leftW + pad;
+
+  ctx.save();
+  ctx.direction = SIM.isUrdu ? "rtl" : "ltr";
+
+  // Left Panel: Problem / Worked Example Card
+  roundRect(ctx, leftX, boardY, leftW, boardH, 12);
+  ctx.fillStyle = "rgba(16, 48, 52, 0.85)";
+  ctx.fill();
+  ctx.strokeStyle = "#4fd1c5";
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  ctx.fillStyle = "#81e6d9";
+  ctx.font = "700 11.5px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(SIM.isUrdu ? "📘 مثال / سوال" : "📘 WORKED EXAMPLE", leftX + leftW / 2, boardY + 22);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 13px sans-serif";
+  wrapText(sc.example_title, leftX + leftW / 2, boardY + 48, leftW - 22, 19, 2);
+
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "500 12px sans-serif";
+  wrapText(sc.example_snippet, leftX + leftW / 2, boardY + 94, leftW - 24, 19, 5);
+
+  // Right Panel: Progressive Step-by-Step Solver
+  roundRect(ctx, rightX, boardY, rightW, boardH, 12);
+  ctx.fillStyle = "rgba(14, 29, 51, 0.9)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(124, 196, 250, 0.35)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = "#7cc4fa";
+  ctx.font = "700 11.5px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(SIM.isUrdu ? "✏️ مرحلہ وار حل" : "✏️ STEP-BY-STEP SOLUTION", rightX + rightW / 2, boardY + 22);
+
+  const rowH = 31;
+  for (let i = 0; i < 6; i++) {{
+    const ry = boardY + 34 + i * rowH;
+    const revealed = i <= state.step;
+    const isCur = i === state.step;
+    roundRect(ctx, rightX + 12, ry, rightW - 24, rowH - 5, 7);
+    ctx.fillStyle = isCur ? "rgba(59, 158, 255, 0.28)" : (revealed ? "rgba(56, 178, 172, 0.16)" : "rgba(255,255,255,0.03)");
+    ctx.fill();
+    ctx.strokeStyle = isCur ? "#52b2ff" : (revealed ? "#38b2ac" : "rgba(148,163,184,0.14)");
+    ctx.lineWidth = isCur ? 1.6 : 1;
+    ctx.stroke();
+
+    if (revealed && state.labels) {{
+      const badge = i < state.step ? "✓" : (i === 5 ? "★" : `${{i + 1}}`);
+      ctx.fillStyle = isCur ? "#ffffff" : "#cbd5e1";
+      ctx.font = (isCur ? "700 " : "500 ") + "11.5px sans-serif";
+      ctx.textAlign = "center";
+      const snippet = `${{badge}}  ${{SIM.scenes[i].pill}}: ${{SIM.scenes[i].subtitle.slice(0, 42)}}${{SIM.scenes[i].subtitle.length > 42 ? "…" : ""}}`;
+      ctx.fillText(snippet, rightX + rightW / 2, ry + 16);
+    }}
+  }}
+  ctx.restore();
+}}
+
+// =========================================================================
+// STYLE 3: CONCEPT CARDS (3D-Stacked Animated Flashcard Deck)
+// =========================================================================
+function drawConceptCardsStyle(cardX, cardY, cardW, cardH, t) {{
+  const sc = SIM.scenes[state.step];
+  const cx = cardX + cardW / 2;
+  const cy = cardY + (cardH - 50) / 2;
+  const floatY = Math.sin(t * 2.4) * 4;
+  const deckW = Math.min(cardW - 120, 500);
+  const deckH = 186;
+
+  ctx.save();
+  ctx.direction = SIM.isUrdu ? "rtl" : "ltr";
+
+  // Back stacked cards for 3D deck effect
+  for (let b = 2; b >= 1; b--) {{
+    ctx.save();
+    ctx.translate(cx + b * 12, cy + floatY + b * 6);
+    ctx.rotate(b * 0.028);
+    roundRect(ctx, -deckW / 2, -deckH / 2, deckW, deckH, 18);
+    ctx.fillStyle = b === 2 ? "rgba(30, 58, 95, 0.55)" : "rgba(44, 82, 130, 0.72)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(124, 196, 250, 0.22)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }}
+
+  // Front active flashcard
+  const fx = cx - deckW / 2;
+  const fy = cy - deckH / 2 + floatY;
+  roundRect(ctx, fx, fy, deckW, deckH, 18);
+  const palettes = [
+    ["#1e4e8c", "#2c7a7b"],
+    ["#553c9a", "#2b6cb0"],
+    ["#285e61", "#2f855a"],
+    ["#744210", "#b7791f"],
+    ["#9b2c2c", "#c05621"],
+    ["#234e52", "#319795"],
+  ];
+  const pal = palettes[state.step % palettes.length];
+  const g = ctx.createLinearGradient(fx, fy, fx + deckW, fy + deckH);
+  g.addColorStop(0, pal[0]);
+  g.addColorStop(1, pal[1]);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.strokeStyle = "#a3e0ff";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Top ribbon pill
+  roundRect(ctx, cx - 85, fy + 14, 170, 26, 13);
+  ctx.fillStyle = "rgba(6, 21, 41, 0.65)";
+  ctx.fill();
+  ctx.fillStyle = "#90cdf4";
+  ctx.font = "700 11.5px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(`CARD ${{state.step + 1}} / 6 · ${{sc.pill}}`, cx, fy + 31);
+
+  // Card Headline
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 15px -apple-system, BlinkMacSystemFont, sans-serif";
+  wrapText(sc.title, cx, fy + 64, deckW - 44, 21, 2);
+
+  // Card Body
+  if (state.labels) {{
+    ctx.fillStyle = "#edf2f7";
+    ctx.font = "500 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    wrapText(sc.subtitle, cx, fy + 108, deckW - 48, 20, 3);
+  }}
+
+  // Progress dots inside card bottom
+  for (let d = 0; d < 6; d++) {{
+    ctx.beginPath();
+    ctx.arc(cx - 40 + d * 16, fy + deckH - 14, d === state.step ? 4.5 : 3, 0, Math.PI * 2);
+    ctx.fillStyle = d === state.step ? "#ffffff" : "rgba(255,255,255,0.35)";
+    ctx.fill();
+  }}
+  ctx.restore();
+}}
+
+// =========================================================================
+// STYLE 4: INTERACTIVE VISUAL LAB (Subject-Tailored Animated Models)
+// =========================================================================
+function drawCellLab(cx, cy, t) {{
+  const pulse = 1 + 0.05 * Math.sin(t * 3.2);
+  ctx.save();
+  roundRect(ctx, cx - 155, cy - 82, 310, 152, 26);
+  ctx.fillStyle = "rgba(38, 92, 54, 0.75)";
+  ctx.fill();
+  ctx.strokeStyle = state.step <= 1 ? "#68d391" : "#38a169";
   ctx.lineWidth = 3;
   ctx.stroke();
 
-  // Inner membrane (dashed)
   ctx.setLineDash([6, 4]);
-  roundRect(ctx, cx - 138, cy - 70, 276, 128, 20);
-  ctx.strokeStyle = "rgba(198, 246, 213, 0.75)";
+  roundRect(ctx, cx - 142, cy - 70, 284, 128, 20);
+  ctx.strokeStyle = "rgba(198, 246, 213, 0.78)";
   ctx.lineWidth = 1.6;
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Nucleus
   const nucR = 34 * (state.step === 1 || state.step === 2 ? pulse : 1);
   ctx.beginPath();
   ctx.arc(cx - 52, cy - 4, nucR, 0, Math.PI * 2);
@@ -999,7 +1395,6 @@ function drawCellDiagram(cx, cy, t) {{
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Chloroplasts
   const chlorOffset = Math.sin(t * 2.2) * 3;
   ctx.beginPath();
   ctx.ellipse(cx + 62, cy - 28 + chlorOffset, 30, 15, 0, 0, Math.PI * 2);
@@ -1021,75 +1416,171 @@ function drawCellDiagram(cx, cy, t) {{
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 12px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(SIM.isUrdu ? "مرکزہ" : "Nucleus", cx - 52, cy - 4);
+    ctx.fillText(SIM.isUrdu ? "مرکزہ" : "Nucleus", cx - 52, cy - 1);
     ctx.font = "600 10.5px sans-serif";
-    ctx.fillText(SIM.isUrdu ? "کلوروپلاسٹ" : "Chloroplast", cx + 62, cy - 28 + chlorOffset);
-
+    ctx.fillText(SIM.isUrdu ? "کلوروپلاسٹ" : "Chloroplast", cx + 62, cy - 25 + chlorOffset);
     ctx.fillStyle = "#9ae6b4";
     ctx.font = "600 12px sans-serif";
     ctx.textAlign = "right";
-    ctx.fillText(SIM.isUrdu ? "خلوی دیوار ←" : "Cell Wall →", cx - 160, cy - 42);
+    ctx.fillText(SIM.isUrdu ? "خلوی دیوار" : "Cell Wall →", cx - 164, cy - 42);
     ctx.textAlign = "left";
-    ctx.fillText(SIM.isUrdu ? "→ سائٹوپلازم" : "← Cytoplasm", cx + 160, cy + 36);
+    ctx.fillText(SIM.isUrdu ? "سائٹوپلازم" : "← Cytoplasm", cx + 164, cy + 36);
   }}
   ctx.restore();
 }}
 
-function drawChemistryDiagram(cx, cy, t) {{
+function drawMathEqualGroupsLab(cx, cy, t) {{
+  // Visualizes Multiplication / Addition / Place Value with animated Equal Groups + Number Line!
   ctx.save();
-  // Orbit rings
+  const groups = Math.min(4, Math.max(2, state.step >= 3 ? 4 : 3));
+  const perGroup = 4;
+  const boxW = 92;
+  const gap = 18;
+  const totalW = groups * boxW + (groups - 1) * gap;
+  const startX = cx - totalW / 2;
+  const boxY = cy - 76;
+  const colors = ["#4299e1", "#48bb78", "#ed8936", "#9f7aea"];
+
+  for (let g = 0; g < groups; g++) {{
+    const gx = startX + g * (boxW + gap);
+    const active = g <= state.step;
+    roundRect(ctx, gx, boxY, boxW, 82, 12);
+    ctx.fillStyle = active ? "rgba(30, 58, 95, 0.85)" : "rgba(20, 34, 58, 0.5)";
+    ctx.fill();
+    ctx.strokeStyle = active ? colors[g % 4] : "rgba(148,163,184,0.25)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Draw 4 dots inside each group
+    for (let d = 0; d < perGroup; d++) {{
+      const col = d % 2;
+      const row = Math.floor(d / 2);
+      const dx = gx + 28 + col * 36;
+      const dy = boxY + 24 + row * 30;
+      const r = 9 + (active ? Math.sin(t * 3 + g + d) * 1.2 : 0);
+      ctx.beginPath();
+      ctx.arc(dx, dy, r, 0, Math.PI * 2);
+      ctx.fillStyle = colors[g % 4];
+      ctx.fill();
+    }}
+    if (state.labels) {{
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(SIM.isUrdu ? `گروپ ${{g + 1}}` : `Group ${{g + 1}}`, gx + boxW / 2, boxY - 8);
+    }}
+  }}
+
+  // Number Line Jump Visualizer underneath
+  const nlY = cy + 44;
+  const nlW = 420;
+  const nlX = cx - nlW / 2;
+  ctx.strokeStyle = "#7cc4fa";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(nlX, nlY);
+  ctx.lineTo(nlX + nlW, nlY);
+  ctx.stroke();
+
+  const jumps = groups;
+  const segW = nlW / jumps;
+  for (let j = 0; j <= jumps; j++) {{
+    const tx = nlX + j * segW;
+    ctx.beginPath();
+    ctx.moveTo(tx, nlY - 6);
+    ctx.lineTo(tx, nlY + 6);
+    ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "700 11.5px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(String(j * perGroup), tx, nlY + 20);
+    if (j < jumps) {{
+      ctx.beginPath();
+      ctx.arc(tx + segW / 2, nlY, segW / 2, Math.PI, 0, false);
+      ctx.strokeStyle = colors[j % 4];
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }}
+  }}
+  if (state.labels) {{
+    ctx.fillStyle = "#68d391";
+    ctx.font = "700 13px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(
+      SIM.isUrdu ? `${{groups}} × ${{perGroup}} = ${{groups * perGroup}} (برابر گروپ)` : `${{groups}} groups × ${{perGroup}} = ${{groups * perGroup}}`,
+      cx,
+      nlY + 40
+    );
+  }}
+  ctx.restore();
+}}
+
+function drawChemistryLab(cx, cy, t) {{
+  ctx.save();
+  // Left: Orbiting Atom
+  const ax = cx - 95;
   for (let i = 0; i < 3; i++) {{
     ctx.save();
-    ctx.translate(cx, cy - 6);
-    ctx.rotate((i * Math.PI) / 3 + t * 0.25);
+    ctx.translate(ax, cy - 6);
+    ctx.rotate((i * Math.PI) / 3 + t * 0.28);
     ctx.beginPath();
-    ctx.ellipse(0, 0, 115, 42, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = i === state.step % 3 ? "rgba(82, 178, 255, 0.85)" : "rgba(124, 196, 250, 0.35)";
-    ctx.lineWidth = 1.8;
+    ctx.ellipse(0, 0, 88, 32, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(82, 178, 255, 0.55)";
+    ctx.lineWidth = 1.6;
     ctx.stroke();
-    // Orbiting electron
     const ang = t * (1.8 + i * 0.4) + i * 2;
-    const ex = Math.cos(ang) * 115;
-    const ey = Math.sin(ang) * 42;
     ctx.beginPath();
-    ctx.arc(ex, ey, 6, 0, Math.PI * 2);
+    ctx.arc(Math.cos(ang) * 88, Math.sin(ang) * 32, 5.5, 0, Math.PI * 2);
     ctx.fillStyle = "#38d9a9";
     ctx.fill();
     ctx.restore();
   }}
-  // Nucleus core
   ctx.beginPath();
-  ctx.arc(cx, cy - 6, 28, 0, Math.PI * 2);
+  ctx.arc(ax, cy - 6, 22, 0, Math.PI * 2);
   ctx.fillStyle = "#805ad5";
   ctx.fill();
-  ctx.strokeStyle = "#e9d8fd";
-  ctx.lineWidth = 2;
+
+  // Right: Bubbling Reaction Beaker
+  const bx = cx + 85;
+  roundRect(ctx, bx - 44, cy - 54, 88, 102, 10);
+  ctx.fillStyle = "rgba(56, 178, 172, 0.25)";
+  ctx.fill();
+  ctx.strokeStyle = "#81e6d9";
+  ctx.lineWidth = 2.2;
   ctx.stroke();
+  roundRect(ctx, bx - 40, cy - 6, 80, 50, 6);
+  ctx.fillStyle = "rgba(72, 187, 120, 0.55)";
+  ctx.fill();
+  for (let b = 0; b < 5; b++) {{
+    const prog = (t * 0.7 + b * 0.22) % 1;
+    ctx.beginPath();
+    ctx.arc(bx - 22 + b * 11, cy + 36 - prog * 74, 4 + (b % 2), 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+    ctx.fill();
+  }}
   if (state.labels) {{
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#e2e8f0";
     ctx.font = "700 11.5px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(SIM.isUrdu ? "ایٹم / مالیکیول" : "Core / Nucleus", cx, cy - 6);
-    ctx.fillStyle = "#68d391";
-    ctx.fillText(SIM.isUrdu ? "الیکٹران / ردِعمل" : "Active Particles", cx + 145, cy - 48);
+    ctx.fillText(SIM.isUrdu ? "ایٹم کی ساخت" : "Atomic Structure", ax, cy + 68);
+    ctx.fillText(SIM.isUrdu ? "کیمیائی ردِعمل" : "Reaction Lab", bx, cy + 68);
   }}
   ctx.restore();
 }}
 
-function drawMathBars(cx, cy, t) {{
+function drawMathBarsLab(cx, cy, t) {{
   ctx.save();
   const bars = [0.25, 0.5, 0.75, 1.0];
   const labels = ["1/4 (25%)", "1/2 (50%)", "3/4 (75%)", "1 (100%)"];
-  const barW = 280;
-  const startX = cx - barW / 2;
-  const startY = cy - 68;
+  const barW = 240;
+  const startX = cx - 210;
+  const startY = cy - 62;
   for (let i = 0; i < bars.length; i++) {{
     const y = startY + i * 32;
     roundRect(ctx, startX, y, barW, 22, 6);
     ctx.fillStyle = "rgba(30, 58, 95, 0.75)";
     ctx.fill();
-    const animFill = bars[i] * (0.85 + 0.15 * Math.sin(t * 2 + i));
-    const fillW = Math.min(barW, barW * (i <= state.step ? bars[i] : animFill * 0.5));
+    const fillW = barW * bars[i];
     roundRect(ctx, startX, y, fillW, 22, 6);
     ctx.fillStyle = i === state.step % 4 ? "#4fd1c5" : "#4299e1";
     ctx.fill();
@@ -1097,30 +1588,45 @@ function drawMathBars(cx, cy, t) {{
       ctx.fillStyle = "#f8fafc";
       ctx.font = "600 11px sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText(labels[i], startX + barW + 12, y + 14);
+      ctx.fillText(labels[i], startX + barW + 10, y + 14);
     }}
   }}
+  // Pie chart on right
+  const px = cx + 150;
+  const py = cy - 4;
+  const frac = bars[state.step % 4];
+  ctx.beginPath();
+  ctx.arc(px, py, 54, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(30, 58, 95, 0.8)";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(px, py);
+  ctx.arc(px, py, 54, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+  ctx.closePath();
+  ctx.fillStyle = "#4fd1c5";
+  ctx.fill();
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.stroke();
   ctx.restore();
 }}
 
-function drawMathGeo(cx, cy, t) {{
+function drawMathGeoLab(cx, cy, t) {{
   ctx.save();
   const pulse = 1 + 0.04 * Math.sin(t * 2.5);
-  // Triangle
   ctx.beginPath();
-  ctx.moveTo(cx - 110, cy + 45);
-  ctx.lineTo(cx - 45, cy - 55 * pulse);
-  ctx.lineTo(cx + 15, cy + 45);
+  ctx.moveTo(cx - 125, cy + 48);
+  ctx.lineTo(cx - 55, cy - 58 * pulse);
+  ctx.lineTo(cx + 15, cy + 48);
   ctx.closePath();
-  ctx.fillStyle = "rgba(79, 209, 197, 0.32)";
+  ctx.fillStyle = "rgba(79, 209, 197, 0.34)";
   ctx.fill();
   ctx.strokeStyle = "#4fd1c5";
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
-  // Rectangle
-  roundRect(ctx, cx + 45, cy - 45, 110, 90, 8);
-  ctx.fillStyle = "rgba(99, 179, 237, 0.3)";
+  roundRect(ctx, cx + 48, cy - 46, 120, 94, 8);
+  ctx.fillStyle = "rgba(99, 179, 237, 0.32)";
   ctx.fill();
   ctx.strokeStyle = "#63b3ed";
   ctx.lineWidth = 2.5;
@@ -1130,18 +1636,45 @@ function drawMathGeo(cx, cy, t) {{
     ctx.fillStyle = "#e2e8f0";
     ctx.font = "700 11.5px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(SIM.isUrdu ? "مثلث (زاویے)" : "Triangle (Angles)", cx - 45, cy + 62);
-    ctx.fillText(SIM.isUrdu ? "مستطیل (احاطہ و رقبہ)" : "Rectangle (Area & Perimeter)", cx + 100, cy + 62);
+    ctx.fillText(SIM.isUrdu ? "مثلث (زاویے)" : "Triangle (Angles)", cx - 55, cy + 68);
+    ctx.fillText(SIM.isUrdu ? "مستطیل (رقبہ و احاطہ)" : "Rectangle (Area & Perimeter)", cx + 108, cy + 68);
   }}
   ctx.restore();
 }}
 
-function drawComputerDiagram(cx, cy, t) {{
+function drawScienceSolarLab(cx, cy, t) {{
+  ctx.save();
+  // Glowing sun / energy center
+  ctx.beginPath();
+  ctx.arc(cx, cy - 4, 28, 0, Math.PI * 2);
+  ctx.fillStyle = "#f6ad55";
+  ctx.fill();
+  ctx.strokeStyle = "#fefcbf";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  const radii = [62, 102, 144];
+  const cols = ["#63b3ed", "#48bb78", "#fc8181"];
+  radii.forEach((r, i) => {{
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 4, r, r * 0.45, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    const ang = t * (1.2 - i * 0.25) + i * 2.1;
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(ang) * r, cy - 4 + Math.sin(ang) * r * 0.45, 8 + i, 0, Math.PI * 2);
+    ctx.fillStyle = cols[i];
+    ctx.fill();
+  }});
+  ctx.restore();
+}}
+
+function drawComputerLab(cx, cy, t) {{
   ctx.save();
   const boxes = [
-    {{ x: cx - 180, y: cy - 30, w: 96, h: 56, lbl: SIM.isUrdu ? "ان پٹ" : "Input", col: "#4299e1" }},
-    {{ x: cx - 50, y: cy - 38, w: 108, h: 72, lbl: SIM.isUrdu ? "سی پی یو / منطق" : "CPU / Logic", col: "#805ad5" }},
-    {{ x: cx + 92, y: cy - 30, w: 96, h: 56, lbl: SIM.isUrdu ? "آؤٹ پٹ" : "Output", col: "#38b2ac" }}
+    {{ x: cx - 195, y: cy - 34, w: 102, h: 64, lbl: SIM.isUrdu ? "ان پٹ" : "Input", col: "#4299e1" }},
+    {{ x: cx - 55, y: cy - 44, w: 118, h: 84, lbl: SIM.isUrdu ? "سی پی یو" : "CPU / Logic", col: "#805ad5" }},
+    {{ x: cx + 98, y: cy - 34, w: 102, h: 64, lbl: SIM.isUrdu ? "آؤٹ پٹ" : "Output", col: "#38b2ac" }}
   ];
   boxes.forEach((b, i) => {{
     roundRect(ctx, b.x, b.y, b.w, b.h, 12);
@@ -1154,138 +1687,170 @@ function drawComputerDiagram(cx, cy, t) {{
       ctx.fillStyle = "#ffffff";
       ctx.font = "700 12px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(b.lbl, b.x + b.w / 2, b.y + b.h / 2 + 4);
+      ctx.fillText(b.lbl, b.x + b.w / 2, b.y + b.h / 2 - 2);
     }}
   }});
-  // Animated data packet
-  const p = (t * 0.6) % 1;
-  const px = cx - 84 + p * 176;
+  // Blinking binary stream inside CPU
+  const bits = ((Math.floor(t * 4) % 2) === 0) ? "0101 1010" : "1011 0100";
+  ctx.fillStyle = "#fbd38d";
+  ctx.font = "700 11px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(bits, cx + 4, cy + 20);
+  const p = (t * 0.65) % 1;
   ctx.beginPath();
-  ctx.arc(px, cy - 2, 6, 0, Math.PI * 2);
+  ctx.arc(cx - 93 + p * 191, cy - 2, 6, 0, Math.PI * 2);
   ctx.fillStyle = "#fbd38d";
   ctx.fill();
   ctx.restore();
 }}
 
-function drawConceptCardsVisual(cx, cy, t) {{
+function drawLanguageLab(cx, cy, t) {{
   ctx.save();
-  const sc = SIM.scenes[state.step];
-  const floatY = Math.sin(t * 2.4) * 4;
-  roundRect(ctx, cx - 195, cy - 78 + floatY, 390, 146, 16);
-  const g = ctx.createLinearGradient(cx - 195, cy - 78, cx + 195, cy + 68);
-  g.addColorStop(0, "rgba(44, 122, 123, 0.55)");
-  g.addColorStop(1, "rgba(66, 153, 225, 0.35)");
-  ctx.fillStyle = g;
-  ctx.fill();
-  ctx.strokeStyle = "#7cc4fa";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Badge
-  roundRect(ctx, cx - 175, cy - 62 + floatY, 110, 24, 12);
-  ctx.fillStyle = "#52b2ff";
-  ctx.fill();
-  ctx.fillStyle = "#061529";
-  ctx.font = "700 11px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText(sc.pill, cx - 120, cy - 46 + floatY);
-
-  // Title & Keywords inside card
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 15px sans-serif";
-  ctx.textAlign = "center";
-  const shortTitle = sc.title.length > 42 ? sc.title.slice(0, 41) + "…" : sc.title;
-  ctx.fillText(shortTitle, cx, cy - 10 + floatY);
-
-  if (state.labels) {{
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = "500 12px sans-serif";
-    const snip = sc.subtitle.length > 62 ? sc.subtitle.slice(0, 61) + "…" : sc.subtitle;
-    ctx.fillText(snip, cx, cy + 24 + floatY);
-  }}
-  ctx.restore();
-}}
-
-function drawWorkedExampleVisual(cx, cy, t) {{
-  ctx.save();
-  const sc = SIM.scenes[state.step];
-  // Chalkboard style step card
-  roundRect(ctx, cx - 210, cy - 78, 420, 148, 14);
-  ctx.fillStyle = "rgba(15, 42, 46, 0.85)";
-  ctx.fill();
-  ctx.strokeStyle = "#4fd1c5";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = "#81e6d9";
-  ctx.font = "700 12px sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText(`STEP ${{state.step + 1}} / 6 · ${{sc.pill}}`, cx - 190, cy - 52);
-
-  // Step progress bars
-  for (let i = 0; i < 6; i++) {{
-    roundRect(ctx, cx - 190 + i * 64, cy - 38, 56, 6, 3);
-    ctx.fillStyle = i <= state.step ? "#4fd1c5" : "rgba(148, 163, 184, 0.25)";
+  ctx.direction = SIM.isUrdu ? "rtl" : "ltr";
+  const blocks = SIM.isUrdu
+    ? ["فاعل (Subject)", "مفعول (Object)", "فعل (Verb)"]
+    : ["Subject (Who)", "Verb (Action)", "Object / Detail"];
+  const cols = ["#4299e1", "#805ad5", "#38b2ac"];
+  const bw = 135;
+  const gap = 22;
+  const startX = cx - (bw * 3 + gap * 2) / 2;
+  blocks.forEach((lbl, i) => {{
+    const bx = startX + i * (bw + gap);
+    const lift = (state.step % 3 === i) ? -8 : 0;
+    roundRect(ctx, bx, cy - 36 + lift, bw, 68, 12);
+    ctx.fillStyle = cols[i] + (state.step % 3 === i ? "dd" : "77");
     ctx.fill();
-  }}
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 14px sans-serif";
-  ctx.textAlign = "center";
-  const line1 = sc.title.length > 48 ? sc.title.slice(0, 47) + "…" : sc.title;
-  ctx.fillText(line1, cx, cy + 2);
-
-  if (state.labels) {{
-    ctx.fillStyle = "#e2e8f0";
-    ctx.font = "500 12px sans-serif";
-    const line2 = sc.example_snippet.length > 64 ? sc.example_snippet.slice(0, 63) + "…" : sc.example_snippet;
-    ctx.fillText(line2, cx, cy + 34);
-  }}
-  ctx.restore();
-}}
-
-function drawProcessNodesDiagram(cx, cy, t) {{
-  ctx.save();
-  const nodes = [
-    {{ x: cx - 170, y: cy - 12, r: 34, col: "#4299e1", lbl: SIM.scenes[0].pill }},
-    {{ x: cx - 58, y: cy - 38, r: 36, col: "#805ad5", lbl: SIM.scenes[1].pill }},
-    {{ x: cx + 58, y: cy + 16, r: 36, col: "#38a169", lbl: SIM.scenes[3].pill }},
-    {{ x: cx + 170, y: cy - 12, r: 34, col: "#38b2ac", lbl: SIM.scenes[5].pill }}
-  ];
-  // Connectors
-  ctx.strokeStyle = "rgba(124, 196, 250, 0.5)";
-  ctx.lineWidth = 2.2;
-  ctx.beginPath();
-  nodes.forEach((n, i) => i === 0 ? ctx.moveTo(n.x, n.y) : ctx.lineTo(n.x, n.y));
-  ctx.stroke();
-
-  // Animated pulse dot along path
-  const seg = Math.floor((t * 0.7) % 3);
-  const frac = (t * 0.7) % 1;
-  const px = nodes[seg].x + (nodes[seg + 1].x - nodes[seg].x) * frac;
-  const py = nodes[seg].y + (nodes[seg + 1].y - nodes[seg].y) * frac;
-  ctx.beginPath();
-  ctx.arc(px, py, 6, 0, Math.PI * 2);
-  ctx.fillStyle = "#fbd38d";
-  ctx.fill();
-
-  nodes.forEach((n, i) => {{
-    const active = Math.min(3, Math.floor((state.step / 5) * 3.5)) === i;
-    const rad = n.r * (active ? 1.08 + 0.03 * Math.sin(t * 4) : 1);
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
-    ctx.fillStyle = n.col + (active ? "dd" : "77");
-    ctx.fill();
-    ctx.strokeStyle = active ? "#ffffff" : "rgba(255,255,255,0.4)";
-    ctx.lineWidth = active ? 2.5 : 1.2;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = state.step % 3 === i ? 2.4 : 1.2;
     ctx.stroke();
     if (state.labels) {{
       ctx.fillStyle = "#ffffff";
-      ctx.font = "700 10.5px sans-serif";
+      ctx.font = "700 12px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(n.lbl.slice(0, 11), n.x, n.y + 4);
+      ctx.fillText(lbl, bx + bw / 2, cy + 2 + lift);
     }}
   }});
+  ctx.restore();
+}}
+
+function drawTimelineLab(cx, cy, t) {{
+  ctx.save();
+  ctx.direction = SIM.isUrdu ? "rtl" : "ltr";
+  const lineW = 460;
+  const x0 = cx - lineW / 2;
+  ctx.strokeStyle = "#7cc4fa";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(x0, cy + 12);
+  ctx.lineTo(x0 + lineW, cy + 12);
+  ctx.stroke();
+  for (let i = 0; i < 4; i++) {{
+    const mx = x0 + (i + 0.5) * (lineW / 4);
+    const active = Math.min(3, Math.floor((state.step / 5) * 3.5)) === i;
+    ctx.beginPath();
+    ctx.arc(mx, cy + 12, active ? 11 : 8, 0, Math.PI * 2);
+    ctx.fillStyle = active ? "#fbd38d" : "#38b2ac";
+    ctx.fill();
+    roundRect(ctx, mx - 48, cy - 58, 96, 46, 10);
+    ctx.fillStyle = active ? "rgba(66, 153, 225, 0.55)" : "rgba(23, 39, 64, 0.85)";
+    ctx.fill();
+    ctx.strokeStyle = active ? "#fbd38d" : "rgba(148,163,184,0.3)";
+    ctx.stroke();
+    if (state.labels) {{
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(SIM.scenes[Math.min(5, i * 2)].pill.slice(0, 12), mx, cy - 31);
+    }}
+  }}
+  ctx.restore();
+}}
+
+function drawBioCycleLab(cx, cy, t) {{
+  ctx.save();
+  const r = 74;
+  ctx.beginPath();
+  ctx.arc(cx, cy - 6, r, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(72, 187, 120, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  // Orbiting pulse
+  const ang = t * 1.1;
+  ctx.beginPath();
+  ctx.arc(cx + Math.cos(ang) * r, cy - 6 + Math.sin(ang) * r, 7, 0, Math.PI * 2);
+  ctx.fillStyle = "#fbd38d";
+  ctx.fill();
+  const pts = [0, 1, 2, 3];
+  const cols = ["#48bb78", "#4299e1", "#9f7aea", "#38b2ac"];
+  pts.forEach(i => {{
+    const a = -Math.PI / 2 + (i * Math.PI) / 2;
+    const nx = cx + Math.cos(a) * r;
+    const ny = cy - 6 + Math.sin(a) * r;
+    ctx.beginPath();
+    ctx.arc(nx, ny, 24, 0, Math.PI * 2);
+    ctx.fillStyle = cols[i];
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = (state.step % 4 === i) ? 2.5 : 1;
+    ctx.stroke();
+    if (state.labels) {{
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(SIM.scenes[i].pill.slice(0, 9), nx, ny + 3);
+    }}
+  }});
+  ctx.restore();
+}}
+
+// =========================================================================
+// STYLE 5: STORY & CHECK-IN SIM (Storyboard -> Quiz Challenge -> Trophy)
+// =========================================================================
+function drawQuickRecallStyle(cardX, cardY, cardW, cardH, t) {{
+  const sc = SIM.scenes[state.step];
+  const cx = cardX + cardW / 2;
+  const cy = cardY + (cardH - 52) / 2;
+  const panelW = Math.min(cardW - 84, 560);
+  const panelH = 180;
+  const px = cx - panelW / 2;
+  const py = cy - panelH / 2;
+
+  ctx.save();
+  ctx.direction = SIM.isUrdu ? "rtl" : "ltr";
+
+  const isChallenge = state.step === 3;
+  const isReveal = state.step === 4;
+  const isTrophy = state.step === 5;
+
+  roundRect(ctx, px, py, panelW, panelH, 16);
+  ctx.fillStyle = isChallenge
+    ? "rgba(180, 83, 9, 0.34)"
+    : (isReveal ? "rgba(22, 101, 52, 0.38)" : (isTrophy ? "rgba(133, 77, 14, 0.38)" : "rgba(30, 58, 138, 0.35)"));
+  ctx.fill();
+  ctx.strokeStyle = isChallenge ? "#f6ad55" : (isReveal ? "#48bb78" : (isTrophy ? "#ecc94b" : "#63b3ed"));
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Icon badge circle at top
+  const badgeR = 26 + (isChallenge ? Math.sin(t * 5) * 2.5 : 0);
+  ctx.beginPath();
+  ctx.arc(cx, py + 34, badgeR, 0, Math.PI * 2);
+  ctx.fillStyle = isChallenge ? "#dd6b20" : (isReveal ? "#2f855a" : (isTrophy ? "#d69e2e" : "#3182ce"));
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 22px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(isChallenge ? "?" : (isReveal ? "✓" : (isTrophy ? "★" : "📖")), cx, py + 42);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 14.5px sans-serif";
+  wrapText(sc.title, cx, py + 84, panelW - 44, 21, 2);
+
+  if (state.labels) {{
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "500 12.5px sans-serif";
+    wrapText(sc.subtitle, cx, py + 122, panelW - 48, 20, 3);
+  }}
   ctx.restore();
 }}
 
@@ -1298,57 +1863,59 @@ function renderFrame() {{
   ctx.clearRect(0, 0, w, h);
   drawGrid(w, h);
 
-  // Card transform based on 2D / 2.5D / 3D mode
-  const cardW = Math.min(w - 56, 760);
-  const cardH = h - 34;
+  const cardW = Math.min(w - 48, 780);
+  const cardH = h - 30;
   const cardX = (w - cardW) / 2;
-  const cardY = 16;
+  const cardY = 14;
 
   ctx.save();
   ctx.translate(w / 2, h / 2);
   if (state.mode === "2.5D") {{
-    ctx.rotate(-0.012);
-    ctx.scale(0.985, 0.975);
+    ctx.rotate(-0.01);
+    ctx.scale(0.985, 0.978);
   }} else if (state.mode === "3D") {{
-    const sway = Math.sin(state.t * 0.9) * 0.022;
+    const sway = Math.sin(state.t * 0.85) * 0.02;
     ctx.rotate(sway);
-    ctx.transform(1, Math.sin(state.t * 0.9) * 0.02, Math.cos(state.t * 0.9) * 0.015, 0.96, 0, 0);
+    ctx.transform(1, Math.sin(state.t * 0.85) * 0.018, Math.cos(state.t * 0.85) * 0.014, 0.96, 0, 0);
   }}
   ctx.translate(-w / 2, -h / 2);
 
-  // Stage floating glass card
   roundRect(ctx, cardX, cardY, cardW, cardH, 16);
-  ctx.fillStyle = "rgba(13, 27, 48, 0.92)";
+  ctx.fillStyle = "rgba(13, 27, 48, 0.94)";
   ctx.shadowColor = state.mode === "2D" ? "transparent" : "rgba(0, 0, 0, 0.48)";
-  ctx.shadowBlur = state.mode === "3D" ? 32 : 20;
-  ctx.shadowOffsetY = state.mode === "3D" ? 14 : 8;
+  ctx.shadowBlur = state.mode === "3D" ? 30 : 18;
+  ctx.shadowOffsetY = state.mode === "3D" ? 12 : 7;
   ctx.fill();
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
-  ctx.strokeStyle = state.mode === "3D" ? "rgba(82, 178, 255, 0.45)" : "rgba(124, 196, 250, 0.22)";
+  ctx.strokeStyle = state.mode === "3D" ? "rgba(82, 178, 255, 0.45)" : "rgba(124, 196, 250, 0.24)";
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
-  const cx = w / 2;
-  const cy = cardY + (cardH - 52) / 2;
+  const cx = cardX + cardW / 2;
+  const cy = cardY + (cardH - 48) / 2;
 
-  // Dispatch diagram by style & archetype
-  if (SIM.style === "concept_cards") {{
-    drawConceptCardsVisual(cx, cy, state.t);
+  // Strictly dispatch by Simulation Style so every style has a completely distinct visual experience!
+  if (SIM.style === "process_flow") {{
+    drawProcessFlowStyle(cardX, cardY, cardW, cardH, state.t);
   }} else if (SIM.style === "worked_example") {{
-    drawWorkedExampleVisual(cx, cy, state.t);
-  }} else if (SIM.archetype === "cell") {{
-    drawCellDiagram(cx, cy, state.t);
-  }} else if (SIM.archetype === "chemistry") {{
-    drawChemistryDiagram(cx, cy, state.t);
-  }} else if (SIM.archetype === "math_bars") {{
-    drawMathBars(cx, cy, state.t);
-  }} else if (SIM.archetype === "math_geo") {{
-    drawMathGeo(cx, cy, state.t);
-  }} else if (SIM.archetype === "computer") {{
-    drawComputerDiagram(cx, cy, state.t);
+    drawWorkedExampleStyle(cardX, cardY, cardW, cardH, state.t);
+  }} else if (SIM.style === "concept_cards") {{
+    drawConceptCardsStyle(cardX, cardY, cardW, cardH, state.t);
+  }} else if (SIM.style === "quick_recall") {{
+    drawQuickRecallStyle(cardX, cardY, cardW, cardH, state.t);
   }} else {{
-    drawProcessNodesDiagram(cx, cy, state.t);
+    // visual_lab: Subject-tailored animated scientific/math/language/history model
+    if (SIM.archetype === "cell") drawCellLab(cx, cy, state.t);
+    else if (SIM.archetype === "chemistry") drawChemistryLab(cx, cy, state.t);
+    else if (SIM.archetype === "math_bars") drawMathBarsLab(cx, cy, state.t);
+    else if (SIM.archetype === "math_geo") drawMathGeoLab(cx, cy, state.t);
+    else if (SIM.archetype === "math_flow") drawMathEqualGroupsLab(cx, cy, state.t);
+    else if (SIM.archetype === "science_lab") drawScienceSolarLab(cx, cy, state.t);
+    else if (SIM.archetype === "computer") drawComputerLab(cx, cy, state.t);
+    else if (SIM.archetype === "language") drawLanguageLab(cx, cy, state.t);
+    else if (SIM.archetype === "timeline") drawTimelineLab(cx, cy, state.t);
+    else drawBioCycleLab(cx, cy, state.t);
   }}
 
   drawBottomPills(cardX, cardY, cardW, cardH);
