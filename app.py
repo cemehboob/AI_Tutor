@@ -454,7 +454,7 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
     goal_seconds = max(60, daily_goal_minutes * 60)
     label_txt = "آج کا مطالعہ وقت" if lang == "ur" else "Today's Study Time"
     goal_label = f"{daily_goal_minutes}m" if lang == "en" else f"{daily_goal_minutes} منٹ"
-    approaching_msg = "10% باقی!" if lang == "ur" else "Almost at daily goal (≤10% left)"
+    approaching_msg = ""
     reached_msg = "روزانہ ہدف مکمل!" if lang == "ur" else "Daily Goal Reached!"
 
     t_col, btn_col = st.columns([3.2, 1.2], vertical_alignment="center")
