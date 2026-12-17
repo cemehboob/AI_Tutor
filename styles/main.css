@@ -22,6 +22,30 @@ section[data-testid="stSidebar"] {
     border-right: 1px solid var(--border-soft);
 }
 
+/* Compact sidebar vertical rhythm so navigation fits without unnecessary scroll */
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.75rem !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.32rem !important;
+}
+
+section[data-testid="stSidebar"] hr {
+    margin: 0.4rem 0 !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button {
+    min-height: 2.1rem !important;
+    padding: 0.2rem 0.65rem !important;
+    font-size: 0.88rem !important;
+}
+
+section[data-testid="stSidebar"] .stSelectbox {
+    margin-bottom: 0 !important;
+}
+
 .block-container {
     padding-top: 2.5rem;
     padding-bottom: 3rem;
@@ -122,9 +146,9 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     background: #F4F7F8;
     border: 1.5px solid var(--border-soft, #DCE5E1);
     border-radius: 999px;
-    padding: 4px 5px;
-    box-shadow: 0 2px 8px rgba(36, 52, 59, 0.07);
-    margin-bottom: 0.65rem;
+    padding: 3px 4px;
+    box-shadow: 0 1px 5px rgba(36, 52, 59, 0.06);
+    margin-bottom: 0.15rem;
 }
 
 .st-key-lang_pill_toggle [data-testid="stHorizontalBlock"] {
@@ -134,10 +158,10 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .st-key-lang_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    min-height: 2.35rem !important;
-    padding: 0.25rem 0.6rem !important;
+    min-height: 1.95rem !important;
+    padding: 0.12rem 0.5rem !important;
     font-weight: 700 !important;
-    font-size: 0.95rem !important;
+    font-size: 0.9rem !important;
     transition: all 0.2s ease !important;
     box-shadow: none !important;
 }
@@ -165,9 +189,9 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     background: #F4F7F8;
     border: 1.5px solid var(--border-soft, #DCE5E1);
     border-radius: 999px;
-    padding: 3px 4px;
+    padding: 2px 3px;
     box-shadow: 0 1px 4px rgba(36, 52, 59, 0.05);
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.15rem;
 }
 
 .st-key-font_pill_toggle [data-testid="stHorizontalBlock"] {
@@ -177,10 +201,10 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .st-key-font_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    min-height: 1.95rem !important;
-    padding: 0.1rem 0.35rem !important;
+    min-height: 1.75rem !important;
+    padding: 0.05rem 0.3rem !important;
     font-weight: 600 !important;
-    font-size: 0.85rem !important;
+    font-size: 0.82rem !important;
     box-shadow: none !important;
 }
 
