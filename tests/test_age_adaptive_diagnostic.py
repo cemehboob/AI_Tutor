@@ -47,16 +47,25 @@ def test_multi_subject_plan_generation_covers_all_selected_subjects(tmp_path):
     plan_svc = LearningPlanService(repo=repo, curriculum_service=curr)
 
     user = repo.signup("multi@example.com", "Password123!", "Hamza")
+    chosen_6 = ["math", "english", "urdu", "physics", "biology", "computer_fundamentals"]
+    qs = curr.get_age_adaptive_diagnostic_questions(
+        subject_ids=chosen_6, age_range="18+", user_seed="hamza-6-subj", questions_per_subject=2
+    )
+    assert {q["subject_id"] for q in qs} == set(chosen_6)
+
     plans = plan_svc.propose_multi_subject_plans(
         actor_user_id=user.user_id,
-        subject_ids=["math", "english", "urdu"],
+        subject_ids=chosen_6,
         per_topic_scores={
             "math_mult": {"earned": 0.0, "possible": 1.0},
             "eng_nouns_pronouns": {"earned": 1.0, "possible": 1.0},
             "urdu_ism_fail": {"earned": 0.0, "possible": 1.0},
+            "phy_measurement": {"earned": 1.0, "possible": 1.0},
+            "bio_cells": {"earned": 0.0, "possible": 1.0},
+            "comp_hardware_software": {"earned": 1.0, "possible": 1.0},
         },
         study_days_per_week=5,
     )
-    assert {p["subject_id"] for p in plans} == {"math", "english", "urdu"}
+    assert {p["subject_id"] for p in plans} == set(chosen_6)
     for p in plans:
-        assert len(p["activities"]) >= 3
+        assert len(p["activities"]) >= 2

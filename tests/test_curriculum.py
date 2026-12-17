@@ -17,17 +17,14 @@ def test_curriculum_seed_validation_passes():
     assert report.questions_checked >= 15
 
 
-def test_all_11_subjects_present_with_honest_readiness():
+def test_all_11_subjects_present_and_populated():
     svc = CurriculumService()
     subjects = svc.list_subjects()
     ids = {s["id"] for s in subjects}
     assert ids == REQUIRED_SUBJECT_IDS
 
     populated = {s["id"] for s in subjects if s["content_readiness"] == "populated"}
-    assert populated == {"math", "english", "urdu"}
-
-    structure_only = {s["id"] for s in subjects if s["content_readiness"] == "structure_only"}
-    assert len(structure_only) == 8
+    assert populated == REQUIRED_SUBJECT_IDS
 
 
 def test_prerequisite_chain_integrity():

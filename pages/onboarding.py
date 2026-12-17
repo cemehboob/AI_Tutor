@@ -73,14 +73,14 @@ def render_onboarding(ctx: dict) -> None:
             "سابقہ اسکول یا سیکھنے کا تجربہ" if lang == "ur" else "Previous Schooling / Learning Experience",
             value=sp.get("previous_schooling") or "",
         )
-        default_subjs = prefs.get("subjects_of_interest") or ["math", "english", "urdu"]
-        default_subjs = [s for s in default_subjs if s in subj_options]
-        selected_subjects = st.multiselect(
-            "دلچسپی کے مضامین" if lang == "ur" else "Subjects of Interest",
-            options=list(subj_options.keys()),
-            default=default_subjs or ["math", "english", "urdu"],
-            format_func=lambda sid: subj_options[sid],
-        )
+        default_subjs = set(prefs.get("subjects_of_interest") or ["math", "english", "urdu"])
+        st.markdown("**" + ("دلچسپی کے مضامین (جتنے چاہیں منتخب کریں)" if lang == "ur" else "Subjects of Interest (tick all that apply)") + "**")
+        selected_subjects: list[str] = []
+        subj_cols = st.columns(3)
+        for idx, (sid, label) in enumerate(subj_options.items()):
+            with subj_cols[idx % 3]:
+                if st.checkbox(label, value=(sid in default_subjs), key=f"onb_subj_{sid}"):
+                    selected_subjects.append(sid)
         goals = st.text_area(
             "آپ کے تعلیمی اہداف کیا ہیں؟" if lang == "ur" else "What are your learning goals?",
             value=sp.get("learning_goals") or "",

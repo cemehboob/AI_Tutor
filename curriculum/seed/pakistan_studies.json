@@ -1,0 +1,104 @@
+{
+  "subject_id": "pakistan_studies",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "pak_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Geography & History of Pakistan",
+      "title_ur": "باب ۱: پاکستان کا جغرافیہ اور تاریخ",
+      "description_en": "Learn about Pakistan's provinces, rivers, and independence.",
+      "description_ur": "پاکستان کے صوبے، دریا اور آزادی کی تاریخ جانیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "pak_geography",
+          "title_en": "Provinces, Capital & Rivers of Pakistan",
+          "title_ur": "پاکستان کے صوبے، دارالحکومت اور دریا",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {"en": "Identify Pakistan's federal capital, four provinces, and the Indus River.", "ur": "پاکستان کے دارالحکومت، چار صوبوں اور دریائے سندھ کی پہچان کرنا۔"}
+          ],
+          "explanation_en": "Pakistan is located in South Asia. Its federal capital is Islamabad, and its four provinces are Punjab, Sindh, Khyber Pakhtunkhwa, and Balochistan, alongside Gilgit-Baltistan and Azad Jammu & Kashmir. The Indus River is Pakistan's longest and most vital river for agriculture.",
+          "explanation_ur": "پاکستان جنوبی ایشیا میں واقع ہے۔ اس کا دارالحکومت اسلام آباد ہے اور چار صوبے پنجاب، سندھ، خیبر پختونخوا اور بلوچستان ہیں، جبکہ گلگت بلتستان اور آزاد کشمیر بھی اہم خطے ہیں۔ دریائے سندھ پاکستان کا سب سے بڑا دریا ہے۔",
+          "examples": [
+            {
+              "title_en": "Provincial Capitals",
+              "title_ur": "صوبائی دارالحکومت",
+              "content_en": "Lahore (Punjab), Karachi (Sindh), Peshawar (KP), and Quetta (Balochistan).",
+              "content_ur": "لاہور (پنجاب)، کراچی (سندھ)، پشاور (خیبر پختونخوا) اور کوئٹہ (بلوچستان)۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_geo_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the federal capital of Pakistan?",
+              "prompt_ur": "پاکستان کا وفاقی دارالحکومت کون سا شہر ہے؟",
+              "options": [
+                {"key": "A", "en": "Karachi", "ur": "کراچی"},
+                {"key": "B", "en": "Lahore", "ur": "لاہور"},
+                {"key": "C", "en": "Islamabad", "ur": "اسلام آباد"},
+                {"key": "D", "en": "Quetta", "ur": "کوئٹہ"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "Islamabad is the federal capital of Pakistan.",
+              "explanation_ur": "اسلام آباد پاکستان کا وفاقی دارالحکومت ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "pak_history",
+          "title_en": "Independence & National Heritage",
+          "title_ur": "قیامِ پاکستان اور قومی ورثہ",
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "prerequisites": ["pak_geography"],
+          "objectives": [
+            {"en": "Recall the date of Pakistan's independence and key founding ideals.", "ur": "قیامِ پاکستان کی تاریخ اور بانیانِ پاکستان کے بنیادی اصول جاننا۔"}
+          ],
+          "explanation_en": "Pakistan achieved independence on 14 August 1947 under the leadership of Quaid-e-Azam Muhammad Ali Jinnah. His guiding motto for the nation is 'Unity, Faith, and Discipline' (ایمان، اتحاد، تنظیم).",
+          "explanation_ur": "پاکستان 14 اگست 1947 کو قائدِ اعظم محمد علی جناح کی قیادت میں آزاد ہوا۔ ان کا قومی رہنما اصول 'ایمان، اتحاد اور تنظیم' ہے۔",
+          "examples": [
+            {
+              "title_en": "National Motto",
+              "title_ur": "قومی اصول",
+              "content_en": "Unity, Faith, and Discipline encourage teamwork, honesty, and steady effort.",
+              "content_ur": "ایمان، اتحاد اور تنظیم ہمیں ایمانداری، یکجہتی اور نظم و ضبط سکھاتے ہیں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_pak_hist_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "On which date did Pakistan gain independence?",
+              "prompt_ur": "پاکستان کس تاریخ کو آزاد ہوا؟",
+              "options": [
+                {"key": "A", "en": "23 March 1940", "ur": "23 مارچ 1940"},
+                {"key": "B", "en": "14 August 1947", "ur": "14 اگست 1947"},
+                {"key": "C", "en": "6 September 1965", "ur": "6 ستمبر 1965"},
+                {"key": "D", "en": "25 December 1876", "ur": "25 دسمبر 1876"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Pakistan became an independent nation on 14 August 1947.",
+              "explanation_ur": "پاکستان 14 اگست 1947 کو آزاد ہوا۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

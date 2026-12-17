@@ -1,0 +1,104 @@
+{
+  "subject_id": "general_science",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "gsci_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Matter, Water & Environment",
+      "title_ur": "باب ۱: مادہ، پانی اور ماحول",
+      "description_en": "Learn the three states of matter and the water cycle.",
+      "description_ur": "مادے کی تین حالتیں اور آبی چکر سیکھیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "gsci_matter",
+          "title_en": "States of Matter",
+          "title_ur": "مادے کی حالتیں",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {"en": "Distinguish solids, liquids, and gases with everyday examples.", "ur": "ٹھوس، مائع اور گیس کی پہچان روزمرہ مثالوں سے کرنا۔"}
+          ],
+          "explanation_en": "Matter exists mainly in three states: Solids have a fixed shape and volume (like ice or a stone), Liquids take the shape of their container (like water), and Gases spread out to fill all available space (like air or steam).",
+          "explanation_ur": "مادہ عموماً تین حالتوں میں پایا جاتا ہے: ٹھوس کی شکل اور حجم مقرر ہوتا ہے (جیسے برف)، مائع برتن کی شکل اختیار کرتا ہے (جیسے پانی)، اور گیس پورے برتن یا کمرے میں پھیل جاتی ہے (جیسے ہوا)۔",
+          "examples": [
+            {
+              "title_en": "Water in Three States",
+              "title_ur": "پانی کی تین حالتیں",
+              "content_en": "Ice (solid) melts into water (liquid), and boiling water becomes steam (gas).",
+              "content_ur": "برف (ٹھوس) پگھل کر پانی (مائع) اور ابل کر بھاپ (گیس) بن جاتی ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_mat_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Which state of matter has a fixed shape and fixed volume?",
+              "prompt_ur": "مادے کی کس حالت کی شکل اور حجم دونوں مقرر ہوتے ہیں؟",
+              "options": [
+                {"key": "A", "en": "Solid", "ur": "ٹھوس"},
+                {"key": "B", "en": "Liquid", "ur": "مائع"},
+                {"key": "C", "en": "Gas", "ur": "گیس"},
+                {"key": "D", "en": "Steam", "ur": "بھاپ"}
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Solids keep a fixed shape and fixed volume.",
+              "explanation_ur": "ٹھوس کی شکل اور حجم مقرر رہتے ہیں۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "gsci_water_cycle",
+          "title_en": "Water Cycle & Clean Water",
+          "title_ur": "آبی چکر اور صاف پانی",
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "prerequisites": ["gsci_matter"],
+          "objectives": [
+            {"en": "Explain evaporation, condensation, and precipitation.", "ur": "تبخیر، تکثیف اور بارش کے عمل کو سمجھنا۔"}
+          ],
+          "explanation_en": "Sunlight heats water in rivers and oceans so it evaporates into vapor. High in the cool sky, vapor condenses into clouds and returns to Earth as rain or snow (precipitation). Boiling water kills harmful germs and makes it safer to drink.",
+          "explanation_ur": "سورج کی گرمی سے دریاؤں اور سمندروں کا پانی بھاپ بن کر اوپر اٹھتا ہے (تبخیر)، ٹھنڈا ہو کر بادل بنتا ہے (تکثیف) اور بارش کی صورت میں زمین پر برستا ہے۔ پانی ابال کر پینے سے جراثیم ختم ہو جاتے ہیں۔",
+          "examples": [
+            {
+              "title_en": "Safe Drinking Water",
+              "title_ur": "پینے کا صاف پانی",
+              "content_en": "Filtering and boiling drinking water protects families from waterborne illnesses.",
+              "content_ur": "پانی کو چھان کر ابالنے سے خاندان بیماریوں سے محفوظ رہتا ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_gsci_wc_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the process of liquid water turning into water vapor called?",
+              "prompt_ur": "مائع پانی کے بھاپ بن کر اڑنے کے عمل کو کیا کہتے ہیں؟",
+              "options": [
+                {"key": "A", "en": "Freezing", "ur": "انجماد"},
+                {"key": "B", "en": "Evaporation", "ur": "تبخیر (Evaporation)"},
+                {"key": "C", "en": "Melting", "ur": "پگھلنا"},
+                {"key": "D", "en": "Filtering", "ur": "چھاننا"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Evaporation turns liquid water into water vapor.",
+              "explanation_ur": "تبخیر (Evaporation) کے عمل میں پانی بھاپ میں تبدیل ہوتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

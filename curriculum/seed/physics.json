@@ -1,0 +1,105 @@
+{
+  "subject_id": "physics",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "phy_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Measurement, Motion & Forces",
+      "title_ur": "باب ۱: پیمائش، حرکت اور قوتیں",
+      "description_en": "Understand standard units, speed, and everyday forces.",
+      "description_ur": "معیاری اکائیاں، رفتار اور روزمرہ قوتوں کو سمجھیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "phy_measurement",
+          "title_en": "Measurement & SI Units",
+          "title_ur": "پیمائش اور معیاری اکائیاں (SI Units)",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {"en": "Identify standard SI units for length, mass, and time.", "ur": "لمبائی، کمیت اور وقت کی معیاری اکائیاں پہچاننا۔"}
+          ],
+          "explanation_en": "Physics relies on accurate measurement using International System (SI) units so people everywhere mean the same quantity. Length is measured in meters (m), mass in kilograms (kg), and time in seconds (s).",
+          "explanation_ur": "طبیعیات میں درست پیمائش کے لیے عالمی معیاری اکائیاں (SI Units) استعمال ہوتی ہیں۔ لمبائی میٹر (m)، کمیت کلوگرام (kg) اور وقت سیکنڈ (s) میں ناپا جاتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Everyday Measurements",
+              "title_ur": "روزمرہ پیمائش",
+              "content_en": "A classroom table is about 1.2 meters long, a bag of flour weighs 5 kilograms, and a short race takes 15 seconds.",
+              "content_ur": "کلاس کی میز تقریباً 1.2 میٹر لمبی ہوتی ہے، آٹے کا تھیلا 5 کلوگرام کا ہوتا ہے اور مختصر دوڑ 15 سیکنڈ میں مکمل ہوتی ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_meas_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the standard SI unit of mass?",
+              "prompt_ur": "کمیت (Mass) کی معیاری SI اکائی کیا ہے؟",
+              "options": [
+                {"key": "A", "en": "Meter", "ur": "میٹر"},
+                {"key": "B", "en": "Kilogram", "ur": "کلوگرام"},
+                {"key": "C", "en": "Second", "ur": "سیکنڈ"},
+                {"key": "D", "en": "Liter", "ur": "لیٹر"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Kilogram (kg) is the SI unit of mass.",
+              "explanation_ur": "کلوگرام (kg) کمیت کی معیاری SI اکائی ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "phy_motion_forces",
+          "title_en": "Speed, Motion & Forces",
+          "title_ur": "رفتار، حرکت اور قوتیں",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": ["phy_measurement"],
+          "objectives": [
+            {"en": "Calculate speed using distance divided by time.", "ur": "فاصلے کو وقت پر تقسیم کر کے رفتار معلوم کرنا۔"},
+            {"en": "Explain push, pull, friction, and gravity.", "ur": "دھکیلنا، کھینچنا، رگڑ اور کششِ ثقل کی وضاحت کرنا۔"}
+          ],
+          "explanation_en": "Speed tells us how fast an object moves: Speed = Distance ÷ Time. A force is a push or pull that can start, stop, or change the direction of motion. Gravity pulls objects toward Earth, while friction slows sliding objects down.",
+          "explanation_ur": "رفتار بتاتی ہے کہ کوئی جسم کتنی تیزی سے حرکت کر رہا ہے: رفتار = فاصلہ ÷ وقت۔ قوت کسی دھکے یا کھنچاؤ کو کہتے ہیں جو حرکت شروع، بند یا تبدیل کر سکتی ہے۔ کششِ ثقل اشیاء کو زمین کی طرف کھینچتی ہے جبکہ رگڑ حرکت کو سست کرتی ہے۔",
+          "examples": [
+            {
+              "title_en": "Bicycle Speed",
+              "title_ur": "سائیکل کی رفتار",
+              "content_en": "If a cyclist travels 20 km in 2 hours, their average speed is 20 ÷ 2 = 10 km/h.",
+              "content_ur": "اگر ایک سائیکل سوار 2 گھنٹے میں 20 کلومیٹر فاصلہ طے کرے تو اوسط رفتار 20 ÷ 2 = 10 کلومیٹر فی گھنٹہ ہوگی۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_phy_mot_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "A bus travels 120 km in 3 hours. What is its average speed?",
+              "prompt_ur": "ایک بس 3 گھنٹوں میں 120 کلومیٹر فاصلہ طے کرتی ہے۔ اس کی اوسط رفتار کیا ہے؟",
+              "options": [
+                {"key": "A", "en": "30 km/h", "ur": "30 کلومیٹر/گھنٹہ"},
+                {"key": "B", "en": "40 km/h", "ur": "40 کلومیٹر/گھنٹہ"},
+                {"key": "C", "en": "60 km/h", "ur": "60 کلومیٹر/گھنٹہ"},
+                {"key": "D", "en": "90 km/h", "ur": "90 کلومیٹر/گھنٹہ"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Speed = 120 km ÷ 3 h = 40 km/h.",
+              "explanation_ur": "رفتار = 120 ÷ 3 = 40 کلومیٹر فی گھنٹہ۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

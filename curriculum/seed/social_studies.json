@@ -1,0 +1,104 @@
+{
+  "subject_id": "social_studies",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "soc_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Communities, Citizenship & Maps",
+      "title_ur": "باب ۱: معاشرہ، شہریت اور نقشہ خوانی",
+      "description_en": "Learn civic responsibility and how to read basic maps.",
+      "description_ur": "شہری ذمہ داریاں اور بنیادی نقشہ خوانی سیکھیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "soc_citizenship",
+          "title_en": "Communities & Good Citizenship",
+          "title_ur": "معاشرہ اور اچھی شہریت",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {"en": "Describe rights and responsibilities of members in a community.", "ur": "معاشرے میں شہریوں کے حقوق اور فرائض کی وضاحت کرنا۔"}
+          ],
+          "explanation_en": "A community is a group of people living together and supporting one another. Good citizens respect rules, keep public spaces clean, treat everyone fairly, and help neighbors in need.",
+          "explanation_ur": "معاشرہ ان لوگوں کے گروہ کو کہتے ہیں جو مل جل کر رہتے اور ایک دوسرے کی مدد کرتے ہیں۔ اچھے شہری قوانین کا احترام کرتے، صفائی کا خیال رکھتے اور پڑوسیوں کی مدد کرتے ہیں۔",
+          "examples": [
+            {
+              "title_en": "Shared Public Spaces",
+              "title_ur": "مشترکہ عوامی مقامات",
+              "content_en": "Throwing litter in bins and conserving water helps everyone in the neighborhood.",
+              "content_ur": "کوڑا کرکٹ کوڑے دان میں ڈالنا اور پانی بچانا پورے محلے کے لیے فائدہ مند ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_cit_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Which action shows responsible citizenship?",
+              "prompt_ur": "کون سا عمل ذمہ دار شہریت کو ظاہر کرتا ہے؟",
+              "options": [
+                {"key": "A", "en": "Wasting clean water", "ur": "صاف پانی ضائع کرنا"},
+                {"key": "B", "en": "Keeping streets clean and obeying traffic rules", "ur": "گلیوں کو صاف رکھنا اور ٹریفک قوانین پر عمل کرنا"},
+                {"key": "C", "en": "Damaging public benches", "ur": "عوامی بینچوں کو نقصان پہنچانا"},
+                {"key": "D", "en": "Ignoring safety signs", "ur": "حفاظتی اشاروں کو نظر انداز کرنا"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Protecting shared spaces and following safety rules are key civic responsibilities.",
+              "explanation_ur": "صفائی رکھنا اور قوانین کی پابندی اچھی شہریت کی علامت ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "soc_maps",
+          "title_en": "Compass Directions & Reading Maps",
+          "title_ur": "سمتیں اور نقشہ خوانی",
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "prerequisites": ["soc_citizenship"],
+          "objectives": [
+            {"en": "Use North, South, East, and West to read a map.", "ur": "شمال، جنوب، مشرق اور مغرب کی مدد سے نقشہ پڑھنا۔"}
+          ],
+          "explanation_en": "Maps represent places from above using symbols, a legend (key), and a compass rose. The four cardinal directions are North (top of most maps), South (bottom), East (right), and West (left).",
+          "explanation_ur": "نقشہ کسی علاقے کو اوپر سے علامتوں اور سمتوں کی مدد سے دکھاتا ہے۔ چار بنیادی سمتیں شمال (اوپر)، جنوب (نیچے)، مشرق (دائیں) اور مغرب (بائیں) ہیں۔",
+          "examples": [
+            {
+              "title_en": "Finding East",
+              "title_ur": "مشرق کی پہچان",
+              "content_en": "The sun rises in the East and sets in the West.",
+              "content_ur": "سورج مشرق سے طلوع اور مغرب میں غروب ہوتا ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_soc_map_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "Which direction is opposite to North on a compass?",
+              "prompt_ur": "قطب نما پر شمال کے مخالف کون سی سمت ہوتی ہے؟",
+              "options": [
+                {"key": "A", "en": "East", "ur": "مشرق"},
+                {"key": "B", "en": "West", "ur": "مغرب"},
+                {"key": "C", "en": "South", "ur": "جنوب"},
+                {"key": "D", "en": "North-East", "ur": "شمال مشرق"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "South is directly opposite to North.",
+              "explanation_ur": "جنوب، شمال کے بالکل مخالف سمت ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

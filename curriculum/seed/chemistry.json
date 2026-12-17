@@ -1,0 +1,104 @@
+{
+  "subject_id": "chemistry",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "chem_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Atoms, Elements & Everyday Chemistry",
+      "title_ur": "باب ۱: ایٹم، عناصر اور روزمرہ کیمیا",
+      "description_en": "Learn elements, compounds, mixtures, acids, and bases.",
+      "description_ur": "عناصر، مرکبات، آمیزے، تیزاب اور اساس کی بنیادیں سیکھیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "chem_elements",
+          "title_en": "Elements, Compounds & Mixtures",
+          "title_ur": "عناصر، مرکبات اور آمیزے",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {"en": "Tell the difference between an element, a compound, and a mixture.", "ur": "عنصر، مرکب اور آمیزے میں فرق سمجھنا۔"}
+          ],
+          "explanation_en": "An element is made of only one kind of atom (like oxygen O or iron Fe). A compound forms when elements chemically combine in a fixed ratio (like water, H2O). A mixture combines substances physically without a chemical bond (like salt water or air).",
+          "explanation_ur": "عنصر صرف ایک قسم کے ایٹموں سے بنتا ہے (جیسے آکسیجن یا لوہا)۔ مرکب دو یا زیادہ عناصر کے کیمیائی ملاپ سے بنتا ہے (جیسے پانی H2O)۔ آمیزہ صرف طبعی ملاپ ہوتا ہے (جیسے نمکین پانی یا ہوا)۔",
+          "examples": [
+            {
+              "title_en": "Water vs Salt Water",
+              "title_ur": "پانی اور نمکین پانی",
+              "content_en": "Pure water (H2O) is a compound; salt dissolved in water is a mixture.",
+              "content_ur": "خالص پانی (H2O) ایک مرکب ہے، جبکہ پانی میں گھلا ہوا نمک ایک آمیزہ ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_el_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What is the chemical formula of pure water?",
+              "prompt_ur": "خالص پانی کا کیمیائی فارمولا کیا ہے؟",
+              "options": [
+                {"key": "A", "en": "CO2", "ur": "CO2"},
+                {"key": "B", "en": "H2O", "ur": "H2O"},
+                {"key": "C", "en": "NaCl", "ur": "NaCl"},
+                {"key": "D", "en": "O2", "ur": "O2"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Water consists of 2 hydrogen atoms and 1 oxygen atom: H2O.",
+              "explanation_ur": "پانی ہائیڈروجن کے دو اور آکسیجن کے ایک ایٹم سے بنتا ہے: H2O۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "chem_acids_bases",
+          "title_en": "Acids, Bases & Neutralization",
+          "title_ur": "تیزاب، اساس اور تعدیل",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": ["chem_elements"],
+          "objectives": [
+            {"en": "Identify common household acids and bases and understand pH.", "ur": "گھریلو تیزاب اور اساس کی پہچان اور pH پیمانے کی سمجھ۔"}
+          ],
+          "explanation_en": "Acids have a pH below 7 and taste sour (like lemon juice and vinegar). Bases have a pH above 7 and feel soapy (like baking soda and soap). Pure water is neutral with a pH of 7.",
+          "explanation_ur": "تیزاب کا pH سات سے کم ہوتا ہے اور ذائقہ کھٹا ہوتا ہے (جیسے لیموں کا رس اور سرکہ)۔ اساس کا pH سات سے زیادہ ہوتا ہے (جیسے بیکنگ سوڈا اور صابن)۔ خالص پانی کا pH سات (معتدل) ہوتا ہے۔",
+          "examples": [
+            {
+              "title_en": "pH Scale",
+              "title_ur": "pH پیمانہ",
+              "content_en": "Lemon juice (~pH 2) is acidic, pure water (pH 7) is neutral, and baking soda (~pH 9) is basic.",
+              "content_ur": "لیموں کا رس تیزابی، خالص پانی معتدل (7) اور بیکنگ سوڈا اساسی ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_chem_ab_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "What is the pH value of neutral pure water?",
+              "prompt_ur": "معتدل خالص پانی کی pH قدر کتنی ہوتی ہے؟",
+              "options": [
+                {"key": "A", "en": "1", "ur": "1"},
+                {"key": "B", "en": "5", "ur": "5"},
+                {"key": "C", "en": "7", "ur": "7"},
+                {"key": "D", "en": "14", "ur": "14"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "pH 7 is neutral.",
+              "explanation_ur": "pH 7 معتدل ہوتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "subject_id": "computer_fundamentals",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "comp_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Computer Basics & Online Safety",
+      "title_ur": "باب ۱: کمپیوٹر کی بنیادیں اور آن لائن تحفظ",
+      "description_en": "Understand hardware, software, input/output devices, and staying safe online.",
+      "description_ur": "ہارڈویئر، سافٹ ویئر، ان پٹ/آؤٹ پٹ آلات اور انٹرنیٹ کا محفوظ استعمال سیکھیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "comp_hardware_software",
+          "title_en": "Hardware, Software & Input/Output",
+          "title_ur": "ہارڈویئر، سافٹ ویئر اور ان پٹ/آؤٹ پٹ",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {"en": "Distinguish computer hardware from software and identify input/output devices.", "ur": "ہارڈویئر اور سافٹ ویئر میں فرق اور ان پٹ/آؤٹ پٹ آلات کی پہچان۔"}
+          ],
+          "explanation_en": "Hardware refers to physical parts of a computer you can touch—such as the keyboard, mouse, monitor, and CPU (the 'brain' that processes instructions). Software refers to programs and apps that tell hardware what to do. Input devices (keyboard, microphone) send data in; output devices (screen, speakers) show results.",
+          "explanation_ur": "ہارڈویئر کمپیوٹر کے وہ حصے ہیں جنہیں آپ چھو سکتے ہیں، جیسے کی بورڈ، ماؤس، مانیٹر اور سی پی یو (CPU)۔ سافٹ ویئر وہ پروگرام اور ایپس ہیں جو ہارڈویئر کو ہدایات دیتے ہیں۔ ان پٹ آلات (کی بورڈ، مائیک) ڈیٹا اندر بھیجتے ہیں اور آؤٹ پٹ آلات (اسکرین، اسپیکر) نتیجہ دکھاتے ہیں۔",
+          "examples": [
+            {
+              "title_en": "Input vs Output",
+              "title_ur": "ان پٹ اور آؤٹ پٹ کی مثال",
+              "content_en": "Typing on a keyboard is input; seeing text on the monitor or hearing audio from speakers is output.",
+              "content_ur": "کی بورڈ پر ٹائپ کرنا ان پٹ ہے، اور اسکرین پر متن دیکھنا یا اسپیکر سے آواز سننا آؤٹ پٹ ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_hw_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Which of the following is an input device?",
+              "prompt_ur": "درج ذیل میں سے کون سا ان پٹ (Input) آلہ ہے؟",
+              "options": [
+                {"key": "A", "en": "Monitor", "ur": "مانیٹر"},
+                {"key": "B", "en": "Speaker", "ur": "اسپیکر"},
+                {"key": "C", "en": "Keyboard", "ur": "کی بورڈ"},
+                {"key": "D", "en": "Printer", "ur": "پرنٹر"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "A keyboard sends typed input into the computer.",
+              "explanation_ur": "کی بورڈ کے ذریعے کمپیوٹر کو ان پٹ دیا جاتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "comp_online_safety",
+          "title_en": "Strong Passwords & Safe Internet Use",
+          "title_ur": "مضبوط پاس ورڈ اور محفوظ انٹرنیٹ استعمال",
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "prerequisites": ["comp_hardware_software"],
+          "objectives": [
+            {"en": "Create strong passwords and recognize unsafe links or scams.", "ur": "مضبوط پاس ورڈ بنانا اور غیر محفوظ لنکس سے بچاؤ سیکھنا۔"}
+          ],
+          "explanation_en": "Staying safe online protects your identity and devices. Use strong passwords (at least 8+ characters mixing letters, numbers, and symbols), never share your password or OTP code with strangers, and avoid clicking suspicious links promising free prizes.",
+          "explanation_ur": "آن لائن تحفظ آپ کے اکاؤنٹ اور ڈیوائس کو محفوظ رکھتا ہے۔ ہمیشہ مضبوط پاس ورڈ (کم از کم 8 حروف، اعداد اور علامات) استعمال کریں، اپنا پاس ورڈ یا او ٹی پی (OTP) کسی اجنبی کو نہ بتائیں اور مشکوک لنکس پر کلک نہ کریں۔",
+          "examples": [
+            {
+              "title_en": "Protecting OTP Codes",
+              "title_ur": "او ٹی پی (OTP) کی حفاظت",
+              "content_en": "No genuine teacher, bank, or platform will ever ask you to read out your private OTP code.",
+              "content_ur": "کوئی بھی اصلی ادارہ یا استاد آپ سے آپ کا خفیہ پاس ورڈ یا OTP کوڈ نہیں مانگتا۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_comp_safe_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "Which password is the strongest and safest?",
+              "prompt_ur": "ان میں سے کون سا پاس ورڈ سب سے زیادہ مضبوط اور محفوظ ہے؟",
+              "options": [
+                {"key": "A", "en": "123456", "ur": "123456"},
+                {"key": "B", "en": "password", "ur": "password"},
+                {"key": "C", "en": "Mango#74Sky!", "ur": "Mango#74Sky!"},
+                {"key": "D", "en": "abcdef", "ur": "abcdef"}
+              ],
+              "correct_answer": "C",
+              "explanation_en": "A strong password mixes uppercase, lowercase, numbers, and symbols.",
+              "explanation_ur": "مضبوط پاس ورڈ میں بڑے، چھوٹے حروف، اعداد اور علامات شامل ہوتی ہیں۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

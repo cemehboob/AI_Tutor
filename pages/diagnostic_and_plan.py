@@ -43,38 +43,30 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
     # Pre-select ALL populated subjects the learner chose during onboarding
     default_selected = [sid for sid in onboarding_subjects if sid in populated_ids]
     if not default_selected:
-        default_selected = populated_ids  # Default to all populated MVP subjects (Math, English, Urdu)
-
-    structure_only_selected = [
-        pick_lang(s, "name", lang)
-        for s in all_subjects
-        if s["id"] in onboarding_subjects and s.get("content_readiness") != "populated"
-    ]
+        default_selected = populated_ids[:3]
 
     st.caption(
-        (f"عمر کی حد: **{age_range}** | سوالات آپ کی عمر اور منتخب مضامین کے مطابق خودکار طور پر تیار کیے جاتے ہیں۔")
+        (f"عمر کی حد: **{age_range}** | سوالات آپ کی عمر اور تمام منتخب مضامین کے مطابق خودکار طور پر تیار کیے جاتے ہیں۔")
         if lang == "ur"
         else f"Learner Age Group: **{age_range}** | Questions are tailored to your age group, randomized per learner/attempt, and cover all your selected subjects."
     )
 
-    selected_subject_ids = st.multiselect(
-        "تشخیص اور منصوبے کے مضامین" if lang == "ur" else "Subjects Included in Diagnostic & Learning Plan",
-        options=populated_ids,
-        default=st.session_state.get("diag_selected_subjects") or default_selected,
-        format_func=lambda sid: subj_map[sid],
-        key="diag_subjects_multiselect",
-    )
+    st.markdown("**" + ("تشخیص اور منصوبے کے مضامین (جتنے چاہیں منتخب کریں)" if lang == "ur" else "Subjects Included in Diagnostic & Learning Plan (tick all that apply)") + "**")
+    selected_subject_ids: list[str] = []
+    cb_cols = st.columns(3)
+    for idx, sid in enumerate(populated_ids):
+        with cb_cols[idx % 3]:
+            if st.checkbox(
+                subj_map[sid],
+                value=(sid in default_selected),
+                key=f"diag_cb_{sid}",
+            ):
+                selected_subject_ids.append(sid)
+
     if not selected_subject_ids:
-        st.info("Please select at least one subject above." if lang == "en" else "براہِ کرم کم از کم ایک مضمون منتخب کریں۔")
+        st.info("Please tick at least one subject above." if lang == "en" else "براہِ کرم کم از کم ایک مضمون منتخب کریں۔")
         return
     st.session_state["diag_selected_subjects"] = selected_subject_ids
-
-    if structure_only_selected:
-        st.caption(
-            ("نوٹ: آپ کے دیگر منتخب مضامین (" + ", ".join(structure_only_selected) + ") ابھی ڈھانچے کے مرحلے میں ہیں اور اگلے نصابی مرحلے میں شامل کیے جائیں گے۔")
-            if lang == "ur"
-            else f"Note: Other subjects you picked ({', '.join(structure_only_selected)}) are currently Structure Only and will be added to diagnostics once their lessons are published."
-        )
 
     # Controlled two-step navigation so submitting auto-opens the Personalized Learning Plan view
     if "diag_active_view" not in st.session_state:
@@ -129,11 +121,12 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
         # Unique seed per (user_id + age_range + selected_subjects + attempt_nonce)
         # Keeps questions stable across reruns during an attempt, but unique for every user & retake!
         seed_str = f"{session.user_id}:{age_range}:{','.join(sorted(selected_subject_ids))}:{st.session_state[attempt_nonce_key]}"
+        q_per_subj = 2 if len(selected_subject_ids) > 3 else 3
         questions = curriculum.get_age_adaptive_diagnostic_questions(
             subject_ids=selected_subject_ids,
             age_range=age_range,
             user_seed=seed_str,
-            questions_per_subject=3,
+            questions_per_subject=q_per_subj,
         )
 
         if not questions:

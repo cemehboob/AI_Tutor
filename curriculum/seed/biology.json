@@ -1,0 +1,104 @@
+{
+  "subject_id": "biology",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "bio_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Cells, Plants & Human Health",
+      "title_ur": "باب ۱: خلیے، پودے اور انسانی صحت",
+      "description_en": "Explore living cells, photosynthesis, and balanced nutrition.",
+      "description_ur": "جاندار خلیوں، ضیائی تالیف اور متوازن غذا کے بارے میں جانیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "bio_cells",
+          "title_en": "Living Things & Cells",
+          "title_ur": "جاندار اور خلیے (Cells)",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {"en": "Recognize the cell as the basic building block of all living organisms.", "ur": "خلیے کو تمام جانداروں کی بنیادی اکائی کے طور پر پہچاننا۔"}
+          ],
+          "explanation_en": "All living things—plants, animals, and humans—are made of tiny building blocks called cells. The nucleus controls cell activities, while plant cells also have a stiff cell wall and green chloroplasts to make food using sunlight.",
+          "explanation_ur": "تمام جاندار—پودے، جانور اور انسان—باریک اکائیوں سے بنے ہیں جنہیں خلیے (Cells) کہتے ہیں۔ مرکزہ (Nucleus) خلیے کے کاموں کو کنٹرول کرتا ہے، جبکہ پودوں کے خلیوں میں خلیاتی دیوار اور کلوروپلاسٹ بھی ہوتے ہیں۔",
+          "examples": [
+            {
+              "title_en": "Plant vs Animal Cell",
+              "title_ur": "پودے اور جانور کے خلیے میں فرق",
+              "content_en": "Plant cells have a cell wall and chloroplasts for photosynthesis; animal cells do not.",
+              "content_ur": "پودوں کے خلیوں میں خلیاتی دیوار اور کلوروپلاسٹ ہوتے ہیں، جبکہ جانوروں کے خلیوں میں نہیں ہوتے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_cell_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "Which part of a cell controls most of its activities?",
+              "prompt_ur": "خلیے کا کون سا حصہ اس کے زیادہ تر کاموں کو کنٹرول کرتا ہے؟",
+              "options": [
+                {"key": "A", "en": "Nucleus", "ur": "مرکزہ (Nucleus)"},
+                {"key": "B", "en": "Cell wall", "ur": "خلیاتی دیوار"},
+                {"key": "C", "en": "Vacuole", "ur": "خالیہ (Vacuole)"},
+                {"key": "D", "en": "Skin", "ur": "جلد"}
+              ],
+              "correct_answer": "A",
+              "explanation_en": "The nucleus acts as the control center of the cell.",
+              "explanation_ur": "مرکزہ (Nucleus) خلیے کے کنٹرول سینٹر کے طور پر کام کرتا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "bio_nutrition",
+          "title_en": "Photosynthesis & Human Nutrition",
+          "title_ur": "ضیائی تالیف اور انسانی غذائیت",
+          "difficulty": "intermediate",
+          "estimated_minutes": 20,
+          "prerequisites": ["bio_cells"],
+          "objectives": [
+            {"en": "Describe how plants make food using sunlight, water, and carbon dioxide.", "ur": "پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ سے خوراک کیسے بناتے ہیں۔"}
+          ],
+          "explanation_en": "Green plants make their own food through photosynthesis using sunlight, water, and carbon dioxide, releasing oxygen into the air. Humans need a balanced diet containing carbohydrates for energy, proteins for growth, and vitamins for protection.",
+          "explanation_ur": "سبز پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ کی مدد سے ضیائی تالیف کے ذریعے اپنی خوراک بناتے ہیں اور آکسیجن خارج کرتے ہیں۔ انسانوں کو توانائی کے لیے کاربوہائیڈریٹس اور نشوونما کے لیے پروٹینز درکار ہیں۔",
+          "examples": [
+            {
+              "title_en": "Balanced Meal",
+              "title_ur": "متوازن خوراک",
+              "content_en": "Roti/rice provides carbohydrates, lentils/eggs provide protein, and vegetables/fruits provide vitamins.",
+              "content_ur": "روٹی یا چاول کاربوہائیڈریٹس، دالیں یا انڈے پروٹین، اور سبزیاں و پھل وٹامنز فراہم کرتے ہیں۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_bio_nut_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "Which gas do green plants release during photosynthesis?",
+              "prompt_ur": "ضیائی تالیف کے دوران سبز پودے کون سی گیس خارج کرتے ہیں؟",
+              "options": [
+                {"key": "A", "en": "Oxygen", "ur": "آکسیجن"},
+                {"key": "B", "en": "Carbon monoxide", "ur": "کاربن مونو آکسائیڈ"},
+                {"key": "C", "en": "Helium", "ur": "ہیلیم"},
+                {"key": "D", "en": "Neon", "ur": "نیون"}
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Plants absorb carbon dioxide and release oxygen during photosynthesis.",
+              "explanation_ur": "پودے ضیائی تالیف میں آکسیجن خارج کرتے ہیں۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

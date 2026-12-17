@@ -1,0 +1,104 @@
+{
+  "subject_id": "islamiat",
+  "curriculum_version": 1,
+  "chapters": [
+    {
+      "id": "isl_ch1",
+      "education_level_id": "foundational",
+      "title_en": "Chapter 1: Core Ethics, Honesty & Respect",
+      "title_ur": "باب ۱: بنیادی اخلاقیات، سچائی اور احترام",
+      "description_en": "Learn foundational Islamic values of honesty, kindness, and respect.",
+      "description_ur": "سچائی، امانت داری، حسنِ سلوک اور احترام کی بنیادی تعلیمات سیکھیں۔",
+      "sort_order": 1,
+      "status": "published",
+      "topics": [
+        {
+          "id": "isl_ethics",
+          "title_en": "Truthfulness & Trustworthiness",
+          "title_ur": "سچائی اور امانت داری",
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "prerequisites": [],
+          "objectives": [
+            {"en": "Understand why truthfulness (Sidq) and trustworthiness (Amanah) build strong communities.", "ur": "سچائی (صدق) اور امانت داری کی اہمیت کو سمجھنا۔"}
+          ],
+          "explanation_en": "Islam places great emphasis on truthfulness (Sidq) and trustworthiness (Amanah). Speaking the truth, keeping promises, and taking care of things entrusted to us earn trust and peace in society.",
+          "explanation_ur": "اسلام میں سچائی (صدق) اور امانت داری (امانت) کو بہت اہمیت حاصل ہے۔ سچ بولنا، وعدہ پورا کرنا اور امانت کی حفاظت کرنا معاشرے میں اعتماد اور امن پیدا کرتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Keeping a Promise",
+              "title_ur": "وعدہ وفا کرنا",
+              "content_en": "Returning a borrowed book on time and in good condition is a practical example of Amanah.",
+              "content_ur": "ادھار لی گئی کتاب وقت پر اور محفوظ حالت میں واپس کرنا امانت داری کی عملی مثال ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_eth_1",
+              "question_type": "mcq",
+              "difficulty": "beginner",
+              "prompt_en": "What does 'Amanah' mean?",
+              "prompt_ur": "'امانت' کا کیا مطلب ہے؟",
+              "options": [
+                {"key": "A", "en": "Anger", "ur": "غصہ"},
+                {"key": "B", "en": "Trustworthiness and fulfilling responsibilities", "ur": "امانت داری اور ذمہ داری نبھانا"},
+                {"key": "C", "en": "Laziness", "ur": "سستی"},
+                {"key": "D", "en": "Boasting", "ur": "فخر کرنا"}
+              ],
+              "correct_answer": "B",
+              "explanation_en": "Amanah means trustworthiness and safeguarding responsibilities.",
+              "explanation_ur": "امانت سے مراد امانت داری اور اپنی ذمہ داریاں دیانتداری سے نبھانا ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        },
+        {
+          "id": "isl_respect",
+          "title_en": "Respect for Parents, Teachers & Seeking Knowledge",
+          "title_ur": "والدین و اساتذہ کا احترام اور حصولِ علم",
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "prerequisites": ["isl_ethics"],
+          "objectives": [
+            {"en": "Explain the importance of kindness to parents and lifelong learning.", "ur": "والدین کے ساتھ حسنِ سلوک اور حصولِ علم کی اہمیت بیان کرنا۔"}
+          ],
+          "explanation_en": "Respecting parents, teachers, and elders is a core ethical duty. Islam also strongly encourages both men and women to seek beneficial knowledge throughout life and use it to help others.",
+          "explanation_ur": "والدین، اساتذہ اور بڑوں کا احترام بنیادی اخلاقی فریضہ ہے۔ اسلام تمام مردوں اور عورتوں کو نفع بخش علم حاصل کرنے اور اسے دوسروں کی بھلائی کے لیے استعمال کرنے کی ترغیب دیتا ہے۔",
+          "examples": [
+            {
+              "title_en": "Polite Speech",
+              "title_ur": "شائستہ گفتگو",
+              "content_en": "Speaking gently with parents and listening attentively to teachers shows gratitude and good character.",
+              "content_ur": "والدین سے نرمی سے بات کرنا اور اساتذہ کی بات توجہ سے سننا حسنِ اخلاق ہے۔"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q_isl_res_1",
+              "question_type": "mcq",
+              "difficulty": "intermediate",
+              "prompt_en": "How should we treat parents and teachers?",
+              "prompt_ur": "ہمیں والدین اور اساتذہ کے ساتھ کیسا رویہ رکھنا چاہیے؟",
+              "options": [
+                {"key": "A", "en": "With kindness, respect, and polite words", "ur": "نرمی، احترام اور شائستہ الفاظ کے ساتھ"},
+                {"key": "B", "en": "By ignoring their advice", "ur": "ان کی نصیحت نظر انداز کر کے"},
+                {"key": "C", "en": "With impatience", "ur": "بے صبری کے ساتھ"},
+                {"key": "D", "en": "Only when convenient", "ur": "صرف ضرورت کے وقت"}
+              ],
+              "correct_answer": "A",
+              "explanation_en": "Kindness, gratitude, and polite speech are core duties toward parents and teachers.",
+              "explanation_ur": "نرمی، شکر گزاری اور احترام والدین اور اساتذہ کا حق ہے۔",
+              "points": 1.0,
+              "is_diagnostic": true
+            }
+          ],
+          "curriculum_version": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}
