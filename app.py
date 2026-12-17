@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import time
+import uuid
 from pathlib import Path
 
 import streamlit as st
@@ -157,6 +158,8 @@ def _init_session_state() -> None:
         "theme": "sage",
         "font_level": "normal",
         "session_start_epoch_ms": int(time.time() * 1000),
+        "active_study_session_id": None,
+        "active_study_user_id": None,
         "page_visits_count": 0,
         "surprise_prompt_dismissed": False,
         "auth_session": None,
@@ -394,7 +397,16 @@ def _render_sidebar(ctx: dict) -> None:
         if session:
             st.divider()
             if st.button("🚪 " + t("logout", lang), use_container_width=True):
+                # Persist accumulated study seconds for this session before logging out
+                sid_row = st.session_state.get("active_study_session_id")
+                start_ms = int(st.session_state.get("session_start_epoch_ms", int(time.time() * 1000)))
+                elapsed = max(0, int((time.time() * 1000 - start_ms) / 1000))
+                if sid_row and elapsed > 0:
+                    ctx["repo"].upsert_study_session(session.user_id, sid_row, elapsed)
                 st.session_state["auth_session"] = None
+                st.session_state["active_study_session_id"] = None
+                st.session_state["active_study_user_id"] = None
+                st.session_state["session_start_epoch_ms"] = int(time.time() * 1000)
                 st.session_state["is_guest"] = False
                 st.session_state["current_page"] = "welcome"
                 st.rerun()
@@ -404,40 +416,131 @@ def _render_sidebar(ctx: dict) -> None:
         st.caption(f"Storage: `{mode_label}` | Free-Only AI Policy")
 
 
-def _render_top_timer_and_surprise_banner() -> None:
-    """Render live session timer bar and optional AI Surprise Test prompt at top of app."""
+def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
+    """Render accumulated daily study timer (with 90% green & 100% blinking light-red states) and AI Surprise Test prompt."""
     lang = st.session_state["lang"]
     session = st.session_state.get("auth_session")
+    repo = ctx["repo"]
     page = st.session_state.get("current_page", "welcome")
     theme = SOFT_THEMES.get(st.session_state.get("theme", "sage"), SOFT_THEMES["sage"])
-    start_ms = int(st.session_state.get("session_start_epoch_ms", int(time.time() * 1000)))
 
-    label_txt = "مطالعہ کا وقت" if lang == "ur" else "Study Session Time"
+    prior_today_seconds = 0
+    daily_goal_minutes = 30
+
+    if session:
+        # Initialize a fresh study session row whenever a user logs in
+        if st.session_state.get("active_study_user_id") != session.user_id or not st.session_state.get("active_study_session_id"):
+            st.session_state["active_study_user_id"] = session.user_id
+            st.session_state["active_study_session_id"] = str(uuid.uuid4())
+            st.session_state["session_start_epoch_ms"] = int(time.time() * 1000)
+
+        active_sid = st.session_state["active_study_session_id"]
+        start_ms = int(st.session_state["session_start_epoch_ms"])
+        current_elapsed_sec = max(0, int((time.time() * 1000 - start_ms) / 1000))
+
+        # Persist current session elapsed time on every interaction so logout/refresh never loses study time
+        if current_elapsed_sec > 0:
+            repo.upsert_study_session(session.user_id, active_sid, current_elapsed_sec)
+
+        prior_today_seconds = repo.get_today_study_seconds(session.user_id, exclude_session_id=active_sid)
+        try:
+            bundle = repo.get_profile_bundle(session.user_id, session.user_id)
+            daily_goal_minutes = int(bundle.get("preferences", {}).get("daily_study_minutes") or 30)
+        except Exception:
+            daily_goal_minutes = 30
+    else:
+        start_ms = int(st.session_state.get("session_start_epoch_ms", int(time.time() * 1000)))
+
+    goal_seconds = max(60, daily_goal_minutes * 60)
+    label_txt = "آج کا مطالعہ وقت" if lang == "ur" else "Today's Study Time"
+    goal_label = f"{daily_goal_minutes}m" if lang == "en" else f"{daily_goal_minutes} منٹ"
+    approaching_msg = "10% باقی!" if lang == "ur" else "Almost at daily goal (≤10% left)"
+    reached_msg = "روزانہ ہدف مکمل!" if lang == "ur" else "Daily Goal Reached!"
+
     t_col, btn_col = st.columns([3.2, 1.2], vertical_alignment="center")
     with t_col:
         components.html(
             f"""
-            <div style="display:flex;align-items:center;gap:10px;background:{theme['soft_bg']};
-                        border:1px solid {theme['border']};border-radius:10px;padding:7px 14px;
-                        font-family:system-ui,-apple-system,sans-serif;font-size:14px;color:{theme['hero_text']};">
-                <span>⏱️ <strong>{label_txt}:</strong></span>
-                <span id="aitutor-timer" style="font-variant-numeric:tabular-nums;font-weight:700;color:{theme['primary']};">00:00:00</span>
+            <style>
+                @keyframes aitutor-blink {{
+                    0%, 49% {{ opacity: 1; }}
+                    50%, 100% {{ opacity: 0.25; }}
+                }}
+                .timer-normal {{
+                    background: {theme['soft_bg']};
+                    border: 1px solid {theme['border']};
+                    color: {theme['hero_text']};
+                }}
+                .timer-approaching {{
+                    background: #16A34A !important;
+                    border: 1px solid #15803D !important;
+                    color: #FFFFFF !important;
+                }}
+                .timer-reached {{
+                    background: #FECACA !important;
+                    border: 1px solid #F87171 !important;
+                    color: #000000 !important;
+                }}
+                .timer-blink {{
+                    animation: aitutor-blink 1s infinite;
+                    color: #000000 !important;
+                }}
+            </style>
+            <div id="aitutor-timer-bar" class="timer-normal"
+                 style="display:flex;align-items:center;justify-content:space-between;gap:10px;
+                        border-radius:10px;padding:7px 14px;
+                        font-family:system-ui,-apple-system,sans-serif;font-size:14px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span>⏱️ <strong>{label_txt}:</strong></span>
+                    <span id="aitutor-timer" style="font-variant-numeric:tabular-nums;font-weight:800;">00:00:00</span>
+                    <span id="aitutor-goal" style="opacity:0.85;font-size:12.5px;">/ {goal_label}</span>
+                </div>
+                <span id="aitutor-status" style="font-size:12.5px;font-weight:700;"></span>
             </div>
             <script>
                 const startMs = {start_ms};
+                const priorSec = {prior_today_seconds};
+                const goalSec = {goal_seconds};
+                const approachingTxt = "{approaching_msg}";
+                const reachedTxt = "{reached_msg}";
+
                 function updateTimer() {{
-                    const diff = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
-                    const h = String(Math.floor(diff / 3600)).padStart(2, '0');
-                    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-                    const s = String(diff % 60).padStart(2, '0');
+                    const sessionSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+                    const totalSec = priorSec + sessionSec;
+                    const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+                    const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+                    const s = String(totalSec % 60).padStart(2, '0');
+
+                    const bar = document.getElementById('aitutor-timer-bar');
                     const el = document.getElementById('aitutor-timer');
-                    if (el) el.textContent = h + ':' + m + ':' + s;
+                    const st = document.getElementById('aitutor-status');
+                    if (!el || !bar) return;
+
+                    el.textContent = h + ':' + m + ':' + s;
+
+                    const ratio = goalSec > 0 ? (totalSec / goalSec) : 0;
+                    bar.classList.remove('timer-normal', 'timer-approaching', 'timer-reached');
+                    el.classList.remove('timer-blink');
+                    st.classList.remove('timer-blink');
+
+                    if (ratio >= 1.0) {{
+                        bar.classList.add('timer-reached');
+                        el.classList.add('timer-blink');
+                        st.classList.add('timer-blink');
+                        st.textContent = reachedTxt;
+                    }} else if (ratio >= 0.9) {{
+                        bar.classList.add('timer-approaching');
+                        st.textContent = approachingTxt;
+                    }} else {{
+                        bar.classList.add('timer-normal');
+                        st.textContent = '';
+                    }}
                 }}
                 updateTimer();
                 setInterval(updateTimer, 1000);
             </script>
             """,
-            height=46,
+            height=48,
         )
     with btn_col:
         if session and page != "surprise_test":
@@ -451,12 +554,12 @@ def _render_top_timer_and_surprise_banner() -> None:
                 st.rerun()
 
     # Proactive friendly AI Surprise Test prompt after 3 minutes of study (never forces interruption)
-    elapsed_sec = (time.time() * 1000 - start_ms) / 1000.0
+    total_today_sec = prior_today_seconds + max(0, int((time.time() * 1000 - start_ms) / 1000))
     if (
         session
         and page not in ("welcome", "reset_password", "onboarding", "surprise_test", "admin")
         and not st.session_state.get("surprise_prompt_dismissed", False)
-        and elapsed_sec >= 180
+        and total_today_sec >= 180
     ):
         st.info(
             "⚡ **اے آئی اچانک ٹیسٹ تیار ہے!** کیا آپ اپنی عمر اور سیکھے گئے اسباق کے مطابق ایک مختصر 5 سوالات کا ٹیسٹ دینا چاہیں گے؟"
@@ -492,7 +595,7 @@ def main() -> None:
     )
     ctx = _build_services()
     _render_sidebar(ctx)
-    _render_top_timer_and_surprise_banner()
+    _render_top_timer_and_surprise_banner(ctx)
 
     page = st.session_state.get("current_page", "welcome")
     routes = {

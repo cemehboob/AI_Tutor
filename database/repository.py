@@ -189,6 +189,14 @@ class LocalSQLiteRepository:
                     metadata_json TEXT NOT NULL DEFAULT '{}',
                     created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS learning_sessions (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    learning_mode TEXT NOT NULL DEFAULT 'ai_led',
+                    started_at TEXT NOT NULL,
+                    ended_at TEXT,
+                    duration_seconds INTEGER NOT NULL DEFAULT 0
+                );
                 CREATE TABLE IF NOT EXISTS bookmarks (
                     id TEXT PRIMARY KEY,
                     user_id TEXT NOT NULL,
@@ -944,6 +952,45 @@ class LocalSQLiteRepository:
     def remove_bookmark(self, actor_user_id: str, topic_id: str) -> None:
         with self._connect() as conn:
             conn.execute("DELETE FROM bookmarks WHERE user_id = ? AND topic_id = ?", (actor_user_id, topic_id))
+
+    # --- Accumulated Daily Study Sessions ---
+    def upsert_study_session(
+        self, actor_user_id: str, session_id: str, duration_seconds: int, learning_mode: str = "ai_led"
+    ) -> None:
+        now = _utc_now_iso()
+        dur = max(0, int(duration_seconds))
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO learning_sessions (id, user_id, learning_mode, started_at, ended_at, duration_seconds)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET ended_at=excluded.ended_at, duration_seconds=excluded.duration_seconds
+                """,
+                (session_id, actor_user_id, learning_mode, now, now, dur),
+            )
+
+    def get_today_study_seconds(self, actor_user_id: str, exclude_session_id: str | None = None) -> int:
+        today_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        with self._connect() as conn:
+            if exclude_session_id:
+                row = conn.execute(
+                    """
+                    SELECT COALESCE(SUM(duration_seconds), 0) AS total_sec
+                    FROM learning_sessions
+                    WHERE user_id = ? AND started_at LIKE ? AND id <> ?
+                    """,
+                    (actor_user_id, f"{today_prefix}%", exclude_session_id),
+                ).fetchone()
+            else:
+                row = conn.execute(
+                    """
+                    SELECT COALESCE(SUM(duration_seconds), 0) AS total_sec
+                    FROM learning_sessions
+                    WHERE user_id = ? AND started_at LIKE ?
+                    """,
+                    (actor_user_id, f"{today_prefix}%"),
+                ).fetchone()
+        return int(row["total_sec"]) if row else 0
 
     def list_bookmarks(self, actor_user_id: str) -> list[dict[str, Any]]:
         with self._connect() as conn:

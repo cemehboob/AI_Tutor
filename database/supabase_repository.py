@@ -690,6 +690,46 @@ class SupabaseRepository:
         c = self._client()
         c.table("bookmarks").delete().eq("user_id", actor_user_id).eq("topic_id", topic_id).execute()
 
+    # --- Accumulated Daily Study Sessions ---
+    def upsert_study_session(
+        self, actor_user_id: str, session_id: str, duration_seconds: int, learning_mode: str = "ai_led"
+    ) -> None:
+        now = _utc_now_iso()
+        dur = max(0, int(duration_seconds))
+        try:
+            c = self._client()
+            c.table("learning_sessions").upsert(
+                {
+                    "id": session_id,
+                    "user_id": actor_user_id,
+                    "learning_mode": learning_mode if learning_mode in ("student_led", "ai_led") else "ai_led",
+                    "ended_at": now,
+                    "duration_seconds": dur,
+                },
+                on_conflict="id",
+            ).execute()
+        except Exception:
+            pass
+
+    def get_today_study_seconds(self, actor_user_id: str, exclude_session_id: str | None = None) -> int:
+        today_start = datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00+00:00")
+        try:
+            c = self._client()
+            q = (
+                c.table("learning_sessions")
+                .select("id, duration_seconds")
+                .eq("user_id", actor_user_id)
+                .gte("started_at", today_start)
+            )
+            rows = q.execute().data or []
+            return sum(
+                int(r.get("duration_seconds") or 0)
+                for r in rows
+                if not exclude_session_id or r.get("id") != exclude_session_id
+            )
+        except Exception:
+            return 0
+
     def list_bookmarks(self, actor_user_id: str) -> list[dict[str, Any]]:
         c = self._client()
         return c.table("bookmarks").select("*").eq("user_id", actor_user_id).order("created_at", desc=True).execute().data or []

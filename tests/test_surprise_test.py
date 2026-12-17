@@ -52,3 +52,19 @@ def test_surprise_test_adapts_to_age_subjects_and_computes_improvement(tmp_path)
     assert stats["first_pct"] == 60.0
     assert stats["latest_pct"] == 90.0
     assert stats["improvement_delta"] == 30.0
+
+
+def test_daily_study_time_accumulates_across_multiple_login_sessions(tmp_path):
+    repo = LocalSQLiteRepository(tmp_path / "timer.db")
+    user = repo.signup("timer@example.com", "StrongPass123", "Saad")
+
+    # Session 1: student studies 10 minutes (600s) then logs out
+    repo.upsert_study_session(user.user_id, "sess-morning", 600)
+    assert repo.get_today_study_seconds(user.user_id) == 600
+
+    # Session 2: student logs back in later the same day and studies 20 minutes (1200s)
+    assert repo.get_today_study_seconds(user.user_id, exclude_session_id="sess-afternoon") == 600
+    repo.upsert_study_session(user.user_id, "sess-afternoon", 1200)
+
+    # Total accumulated time today = 30 minutes (1800s)
+    assert repo.get_today_study_seconds(user.user_id) == 1800
