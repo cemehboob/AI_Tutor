@@ -7,6 +7,7 @@ import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -430,6 +431,9 @@ def _render_sidebar(ctx: dict) -> None:
                 elapsed = max(0, int((time.time() * 1000 - start_ms) / 1000))
                 if sid_row and elapsed > 0:
                     ctx["repo"].upsert_study_session(session.user_id, sid_row, elapsed)
+                user_timers_map = st.session_state.get("user_study_timers")
+                if isinstance(user_timers_map, dict):
+                    user_timers_map.pop(session.user_id, None)
                 st.session_state["auth_session"] = None
                 st.session_state["active_study_session_id"] = None
                 st.session_state["active_study_user_id"] = None
@@ -458,28 +462,49 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
     daily_goal_minutes = 30
 
     if session:
-        today_str = datetime.now(timezone.utc).date().isoformat()
-        # Start a fresh daily study session whenever the user logs in OR the calendar date changes
-        if (
-            st.session_state.get("active_study_user_id") != session.user_id
-            or not st.session_state.get("active_study_session_id")
-            or st.session_state.get("active_study_date") != today_str
-        ):
-            st.session_state["active_study_user_id"] = session.user_id
-            st.session_state["active_study_session_id"] = str(uuid.uuid4())
-            st.session_state["active_study_date"] = today_str
-            st.session_state["session_start_epoch_ms"] = int(time.time() * 1000)
+        # Resolve THIS user's own local timezone and local calendar date
+        raw_tz = getattr(getattr(st, "context", None), "timezone", None) or "UTC"
+        try:
+            user_tz = ZoneInfo(str(raw_tz))
+        except (ZoneInfoNotFoundError, Exception):
+            user_tz = timezone.utc
+
+        local_now = datetime.now(user_tz)
+        user_local_date = local_now.date().isoformat()
+        local_midnight = datetime(local_now.year, local_now.month, local_now.day, 0, 0, 0, tzinfo=user_tz)
+        day_start_utc_iso = local_midnight.astimezone(timezone.utc).isoformat()
+
+        # Maintain strictly isolated per-user timer state keyed by session.user_id
+        user_timers: dict[str, dict] = st.session_state.setdefault("user_study_timers", {})
+        u_timer = user_timers.get(session.user_id)
+        if not u_timer or u_timer.get("active_date") != user_local_date:
+            u_timer = {
+                "session_id": str(uuid.uuid4()),
+                "active_date": user_local_date,
+                "start_ms": int(time.time() * 1000),
+            }
+            user_timers[session.user_id] = u_timer
             st.session_state["surprise_prompt_dismissed"] = False
 
-        active_sid = st.session_state["active_study_session_id"]
-        start_ms = int(st.session_state["session_start_epoch_ms"])
+        # Mirror active user's timer keys for logout persistence
+        st.session_state["active_study_user_id"] = session.user_id
+        st.session_state["active_study_session_id"] = u_timer["session_id"]
+        st.session_state["active_study_date"] = u_timer["active_date"]
+        st.session_state["session_start_epoch_ms"] = u_timer["start_ms"]
+
+        active_sid = u_timer["session_id"]
+        start_ms = int(u_timer["start_ms"])
         current_elapsed_sec = max(0, int((time.time() * 1000 - start_ms) / 1000))
 
         # Persist current session elapsed time on every interaction so logout/refresh never loses study time
         if current_elapsed_sec > 0:
             repo.upsert_study_session(session.user_id, active_sid, current_elapsed_sec)
 
-        prior_today_seconds = repo.get_today_study_seconds(session.user_id, exclude_session_id=active_sid)
+        prior_today_seconds = repo.get_today_study_seconds(
+            session.user_id,
+            exclude_session_id=active_sid,
+            since_utc_iso=day_start_utc_iso,
+        )
         try:
             bundle = repo.get_profile_bundle(session.user_id, session.user_id)
             daily_goal_minutes = int(bundle.get("preferences", {}).get("daily_study_minutes") or 30)

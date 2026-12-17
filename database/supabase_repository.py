@@ -711,8 +711,13 @@ class SupabaseRepository:
         except Exception:
             pass
 
-    def get_today_study_seconds(self, actor_user_id: str, exclude_session_id: str | None = None) -> int:
-        today_start = datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00+00:00")
+    def get_today_study_seconds(
+        self,
+        actor_user_id: str,
+        exclude_session_id: str | None = None,
+        since_utc_iso: str | None = None,
+    ) -> int:
+        today_start = since_utc_iso or datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00+00:00")
         try:
             c = self._client()
             q = (

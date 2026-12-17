@@ -92,3 +92,26 @@ def test_login_auto_resume_prioritizes_bookmark_then_top_pending_plan_then_dashb
     assert t2["page"] == "assessments"
     assert t2["topic_id"] == "math_frac"
     assert t2["bookmark_meta"]["question_number"] == 2
+
+
+def test_per_user_daily_study_timer_isolation_and_local_date_reset(tmp_path):
+    from datetime import datetime, timedelta, timezone
+
+    repo = LocalSQLiteRepository(tmp_path / "timers.db")
+    u1 = repo.signup("user1@example.com", "StrongPass123", "User One")
+    u2 = repo.signup("user2@example.com", "StrongPass123", "User Two")
+
+    repo.upsert_study_session(u1.user_id, "sess-u1-a", 600)
+    repo.upsert_study_session(u1.user_id, "sess-u1-b", 300)
+    repo.upsert_study_session(u2.user_id, "sess-u2-a", 120)
+
+    # Each user sees ONLY their own accumulated study time
+    today_start = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+    assert repo.get_today_study_seconds(u1.user_id, since_utc_iso=today_start) == 900
+    assert repo.get_today_study_seconds(u2.user_id, since_utc_iso=today_start) == 120
+
+    # When User 1's local date rolls forward past current session timestamps, ONLY User 1 resets to 0
+    tomorrow_start = (datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat()
+    assert repo.get_today_study_seconds(u1.user_id, since_utc_iso=tomorrow_start) == 0
+    # User 2 in an earlier timezone still sees their 120s for their current local day
+    assert repo.get_today_study_seconds(u2.user_id, since_utc_iso=today_start) == 120

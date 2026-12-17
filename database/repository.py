@@ -969,26 +969,31 @@ class LocalSQLiteRepository:
                 (session_id, actor_user_id, learning_mode, now, now, dur),
             )
 
-    def get_today_study_seconds(self, actor_user_id: str, exclude_session_id: str | None = None) -> int:
-        today_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    def get_today_study_seconds(
+        self,
+        actor_user_id: str,
+        exclude_session_id: str | None = None,
+        since_utc_iso: str | None = None,
+    ) -> int:
+        day_start = since_utc_iso or datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00+00:00")
         with self._connect() as conn:
             if exclude_session_id:
                 row = conn.execute(
                     """
                     SELECT COALESCE(SUM(duration_seconds), 0) AS total_sec
                     FROM learning_sessions
-                    WHERE user_id = ? AND started_at LIKE ? AND id <> ?
+                    WHERE user_id = ? AND started_at >= ? AND id <> ?
                     """,
-                    (actor_user_id, f"{today_prefix}%", exclude_session_id),
+                    (actor_user_id, day_start, exclude_session_id),
                 ).fetchone()
             else:
                 row = conn.execute(
                     """
                     SELECT COALESCE(SUM(duration_seconds), 0) AS total_sec
                     FROM learning_sessions
-                    WHERE user_id = ? AND started_at LIKE ?
+                    WHERE user_id = ? AND started_at >= ?
                     """,
-                    (actor_user_id, f"{today_prefix}%"),
+                    (actor_user_id, day_start),
                 ).fetchone()
         return int(row["total_sec"]) if row else 0
 
