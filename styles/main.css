@@ -1,4 +1,6 @@
 /* AI Tutor — Soft, Calm, Responsive & Accessible Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+
 :root {
     --brand-primary: #4F8A8B;
     --brand-secondary: #68A3A4;
@@ -224,6 +226,19 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .st-key-font_pill_toggle .stButton > button[kind="secondary"]:hover {
     background-color: rgba(79, 138, 139, 0.08) !important;
+}
+
+/* Right-to-Left Urdu Script block (for Urdu, Pakistan Studies & Islamiat even in EN UI) */
+.rtl-urdu-block {
+    direction: rtl !important;
+    text-align: right !important;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif !important;
+    line-height: 2.05 !important;
+}
+
+.rtl-urdu-block p, .rtl-urdu-block li, .rtl-urdu-block h2, .rtl-urdu-block h3, .rtl-urdu-block strong {
+    direction: rtl !important;
+    text-align: right !important;
 }
 
 @media (max-width: 768px) {

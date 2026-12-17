@@ -46,6 +46,21 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
 }
 
 
+URDU_SCRIPT_SUBJECTS = {"urdu", "pakistan_studies", "islamiat"}
+
+
+def subject_content_lang(subject_id: str | None, ui_lang: str = "en") -> str:
+    """Urdu, Pakistan Studies, and Islamiat always render in Urdu script (RTL);
+    other subjects follow the learner's UI language (English by default)."""
+    if subject_id in URDU_SCRIPT_SUBJECTS:
+        return "ur"
+    return "en" if ui_lang != "ur" else "ur"
+
+
+def is_rtl_subject(subject_id: str | None, ui_lang: str = "en") -> bool:
+    return subject_content_lang(subject_id, ui_lang) == "ur"
+
+
 def t(key: str, lang: str = "en") -> str:
     entry = TRANSLATIONS.get(key)
     if not entry:

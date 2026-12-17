@@ -6,7 +6,7 @@ import uuid
 import streamlit as st
 
 from database.repository import DuplicateSubmissionError, RepositoryError
-from services.i18n import pick_lang
+from services.i18n import is_rtl_subject, pick_lang, subject_content_lang
 from services.scoring_service import ScoringService
 
 
@@ -189,13 +189,18 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
                 subj_qs = [q for q in questions if q["subject_id"] == sid]
                 if not subj_qs:
                     continue
-                st.subheader(subj_map.get(sid, sid.upper()))
+                s_lang = subject_content_lang(sid, lang)
+                s_rtl = "rtl-urdu-block" if is_rtl_subject(sid, lang) else ""
+                st.markdown(f'<div class="{s_rtl}"><h3>{subj_map.get(sid, sid.upper())}</h3></div>', unsafe_allow_html=True)
                 for q in subj_qs:
                     q_num += 1
-                    st.markdown(f"**Q{q_num}. {pick_lang(q, 'prompt', lang)}** *(Difficulty: {q['difficulty']})*")
+                    st.markdown(
+                        f'<div class="{s_rtl}"><strong>Q{q_num}. {pick_lang(q, "prompt", s_lang)}</strong> <em>(Difficulty: {q["difficulty"]})</em></div>',
+                        unsafe_allow_html=True,
+                    )
                     opts = q.get("options", [])
                     opt_keys = [o["key"] for o in opts]
-                    opt_labels = {o["key"]: (o["ur"] if lang == "ur" else o["en"]) for o in opts}
+                    opt_labels = {o["key"]: (o["ur"] if s_lang == "ur" else o["en"]) for o in opts}
                     chosen = st.radio(
                         label=f"q_diag_{q['id']}",
                         options=opt_keys,

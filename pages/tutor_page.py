@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import streamlit as st
 
-from services.i18n import pick_lang, t
+from services.i18n import pick_lang, subject_content_lang, t
 from services.voice_service import VoiceServiceError, synthesize_speech, transcribe_audio
 
 
@@ -181,7 +181,8 @@ def render_tutor_page(ctx: dict) -> None:
         allow_ooc = True
         st.session_state.pop("pending_ooc_question", None)
     else:
-        reply_lang = "ur" if (voice_prompt and voice_lang == "ur") else ("en" if (voice_prompt and voice_lang == "en") else lang)
+        default_subj_lang = subject_content_lang(subject_id, lang)
+        reply_lang = "ur" if (voice_prompt and voice_lang == "ur") else ("en" if (voice_prompt and voice_lang == "en") else default_subj_lang)
 
     if prompt:
         with st.chat_message("user"):

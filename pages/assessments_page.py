@@ -6,7 +6,7 @@ import uuid
 import streamlit as st
 
 from database.repository import DuplicateSubmissionError, RepositoryError
-from services.i18n import pick_lang, t
+from services.i18n import is_rtl_subject, pick_lang, subject_content_lang, t
 from services.scoring_service import ScoringService
 
 
@@ -24,7 +24,10 @@ def render_assessments_page(ctx: dict) -> None:
     st.header("📝 " + t("nav_assessments", lang))
 
     topics = curriculum.list_all_topics(include_unpublished=False)
-    topic_options = {t_item["id"]: f"[{t_item['subject_id'].upper()}] {pick_lang(t_item, 'title', lang)}" for t_item in topics}
+    topic_options = {
+        t_item["id"]: f"[{t_item['subject_id'].upper()}] {pick_lang(t_item, 'title', subject_content_lang(t_item['subject_id'], lang))}"
+        for t_item in topics
+    }
     selected_tid = st.session_state.get("selected_topic_id")
     if selected_tid not in topic_options and topics:
         selected_tid = topics[0]["id"]
@@ -49,14 +52,20 @@ def render_assessments_page(ctx: dict) -> None:
     if token_key not in st.session_state:
         st.session_state[token_key] = str(uuid.uuid4())
 
+    c_lang = subject_content_lang(topic["subject_id"], lang)
+    rtl_cls = "rtl-urdu-block" if is_rtl_subject(topic["subject_id"], lang) else ""
+
     with st.form(f"quiz_form_{active_tid}"):
         submitted_answers: dict[str, str] = {}
         for idx, q in enumerate(questions, start=1):
-            st.markdown(f"**Q{idx}. {pick_lang(q, 'prompt', lang)}** *(Difficulty: {q['difficulty']})*")
+            st.markdown(
+                f'<div class="{rtl_cls}"><strong>Q{idx}. {pick_lang(q, "prompt", c_lang)}</strong> <em>(Difficulty: {q["difficulty"]})</em></div>',
+                unsafe_allow_html=True,
+            )
             if q["question_type"] in ("mcq", "true_false"):
                 opts = q.get("options", [])
                 opt_keys = [o["key"] for o in opts]
-                opt_labels = {o["key"]: (o["ur"] if lang == "ur" else o["en"]) for o in opts}
+                opt_labels = {o["key"]: (o["ur"] if c_lang == "ur" else o["en"]) for o in opts}
                 ans = st.radio(
                     f"quiz_q_{q['id']}",
                     options=opt_keys,
@@ -66,9 +75,9 @@ def render_assessments_page(ctx: dict) -> None:
                 )
                 submitted_answers[q["id"]] = ans or ""
             else:
-                st.caption(t("advisory_warning", lang))
+                st.caption(t("advisory_warning", c_lang))
                 ans = st.text_area(
-                    "اپنا جواب لکھیں" if lang == "ur" else "Write your answer",
+                    "اپنا جواب لکھیں" if c_lang == "ur" else "Write your answer",
                     key=f"quiz_input_{active_tid}_{q['id']}",
                     height=90,
                 )
@@ -151,7 +160,10 @@ def render_assessments_page(ctx: dict) -> None:
             if not ga.is_advisory_only:
                 icon = "✅" if ga.is_correct else "❌"
                 st.markdown(f"**Q{idx} {icon}** — Score: `{ga.objective_score}/{ga.max_score}`")
-                st.caption(ga.explanation_ur if lang == "ur" else ga.explanation_en)
+                st.markdown(
+                    f'<div class="{rtl_cls}"><small>{ga.explanation_ur if c_lang == "ur" else ga.explanation_en}</small></div>',
+                    unsafe_allow_html=True,
+                )
             else:
                 st.markdown(f"**Q{idx} (Open-Ended — Advisory Feedback Only)**")
                 st.warning(t("advisory_warning", lang))
