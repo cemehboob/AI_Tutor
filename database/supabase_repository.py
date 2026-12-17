@@ -740,6 +740,8 @@ class SupabaseRepository:
         q = c.table("ai_conversations").select("id").eq("user_id", actor_user_id).eq("conversation_type", "tutor")
         if topic_id:
             q = q.eq("topic_id", topic_id)
+        else:
+            q = q.is_("topic_id", "null")
         existing = q.order("updated_at", desc=True).limit(1).execute().data
         if existing:
             return existing[0]["id"]

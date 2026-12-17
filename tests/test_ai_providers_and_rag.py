@@ -128,6 +128,34 @@ def test_out_of_context_question_warns_then_announces_and_answers_on_confirmatio
     assert "Cricket is a bat-and-ball sport." in r2.answer_text
 
 
+def test_open_context_unclear_subject_or_topic_never_flags_out_of_context():
+    curr = CurriculumService()
+    rag = CurriculumRAGService(curr)
+    captured_requests: list[AIRequest] = []
+
+    class CapturingAdapter(MockAdapter):
+        def generate(self, request: AIRequest) -> AIResponse:
+            captured_requests.append(request)
+            return super().generate(request)
+
+    mgr = AIProviderManager(
+        adapters={"groq": CapturingAdapter("groq", reply="Photosynthesis is how plants make food using sunlight.")}
+    )
+    orch = AIOrchestrator(mgr, rag)
+    reply = orch.ask_tutor(
+        "u-open",
+        "How do plants make their food?",
+        subject_id=None,
+        current_topic_id=None,
+        open_context=True,
+    )
+    assert reply.is_out_of_context is False
+    assert "Photosynthesis" in reply.answer_text
+    assert "out of context" not in reply.answer_text.lower()
+    assert len(captured_requests) == 1
+    assert "Do NOT say the question is out of context" in captured_requests[0].system_prompt
+
+
 def test_groq_adapter_uses_openai_responses_create_api():
     from types import SimpleNamespace
     from ai_providers.groq_adapter import GroqAdapter

@@ -214,6 +214,8 @@ def render_subjects_lessons(ctx: dict) -> None:
         st.rerun()
     if b2.button("🤖 " + ("اے آئی استاد" if c_lang == "ur" else "Ask AI Tutor"), use_container_width=True):
         st.session_state["selected_topic_id"] = topic["id"]
+        st.session_state["tutor_subject_id"] = topic["subject_id"]
+        st.session_state[f"tutor_topic_for_{topic['subject_id']}"] = topic["id"]
         st.session_state["current_page"] = "tutor"
         st.rerun()
     if session:

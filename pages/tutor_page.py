@@ -49,20 +49,71 @@ def render_tutor_page(ctx: dict) -> None:
             else "اس وقت کوئی مفت اے آئی کلید سیٹ نہیں ہے۔ آپ پھر بھی سوال پوچھ سکتے ہیں اور شائع شدہ نصاب سے متعلقہ رہنمائی حاصل کر سکتے ہیں۔"
         )
 
-    topics = curriculum.list_all_topics(include_unpublished=False)
-    topic_options = {t_item["id"]: f"[{t_item['subject_id'].upper()}] {pick_lang(t_item, 'title', lang)}" for t_item in topics}
-    selected_tid = st.session_state.get("selected_topic_id")
-    if selected_tid not in topic_options and topics:
-        selected_tid = topics[0]["id"]
+    UNCLEAR_CONTEXT = "__UNCLEAR__"
+    unclear_label = "❓ مضمون / موضوع واضح نہیں" if lang == "ur" else "❓ Subject/topic not clear"
 
-    col_ctx, col_tts = st.columns([2.2, 1.0])
-    with col_ctx:
-        active_tid = st.selectbox(
-            "موجودہ سبق منتخب کریں" if lang == "ur" else "Current Lesson Context",
-            options=list(topic_options.keys()),
-            index=list(topic_options.keys()).index(selected_tid) if selected_tid in topic_options else 0,
-            format_func=lambda tid: topic_options[tid],
+    subjects = curriculum.list_subjects()
+    subj_options: dict[str, str] = {UNCLEAR_CONTEXT: unclear_label}
+    for s in subjects:
+        s_lang = subject_content_lang(s["id"], lang)
+        subj_options[s["id"]] = f"{s.get('icon', '📘')} {pick_lang(s, 'name', s_lang)}"
+
+    # Determine default subject from previously chosen tutor subject or active lesson topic
+    prev_tid = st.session_state.get("selected_topic_id")
+    prev_topic = curriculum.get_topic(prev_tid, include_unpublished=False) if prev_tid else None
+    default_subj = st.session_state.get("tutor_subject_id")
+    if default_subj not in subj_options:
+        if prev_topic and prev_topic["subject_id"] in subj_options:
+            default_subj = prev_topic["subject_id"]
+        elif subjects:
+            default_subj = subjects[0]["id"]
+        else:
+            default_subj = UNCLEAR_CONTEXT
+
+    col_subj, col_topic, col_tts = st.columns([1.2, 1.8, 0.9])
+    with col_subj:
+        selected_subj_id = st.selectbox(
+            "مضمون منتخب کریں" if lang == "ur" else "Select Subject",
+            options=list(subj_options.keys()),
+            index=list(subj_options.keys()).index(default_subj),
+            format_func=lambda sid: subj_options[sid],
+            key="tutor_subject_select",
         )
+    st.session_state["tutor_subject_id"] = selected_subj_id
+
+    if selected_subj_id == UNCLEAR_CONTEXT:
+        topic_options: dict[str, str] = {UNCLEAR_CONTEXT: unclear_label}
+        default_tid = UNCLEAR_CONTEXT
+        topic_disabled = True
+    else:
+        subj_topics = curriculum.list_topics(selected_subj_id, include_unpublished=False)
+        t_lang = subject_content_lang(selected_subj_id, lang)
+        topic_options = {UNCLEAR_CONTEXT: unclear_label}
+        for t_item in subj_topics:
+            topic_options[t_item["id"]] = pick_lang(t_item, "title", t_lang)
+        saved_tutor_tid = st.session_state.get(f"tutor_topic_for_{selected_subj_id}")
+        if saved_tutor_tid in topic_options:
+            default_tid = saved_tutor_tid
+        elif prev_tid in topic_options:
+            default_tid = prev_tid
+        elif subj_topics:
+            default_tid = subj_topics[0]["id"]
+        else:
+            default_tid = UNCLEAR_CONTEXT
+        topic_disabled = False
+
+    with col_topic:
+        selected_tid = st.selectbox(
+            "موضوع منتخب کریں" if lang == "ur" else "Select Topic",
+            options=list(topic_options.keys()),
+            index=list(topic_options.keys()).index(default_tid) if default_tid in topic_options else 0,
+            format_func=lambda tid: topic_options[tid],
+            disabled=topic_disabled,
+            key=f"tutor_topic_select_{selected_subj_id}",
+        )
+    if selected_subj_id != UNCLEAR_CONTEXT:
+        st.session_state[f"tutor_topic_for_{selected_subj_id}"] = selected_tid
+
     with col_tts:
         auto_tts = st.toggle(
             "🔊 " + ("جواب بلند آواز میں سنیں (TTS)" if lang == "ur" else "Read Replies Aloud (TTS)"),
@@ -71,9 +122,13 @@ def render_tutor_page(ctx: dict) -> None:
         )
         st.session_state["tutor_auto_tts"] = auto_tts
 
-    st.session_state["selected_topic_id"] = active_tid
-    active_topic = curriculum.get_topic(active_tid, include_unpublished=False)
-    subject_id = active_topic["subject_id"] if active_topic else None
+    context_unclear = (selected_subj_id == UNCLEAR_CONTEXT) or (selected_tid == UNCLEAR_CONTEXT)
+    subject_id = None if selected_subj_id == UNCLEAR_CONTEXT else selected_subj_id
+    active_tid = None if context_unclear else selected_tid
+    if active_tid:
+        st.session_state["selected_topic_id"] = active_tid
+    if context_unclear:
+        st.session_state.pop("pending_ooc_question", None)
 
     # --- Voice Input Section (English & Urdu) ---
     with st.expander("🎙️ " + ("آواز کے ذریعے سوال پوچھیں (انگریزی یا اردو)" if lang == "ur" else "Ask by Voice (English or Urdu)"), expanded=False):
@@ -119,6 +174,8 @@ def render_tutor_page(ctx: dict) -> None:
     # --- Show persisted or transient chat history ---
     if session:
         history = repo.list_ai_messages(session.user_id, topic_id=active_tid, limit=20)
+        if active_tid is None:
+            history = sorted(history, key=lambda m: m.get("created_at", ""))
     else:
         history = st.session_state.setdefault("guest_tutor_chat", [])
 
@@ -163,7 +220,13 @@ def render_tutor_page(ctx: dict) -> None:
             st.rerun()
 
     typed_prompt = st.chat_input(
-        "اس سبق کے بارے میں اپنا سوال لکھیں..." if lang == "ur" else "Ask a question about this lesson..."
+        (
+            "اپنا کوئی بھی سوال لکھیں (مضمون/موضوع واضح نہیں)..."
+            if lang == "ur"
+            else "Ask any question (subject/topic not clear)..."
+        )
+        if context_unclear
+        else ("اس سبق کے بارے میں اپنا سوال لکھیں..." if lang == "ur" else "Ask a question about this lesson...")
     )
     prompt = voice_prompt or typed_prompt
 
@@ -202,6 +265,7 @@ def render_tutor_page(ctx: dict) -> None:
             current_topic_id=active_tid,
             learner_profile_summary=profile_summary,
             allow_out_of_context=allow_ooc,
+            open_context=context_unclear,
         )
 
         if reply.is_out_of_context:
