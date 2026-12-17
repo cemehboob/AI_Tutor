@@ -137,3 +137,38 @@ def test_plan_activity_open_to_in_progress_and_auto_complete(tmp_path):
     status_by_id = {a["id"]: a["status"] for a in refreshed["activities"]}
     assert status_by_id[lesson_act["id"]] == "completed"
     assert status_by_id[quiz_act["id"]] == "completed"
+
+
+def test_removing_subject_from_preferences_closes_open_plans_and_tasks(tmp_path):
+    repo = LocalSQLiteRepository(tmp_path / "subj_change.db")
+    curr = CurriculumService(repo=repo)
+    plan_svc = LearningPlanService(repo, curr)
+
+    user = repo.signup("change@example.com", "StrongPass123", "Saad")
+    plan_svc.propose_multi_subject_plans(user.user_id, ["math", "physics"], supersede_existing=False)
+    plan_svc.decide_plan(user.user_id, "math", "approved")
+    plan_svc.decide_plan(user.user_id, "physics", "approved")
+
+    phys_plan = repo.get_learning_plan(user.user_id, "physics")
+    acts = phys_plan["activities"]
+    # Mark first task completed, second task in_progress, rest remain pending
+    repo.update_plan_activity_status(user.user_id, acts[0]["id"], "completed")
+    repo.update_plan_activity_status(user.user_id, acts[1]["id"], "in_progress")
+
+    # User removes 'physics' from Subjects of Interest (keeps only 'math')
+    res = plan_svc.close_plans_for_removed_subjects(user.user_id, ["math"])
+    assert "physics" in res["closed_subjects"]
+    assert "math" not in res["closed_subjects"]
+    assert res["closed_tasks_count"] == len(acts) - 1
+
+    # Verify physics plan is archived and NO task remains pending or in_progress (completed preserved)
+    phys_after = repo.get_learning_plan(user.user_id, "physics")
+    assert phys_after["status"] == "archived"
+    after_statuses = {a["id"]: a["status"] for a in phys_after["activities"]}
+    assert after_statuses[acts[0]["id"]] == "completed"
+    assert after_statuses[acts[1]["id"]] == "skipped"
+    assert all(s not in ("pending", "in_progress") for s in after_statuses.values())
+
+    # Verify kept subject ('math') remains approved and untouched
+    math_after = repo.get_learning_plan(user.user_id, "math")
+    assert math_after["status"] == "approved"

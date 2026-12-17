@@ -114,6 +114,7 @@ def render_onboarding(ctx: dict) -> None:
             use_container_width=True,
         )
         if submitted:
+            final_subjects = selected_subjects or ["math"]
             repo.update_profile_and_onboarding(
                 session.user_id,
                 session.user_id,
@@ -122,7 +123,7 @@ def render_onboarding(ctx: dict) -> None:
                     "age_range": age_range,
                     "education_background": edu_bg.strip(),
                     "previous_schooling": prev_school.strip(),
-                    "subjects_of_interest": selected_subjects or ["math"],
+                    "subjects_of_interest": final_subjects,
                     "learning_goals": goals.strip(),
                     "learning_challenges": challenges.strip(),
                     "preferred_language": pref_lang,
@@ -132,6 +133,22 @@ def render_onboarding(ctx: dict) -> None:
                     "preferred_time_of_day": preferred_time,
                 },
             )
+            # Automatically close/archive any open plans & pending/in_progress tasks for removed subjects
+            plan_svc = ctx.get("plan_service")
+            closed_info = (
+                plan_svc.close_plans_for_removed_subjects(session.user_id, final_subjects)
+                if plan_svc
+                else {"closed_subjects": [], "closed_tasks_count": 0}
+            )
+            if closed_info["closed_subjects"]:
+                tracked = st.session_state.get("tracked_lesson_effort")
+                if tracked and tracked.get("subject_id") in closed_info["closed_subjects"]:
+                    st.session_state.pop("tracked_lesson_effort", None)
+                st.toast(
+                    f"Archived {len(closed_info['closed_subjects'])} plan(s) and closed {closed_info['closed_tasks_count']} open task(s) for removed subjects."
+                    if pref_lang == "en"
+                    else f"ہٹائے گئے مضامین کے {len(closed_info['closed_subjects'])} منصوبے اور {closed_info['closed_tasks_count']} باقی کام خودکار طور پر بند کر دیے گئے۔"
+                )
             session.display_name = display_name.strip() or session.display_name
             session.preferred_language = pref_lang
             session.onboarding_completed = True

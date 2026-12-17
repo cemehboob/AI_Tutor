@@ -343,3 +343,45 @@ class LearningPlanService:
                 self.repo.update_plan_activity_status(actor_user_id, act["id"], "completed")
                 completed_ids.append(act["id"])
         return completed_ids
+
+    def close_plans_for_removed_subjects(
+        self,
+        actor_user_id: str,
+        new_subject_ids: list[str],
+    ) -> dict[str, Any]:
+        """Close/archive any open plans and mark pending/in_progress tasks as 'skipped' for deselected subjects."""
+        keep_set = set(new_subject_ids or [])
+        stop_date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        closed_subjects: list[str] = []
+        closed_tasks_count = 0
+
+        for plan in self.repo.list_user_plans(actor_user_id):
+            sid = plan.get("subject_id")
+            if not sid or sid in keep_set:
+                continue
+            has_open_tasks = False
+            for act in plan.get("activities", []):
+                if act.get("status") in ("pending", "in_progress"):
+                    self.repo.update_plan_activity_status(actor_user_id, act["id"], "skipped")
+                    closed_tasks_count += 1
+                    has_open_tasks = True
+            if plan.get("status") not in ("archived", "completed", "rejected") or has_open_tasks:
+                stop_note = (
+                    f"Closed automatically on {stop_date} because the user removed '{sid}' from Subjects of Interest."
+                )
+                self.repo.archive_subject_plan(actor_user_id, sid, stop_note)
+                closed_subjects.append(sid)
+                self.repo.record_history(
+                    actor_user_id,
+                    sid,
+                    None,
+                    "plan_updated",
+                    "student_led",
+                    {"action": "closed_on_subject_removed", "stop_date": stop_date},
+                )
+
+        return {
+            "closed_subjects": closed_subjects,
+            "closed_tasks_count": closed_tasks_count,
+            "stop_date": stop_date,
+        }
