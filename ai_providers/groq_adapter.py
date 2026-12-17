@@ -71,13 +71,16 @@ class GroqAdapter(BaseAIAdapter):
             instructions += "\nRespond with valid JSON only."
 
         client = self._get_client()
+        # Reasoning models (e.g. openai/gpt-oss-20b) use internal reasoning tokens before output_text;
+        # ensure a safe floor so short health-check prompts do not exhaust tokens before emitting output_text.
+        max_out = min(max(request.max_tokens, 256), 1000)
         start = time.monotonic()
         try:
             response = client.responses.create(
                 input=request.user_prompt,
                 instructions=instructions,
                 model=self.model,
-                max_output_tokens=min(request.max_tokens, 1000),
+                max_output_tokens=max_out,
                 temperature=request.temperature,
             )
         except APITimeoutError as exc:

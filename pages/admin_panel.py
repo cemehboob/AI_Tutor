@@ -343,7 +343,7 @@ def render_admin_panel(ctx: dict) -> None:
                                     AIRequest(
                                         system_prompt="You are a concise health-check responder.",
                                         user_prompt="Reply with 'OK' and confirm you are ready in under 8 words.",
-                                        max_tokens=40,
+                                        max_tokens=256,
                                         temperature=0.0,
                                         feature="tutor",
                                     )
