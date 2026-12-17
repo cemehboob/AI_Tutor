@@ -418,9 +418,11 @@ def _render_sidebar(ctx: dict) -> None:
 
 
 def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
-    """Render accumulated daily study timer (with 90% green & 100% blinking light-red states) and AI Surprise Test prompt."""
+    """Render accumulated daily study timer (only after login) and AI Surprise Test prompt."""
     lang = st.session_state["lang"]
     session = st.session_state.get("auth_session")
+    if not session:
+        return
     repo = ctx["repo"]
     page = st.session_state.get("current_page", "welcome")
     theme = SOFT_THEMES.get(st.session_state.get("theme", "sage"), SOFT_THEMES["sage"])
