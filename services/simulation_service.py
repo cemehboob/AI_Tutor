@@ -86,35 +86,69 @@ def recommend_style_for_topic(subject_id: str, topic: dict[str, Any] | None = No
 
 
 def detect_visual_archetype(subject_id: str, topic: dict[str, Any]) -> str:
-    """Choose the best canvas visual diagram archetype for the subject & topic."""
+    """Choose the most accurate illustrated canvas diagram archetype for the subject & topic."""
     sid = (subject_id or "").lower()
-    text = (
-        f"{topic.get('title_en', '')} {topic.get('explanation_en', '')} "
-        f"{topic.get('id', '')}"
-    ).lower()
+    title_l = (topic.get("title_en") or "").lower()
+    text = f"{title_l} {(topic.get('explanation_en') or '').lower()} {(topic.get('id') or '').lower()}"
 
-    if sid == "biology" or any(k in text for k in ("cell", "nucleus", "chloroplast", "photosynthesis", "organ", "dna", "mitosis", "plant")):
-        if any(k in text for k in ("cell", "nucleus", "chloroplast", "membrane", "cytoplasm", "mitosis")):
+    # 1. Biology & Living Systems (check photosynthesis/plants BEFORE generic cell!)
+    if any(k in title_l for k in ("photosynthesis", "plant", "root", "stem", "leaf", "leaves", "flower", "pollination", "seed")):
+        return "photosynthesis"
+    if any(k in title_l for k in ("cell", "microscope", "tissue", "organ", "mitosis", "dna")):
+        return "cell"
+    if sid == "biology":
+        if "photosynthesis" in text:
+            return "photosynthesis"
+        if any(k in text for k in ("nucleus", "membrane", "cytoplasm", "cell wall")):
             return "cell"
         return "bio_cycle"
-    if sid == "chemistry" or any(k in text for k in ("atom", "molecule", "element", "acid", "base", "reaction", "periodic", "matter", "compound")):
+
+    # 2. General Science & Earth/Space
+    if any(k in title_l for k in ("water cycle", "cloud", "rain", "weather", "clean water", "evaporation")):
+        return "water_cycle"
+    if any(k in title_l for k in ("states of matter", "solid", "liquid", "gas", "matter")):
+        return "states_of_matter"
+    if any(k in title_l for k in ("solar", "planet", "moon", "sun", "space", "day, night", "earth")):
+        return "solar_system"
+
+    # 3. Physics (Forces, Motion, Energy, Electricity, Light, Sound)
+    if sid == "physics" or any(k in title_l for k in ("force", "motion", "speed", "gravity", "friction", "energy", "work", "mass", "circuit", "magnet")):
+        return "physics_motion"
+
+    # 4. Chemistry
+    if any(k in title_l for k in ("acid", "base", "neutral", "ph")):
+        return "chemistry_ph"
+    if sid == "chemistry" or any(k in title_l for k in ("atom", "molecule", "element", "periodic", "compound", "mixture", "metal", "solution")):
         return "chemistry"
+
+    # 5. Mathematics
     if sid == "math":
-        if any(k in text for k in ("fraction", "percent", "ratio", "decimal", "division")):
+        if any(k in title_l for k in ("place value", "addition", "subtraction", "rounding", "number")):
+            return "math_place_value"
+        if any(k in title_l for k in ("fraction", "percent", "ratio", "decimal")):
             return "math_bars"
-        if any(k in text for k in ("angle", "triangle", "perimeter", "area", "shape", "geometry")):
+        if any(k in title_l for k in ("angle", "triangle", "perimeter", "area", "shape", "geometry")):
             return "math_geo"
         return "math_flow"
-    if sid == "general_science":
-        if any(k in text for k in ("solar", "planet", "earth", "space", "gravity", "light", "sound", "force", "energy", "circuit", "magnet")):
-            return "science_lab"
-        return "bio_cycle"
+
+    # 6. Computer Fundamentals
     if sid == "computer_fundamentals":
+        if any(k in title_l for k in ("password", "safe", "safety", "scam", "phishing", "privacy", "citizen", "security")):
+            return "computer_safety"
         return "computer"
+
+    # 7. Languages (English & Urdu)
     if sid in ("english", "urdu"):
         return "language"
-    if sid in ("pakistan_studies", "social_studies", "islamiat"):
+
+    # 8. Geography / Maps / Pakistan Studies / Social Studies
+    if any(k in title_l for k in ("map", "compass", "province", "river", "punjab", "sindh", "khyber", "balochistan", "mountain", "geography")):
+        return "map_compass"
+    if sid == "islamiat" or any(k in title_l for k in ("pillar", "tawheed", "prophethood", "quran", "truthful", "respect", "islam")):
+        return "islamic_pillars"
+    if sid in ("pakistan_studies", "social_studies"):
         return "timeline"
+
     return "bio_cycle"
 
 
@@ -1854,15 +1888,430 @@ function drawQuickRecallStyle(cardX, cardY, cardW, cardH, t) {{
   ctx.restore();
 }}
 
+function drawDashedArrow(x1, y1, x2, y2, color, t) {{
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.2;
+  ctx.setLineDash([6, 5]);
+  ctx.lineDashOffset = -t * 28;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // Arrowhead
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 9 * Math.cos(ang - 0.45), y2 - 9 * Math.sin(ang - 0.45));
+  ctx.lineTo(x2 - 9 * Math.cos(ang + 0.45), y2 - 9 * Math.sin(ang + 0.45));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}}
+
+function drawPhotosynthesisLab(cx, cy, t) {{
+  // Illustrated Sunflower Plant + Glowing Sun + CO2 + H2O Soil Pool + O2 + Glucose Cubes!
+  ctx.save();
+  const skyX = cx - 260, skyY = cy - 95, skyW = 520, skyH = 135;
+  const skyGrad = ctx.createLinearGradient(skyX, skyY, skyX, skyY + skyH);
+  skyGrad.addColorStop(0, "rgba(18, 60, 96, 0.72)");
+  skyGrad.addColorStop(1, "rgba(12, 34, 58, 0.45)");
+  roundRect(ctx, skyX, skyY, skyW, skyH, 12);
+  ctx.fillStyle = skyGrad;
+  ctx.fill();
+
+  // Brown Soil Bed
+  const soilY = cy + 36;
+  roundRect(ctx, skyX, soilY, skyW, 52, 8);
+  ctx.fillStyle = "#5c3a1e";
+  ctx.fill();
+  ctx.strokeStyle = "#8a5a32";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Blue Water (H2O) Pool in Soil
+  ctx.beginPath();
+  ctx.ellipse(cx - 125, soilY + 24, 34, 13, 0, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(56, 178, 246, 0.78)";
+  ctx.fill();
+  ctx.strokeStyle = "#90cdf4";
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  // Plant Roots
+  ctx.strokeStyle = "#d6b28e";
+  ctx.lineWidth = 2.2;
+  [[0, 0, -24, 30], [0, 0, 0, 34], [0, 0, 24, 30], [-10, 12, -26, 20], [10, 12, 26, 20]].forEach(r => {{
+    ctx.beginPath();
+    ctx.moveTo(cx + r[0], soilY + r[1]);
+    ctx.lineTo(cx + r[2], soilY + r[3]);
+    ctx.stroke();
+  }});
+
+  // Green Stem
+  ctx.strokeStyle = "#2f9e44";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(cx, soilY + 2);
+  ctx.lineTo(cx, cy - 46);
+  ctx.stroke();
+
+  // 4 Vibrant Leaves (gentle breeze sway)
+  const sway = Math.sin(t * 2.2) * 2.5;
+  const leaves = [
+    {{ x: cx - 32, y: cy - 6 + sway, rx: 30, ry: 12, rot: -0.22 }},
+    {{ x: cx + 32, y: cy - 6 - sway, rx: 30, ry: 12, rot: 0.22 }},
+    {{ x: cx - 26, y: cy + 16 + sway, rx: 24, ry: 10, rot: -0.15 }},
+    {{ x: cx + 26, y: cy + 16 - sway, rx: 24, ry: 10, rot: 0.15 }},
+  ];
+  leaves.forEach(lf => {{
+    ctx.save();
+    ctx.translate(lf.x, lf.y);
+    ctx.rotate(lf.rot);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, lf.rx, lf.ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#37b24d";
+    ctx.fill();
+    ctx.strokeStyle = "#8ce99a";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }});
+
+  // Sunflower Head
+  ctx.beginPath();
+  ctx.arc(cx, cy - 58, 20, 0, Math.PI * 2);
+  ctx.fillStyle = "#f59f00";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy - 58, 11, 0, Math.PI * 2);
+  ctx.fillStyle = "#5c3a1e";
+  ctx.fill();
+
+  // Glowing Sun (Top Left)
+  const sunX = cx - 195, sunY = cy - 60;
+  const sunR = 22 + Math.sin(t * 3) * 1.8;
+  const sunGrad = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, sunR + 12);
+  sunGrad.addColorStop(0, "#fff3bf");
+  sunGrad.addColorStop(0.55, "#fcc419");
+  sunGrad.addColorStop(1, "rgba(252, 196, 25, 0)");
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, sunR + 12, 0, Math.PI * 2);
+  ctx.fillStyle = sunGrad;
+  ctx.fill();
+
+  // CO2 Molecule (Left Mid)
+  ctx.beginPath(); ctx.arc(cx - 205, cy - 4, 8, 0, Math.PI * 2); ctx.fillStyle = "#fa5252"; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx - 191, cy - 4, 9, 0, Math.PI * 2); ctx.fillStyle = "#495057"; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx - 177, cy - 4, 8, 0, Math.PI * 2); ctx.fillStyle = "#fa5252"; ctx.fill();
+
+  // O2 Molecule (Right Top)
+  ctx.beginPath(); ctx.arc(cx + 168, cy - 56, 9, 0, Math.PI * 2); ctx.fillStyle = "#20c997"; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + 185, cy - 56, 9, 0, Math.PI * 2); ctx.fillStyle = "#20c997"; ctx.fill();
+
+  // Glucose / Sugar Cubes (Right Mid)
+  roundRect(ctx, cx + 164, cy - 4, 18, 18, 4); ctx.fillStyle = "#f8f9fa"; ctx.fill();
+  roundRect(ctx, cx + 185, cy + 2, 16, 16, 4); ctx.fillStyle = "#e9ecef"; ctx.fill();
+
+  // Animated Dashed Arrows
+  drawDashedArrow(sunX + 26, sunY + 12, cx - 55, cy - 22, "#ffd43b", t);
+  drawDashedArrow(cx - 160, cy - 4, cx - 64, cy - 4, "#74c0fc", t);
+  drawDashedArrow(cx - 88, soilY + 22, cx - 18, soilY + 22, "#74c0fc", t);
+  drawDashedArrow(cx + 58, cy - 18, cx + 152, cy - 52, "#63e6be", t);
+  drawDashedArrow(cx + 62, cy + 2, cx + 154, cy + 10, "#ffd43b", t);
+
+  if (state.labels) {{
+    ctx.fillStyle = "#fff3bf";
+    ctx.font = "700 11.5px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(SIM.isUrdu ? "سورج کی روشنی" : "Sunlight", sunX, sunY + 34);
+    ctx.fillStyle = "#a5d8ff";
+    ctx.fillText(SIM.isUrdu ? "کاربن ڈائی آکسائیڈ (CO₂)" : "Carbon Dioxide (CO₂)", cx - 190, cy + 18);
+    ctx.fillText(SIM.isUrdu ? "پانی (H₂O)" : "Water (H₂O)", cx - 125, soilY + 46);
+    ctx.fillStyle = "#96f2d7";
+    ctx.fillText(SIM.isUrdu ? "آکسیجن (O₂)" : "Oxygen (O₂)", cx + 178, cy - 34);
+    ctx.fillStyle = "#ffe066";
+    ctx.fillText(SIM.isUrdu ? "گلوکوز / خوراک" : "Sugars (Glucose)", cx + 182, cy + 32);
+  }}
+  ctx.restore();
+}}
+
+function drawWaterCycleLab(cx, cy, t) {{
+  ctx.save();
+  // Sun top-left
+  ctx.beginPath(); ctx.arc(cx - 185, cy - 64, 22, 0, Math.PI * 2); ctx.fillStyle = "#fcc419"; ctx.fill();
+  // Ocean left-bottom
+  roundRect(ctx, cx - 235, cy + 32, 230, 44, 8); ctx.fillStyle = "#1971c2"; ctx.fill();
+  // Green Mountain right-bottom
+  ctx.beginPath();
+  ctx.moveTo(cx - 10, cy + 76); ctx.lineTo(cx + 115, cy - 20); ctx.lineTo(cx + 235, cy + 76);
+  ctx.closePath(); ctx.fillStyle = "#2b8a3e"; ctx.fill();
+  // Fluffy Clouds top-right
+  const clX = cx + 45 + Math.sin(t * 0.9) * 8;
+  ctx.fillStyle = "#dee2e6";
+  [[0, 0, 24], [24, -6, 26], [50, 0, 22], [25, 10, 22]].forEach(c => {{
+    ctx.beginPath(); ctx.arc(clX + c[0], cy - 58 + c[1], c[2], 0, Math.PI * 2); ctx.fill();
+  }});
+  // Falling rain drops
+  for (let r = 0; r < 5; r++) {{
+    const prog = (t * 1.4 + r * 0.2) % 1;
+    const rx = clX + 4 + r * 14;
+    const ry = cy - 30 + prog * 54;
+    ctx.beginPath(); ctx.arc(rx, ry, 3, 0, Math.PI * 2); ctx.fillStyle = "#74c0fc"; ctx.fill();
+  }}
+  // Evaporation & Collection arrows
+  drawDashedArrow(cx - 125, cy + 28, cx - 105, cy - 42, "#ffd43b", t);
+  drawDashedArrow(cx - 80, cy - 56, clX - 24, cy - 56, "#a5d8ff", t);
+  drawDashedArrow(cx + 68, cy + 44, cx - 4, cy + 52, "#4dabf7", t);
+
+  if (state.labels) {{
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 11.5px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(SIM.isUrdu ? "تبخیر (Evaporation)" : "Evaporation ↑", cx - 140, cy - 10);
+    ctx.fillText(SIM.isUrdu ? "تکثیف (Condensation)" : "Condensation", clX + 25, cy - 88);
+    ctx.fillText(SIM.isUrdu ? "بارش (Precipitation)" : "Precipitation ↓", clX + 90, cy - 6);
+    ctx.fillText(SIM.isUrdu ? "ذخیرہ (Collection)" : "Ocean / Collection", cx - 120, cy + 58);
+  }}
+  ctx.restore();
+}}
+
+function drawStatesOfMatterLab(cx, cy, t) {{
+  ctx.save();
+  const boxes = [
+    {{ x: cx - 225, title: SIM.isUrdu ? "ٹھوس (Solid)" : "Solid", col: "#4299e1", mode: "solid" }},
+    {{ x: cx - 65,  title: SIM.isUrdu ? "مائع (Liquid)" : "Liquid", col: "#38b2ac", mode: "liquid" }},
+    {{ x: cx + 95,  title: SIM.isUrdu ? "گیس (Gas)" : "Gas", col: "#ed8936", mode: "gas" }},
+  ];
+  boxes.forEach((b, idx) => {{
+    roundRect(ctx, b.x, cy - 68, 130, 126, 12);
+    ctx.fillStyle = "rgba(18, 36, 62, 0.85)";
+    ctx.fill();
+    ctx.strokeStyle = state.step % 3 === idx ? "#ffffff" : b.col;
+    ctx.lineWidth = state.step % 3 === idx ? 2.5 : 1.6;
+    ctx.stroke();
+
+    for (let i = 0; i < 12; i++) {{
+      const r = i % 4, c = Math.floor(i / 4);
+      let px, py;
+      if (b.mode === "solid") {{
+        px = b.x + 28 + r * 24 + Math.sin(t * 14 + i) * 1.2;
+        py = cy - 22 + c * 24 + Math.cos(t * 14 + i) * 1.2;
+      }} else if (b.mode === "liquid") {{
+        px = b.x + 26 + r * 25 + Math.sin(t * 3.5 + i) * 6;
+        py = cy - 6 + c * 22 + Math.cos(t * 3 + i) * 5;
+      }} else {{
+        px = b.x + 65 + Math.sin(t * 2.8 + i * 1.7) * 48;
+        py = cy - 6 + Math.cos(t * 3.1 + i * 2.1) * 46;
+      }}
+      ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = b.col; ctx.fill();
+    }}
+    if (state.labels) {{
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "700 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(b.title, b.x + 65, cy + 76);
+    }}
+  }});
+  ctx.restore();
+}}
+
+function drawPhysicsMotionLab(cx, cy, t) {{
+  ctx.save();
+  // Track
+  const trackY = cy + 28;
+  ctx.strokeStyle = "#7cc4fa"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx - 220, trackY); ctx.lineTo(cx + 220, trackY); ctx.stroke();
+  // Animated moving block
+  const bx = cx - 150 + ((t * 55) % 260);
+  roundRect(ctx, bx, trackY - 52, 74, 50, 8);
+  ctx.fillStyle = "#3182ce"; ctx.fill();
+  ctx.strokeStyle = "#90cdf4"; ctx.lineWidth = 2; ctx.stroke();
+  // Force arrow (right) & Friction arrow (left)
+  drawDashedArrow(bx + 76, trackY - 27, bx + 136, trackY - 27, "#48bb78", t);
+  drawDashedArrow(bx - 2, trackY - 12, bx - 52, trackY - 12, "#fc8181", t);
+  // Kinetic / Potential Energy bars top-right
+  const ke = (bx - (cx - 150)) / 260;
+  roundRect(ctx, cx - 210, cy - 76, 160, 14, 6); ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fill();
+  roundRect(ctx, cx - 210, cy - 76, 160 * Math.max(0.15, ke), 14, 6); ctx.fillStyle = "#48bb78"; ctx.fill();
+  if (state.labels) {{
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 11.5px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(SIM.isUrdu ? "جسم (Mass)" : "Object", bx + 37, trackY - 24);
+    ctx.fillStyle = "#68d391";
+    ctx.fillText(SIM.isUrdu ? "قوت (Force) →" : "Applied Force →", bx + 108, trackY - 40);
+    ctx.fillStyle = "#feb2b2";
+    ctx.fillText(SIM.isUrdu ? "← رگڑ (Friction)" : "← Friction", bx - 28, trackY - 26);
+    ctx.fillStyle = "#90cdf4"; ctx.textAlign = "left";
+    ctx.fillText(SIM.isUrdu ? "توانائی / رفتار" : "Kinetic Energy & Speed", cx - 210, cy - 82);
+  }}
+  ctx.restore();
+}}
+
+function drawChemistryPhLab(cx, cy, t) {{
+  ctx.save();
+  // Rainbow pH strip 1..14
+  const stripW = 420, sx = cx - stripW / 2, sy = cy + 20;
+  const cols = ["#e53e3e","#dd6b20","#ed8936","#ecc94b","#9ae6b4","#48bb78","#38a169","#38b2ac","#4299e1","#3182ce","#5a67d8","#6b46c1","#805ad5","#553c9a"];
+  const seg = stripW / 14;
+  cols.forEach((c, i) => {{
+    ctx.fillStyle = c;
+    ctx.fillRect(sx + i * seg, sy, seg - 1, 24);
+    if (state.labels && (i === 0 || i === 6 || i === 13)) {{
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(String(i + 1), sx + i * seg + seg / 2, sy + 38);
+    }}
+  }});
+  // Acid + Base -> Neutral Beakers above
+  const beakers = [
+    {{ x: cx - 155, col: "#e53e3e", lbl: SIM.isUrdu ? "تیزاب (Acid)" : "Acid (pH < 7)" }},
+    {{ x: cx,       col: "#38a169", lbl: SIM.isUrdu ? "معتدل (Neutral)" : "Neutral (pH = 7)" }},
+    {{ x: cx + 155, col: "#5a67d8", lbl: SIM.isUrdu ? "اساس (Base)" : "Base (pH > 7)" }},
+  ];
+  beakers.forEach(bk => {{
+    roundRect(ctx, bk.x - 32, cy - 72, 64, 68, 8);
+    ctx.fillStyle = bk.col + "55"; ctx.fill();
+    ctx.strokeStyle = bk.col; ctx.lineWidth = 2; ctx.stroke();
+    if (state.labels) {{
+      ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(bk.lbl, bk.x, cy - 80);
+    }}
+  }});
+  drawDashedArrow(cx - 118, cy - 38, cx - 38, cy - 38, "#fc8181", t);
+  drawDashedArrow(cx + 118, cy - 38, cx + 38, cy - 38, "#7f9cf5", t);
+  ctx.restore();
+}}
+
+function drawMathPlaceValueLab(cx, cy, t) {{
+  ctx.save();
+  // Hundreds (100), Tens (10), Ones (1) Place Value Columns
+  const cols = [
+    {{ x: cx - 175, title: SIM.isUrdu ? "سیکڑے (100s)" : "Hundreds (100)", count: 2, col: "#805ad5" }},
+    {{ x: cx - 25,  title: SIM.isUrdu ? "دہائیاں (10s)" : "Tens (10)", count: 3, col: "#4299e1" }},
+    {{ x: cx + 125, title: SIM.isUrdu ? "اکائیاں (1s)" : "Ones (1)", count: 5, col: "#48bb78" }},
+  ];
+  cols.forEach((c, idx) => {{
+    roundRect(ctx, c.x - 58, cy - 72, 116, 136, 12);
+    ctx.fillStyle = "rgba(18, 36, 62, 0.85)"; ctx.fill();
+    ctx.strokeStyle = state.step % 3 === idx ? "#ffffff" : c.col; ctx.lineWidth = 2; ctx.stroke();
+    if (idx === 0) {{
+      for (let i = 0; i < 2; i++) {{
+        roundRect(ctx, c.x - 38 + i * 16, cy - 38 + i * 14, 52, 52, 6);
+        ctx.fillStyle = c.col + "aa"; ctx.fill(); ctx.strokeStyle = "#e9d8fd"; ctx.stroke();
+      }}
+    }} else if (idx === 1) {{
+      for (let i = 0; i < 3; i++) {{
+        roundRect(ctx, c.x - 34 + i * 26, cy - 42, 16, 72, 4);
+        ctx.fillStyle = c.col; ctx.fill();
+      }}
+    }} else {{
+      for (let i = 0; i < 5; i++) {{
+        roundRect(ctx, c.x - 36 + (i % 3) * 26, cy - 32 + Math.floor(i / 3) * 28, 18, 18, 4);
+        ctx.fillStyle = c.col; ctx.fill();
+      }}
+    }}
+    if (state.labels) {{
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 11.5px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(c.title, c.x, cy - 52);
+    }}
+  }});
+  if (state.labels) {{
+    ctx.fillStyle = "#68d391"; ctx.font = "700 13px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("200 + 30 + 5 = 235", cx, cy + 80);
+  }}
+  ctx.restore();
+}}
+
+function drawComputerSafetyLab(cx, cy, t) {{
+  ctx.save();
+  // Glowing Security Shield
+  const pulse = 1 + 0.04 * Math.sin(t * 3);
+  ctx.save();
+  ctx.translate(cx, cy - 8);
+  ctx.scale(pulse, pulse);
+  ctx.beginPath();
+  ctx.moveTo(0, -68); ctx.lineTo(58, -44); ctx.lineTo(50, 22); ctx.lineTo(0, 68); ctx.lineTo(-50, 22); ctx.lineTo(-58, -44);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(49, 151, 149, 0.42)"; ctx.fill();
+  ctx.strokeStyle = "#4fd1c5"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = "#ffffff"; ctx.font = "700 28px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("🔒", 0, 10);
+  ctx.restore();
+  if (state.labels) {{
+    ctx.fillStyle = "#81e6d9"; ctx.font = "700 12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(SIM.isUrdu ? "مضبوط پاس ورڈ اور محفوظ انٹرنیٹ" : "Strong Password · Privacy · Safe Browsing", cx, cy + 78);
+  }}
+  ctx.restore();
+}}
+
+function drawMapCompassLab(cx, cy, t) {{
+  ctx.save();
+  // Compass Rose on Left
+  const rx = cx - 125, ry = cy - 6;
+  ctx.beginPath(); ctx.arc(rx, ry, 56, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(23, 39, 64, 0.9)"; ctx.fill();
+  ctx.strokeStyle = "#7cc4fa"; ctx.lineWidth = 2; ctx.stroke();
+  const needle = Math.sin(t * 1.4) * 0.12;
+  ctx.save(); ctx.translate(rx, ry); ctx.rotate(needle);
+  ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(9, 0); ctx.lineTo(-9, 0); ctx.closePath(); ctx.fillStyle = "#fc8181"; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, 44); ctx.lineTo(9, 0); ctx.lineTo(-9, 0); ctx.closePath(); ctx.fillStyle = "#cbd5e1"; ctx.fill();
+  ctx.restore();
+  // Region Map Card on Right
+  roundRect(ctx, cx - 25, cy - 66, 220, 122, 12);
+  ctx.fillStyle = "rgba(47, 133, 90, 0.32)"; ctx.fill();
+  ctx.strokeStyle = "#68d391"; ctx.lineWidth = 2; ctx.stroke();
+  // River curve
+  ctx.strokeStyle = "#63b3ed"; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(cx + 125, cy - 58); ctx.bezierCurveTo(cx + 80, cy - 15, cx + 100, cy + 15, cx + 55, cy + 48); ctx.stroke();
+  if (state.labels) {{
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("N", rx, ry - 62); ctx.fillText("S", rx, ry + 72);
+    ctx.fillText(SIM.isUrdu ? "نقشہ اور جغرافیہ" : "Map, Regions & Rivers", cx + 85, cy + 74);
+  }}
+  ctx.restore();
+}}
+
+function drawIslamicPillarsLab(cx, cy, t) {{
+  ctx.save();
+  // Five Pillars / Values Archway
+  const cols = ["#38a169", "#319795", "#3182ce", "#805ad5", "#d69e2e"];
+  const names = SIM.isUrdu ? ["توحید", "نماز", "روزہ", "زکوٰۃ", "حج"] : ["Faith", "Prayer", "Fasting", "Charity", "Pilgrimage"];
+  // Top Dome / Arch Beam
+  roundRect(ctx, cx - 210, cy - 72, 420, 22, 10);
+  ctx.fillStyle = "#2f855a"; ctx.fill(); ctx.strokeStyle = "#9ae6b4"; ctx.stroke();
+  for (let i = 0; i < 5; i++) {{
+    const px = cx - 172 + i * 86;
+    const active = state.step % 5 === i;
+    roundRect(ctx, px - 24, cy - 48, 48, 96, 8);
+    ctx.fillStyle = cols[i] + (active ? "dd" : "77"); ctx.fill();
+    ctx.strokeStyle = active ? "#ffffff" : "rgba(255,255,255,0.35)"; ctx.lineWidth = active ? 2.4 : 1.2; ctx.stroke();
+    if (state.labels) {{
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(names[i], px, cy + 64);
+    }}
+  }}
+  ctx.restore();
+}}
+
 function drawSubjectDiagram(cx, cy, t) {{
-  if (SIM.archetype === "cell") drawCellLab(cx, cy, t);
+  if (SIM.archetype === "photosynthesis") drawPhotosynthesisLab(cx, cy, t);
+  else if (SIM.archetype === "cell") drawCellLab(cx, cy, t);
+  else if (SIM.archetype === "water_cycle") drawWaterCycleLab(cx, cy, t);
+  else if (SIM.archetype === "states_of_matter") drawStatesOfMatterLab(cx, cy, t);
+  else if (SIM.archetype === "solar_system") drawScienceSolarLab(cx, cy, t);
+  else if (SIM.archetype === "physics_motion") drawPhysicsMotionLab(cx, cy, t);
+  else if (SIM.archetype === "chemistry_ph") drawChemistryPhLab(cx, cy, t);
   else if (SIM.archetype === "chemistry") drawChemistryLab(cx, cy, t);
+  else if (SIM.archetype === "math_place_value") drawMathPlaceValueLab(cx, cy, t);
   else if (SIM.archetype === "math_bars") drawMathBarsLab(cx, cy, t);
   else if (SIM.archetype === "math_geo") drawMathGeoLab(cx, cy, t);
   else if (SIM.archetype === "math_flow") drawMathEqualGroupsLab(cx, cy, t);
-  else if (SIM.archetype === "science_lab") drawScienceSolarLab(cx, cy, t);
+  else if (SIM.archetype === "computer_safety") drawComputerSafetyLab(cx, cy, t);
   else if (SIM.archetype === "computer") drawComputerLab(cx, cy, t);
   else if (SIM.archetype === "language") drawLanguageLab(cx, cy, t);
+  else if (SIM.archetype === "map_compass") drawMapCompassLab(cx, cy, t);
+  else if (SIM.archetype === "islamic_pillars") drawIslamicPillarsLab(cx, cy, t);
   else if (SIM.archetype === "timeline") drawTimelineLab(cx, cy, t);
   else drawBioCycleLab(cx, cy, t);
 }}
