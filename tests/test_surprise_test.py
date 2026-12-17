@@ -100,3 +100,96 @@ def test_consecutive_missed_surprise_tests_escalation_and_reset(tmp_path):
     # Completing a surprise test resets consecutive missed count to 0
     repo.record_history(user.user_id, "math", None, "quiz_completed", "ai_led", {"type": "surprise_quiz", "percentage": 80.0})
     assert surp.count_consecutive_missed(user.user_id) == 0
+
+
+def test_ai_generates_fresh_non_repeating_surprise_questions_from_covered_topics(tmp_path):
+    import json
+    from ai_providers.base import AIRequest, AIResponse, BaseAIAdapter
+    from ai_providers.provider_manager import AIProviderManager
+
+    repo = LocalSQLiteRepository(tmp_path / "ai_surp.db")
+    curr = CurriculumService(repo=repo)
+    user = repo.signup("aisurp@example.com", "StrongPass123", "Hadia")
+    repo.update_profile_and_onboarding(
+        user.user_id,
+        user.user_id,
+        {
+            "display_name": "Hadia",
+            "age_range": "14-17",
+            "preferred_language": "en",
+            "subjects_of_interest": ["math", "biology"],
+            "daily_study_minutes": 30,
+            "current_learning_mode": "student_led",
+        },
+    )
+    # Mark biology cell topic as covered by the learner
+    repo.record_history(user.user_id, "biology", "bio_cells", "lesson_viewed", "student_led")
+
+    captured_prompts: list[str] = []
+
+    class FakeGenAdapter(BaseAIAdapter):
+        provider_name = "groq"
+        model = "openai/gpt-oss-20b"
+
+        def is_configured(self) -> bool:
+            return True
+
+        def generate(self, request: AIRequest) -> AIResponse:
+            captured_prompts.append(request.system_prompt + "\n" + request.user_prompt)
+            payload = {
+                "questions": [
+                    {
+                        "topic_id": "bio_cells",
+                        "subject_id": "biology",
+                        "difficulty": "intermediate",
+                        "prompt_en": "Which organelle controls cell activities like a command center?",
+                        "prompt_ur": "خلیے کی سرگرمیوں کو کون سا حصہ کنٹرول کرتا ہے؟",
+                        "options": [
+                            {"key": "A", "en": "Nucleus", "ur": "مرکزہ"},
+                            {"key": "B", "en": "Cell Wall", "ur": "خلوی دیوار"},
+                            {"key": "C", "en": "Vacuole", "ur": "ویکیول"},
+                            {"key": "D", "en": "Ribosome", "ur": "رائبوسوم"},
+                        ],
+                        "correct_answer": "A",
+                        "explanation_en": "The nucleus directs cell functions.",
+                        "explanation_ur": "مرکزہ خلیے کے افعال کو کنٹرول کرتا ہے۔",
+                    }
+                ]
+            }
+            return AIResponse(text=json.dumps(payload), provider="groq", model="openai/gpt-oss-20b", total_tokens=90)
+
+    mgr = AIProviderManager(adapters={"groq": FakeGenAdapter()})
+    surp = SurpriseTestService(repo=repo, curriculum_service=curr, provider_manager=mgr)
+
+    pack1 = surp.build_surprise_test(user.user_id, count=3, attempt_nonce="nonce-1", test_format="mcq")
+    assert pack1["generated_by_ai"] is True
+    assert pack1["based_on_covered_topics"] is True
+    assert pack1["age_range"] == "14-17"
+    assert pack1["questions"][0]["topic_id"] == "bio_cells"
+    assert "14-17" in captured_prompts[0]
+    assert "bio_cells" in captured_prompts[0]
+
+    # Save attempt 1 with its prompt signature -> next test must pass avoid_prompts!
+    repo.save_assessment_attempt(
+        actor_user_id=user.user_id,
+        assessment_id="surprise_biology",
+        subject_id="biology",
+        topic_id=None,
+        assessment_type="test",
+        submission_token="tok-surp-1",
+        curriculum_version=1,
+        objective_earned=1.0,
+        objective_possible=1.0,
+        objective_percentage=100.0,
+        subjective_count=0,
+        answers=[],
+        summary={
+            "question_ids": [q["id"] for q in pack1["questions"]],
+            "prompts": [q["prompt_en"] for q in pack1["questions"]],
+        },
+    )
+    # Second call sees the previous prompt in avoid_prompts and skips repeating it
+    pack2 = surp.build_surprise_test(user.user_id, count=3, attempt_nonce="nonce-2", test_format="mcq")
+    assert "which organelle controls cell activities" in captured_prompts[1].lower()
+    # Because FakeGenAdapter returned the same prompt, service filtered it out & fell back to unseen questions!
+    assert all(q["prompt_en"] != pack1["questions"][0]["prompt_en"] for q in pack2["questions"])

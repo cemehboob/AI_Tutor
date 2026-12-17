@@ -30,7 +30,11 @@ def render_surprise_test_page(ctx: dict) -> None:
         )
         return
 
-    surprise_svc = SurpriseTestService(repo=repo, curriculum_service=curriculum)
+    surprise_svc = SurpriseTestService(
+        repo=repo,
+        curriculum_service=curriculum,
+        provider_manager=ctx.get("provider_manager"),
+    )
 
     # Show improvement metrics & graph at top (unique chart key prevents DuplicateElementId)
     attempts = repo.list_assessment_attempts(session.user_id)
@@ -55,13 +59,21 @@ def render_surprise_test_page(ctx: dict) -> None:
     if "surprise_token" not in st.session_state:
         st.session_state["surprise_token"] = str(uuid.uuid4())
 
-    # Surprise test format is ALWAYS picked automatically by AI (one of: MCQ, Quiz, Reading, or Written)
-    test_pack = surprise_svc.build_surprise_test(
-        actor_user_id=session.user_id,
-        count=5,
-        attempt_nonce=st.session_state["surprise_nonce"],
-        test_format="auto",
-    )
+    # Surprise test format & questions are ALWAYS AI-picked/generated (cached per nonce so form reruns stay stable)
+    pack_key = f"{session.user_id}:{st.session_state['surprise_nonce']}"
+    cached_pack = st.session_state.get("active_surprise_pack")
+    if not cached_pack or cached_pack.get("_cache_key") != pack_key:
+        with st.spinner("Generating fresh AI Surprise Test..." if lang == "en" else "نیا اے آئی اچانک ٹیسٹ تیار کیا جا رہا ہے..."):
+            test_pack = surprise_svc.build_surprise_test(
+                actor_user_id=session.user_id,
+                count=5,
+                attempt_nonce=st.session_state["surprise_nonce"],
+                test_format="auto",
+            )
+        test_pack["_cache_key"] = pack_key
+        st.session_state["active_surprise_pack"] = test_pack
+    else:
+        test_pack = cached_pack
     questions = test_pack["questions"]
     actual_fmt = test_pack["test_format"]
 
@@ -160,7 +172,13 @@ def render_surprise_test_page(ctx: dict) -> None:
                 objective_percentage=summary.objective_percentage,
                 subjective_count=summary.subjective_count,
                 answers=[ga.__dict__ for ga in summary.graded_answers],
-                summary={"per_topic_scores": summary.per_topic_scores, "age_range": test_pack["age_range"], "format": actual_fmt},
+                summary={
+                    "per_topic_scores": summary.per_topic_scores,
+                    "age_range": test_pack["age_range"],
+                    "format": actual_fmt,
+                    "question_ids": [q["id"] for q in questions],
+                    "prompts": [q.get("prompt_en", "") for q in questions],
+                },
             )
             for tid, tscore in summary.per_topic_scores.items():
                 ratio = (tscore["earned"] / tscore["possible"]) if tscore["possible"] > 0 else 0.0
@@ -184,6 +202,7 @@ def render_surprise_test_page(ctx: dict) -> None:
             )
             st.session_state["surprise_token"] = str(uuid.uuid4())
             st.session_state["surprise_nonce"] = str(uuid.uuid4())
+            st.session_state.pop("active_surprise_pack", None)
             st.session_state["surprise_prompt_dismissed"] = True
         except DuplicateSubmissionError:
             st.warning("This surprise test submission was already recorded.")
