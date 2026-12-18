@@ -65,8 +65,8 @@ SOFT_THEMES: dict[str, dict[str, str]] = {
     "sage": {
         "label_en": "🌿 Soft Sage",
         "label_ur": "🌿 ہلکا سبز (Sage)",
-        "primary": "#4F8A8B",
-        "hover": "#3F7677",
+        "primary": "#3A6F70",
+        "hover": "#2E5B5C",
         "soft_bg": "#EAF3F2",
         "bg": "#F7F9F7",
         "sidebar": "#EEF3F0",
@@ -78,8 +78,8 @@ SOFT_THEMES: dict[str, dict[str, str]] = {
     "sky": {
         "label_en": "☁️ Calm Sky",
         "label_ur": "☁️ ہلکا آسمانی (Sky)",
-        "primary": "#4A7FA7",
-        "hover": "#3B6B8F",
+        "primary": "#38698F",
+        "hover": "#2B5475",
         "soft_bg": "#EAF2F9",
         "bg": "#F6F9FC",
         "sidebar": "#ECF2F8",
@@ -91,8 +91,8 @@ SOFT_THEMES: dict[str, dict[str, str]] = {
     "sand": {
         "label_en": "🌾 Warm Sand",
         "label_ur": "🌾 ہلکا ریتیلا (Sand)",
-        "primary": "#9E7454",
-        "hover": "#855F43",
+        "primary": "#825B3F",
+        "hover": "#6B4A32",
         "soft_bg": "#F5EFE7",
         "bg": "#FAF8F4",
         "sidebar": "#F2ECE3",
@@ -104,8 +104,8 @@ SOFT_THEMES: dict[str, dict[str, str]] = {
     "lavender": {
         "label_en": "🌸 Soft Lavender",
         "label_ur": "🌸 ہلکا جامنی (Lavender)",
-        "primary": "#7A6D9E",
-        "hover": "#655887",
+        "primary": "#645787",
+        "hover": "#514570",
         "soft_bg": "#F0ECF8",
         "bg": "#F8F7FC",
         "sidebar": "#EFEBF7",
@@ -124,37 +124,35 @@ FONT_SCALES: dict[str, dict[str, str]] = {
 }
 
 
+@st.cache_data
+def _load_minified_css(filename: str) -> str:
+    import re as _re
+
+    raw = (ROOT_DIR / "styles" / filename).read_text(encoding="utf-8")
+    no_comments = _re.sub(r"/\*.*?\*/", "", raw, flags=_re.DOTALL)
+    return _re.sub(r"\s+", " ", no_comments).strip()
+
+
 def _inject_styles(lang: str, theme_key: str = "sage", font_level: str = "normal") -> None:
     theme = SOFT_THEMES.get(theme_key, SOFT_THEMES["sage"])
     font_cfg = FONT_SCALES.get(font_level, FONT_SCALES["normal"])
-    css = (ROOT_DIR / "styles" / "main.css").read_text(encoding="utf-8")
-    theme_override = f"""
-    :root {{
-        --brand-primary: {theme['primary']};
-        --brand-hover: {theme['hover']};
-        --brand-soft-bg: {theme['soft_bg']};
-        --bg-soft: {theme['bg']};
-        --sidebar-bg: {theme['sidebar']};
-        --border-soft: {theme['border']};
-        --hero-bg: {theme['hero_bg']};
-        --hero-border: {theme['hero_border']};
-        --hero-text: {theme['hero_text']};
-        --reading-font-size: {font_cfg['size']};
-    }}
-    /* Scale reading content cleanly without distorting root rem layout or sidebar controls */
-    section[data-testid="stMain"] .stMarkdown p,
-    section[data-testid="stMain"] .stMarkdown li,
-    section[data-testid="stMain"] .aitutor-card,
-    section[data-testid="stMain"] .stRadio label p,
-    section[data-testid="stMain"] .stCheckbox label p,
-    section[data-testid="stMain"] textarea,
-    section[data-testid="stMain"] input {{
-        font-size: var(--reading-font-size) !important;
-    }}
-    """
-    css = css + "\n" + theme_override
+    css = _load_minified_css("main.css")
+    theme_override = (
+        f":root{{--brand-primary:{theme['primary']};--brand-hover:{theme['hover']};"
+        f"--brand-soft-bg:{theme['soft_bg']};--bg-soft:{theme['bg']};--sidebar-bg:{theme['sidebar']};"
+        f"--border-soft:{theme['border']};--hero-bg:{theme['hero_bg']};--hero-border:{theme['hero_border']};"
+        f"--hero-text:{theme['hero_text']};--reading-font-size:{font_cfg['size']};}}"
+        "section[data-testid=\"stMain\"] .stMarkdown p,"
+        "section[data-testid=\"stMain\"] .stMarkdown li,"
+        "section[data-testid=\"stMain\"] .aitutor-card,"
+        "section[data-testid=\"stMain\"] .stRadio label p,"
+        "section[data-testid=\"stMain\"] .stCheckbox label p,"
+        "section[data-testid=\"stMain\"] textarea,"
+        "section[data-testid=\"stMain\"] input{font-size:var(--reading-font-size)!important;}"
+    )
+    css = css + theme_override
     if lang == "ur":
-        css += "\n" + (ROOT_DIR / "styles" / "rtl.css").read_text(encoding="utf-8")
+        css += _load_minified_css("rtl.css")
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 

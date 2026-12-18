@@ -113,7 +113,7 @@ def render_welcome_auth(ctx: dict) -> None:
 
     with col_intro:
         if lang == "ur":
-            st.subheader("اپنی رفتار سے بنیادی مضامین سیکھیں")
+            st.header("اپنی رفتار سے بنیادی مضامین سیکھیں")
             st.write(
                 "اے آئی ٹیوٹر پاکستان کے طلبہ کے لیے ایک مفت، دو لسانی (انگریزی اور اردو) خود تعلیمی پلیٹ فارم ہے "
                 "جو آپ کو ریاضی، انگریزی اور اردو کے اسباق، تشخیصی جائزے، ذاتی تعلیمی منصوبے اور "
@@ -125,7 +125,7 @@ def render_welcome_auth(ctx: dict) -> None:
                 "- **حقیقی پیشرفت:** آپ کا ہر جائزہ اور مہارت حقیقی ریکارڈ پر مبنی ہے۔"
             )
         else:
-            st.subheader("Learn foundational subjects at your own pace")
+            st.header("Learn foundational subjects at your own pace")
             st.write(
                 "AI Tutor is a free, bilingual (English & Urdu) self-learning platform designed for "
                 "out-of-school and underserved learners in Pakistan. Build real mastery in Mathematics, "

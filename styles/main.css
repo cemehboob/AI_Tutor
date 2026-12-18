@@ -1,8 +1,7 @@
 /* AI Tutor — Soft, Calm, Responsive & Accessible Stylesheet */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
 
 :root {
-    --brand-primary: #4F8A8B;
+    --brand-primary: #3A6F70;
     --brand-secondary: #68A3A4;
     --brand-soft-bg: #EAF3F2;
     --brand-accent: #D99B52;
@@ -39,8 +38,8 @@ section[data-testid="stSidebar"] hr {
 }
 
 section[data-testid="stSidebar"] .stButton > button {
-    min-height: 2.1rem !important;
-    padding: 0.2rem 0.65rem !important;
+    min-height: 2.5rem !important;
+    padding: 0.25rem 0.65rem !important;
     font-size: 0.88rem !important;
 }
 
@@ -188,14 +187,14 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 .st-key-lang_pill_toggle [data-testid="stHorizontalBlock"] {
-    gap: 4px !important;
+    gap: 6px !important;
     align-items: center;
 }
 
 .st-key-lang_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    min-height: 1.95rem !important;
-    padding: 0.12rem 0.5rem !important;
+    min-height: 2.5rem !important;
+    padding: 0.15rem 0.5rem !important;
     font-weight: 700 !important;
     font-size: 0.9rem !important;
     transition: all 0.2s ease !important;
@@ -203,16 +202,16 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 .st-key-lang_pill_toggle .stButton > button[kind="primary"] {
-    background-color: var(--brand-primary, #4F8A8B) !important;
-    border-color: var(--brand-primary, #4F8A8B) !important;
+    background-color: var(--brand-primary, #3A6F70) !important;
+    border-color: var(--brand-primary, #3A6F70) !important;
     color: #FFFFFF !important;
-    box-shadow: 0 2px 5px rgba(79, 138, 139, 0.28) !important;
+    box-shadow: 0 2px 5px rgba(58, 111, 112, 0.28) !important;
 }
 
 .st-key-lang_pill_toggle .stButton > button[kind="secondary"] {
     background-color: transparent !important;
     border-color: transparent !important;
-    color: var(--brand-primary, #4F8A8B) !important;
+    color: var(--brand-primary, #3A6F70) !important;
 }
 
 .st-key-lang_pill_toggle .stButton > button[kind="secondary"]:hover {
@@ -232,29 +231,29 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 .st-key-font_pill_toggle [data-testid="stHorizontalBlock"] {
-    gap: 3px !important;
+    gap: 6px !important;
     align-items: center;
 }
 
 .st-key-font_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    min-height: 1.75rem !important;
-    padding: 0.05rem 0.3rem !important;
+    min-height: 2.5rem !important;
+    padding: 0.1rem 0.35rem !important;
     font-weight: 600 !important;
-    font-size: 0.82rem !important;
+    font-size: 0.84rem !important;
     box-shadow: none !important;
 }
 
 .st-key-font_pill_toggle .stButton > button[kind="primary"] {
-    background-color: var(--brand-primary, #4F8A8B) !important;
-    border-color: var(--brand-primary, #4F8A8B) !important;
+    background-color: var(--brand-primary, #3A6F70) !important;
+    border-color: var(--brand-primary, #3A6F70) !important;
     color: #FFFFFF !important;
 }
 
 .st-key-font_pill_toggle .stButton > button[kind="secondary"] {
     background-color: transparent !important;
     border-color: transparent !important;
-    color: var(--brand-primary, #4F8A8B) !important;
+    color: var(--brand-primary, #3A6F70) !important;
 }
 
 .st-key-font_pill_toggle .stButton > button[kind="secondary"]:hover {
