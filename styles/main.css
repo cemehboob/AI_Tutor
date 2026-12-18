@@ -225,22 +225,25 @@ section[data-testid="stSidebar"] .st-key-lang_pill_toggle,
 section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button,
 .st-key-lang_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    width: fit-content !important;
-    min-width: 0 !important;
-    min-height: 1.9rem !important;
-    height: 1.9rem !important;
-    padding: 0 0.85rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 3.4rem !important;
+    min-width: 3.4rem !important;
+    height: 1.95rem !important;
+    min-height: 1.95rem !important;
+    padding: 0 !important;
     white-space: nowrap !important;
     font-weight: 700 !important;
     font-size: 0.84rem !important;
-    line-height: 1.15 !important;
+    line-height: 1 !important;
     transition: all 0.2s ease !important;
     box-shadow: none !important;
 }
 
 .st-key-lang_pill_toggle .stButton > button p {
     margin: 0 !important;
-    line-height: 1.15 !important;
+    line-height: 1 !important;
     font-size: 0.84rem !important;
     white-space: nowrap !important;
 }
@@ -312,22 +315,25 @@ section[data-testid="stSidebar"] .st-key-font_pill_toggle,
 section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button,
 .st-key-font_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    width: fit-content !important;
-    min-width: 0 !important;
-    min-height: 1.75rem !important;
-    height: 1.75rem !important;
-    padding: 0 0.65rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2.75rem !important;
+    min-width: 2.75rem !important;
+    height: 1.95rem !important;
+    min-height: 1.95rem !important;
+    padding: 0 !important;
     white-space: nowrap !important;
     font-weight: 700 !important;
     font-size: 0.8rem !important;
-    line-height: 1.1 !important;
+    line-height: 1 !important;
     box-shadow: none !important;
     transition: all 0.2s ease !important;
 }
 
 .st-key-font_pill_toggle .stButton > button p {
     margin: 0 !important;
-    line-height: 1.1 !important;
+    line-height: 1 !important;
     font-size: 0.8rem !important;
     white-space: nowrap !important;
 }
