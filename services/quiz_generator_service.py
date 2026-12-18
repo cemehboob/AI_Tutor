@@ -213,6 +213,7 @@ class QuizGeneratorService:
         actor_user_id: str | None,
         actor_role: str,
         trigger_mode: str = "manual",
+        force_new_topics: bool = False,
     ) -> dict[str, Any]:
         """Execute quiz & practice generation for all enabled subjects without duplicates."""
         if trigger_mode not in ("automatic_00h", "manual"):
@@ -253,19 +254,31 @@ class QuizGeneratorService:
 
             status = "in_review" if pol.get("require_admin_approval", True) else "published"
 
-            # Assign distinct topics for practice vs quiz when a subject has >= 2 topics
-            practice_topic = topics[day_idx % len(topics)]
-            quiz_topic = topics[(day_idx + 1) % len(topics)] if len(topics) > 1 else practice_topic
+            # Assign distinct topics for practice vs quiz; when force_new_topics=True (manual UI click),
+            # advance to the next unused topic for today while still strictly preventing any duplicates.
+            for offset_base, batch_type in ((0, "practice"), (1, "quiz")):
+                chosen_topic = None
+                if force_new_topics:
+                    for step in range(len(topics)):
+                        cand_topic = topics[(day_idx + offset_base + step) % len(topics)]
+                        cand_key = (sid, cand_topic["id"], batch_type, today_iso)
+                        if cand_key not in existing_daily_batches:
+                            chosen_topic = cand_topic
+                            break
+                else:
+                    cand_topic = topics[(day_idx + (offset_base if len(topics) > 1 else 0)) % len(topics)]
+                    cand_key = (sid, cand_topic["id"], batch_type, today_iso)
+                    if cand_key not in existing_daily_batches:
+                        chosen_topic = cand_topic
 
-            for batch_type, topic in (("practice", practice_topic), ("quiz", quiz_topic)):
-                daily_key = (sid, topic["id"], batch_type, today_iso)
-                if daily_key in existing_daily_batches:
+                if chosen_topic is None:
                     skipped_duplicates += 1
                     continue
 
-                item = self._try_ai_generate_question(topic, batch_type, existing_prompts, actor_user_id)
+                daily_key = (sid, chosen_topic["id"], batch_type, today_iso)
+                item = self._try_ai_generate_question(chosen_topic, batch_type, existing_prompts, actor_user_id)
                 if item is None:
-                    item = self._build_unique_deterministic_question(topic, batch_type, existing_prompts)
+                    item = self._build_unique_deterministic_question(chosen_topic, batch_type, existing_prompts)
                 if item is None:
                     skipped_duplicates += 1
                     continue
@@ -277,7 +290,7 @@ class QuizGeneratorService:
                     actor_user_id=actor_user_id,
                     actor_role=actor_role,
                     subject_id=sid,
-                    topic_id=topic["id"],
+                    topic_id=chosen_topic["id"],
                     batch_type=batch_type,
                     trigger_mode=trigger_mode,
                     status=status,

@@ -136,13 +136,26 @@ def render_admin_panel(ctx: dict) -> None:
                     curriculum_service=curriculum,
                     provider_manager=ctx.get("provider_manager"),
                 )
-                res = gen.run_generation_job(session.user_id, session.role, trigger_mode="manual")
-                st.success(
-                    f"Generated {res['created_in_review']} batch(es) pending admin review, "
-                    f"{res['created_published']} auto-published batch(es), and "
-                    f"skipped {res.get('skipped_duplicates', 0)} duplicate(s)."
+                res = gen.run_generation_job(
+                    session.user_id, session.role, trigger_mode="manual", force_new_topics=True
                 )
+                st.session_state["last_gen_job_summary"] = res
                 st.rerun()
+
+        last_gen = st.session_state.pop("last_gen_job_summary", None)
+        if last_gen:
+            in_rev = last_gen.get("created_in_review", 0)
+            auto_pub = last_gen.get("created_published", 0)
+            skp = last_gen.get("skipped_duplicates", 0)
+            st.success(
+                f"Generation complete: **{in_rev}** batch(es) sent to Approval Queue, "
+                f"**{auto_pub}** batch(es) auto-published, and **{skp}** duplicate(s) skipped."
+            )
+            if in_rev == 0 and auto_pub > 0:
+                st.info(
+                    "Note: Batches were auto-published because 'Require Admin Approval' is unchecked for those subjects below. "
+                    "Tick 'Require Admin Approval' (and click Save) for any subject whose batches should wait in the Approval Queue."
+                )
 
         st.divider()
         st.subheader("Per-Subject Approval vs Auto-Publish Rules")
