@@ -1836,3 +1836,298 @@ class SupabaseRepository:
             "total_ai_tokens": 0,
             "by_subject": [],
         }
+
+    # --- AI-Led Personalized Learning Policies, Recommendations, Completions & Decision Audit ---
+    _ai_policy_cache: dict[str, Any] = {"ts": 0.0, "data": None}
+
+    @staticmethod
+    def _default_ai_learning_policy() -> dict[str, Any]:
+        return {
+            "id": "default",
+            "name": "AI-Led Learning Policies",
+            "description": "Administrator-controlled educational boundaries for the Next-Step Decision Engine.",
+            "version": 1,
+            "min_progression_score": 70.0,
+            "min_progression_evidence": 2,
+            "require_prerequisites": True,
+            "max_difficulty_increase": 1,
+            "require_mastery_confirmation": True,
+            "min_mastery_activities": 2,
+            "require_assessment_evidence": True,
+            "require_multiple_activity_types": True,
+            "revision_trigger_score": 55.0,
+            "primary_recommendations_count": 1,
+            "min_study_duration_min": 10,
+            "max_study_duration_min": 30,
+            "daily_suggested_minutes": 30,
+            "max_consecutive_before_break": 3,
+            "max_repeated_recommendations": 2,
+            "allow_postponed_re_recommendation": True,
+            "revision_enabled": True,
+            "revision_interval_days": 7,
+            "recurring_mistakes_trigger_revision": True,
+            "prioritize_weak_prerequisites": True,
+            "revision_before_major_assessment": True,
+            "decision_authority": "ai_led_standard",
+            "daily_ai_recommendation_limit": 20,
+            "daily_ai_evaluation_limit": 20,
+            "max_ai_retries": 1,
+            "performance_bands": {"gap_below": 40, "developing_below": 60, "progressing_below": 80, "strong_below": 90},
+            "updated_by": None,
+            "updated_at": None,
+        }
+
+    def get_ai_learning_policy(self) -> dict[str, Any]:
+        now_ts = time.time()
+        if self._ai_policy_cache.get("data") is not None and (now_ts - float(self._ai_policy_cache.get("ts", 0.0))) < 60.0:
+            return dict(self._ai_policy_cache["data"])
+        try:
+            c = self._client()
+            row = c.table("ai_learning_policies").select("*").eq("id", "default").maybe_single().execute().data
+            if row:
+                data = {
+                    **self._default_ai_learning_policy(),
+                    **row,
+                    "performance_bands": row.get("performance_bands_json") or {"gap_below": 40, "developing_below": 60, "progressing_below": 80, "strong_below": 90},
+                }
+                self._ai_policy_cache["ts"] = now_ts
+                self._ai_policy_cache["data"] = data
+                return dict(data)
+        except Exception:
+            pass
+        return self._default_ai_learning_policy()
+
+    def update_ai_learning_policy(
+        self, actor_user_id: str, actor_role: str, updates: dict[str, Any], change_note: str = ""
+    ) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        cur = self.get_ai_learning_policy()
+        merged = {**cur, **updates}
+        next_ver = int(cur.get("version", 1)) + 1
+        now = _utc_now_iso()
+        payload = {
+            "id": "default",
+            "version": next_ver,
+            "min_progression_score": max(30.0, min(100.0, float(merged.get("min_progression_score", 70.0)))),
+            "min_progression_evidence": max(1, min(10, int(merged.get("min_progression_evidence", 2)))),
+            "require_prerequisites": bool(merged.get("require_prerequisites", True)),
+            "max_difficulty_increase": max(0, min(2, int(merged.get("max_difficulty_increase", 1)))),
+            "require_mastery_confirmation": bool(merged.get("require_mastery_confirmation", True)),
+            "min_mastery_activities": max(2, min(10, int(merged.get("min_mastery_activities", 2)))),
+            "require_assessment_evidence": bool(merged.get("require_assessment_evidence", True)),
+            "require_multiple_activity_types": bool(merged.get("require_multiple_activity_types", True)),
+            "revision_trigger_score": max(10.0, min(90.0, float(merged.get("revision_trigger_score", 55.0)))),
+            "primary_recommendations_count": max(1, min(3, int(merged.get("primary_recommendations_count", 1)))),
+            "min_study_duration_min": max(5, min(60, int(merged.get("min_study_duration_min", 10)))),
+            "max_study_duration_min": max(10, min(120, int(merged.get("max_study_duration_min", 30)))),
+            "daily_suggested_minutes": max(10, min(240, int(merged.get("daily_suggested_minutes", 30)))),
+            "max_consecutive_before_break": max(1, min(10, int(merged.get("max_consecutive_before_break", 3)))),
+            "max_repeated_recommendations": max(1, min(5, int(merged.get("max_repeated_recommendations", 2)))),
+            "allow_postponed_re_recommendation": bool(merged.get("allow_postponed_re_recommendation", True)),
+            "revision_enabled": bool(merged.get("revision_enabled", True)),
+            "revision_interval_days": max(1, min(90, int(merged.get("revision_interval_days", 7)))),
+            "recurring_mistakes_trigger_revision": bool(merged.get("recurring_mistakes_trigger_revision", True)),
+            "prioritize_weak_prerequisites": bool(merged.get("prioritize_weak_prerequisites", True)),
+            "revision_before_major_assessment": bool(merged.get("revision_before_major_assessment", True)),
+            "decision_authority": str(merged.get("decision_authority", "ai_led_standard")),
+            "daily_ai_recommendation_limit": max(1, min(500, int(merged.get("daily_ai_recommendation_limit", 20)))),
+            "daily_ai_evaluation_limit": max(1, min(500, int(merged.get("daily_ai_evaluation_limit", 20)))),
+            "max_ai_retries": max(0, min(3, int(merged.get("max_ai_retries", 1)))),
+            "performance_bands_json": merged.get("performance_bands") or {"gap_below": 40, "developing_below": 60, "progressing_below": 80, "strong_below": 90},
+            "updated_by": actor_user_id,
+            "updated_at": now,
+        }
+        c = self._client()
+        c.table("ai_learning_policies").upsert(payload).execute()
+        self._ai_policy_cache["ts"] = 0.0
+        try:
+            c.table("ai_learning_policy_versions").insert(
+                {"id": str(uuid.uuid4()), "policy_id": "default", "version": next_ver, "snapshot_json": payload, "updated_by": actor_user_id, "change_note": change_note}
+            ).execute()
+        except Exception:
+            pass
+        self.log_app_audit(actor_user_id, "update_ai_learning_policy", "ai_learning_policies", "allowed", {"version": next_ver, "note": change_note})
+        return self.get_ai_learning_policy()
+
+    def create_learning_recommendation(self, actor_user_id: str, rec: dict[str, Any]) -> dict[str, Any]:
+        uid = rec.get("user_id") or actor_user_id
+        if uid != actor_user_id:
+            raise AuthorizationError("Cross-user recommendation creation is forbidden.")
+        rec_id = rec.get("id") or str(uuid.uuid4())
+        now = _utc_now_iso()
+        payload = {
+            "id": rec_id,
+            "user_id": uid,
+            "plan_id": rec.get("plan_id"),
+            "plan_version": int(rec.get("plan_version") or 1),
+            "subject_id": rec["subject_id"],
+            "chapter_id": rec.get("chapter_id"),
+            "topic_id": rec["topic_id"],
+            "activity_type": rec["activity_type"],
+            "target_page": rec.get("target_page", "subjects"),
+            "difficulty": rec.get("difficulty", "beginner"),
+            "estimated_minutes": int(rec.get("estimated_minutes") or 15),
+            "learning_objective_en": rec.get("learning_objective_en", ""),
+            "learning_objective_ur": rec.get("learning_objective_ur", ""),
+            "reason_en": rec.get("reason_en", ""),
+            "reason_ur": rec.get("reason_ur", ""),
+            "guidance_json": rec.get("guidance") or {},
+            "evidence_summary_json": rec.get("evidence_summary") or {},
+            "policy_version": int(rec.get("policy_version") or 1),
+            "validation_outcome": rec.get("validation_outcome", "valid"),
+            "validation_notes": rec.get("validation_notes", ""),
+            "decision_source": rec.get("decision_source", "deterministic_fallback"),
+            "provider_used": rec.get("provider_used", "deterministic"),
+            "model_used": rec.get("model_used", "rule_engine"),
+            "status": rec.get("status", "pending_approval"),
+            "student_action_note": rec.get("student_action_note", ""),
+            "created_at": now,
+            "updated_at": now,
+        }
+        try:
+            c = self._client()
+            res = c.table("learning_recommendations").insert(payload).execute()
+            row = res.data[0] if res.data else payload
+            return {**row, "guidance": row.get("guidance_json") or {}, "evidence_summary": row.get("evidence_summary_json") or {}}
+        except Exception:
+            return {**payload, "guidance": payload["guidance_json"], "evidence_summary": payload["evidence_summary_json"]}
+
+    def list_learning_recommendations(
+        self, actor_user_id: str, target_user_id: str | None = None, status: str | None = None, limit: int = 30
+    ) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if uid != actor_user_id:
+            raise AuthorizationError("Cross-user recommendation access is forbidden.")
+        try:
+            c = self._client()
+            q = c.table("learning_recommendations").select("*").eq("user_id", uid)
+            if status:
+                q = q.eq("status", status)
+            rows = q.order("created_at", desc=True).limit(limit).execute().data or []
+            return [{**r, "guidance": r.get("guidance_json") or {}, "evidence_summary": r.get("evidence_summary_json") or {}} for r in rows]
+        except Exception:
+            return []
+
+    def update_learning_recommendation(
+        self, actor_user_id: str, rec_id: str, updates: dict[str, Any]
+    ) -> dict[str, Any]:
+        c = self._client()
+        payload = {k: v for k, v in updates.items() if k in ("status", "student_action_note")}
+        payload["updated_at"] = _utc_now_iso()
+        try:
+            res = c.table("learning_recommendations").update(payload).eq("id", rec_id).eq("user_id", actor_user_id).execute()
+            row = res.data[0] if res.data else {"id": rec_id, **payload}
+            return {**row, "guidance": row.get("guidance_json") or {}, "evidence_summary": row.get("evidence_summary_json") or {}}
+        except Exception:
+            return {"id": rec_id, **payload}
+
+    def record_activity_completion(
+        self, actor_user_id: str, completion: dict[str, Any]
+    ) -> tuple[dict[str, Any], bool]:
+        uid = completion.get("user_id") or actor_user_id
+        if uid != actor_user_id:
+            raise AuthorizationError("Cross-user completion write is forbidden.")
+        ev_id = str(completion["event_id"])
+        try:
+            c = self._client()
+            existing = c.table("learning_activity_completions").select("*").eq("event_id", ev_id).maybe_single().execute().data
+            if existing:
+                return {**existing, "strengths": existing.get("strengths_json") or [], "mistakes": existing.get("mistakes_json") or []}, True
+            payload = {
+                "id": str(uuid.uuid4()),
+                "event_id": ev_id,
+                "user_id": uid,
+                "recommendation_id": completion.get("recommendation_id"),
+                "subject_id": completion["subject_id"],
+                "topic_id": completion["topic_id"],
+                "activity_type": completion["activity_type"],
+                "objective_earned": completion.get("objective_earned"),
+                "objective_possible": completion.get("objective_possible"),
+                "percentage_score": completion.get("percentage_score"),
+                "performance_band": completion.get("performance_band", "insufficient_data"),
+                "strengths_json": completion.get("strengths") or [],
+                "mistakes_json": completion.get("mistakes") or [],
+                "evaluation_summary_en": completion.get("evaluation_summary_en", ""),
+                "evaluation_summary_ur": completion.get("evaluation_summary_ur", ""),
+                "next_recommendation_id": completion.get("next_recommendation_id"),
+            }
+            res = c.table("learning_activity_completions").insert(payload).execute()
+            row = res.data[0] if res.data else payload
+            return {**row, "strengths": row.get("strengths_json") or [], "mistakes": row.get("mistakes_json") or []}, False
+        except Exception:
+            return {**completion, "strengths": completion.get("strengths") or [], "mistakes": completion.get("mistakes") or []}, False
+
+    def list_activity_completions(self, actor_user_id: str, limit: int = 25) -> list[dict[str, Any]]:
+        try:
+            c = self._client()
+            rows = c.table("learning_activity_completions").select("*").eq("user_id", actor_user_id).order("created_at", desc=True).limit(limit).execute().data or []
+            return [{**r, "strengths": r.get("strengths_json") or [], "mistakes": r.get("mistakes_json") or []} for r in rows]
+        except Exception:
+            return []
+
+    def log_learning_decision(self, actor_user_id: str, entry: dict[str, Any]) -> dict[str, Any]:
+        uid = entry.get("user_id") or actor_user_id
+        if uid != actor_user_id:
+            raise AuthorizationError("Cross-user decision log write is forbidden.")
+        payload = {
+            "id": str(uuid.uuid4()),
+            "user_id": uid,
+            "recommendation_id": entry.get("recommendation_id"),
+            "completion_event_id": entry.get("completion_event_id"),
+            "plan_id": entry.get("plan_id"),
+            "plan_version": int(entry.get("plan_version") or 1),
+            "subject_id": entry.get("subject_id"),
+            "topic_id": entry.get("topic_id"),
+            "activity_type": entry["activity_type"],
+            "decision_source": entry.get("decision_source", "deterministic_fallback"),
+            "provider_used": entry.get("provider_used", "deterministic"),
+            "model_used": entry.get("model_used", "rule_engine"),
+            "policy_version": int(entry.get("policy_version") or 1),
+            "validation_outcome": entry.get("validation_outcome", "valid"),
+            "evidence_refs_json": entry.get("evidence_refs") or {},
+            "explanation": entry.get("explanation", ""),
+            "student_action": entry.get("student_action", "pending_approval"),
+        }
+        try:
+            c = self._client()
+            res = c.table("learning_decision_logs").insert(payload).execute()
+            row = res.data[0] if res.data else payload
+            return {**row, "evidence_refs": row.get("evidence_refs_json") or {}}
+        except Exception:
+            return {**payload, "evidence_refs": payload["evidence_refs_json"]}
+
+    def list_learning_decision_logs(
+        self, actor_user_id: str, target_user_id: str | None = None, limit: int = 30
+    ) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if uid != actor_user_id:
+            raise AuthorizationError("Cross-user decision log access is forbidden.")
+        try:
+            c = self._client()
+            rows = c.table("learning_decision_logs").select("*").eq("user_id", uid).order("created_at", desc=True).limit(limit).execute().data or []
+            return [{**r, "evidence_refs": r.get("evidence_refs_json") or {}} for r in rows]
+        except Exception:
+            return []
+
+    def get_admin_ai_led_analytics(self, actor_user_id: str, actor_role: str) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        try:
+            c = self._client()
+            res = c.rpc("get_admin_ai_led_analytics", {}).execute()
+            if res.data:
+                return res.data
+        except Exception:
+            pass
+        return {
+            "ai_led_students": 0,
+            "active_plans": 0,
+            "total_recommendations": 0,
+            "accepted_recommendations": 0,
+            "postponed_recommendations": 0,
+            "completed_recommendations": 0,
+            "ai_decisions": 0,
+            "fallback_decisions": 0,
+            "total_completions": 0,
+        }

@@ -284,6 +284,33 @@ def render_assessments_page(ctx: dict) -> None:
                         topic["id"],
                         ("quiz", "practice"),
                     )
+                # Idempotent AI-Led completion & next-step evaluation hook
+                if ctx.get("next_step_engine") and session.role == "student":
+                    active_rec = st.session_state.get("active_ai_led_recommendation") or {}
+                    rec_id = active_rec.get("id") if active_rec.get("topic_id") == topic["id"] else None
+                    mistakes = [
+                        ga.question_id for ga in summary.graded_answers if ga.is_correct is False
+                    ]
+                    eval_res = ctx["next_step_engine"].complete_and_evaluate_activity(
+                        actor_user_id=session.user_id,
+                        event_id=f"quiz:{st.session_state[token_key]}",
+                        subject_id=topic["subject_id"],
+                        topic_id=topic["id"],
+                        activity_type="short_quiz",
+                        objective_earned=summary.objective_earned,
+                        objective_possible=summary.objective_possible,
+                        mistakes=mistakes,
+                        recommendation_id=rec_id,
+                        use_ai_next=False,
+                    )
+                    if rec_id:
+                        st.session_state.pop("active_ai_led_recommendation", None)
+                    nxt = eval_res.get("next_recommendation")
+                    if nxt:
+                        nxt_reason = nxt.get("reason_ur") if lang == "ur" else nxt.get("reason_en")
+                        st.info(
+                            f"🎯 **{'اگلی AI تجویز' if lang == 'ur' else 'Next AI-Led Recommendation Ready'}:** {nxt_reason}"
+                        )
                 st.session_state[token_key] = str(uuid.uuid4())
             except DuplicateSubmissionError:
                 st.warning("Duplicate submission prevented — this attempt was already saved.")

@@ -46,13 +46,14 @@ def render_admin_panel(ctx: dict) -> None:
     if email_exec:
         st.success(email_exec)
 
-    tab_users, tab_nightly, tab_review, tab_ai, tab_surprise, tab_logs = st.tabs(
+    tab_users, tab_nightly, tab_review, tab_ai, tab_surprise, tab_ai_led, tab_logs = st.tabs(
         [
             "👥 Users, Activities & Tokens",
             "⏰ Nightly 00:00 Quiz Job",
             f"✅ Approval Queue ({need_approval_count}) & Curriculum",
             "⚙️ AI Models & Budgets",
             "⚡ Surprise Tests",
+            "🤖 AI-Led Policies",
             "📜 App & Audit Logs",
         ]
     )
@@ -691,7 +692,126 @@ def render_admin_panel(ctx: dict) -> None:
                     st.error(str(exc))
 
     # =========================================================================
-    # TAB 6: APPLICATION LOGS & CURRICULUM AUDIT LOGS
+    # TAB 6: AI-LED LEARNING POLICIES & AGGREGATE MONITORING
+    # =========================================================================
+    with tab_ai_led:
+        st.subheader("🤖 AI-Led Learning Policies & Aggregate Monitoring")
+        st.caption(
+            "Configure the 6 educational boundary areas guiding the Next-Step Decision Engine. "
+            "All policy updates are versioned in the database and recorded in the audit log."
+        )
+
+        # Aggregate-only KPI strip (zero private student content exposed)
+        al_stats = repo.get_admin_ai_led_analytics(session.user_id, session.role)
+        ak1, ak2, ak3, ak4, ak5, ak6 = st.columns(6)
+        ak1.metric("AI-Led Students", al_stats.get("ai_led_students", 0))
+        ak2.metric("Active Plans", al_stats.get("active_plans", 0))
+        ak3.metric("Recommendations", al_stats.get("total_recommendations", 0))
+        ak4.metric("Accepted/Done", al_stats.get("accepted_recommendations", 0))
+        ak5.metric("Postponed", al_stats.get("postponed_recommendations", 0))
+        ak6.metric("AI / Fallback", f"{al_stats.get('ai_decisions', 0)} / {al_stats.get('fallback_decisions', 0)}")
+
+        st.divider()
+        pol = repo.get_ai_learning_policy()
+        bands = pol.get("performance_bands") or {"gap_below": 40, "developing_below": 60, "progressing_below": 80, "strong_below": 90}
+        st.caption(f"Active Policy Version: **v{pol.get('version', 1)}** | Last Updated: `{str(pol.get('updated_at') or 'Default')[:16]}`")
+
+        with st.form("admin_ai_led_policies_form"):
+            st.markdown("#### 1. Learning Progression & Mastery Evidence")
+            p1, p2, p3 = st.columns(3)
+            min_prog_score = p1.number_input("Min Progression Score (%)", min_value=30.0, max_value=100.0, value=float(pol.get("min_progression_score", 70.0)), step=5.0)
+            min_prog_ev = p2.number_input("Min Evidence Before Progression", min_value=1, max_value=10, value=int(pol.get("min_progression_evidence", 2)))
+            max_diff_inc = p3.number_input("Max Difficulty Jump (0-2)", min_value=0, max_value=2, value=int(pol.get("max_difficulty_increase", 1)))
+
+            p4, p5, p6 = st.columns(3)
+            req_prereqs = p4.checkbox("Require Prerequisites", value=bool(pol.get("require_prerequisites", True)))
+            req_mastery_conf = p5.checkbox("Require Mastery Confirmation", value=bool(pol.get("require_mastery_confirmation", True)))
+            req_multi_types = p6.checkbox("Require Multiple Activity Types", value=bool(pol.get("require_multiple_activity_types", True)))
+
+            p7, p8 = st.columns(2)
+            min_mastery_acts = p7.number_input("Min Successful Activities for Mastery", min_value=2, max_value=10, value=int(pol.get("min_mastery_activities", 2)))
+            rev_trigger = p8.number_input("Revision Trigger Score (%)", min_value=10.0, max_value=90.0, value=float(pol.get("revision_trigger_score", 55.0)), step=5.0)
+
+            st.markdown("#### 2. Recommendation Frequency & Revision Behaviour")
+            f1, f2, f3 = st.columns(3)
+            prim_cnt = f1.number_input("Primary Recommendations Shown", min_value=1, max_value=3, value=int(pol.get("primary_recommendations_count", 1)))
+            min_dur = f2.number_input("Min Study Duration (min)", min_value=5, max_value=60, value=int(pol.get("min_study_duration_min", 10)))
+            max_dur = f3.number_input("Max Study Duration (min)", min_value=10, max_value=120, value=int(pol.get("max_study_duration_min", 30)))
+
+            f4, f5, f6 = st.columns(3)
+            max_consec = f4.number_input("Max Consecutive Before Break", min_value=1, max_value=10, value=int(pol.get("max_consecutive_before_break", 3)))
+            max_rep = f5.number_input("Max Repeated Recommendations", min_value=1, max_value=5, value=int(pol.get("max_repeated_recommendations", 2)))
+            rev_days = f6.number_input("Revision Eligibility (days)", min_value=1, max_value=90, value=int(pol.get("revision_interval_days", 7)))
+
+            f7, f8, f9 = st.columns(3)
+            rev_enabled = f7.checkbox("Enable Revision Recommendations", value=bool(pol.get("revision_enabled", True)))
+            prio_prereq = f8.checkbox("Prioritize Weak Prerequisites", value=bool(pol.get("prioritize_weak_prerequisites", True)))
+            allow_post_re = f9.checkbox("Allow Re-recommending Postponed", value=bool(pol.get("allow_postponed_re_recommendation", True)))
+
+            st.markdown("#### 3. Decision Authority & Free-Tier AI Usage Limits")
+            a1, a2, a3 = st.columns(3)
+            auth_opts = ["guided", "ai_led_standard", "ai_led_strict"]
+            cur_auth = pol.get("decision_authority", "ai_led_standard")
+            dec_auth = a1.selectbox(
+                "Decision Authority",
+                options=auth_opts,
+                index=auth_opts.index(cur_auth) if cur_auth in auth_opts else 1,
+                format_func=lambda v: {
+                    "guided": "Guided Recommendation",
+                    "ai_led_standard": "AI-Led Standard (Default)",
+                    "ai_led_strict": "AI-Led Strict Restrictions",
+                }[v],
+            )
+            daily_ai_rec = a2.number_input("Daily AI Recommendation Limit", min_value=1, max_value=500, value=int(pol.get("daily_ai_recommendation_limit", 20)))
+            daily_ai_eval = a3.number_input("Daily AI Evaluation Limit", min_value=1, max_value=500, value=int(pol.get("daily_ai_evaluation_limit", 20)))
+
+            b1, b2, b3, b4 = st.columns(4)
+            gap_b = b1.number_input("Gap Below (%)", min_value=10, max_value=60, value=int(bands.get("gap_below", 40)))
+            dev_b = b2.number_input("Developing Below (%)", min_value=30, max_value=75, value=int(bands.get("developing_below", 60)))
+            prog_b = b3.number_input("Progressing Below (%)", min_value=50, max_value=90, value=int(bands.get("progressing_below", 80)))
+            str_b = b4.number_input("Strong Below (%)", min_value=70, max_value=99, value=int(bands.get("strong_below", 90)))
+
+            change_note = st.text_input("Policy Change Note (audited)", placeholder="e.g., Adjusted progression threshold to 75%")
+
+            if st.form_submit_button("💾 Save AI-Led Learning Policies", type="primary"):
+                repo.update_ai_learning_policy(
+                    session.user_id,
+                    session.role,
+                    {
+                        "min_progression_score": float(min_prog_score),
+                        "min_progression_evidence": int(min_prog_ev),
+                        "max_difficulty_increase": int(max_diff_inc),
+                        "require_prerequisites": req_prereqs,
+                        "require_mastery_confirmation": req_mastery_conf,
+                        "require_multiple_activity_types": req_multi_types,
+                        "min_mastery_activities": int(min_mastery_acts),
+                        "revision_trigger_score": float(rev_trigger),
+                        "primary_recommendations_count": int(prim_cnt),
+                        "min_study_duration_min": int(min_dur),
+                        "max_study_duration_min": max(int(min_dur), int(max_dur)),
+                        "max_consecutive_before_break": int(max_consec),
+                        "max_repeated_recommendations": int(max_rep),
+                        "revision_interval_days": int(rev_days),
+                        "revision_enabled": rev_enabled,
+                        "prioritize_weak_prerequisites": prio_prereq,
+                        "allow_postponed_re_recommendation": allow_post_re,
+                        "decision_authority": dec_auth,
+                        "daily_ai_recommendation_limit": int(daily_ai_rec),
+                        "daily_ai_evaluation_limit": int(daily_ai_eval),
+                        "performance_bands": {
+                            "gap_below": int(gap_b),
+                            "developing_below": int(dev_b),
+                            "progressing_below": int(prog_b),
+                            "strong_below": int(str_b),
+                        },
+                    },
+                    change_note=change_note.strip(),
+                )
+                st.success("AI-Led Learning Policies saved and versioned!")
+                st.rerun()
+
+    # =========================================================================
+    # TAB 7: APPLICATION LOGS & CURRICULUM AUDIT LOGS
     # =========================================================================
     with tab_logs:
         col_l1, col_l2 = st.columns(2)

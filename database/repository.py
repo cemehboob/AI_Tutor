@@ -415,12 +415,131 @@ class LocalSQLiteRepository:
                 );
                 CREATE INDEX IF NOT EXISTS idx_sta_user_status ON surprise_test_assignments (user_id, status);
                 CREATE INDEX IF NOT EXISTS idx_sta_user_assigned ON surprise_test_assignments (user_id, assigned_at DESC);
+                CREATE TABLE IF NOT EXISTS ai_learning_policies (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL DEFAULT 'AI-Led Learning Policies',
+                    description TEXT NOT NULL DEFAULT 'Administrator-controlled educational boundaries for the Next-Step Decision Engine.',
+                    version INTEGER NOT NULL DEFAULT 1,
+                    min_progression_score REAL NOT NULL DEFAULT 70.0,
+                    min_progression_evidence INTEGER NOT NULL DEFAULT 2,
+                    require_prerequisites INTEGER NOT NULL DEFAULT 1,
+                    max_difficulty_increase INTEGER NOT NULL DEFAULT 1,
+                    require_mastery_confirmation INTEGER NOT NULL DEFAULT 1,
+                    min_mastery_activities INTEGER NOT NULL DEFAULT 2,
+                    require_assessment_evidence INTEGER NOT NULL DEFAULT 1,
+                    require_multiple_activity_types INTEGER NOT NULL DEFAULT 1,
+                    revision_trigger_score REAL NOT NULL DEFAULT 55.0,
+                    primary_recommendations_count INTEGER NOT NULL DEFAULT 1,
+                    min_study_duration_min INTEGER NOT NULL DEFAULT 10,
+                    max_study_duration_min INTEGER NOT NULL DEFAULT 30,
+                    daily_suggested_minutes INTEGER NOT NULL DEFAULT 30,
+                    max_consecutive_before_break INTEGER NOT NULL DEFAULT 3,
+                    max_repeated_recommendations INTEGER NOT NULL DEFAULT 2,
+                    allow_postponed_re_recommendation INTEGER NOT NULL DEFAULT 1,
+                    revision_enabled INTEGER NOT NULL DEFAULT 1,
+                    revision_interval_days INTEGER NOT NULL DEFAULT 7,
+                    recurring_mistakes_trigger_revision INTEGER NOT NULL DEFAULT 1,
+                    prioritize_weak_prerequisites INTEGER NOT NULL DEFAULT 1,
+                    revision_before_major_assessment INTEGER NOT NULL DEFAULT 1,
+                    decision_authority TEXT NOT NULL DEFAULT 'ai_led_standard',
+                    daily_ai_recommendation_limit INTEGER NOT NULL DEFAULT 20,
+                    daily_ai_evaluation_limit INTEGER NOT NULL DEFAULT 20,
+                    max_ai_retries INTEGER NOT NULL DEFAULT 1,
+                    performance_bands_json TEXT NOT NULL DEFAULT '{"gap_below":40,"developing_below":60,"progressing_below":80,"strong_below":90}',
+                    updated_by TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS ai_learning_policy_versions (
+                    id TEXT PRIMARY KEY,
+                    policy_id TEXT NOT NULL,
+                    version INTEGER NOT NULL,
+                    snapshot_json TEXT NOT NULL,
+                    updated_by TEXT,
+                    change_note TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    UNIQUE (policy_id, version)
+                );
+                CREATE TABLE IF NOT EXISTS learning_recommendations (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    plan_id TEXT,
+                    plan_version INTEGER DEFAULT 1,
+                    subject_id TEXT NOT NULL,
+                    chapter_id TEXT,
+                    topic_id TEXT NOT NULL,
+                    activity_type TEXT NOT NULL,
+                    target_page TEXT NOT NULL DEFAULT 'subjects',
+                    difficulty TEXT NOT NULL DEFAULT 'beginner',
+                    estimated_minutes INTEGER NOT NULL DEFAULT 15,
+                    learning_objective_en TEXT NOT NULL DEFAULT '',
+                    learning_objective_ur TEXT NOT NULL DEFAULT '',
+                    reason_en TEXT NOT NULL DEFAULT '',
+                    reason_ur TEXT NOT NULL DEFAULT '',
+                    guidance_json TEXT NOT NULL DEFAULT '{}',
+                    evidence_summary_json TEXT NOT NULL DEFAULT '{}',
+                    policy_version INTEGER NOT NULL DEFAULT 1,
+                    validation_outcome TEXT NOT NULL DEFAULT 'valid',
+                    validation_notes TEXT NOT NULL DEFAULT '',
+                    decision_source TEXT NOT NULL DEFAULT 'deterministic_fallback',
+                    provider_used TEXT NOT NULL DEFAULT 'deterministic',
+                    model_used TEXT NOT NULL DEFAULT 'rule_engine',
+                    status TEXT NOT NULL DEFAULT 'pending_approval',
+                    student_action_note TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS learning_activity_completions (
+                    id TEXT PRIMARY KEY,
+                    event_id TEXT UNIQUE NOT NULL,
+                    user_id TEXT NOT NULL,
+                    recommendation_id TEXT,
+                    subject_id TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    activity_type TEXT NOT NULL,
+                    objective_earned REAL,
+                    objective_possible REAL,
+                    percentage_score REAL,
+                    performance_band TEXT NOT NULL DEFAULT 'insufficient_data',
+                    strengths_json TEXT NOT NULL DEFAULT '[]',
+                    mistakes_json TEXT NOT NULL DEFAULT '[]',
+                    evaluation_summary_en TEXT NOT NULL DEFAULT '',
+                    evaluation_summary_ur TEXT NOT NULL DEFAULT '',
+                    next_recommendation_id TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS learning_decision_logs (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    recommendation_id TEXT,
+                    completion_event_id TEXT,
+                    plan_id TEXT,
+                    plan_version INTEGER DEFAULT 1,
+                    subject_id TEXT,
+                    topic_id TEXT,
+                    activity_type TEXT NOT NULL,
+                    decision_source TEXT NOT NULL,
+                    provider_used TEXT NOT NULL DEFAULT 'deterministic',
+                    model_used TEXT NOT NULL DEFAULT 'rule_engine',
+                    policy_version INTEGER NOT NULL DEFAULT 1,
+                    validation_outcome TEXT NOT NULL DEFAULT 'valid',
+                    evidence_refs_json TEXT NOT NULL DEFAULT '{}',
+                    explanation TEXT NOT NULL DEFAULT '',
+                    student_action TEXT NOT NULL DEFAULT 'pending_approval',
+                    created_at TEXT NOT NULL
+                );
                 """
             )
             now = _utc_now_iso()
             conn.execute(
                 """
                 INSERT OR IGNORE INTO surprise_test_config (id, updated_at)
+                VALUES ('default', ?)
+                """,
+                (now,),
+            )
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO ai_learning_policies (id, updated_at)
                 VALUES ('default', ?)
                 """,
                 (now,),
@@ -2123,6 +2242,415 @@ class LocalSQLiteRepository:
             "total_interrupted": counts["interrupted"],
             "total_ai_tokens": total_tokens,
             "by_subject": subject_summary,
+        }
+
+    # --- AI-Led Personalized Learning Policies, Recommendations, Completions & Decision Audit ---
+    @staticmethod
+    def _default_ai_learning_policy() -> dict[str, Any]:
+        return {
+            "id": "default",
+            "name": "AI-Led Learning Policies",
+            "description": "Administrator-controlled educational boundaries for the Next-Step Decision Engine.",
+            "version": 1,
+            "min_progression_score": 70.0,
+            "min_progression_evidence": 2,
+            "require_prerequisites": True,
+            "max_difficulty_increase": 1,
+            "require_mastery_confirmation": True,
+            "min_mastery_activities": 2,
+            "require_assessment_evidence": True,
+            "require_multiple_activity_types": True,
+            "revision_trigger_score": 55.0,
+            "primary_recommendations_count": 1,
+            "min_study_duration_min": 10,
+            "max_study_duration_min": 30,
+            "daily_suggested_minutes": 30,
+            "max_consecutive_before_break": 3,
+            "max_repeated_recommendations": 2,
+            "allow_postponed_re_recommendation": True,
+            "revision_enabled": True,
+            "revision_interval_days": 7,
+            "recurring_mistakes_trigger_revision": True,
+            "prioritize_weak_prerequisites": True,
+            "revision_before_major_assessment": True,
+            "decision_authority": "ai_led_standard",
+            "daily_ai_recommendation_limit": 20,
+            "daily_ai_evaluation_limit": 20,
+            "max_ai_retries": 1,
+            "performance_bands": {
+                "gap_below": 40,
+                "developing_below": 60,
+                "progressing_below": 80,
+                "strong_below": 90,
+            },
+            "updated_by": None,
+            "updated_at": None,
+        }
+
+    def get_ai_learning_policy(self) -> dict[str, Any]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM ai_learning_policies WHERE id = 'default'").fetchone()
+        if not row:
+            return self._default_ai_learning_policy()
+        r = dict(row)
+        return {
+            "id": r["id"],
+            "name": r["name"],
+            "description": r["description"],
+            "version": int(r["version"]),
+            "min_progression_score": float(r["min_progression_score"]),
+            "min_progression_evidence": int(r["min_progression_evidence"]),
+            "require_prerequisites": bool(r["require_prerequisites"]),
+            "max_difficulty_increase": int(r["max_difficulty_increase"]),
+            "require_mastery_confirmation": bool(r["require_mastery_confirmation"]),
+            "min_mastery_activities": int(r["min_mastery_activities"]),
+            "require_assessment_evidence": bool(r["require_assessment_evidence"]),
+            "require_multiple_activity_types": bool(r["require_multiple_activity_types"]),
+            "revision_trigger_score": float(r["revision_trigger_score"]),
+            "primary_recommendations_count": int(r["primary_recommendations_count"]),
+            "min_study_duration_min": int(r["min_study_duration_min"]),
+            "max_study_duration_min": int(r["max_study_duration_min"]),
+            "daily_suggested_minutes": int(r["daily_suggested_minutes"]),
+            "max_consecutive_before_break": int(r["max_consecutive_before_break"]),
+            "max_repeated_recommendations": int(r["max_repeated_recommendations"]),
+            "allow_postponed_re_recommendation": bool(r["allow_postponed_re_recommendation"]),
+            "revision_enabled": bool(r["revision_enabled"]),
+            "revision_interval_days": int(r["revision_interval_days"]),
+            "recurring_mistakes_trigger_revision": bool(r["recurring_mistakes_trigger_revision"]),
+            "prioritize_weak_prerequisites": bool(r["prioritize_weak_prerequisites"]),
+            "revision_before_major_assessment": bool(r["revision_before_major_assessment"]),
+            "decision_authority": r["decision_authority"],
+            "daily_ai_recommendation_limit": int(r["daily_ai_recommendation_limit"]),
+            "daily_ai_evaluation_limit": int(r["daily_ai_evaluation_limit"]),
+            "max_ai_retries": int(r["max_ai_retries"]),
+            "performance_bands": json.loads(r.get("performance_bands_json") or '{"gap_below":40,"developing_below":60,"progressing_below":80,"strong_below":90}'),
+            "updated_by": r.get("updated_by"),
+            "updated_at": r.get("updated_at"),
+        }
+
+    def update_ai_learning_policy(
+        self,
+        actor_user_id: str,
+        actor_role: str,
+        updates: dict[str, Any],
+        change_note: str = "",
+    ) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id, "update_ai_learning_policy", "ai_learning_policies")
+        cur = self.get_ai_learning_policy()
+        merged = {**cur, **updates}
+        next_ver = int(cur.get("version", 1)) + 1
+        auth_val = str(merged.get("decision_authority", "ai_led_standard"))
+        if auth_val not in ("guided", "ai_led_standard", "ai_led_strict"):
+            raise ValueError("Invalid decision_authority.")
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO ai_learning_policies (
+                    id, version, min_progression_score, min_progression_evidence, require_prerequisites,
+                    max_difficulty_increase, require_mastery_confirmation, min_mastery_activities,
+                    require_assessment_evidence, require_multiple_activity_types, revision_trigger_score,
+                    primary_recommendations_count, min_study_duration_min, max_study_duration_min,
+                    daily_suggested_minutes, max_consecutive_before_break, max_repeated_recommendations,
+                    allow_postponed_re_recommendation, revision_enabled, revision_interval_days,
+                    recurring_mistakes_trigger_revision, prioritize_weak_prerequisites,
+                    revision_before_major_assessment, decision_authority, daily_ai_recommendation_limit,
+                    daily_ai_evaluation_limit, max_ai_retries, performance_bands_json, updated_by, updated_at
+                ) VALUES ('default', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    version=excluded.version,
+                    min_progression_score=excluded.min_progression_score,
+                    min_progression_evidence=excluded.min_progression_evidence,
+                    require_prerequisites=excluded.require_prerequisites,
+                    max_difficulty_increase=excluded.max_difficulty_increase,
+                    require_mastery_confirmation=excluded.require_mastery_confirmation,
+                    min_mastery_activities=excluded.min_mastery_activities,
+                    require_assessment_evidence=excluded.require_assessment_evidence,
+                    require_multiple_activity_types=excluded.require_multiple_activity_types,
+                    revision_trigger_score=excluded.revision_trigger_score,
+                    primary_recommendations_count=excluded.primary_recommendations_count,
+                    min_study_duration_min=excluded.min_study_duration_min,
+                    max_study_duration_min=excluded.max_study_duration_min,
+                    daily_suggested_minutes=excluded.daily_suggested_minutes,
+                    max_consecutive_before_break=excluded.max_consecutive_before_break,
+                    max_repeated_recommendations=excluded.max_repeated_recommendations,
+                    allow_postponed_re_recommendation=excluded.allow_postponed_re_recommendation,
+                    revision_enabled=excluded.revision_enabled,
+                    revision_interval_days=excluded.revision_interval_days,
+                    recurring_mistakes_trigger_revision=excluded.recurring_mistakes_trigger_revision,
+                    prioritize_weak_prerequisites=excluded.prioritize_weak_prerequisites,
+                    revision_before_major_assessment=excluded.revision_before_major_assessment,
+                    decision_authority=excluded.decision_authority,
+                    daily_ai_recommendation_limit=excluded.daily_ai_recommendation_limit,
+                    daily_ai_evaluation_limit=excluded.daily_ai_evaluation_limit,
+                    max_ai_retries=excluded.max_ai_retries,
+                    performance_bands_json=excluded.performance_bands_json,
+                    updated_by=excluded.updated_by,
+                    updated_at=excluded.updated_at
+                """,
+                (
+                    next_ver,
+                    max(30.0, min(100.0, float(merged.get("min_progression_score", 70.0)))),
+                    max(1, min(10, int(merged.get("min_progression_evidence", 2)))),
+                    1 if merged.get("require_prerequisites", True) else 0,
+                    max(0, min(2, int(merged.get("max_difficulty_increase", 1)))),
+                    1 if merged.get("require_mastery_confirmation", True) else 0,
+                    max(2, min(10, int(merged.get("min_mastery_activities", 2)))),
+                    1 if merged.get("require_assessment_evidence", True) else 0,
+                    1 if merged.get("require_multiple_activity_types", True) else 0,
+                    max(10.0, min(90.0, float(merged.get("revision_trigger_score", 55.0)))),
+                    max(1, min(3, int(merged.get("primary_recommendations_count", 1)))),
+                    max(5, min(60, int(merged.get("min_study_duration_min", 10)))),
+                    max(10, min(120, int(merged.get("max_study_duration_min", 30)))),
+                    max(10, min(240, int(merged.get("daily_suggested_minutes", 30)))),
+                    max(1, min(10, int(merged.get("max_consecutive_before_break", 3)))),
+                    max(1, min(5, int(merged.get("max_repeated_recommendations", 2)))),
+                    1 if merged.get("allow_postponed_re_recommendation", True) else 0,
+                    1 if merged.get("revision_enabled", True) else 0,
+                    max(1, min(90, int(merged.get("revision_interval_days", 7)))),
+                    1 if merged.get("recurring_mistakes_trigger_revision", True) else 0,
+                    1 if merged.get("prioritize_weak_prerequisites", True) else 0,
+                    1 if merged.get("revision_before_major_assessment", True) else 0,
+                    auth_val,
+                    max(1, min(500, int(merged.get("daily_ai_recommendation_limit", 20)))),
+                    max(1, min(500, int(merged.get("daily_ai_evaluation_limit", 20)))),
+                    max(0, min(3, int(merged.get("max_ai_retries", 1)))),
+                    json.dumps(merged.get("performance_bands") or {"gap_below": 40, "developing_below": 60, "progressing_below": 80, "strong_below": 90}),
+                    actor_user_id,
+                    now,
+                ),
+            )
+            row_after = conn.execute("SELECT * FROM ai_learning_policies WHERE id = 'default'").fetchone()
+            saved_snap = dict(row_after) if row_after else {}
+            conn.execute(
+                """
+                INSERT INTO ai_learning_policy_versions (id, policy_id, version, snapshot_json, updated_by, change_note, created_at)
+                VALUES (?, 'default', ?, ?, ?, ?, ?)
+                """,
+                (str(uuid.uuid4()), next_ver, json.dumps(saved_snap), actor_user_id, change_note, now),
+            )
+        saved = self.get_ai_learning_policy()
+        self.log_app_audit(actor_user_id, "update_ai_learning_policy", "ai_learning_policies", "allowed", {"version": next_ver, "note": change_note})
+        return saved
+
+    @staticmethod
+    def _deserialize_recommendation(row: Any) -> dict[str, Any]:
+        r = dict(row)
+        return {
+            **r,
+            "guidance": json.loads(r.get("guidance_json") or "{}"),
+            "evidence_summary": json.loads(r.get("evidence_summary_json") or "{}"),
+        }
+
+    def create_learning_recommendation(self, actor_user_id: str, rec: dict[str, Any]) -> dict[str, Any]:
+        uid = rec.get("user_id") or actor_user_id
+        self._require_ownership(actor_user_id, uid, "create_learning_recommendation")
+        rec_id = rec.get("id") or str(uuid.uuid4())
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO learning_recommendations (
+                    id, user_id, plan_id, plan_version, subject_id, chapter_id, topic_id,
+                    activity_type, target_page, difficulty, estimated_minutes,
+                    learning_objective_en, learning_objective_ur, reason_en, reason_ur,
+                    guidance_json, evidence_summary_json, policy_version, validation_outcome,
+                    validation_notes, decision_source, provider_used, model_used,
+                    status, student_action_note, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    rec_id, uid, rec.get("plan_id"), int(rec.get("plan_version") or 1),
+                    rec["subject_id"], rec.get("chapter_id"), rec["topic_id"],
+                    rec["activity_type"], rec.get("target_page", "subjects"),
+                    rec.get("difficulty", "beginner"), int(rec.get("estimated_minutes") or 15),
+                    rec.get("learning_objective_en", ""), rec.get("learning_objective_ur", ""),
+                    rec.get("reason_en", ""), rec.get("reason_ur", ""),
+                    json.dumps(rec.get("guidance") or {}),
+                    json.dumps(rec.get("evidence_summary") or {}),
+                    int(rec.get("policy_version") or 1),
+                    rec.get("validation_outcome", "valid"),
+                    rec.get("validation_notes", ""),
+                    rec.get("decision_source", "deterministic_fallback"),
+                    rec.get("provider_used", "deterministic"),
+                    rec.get("model_used", "rule_engine"),
+                    rec.get("status", "pending_approval"),
+                    rec.get("student_action_note", ""),
+                    now, now,
+                ),
+            )
+            row = conn.execute("SELECT * FROM learning_recommendations WHERE id = ?", (rec_id,)).fetchone()
+        return self._deserialize_recommendation(row)
+
+    def list_learning_recommendations(
+        self, actor_user_id: str, target_user_id: str | None = None, status: str | None = None, limit: int = 30
+    ) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        self._require_ownership(actor_user_id, uid, "list_learning_recommendations")
+        with self._connect() as conn:
+            if status:
+                rows = conn.execute(
+                    "SELECT * FROM learning_recommendations WHERE user_id = ? AND status = ? ORDER BY created_at DESC LIMIT ?",
+                    (uid, status, limit),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM learning_recommendations WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
+                    (uid, limit),
+                ).fetchall()
+        return [self._deserialize_recommendation(r) for r in rows]
+
+    def update_learning_recommendation(
+        self, actor_user_id: str, rec_id: str, updates: dict[str, Any]
+    ) -> dict[str, Any]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM learning_recommendations WHERE id = ?", (rec_id,)).fetchone()
+            if not row:
+                raise RepositoryError("Learning recommendation not found.")
+            self._require_ownership(actor_user_id, row["user_id"], f"update_learning_recommendation:{rec_id}")
+            allowed = {"status", "student_action_note"}
+            clauses = [f"{k} = ?" for k in updates if k in allowed]
+            vals = [updates[k] for k in updates if k in allowed]
+            clauses.append("updated_at = ?")
+            vals.append(_utc_now_iso())
+            vals.append(rec_id)
+            conn.execute(f"UPDATE learning_recommendations SET {', '.join(clauses)} WHERE id = ?", tuple(vals))
+            updated = conn.execute("SELECT * FROM learning_recommendations WHERE id = ?", (rec_id,)).fetchone()
+        return self._deserialize_recommendation(updated)
+
+    def record_activity_completion(
+        self, actor_user_id: str, completion: dict[str, Any]
+    ) -> tuple[dict[str, Any], bool]:
+        """Idempotently persist an activity completion by event_id. Returns (record, is_duplicate)."""
+        uid = completion.get("user_id") or actor_user_id
+        self._require_ownership(actor_user_id, uid, "record_activity_completion")
+        ev_id = str(completion["event_id"])
+        with self._connect() as conn:
+            existing = conn.execute(
+                "SELECT * FROM learning_activity_completions WHERE event_id = ?", (ev_id,)
+            ).fetchone()
+            if existing:
+                r = dict(existing)
+                r["strengths"] = json.loads(r.get("strengths_json") or "[]")
+                r["mistakes"] = json.loads(r.get("mistakes_json") or "[]")
+                return r, True
+            cid = str(uuid.uuid4())
+            now = _utc_now_iso()
+            conn.execute(
+                """
+                INSERT INTO learning_activity_completions (
+                    id, event_id, user_id, recommendation_id, subject_id, topic_id, activity_type,
+                    objective_earned, objective_possible, percentage_score, performance_band,
+                    strengths_json, mistakes_json, evaluation_summary_en, evaluation_summary_ur,
+                    next_recommendation_id, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    cid, ev_id, uid, completion.get("recommendation_id"),
+                    completion["subject_id"], completion["topic_id"], completion["activity_type"],
+                    completion.get("objective_earned"), completion.get("objective_possible"),
+                    completion.get("percentage_score"), completion.get("performance_band", "insufficient_data"),
+                    json.dumps(completion.get("strengths") or []),
+                    json.dumps(completion.get("mistakes") or []),
+                    completion.get("evaluation_summary_en", ""),
+                    completion.get("evaluation_summary_ur", ""),
+                    completion.get("next_recommendation_id"),
+                    now,
+                ),
+            )
+            row = conn.execute("SELECT * FROM learning_activity_completions WHERE id = ?", (cid,)).fetchone()
+        r = dict(row)
+        r["strengths"] = json.loads(r.get("strengths_json") or "[]")
+        r["mistakes"] = json.loads(r.get("mistakes_json") or "[]")
+        return r, False
+
+    def list_activity_completions(self, actor_user_id: str, limit: int = 25) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM learning_activity_completions WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
+                (actor_user_id, limit),
+            ).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            d["strengths"] = json.loads(d.get("strengths_json") or "[]")
+            d["mistakes"] = json.loads(d.get("mistakes_json") or "[]")
+            out.append(d)
+        return out
+
+    def log_learning_decision(self, actor_user_id: str, entry: dict[str, Any]) -> dict[str, Any]:
+        uid = entry.get("user_id") or actor_user_id
+        self._require_ownership(actor_user_id, uid, "log_learning_decision")
+        did = str(uuid.uuid4())
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO learning_decision_logs (
+                    id, user_id, recommendation_id, completion_event_id, plan_id, plan_version,
+                    subject_id, topic_id, activity_type, decision_source, provider_used, model_used,
+                    policy_version, validation_outcome, evidence_refs_json, explanation, student_action, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    did, uid, entry.get("recommendation_id"), entry.get("completion_event_id"),
+                    entry.get("plan_id"), int(entry.get("plan_version") or 1),
+                    entry.get("subject_id"), entry.get("topic_id"), entry["activity_type"],
+                    entry.get("decision_source", "deterministic_fallback"),
+                    entry.get("provider_used", "deterministic"),
+                    entry.get("model_used", "rule_engine"),
+                    int(entry.get("policy_version") or 1),
+                    entry.get("validation_outcome", "valid"),
+                    json.dumps(entry.get("evidence_refs") or {}),
+                    entry.get("explanation", ""),
+                    entry.get("student_action", "pending_approval"),
+                    now,
+                ),
+            )
+            row = conn.execute("SELECT * FROM learning_decision_logs WHERE id = ?", (did,)).fetchone()
+        d = dict(row)
+        d["evidence_refs"] = json.loads(d.get("evidence_refs_json") or "{}")
+        return d
+
+    def list_learning_decision_logs(
+        self, actor_user_id: str, target_user_id: str | None = None, limit: int = 30
+    ) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        self._require_ownership(actor_user_id, uid, "list_learning_decision_logs")
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM learning_decision_logs WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
+                (uid, limit),
+            ).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            d["evidence_refs"] = json.loads(d.get("evidence_refs_json") or "{}")
+            out.append(d)
+        return out
+
+    def get_admin_ai_led_analytics(self, actor_user_id: str, actor_role: str) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id, "read_ai_led_analytics", "learning_recommendations")
+        with self._connect() as conn:
+            ai_led_students = conn.execute("SELECT COUNT(*) FROM student_profiles WHERE current_learning_mode = 'ai_led'").fetchone()[0]
+            active_plans = conn.execute("SELECT COUNT(*) FROM learning_plans WHERE status IN ('approved', 'proposed')").fetchone()[0]
+            total_recs = conn.execute("SELECT COUNT(*) FROM learning_recommendations").fetchone()[0]
+            accepted = conn.execute("SELECT COUNT(*) FROM learning_recommendations WHERE status IN ('accepted', 'completed')").fetchone()[0]
+            postponed = conn.execute("SELECT COUNT(*) FROM learning_recommendations WHERE status = 'postponed'").fetchone()[0]
+            completed = conn.execute("SELECT COUNT(*) FROM learning_recommendations WHERE status = 'completed'").fetchone()[0]
+            ai_dec = conn.execute("SELECT COUNT(*) FROM learning_recommendations WHERE decision_source = 'ai'").fetchone()[0]
+            fb_dec = conn.execute("SELECT COUNT(*) FROM learning_recommendations WHERE decision_source = 'deterministic_fallback'").fetchone()[0]
+            total_comp = conn.execute("SELECT COUNT(*) FROM learning_activity_completions").fetchone()[0]
+        return {
+            "ai_led_students": ai_led_students,
+            "active_plans": active_plans,
+            "total_recommendations": total_recs,
+            "accepted_recommendations": accepted,
+            "postponed_recommendations": postponed,
+            "completed_recommendations": completed,
+            "ai_decisions": ai_dec,
+            "fallback_decisions": fb_dec,
+            "total_completions": total_comp,
         }
 
 

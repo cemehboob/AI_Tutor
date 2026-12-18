@@ -35,6 +35,7 @@ from services.effort_service import evaluate_lesson_effort
 from services.i18n import t
 from services.mastery_service import MasteryService
 from services.mentor_service import MentorService
+from services.next_step_decision_engine import NextStepDecisionEngine
 from services.plan_service import LearningPlanService
 from services.progress_service import ProgressService
 from services.rag_service import CurriculumRAGService
@@ -246,6 +247,12 @@ def _build_services() -> dict:
     orchestrator = AIOrchestrator(provider_manager=provider_manager, rag_service=rag)
     mentor_svc = MentorService(repo=repo, curriculum_service=curriculum, provider_manager=provider_manager)
     surprise_svc = SurpriseTestService(repo=repo, curriculum_service=curriculum, provider_manager=provider_manager)
+    next_step_engine = NextStepDecisionEngine(
+        repo=repo,
+        curriculum_service=curriculum,
+        mastery_service=mastery_svc,
+        provider_manager=provider_manager,
+    )
 
     surprise_assignments: list[dict] = []
     if session and session.role == "student":
@@ -286,6 +293,7 @@ def _build_services() -> dict:
         "mentor_service": mentor_svc,
         "surprise_service": surprise_svc,
         "surprise_assignments": surprise_assignments,
+        "next_step_engine": next_step_engine,
     }
 
 

@@ -83,8 +83,23 @@ def render_dashboard(ctx: dict) -> None:
         )
         if new_mode != current_mode:
             repo.update_learning_mode(session.user_id, new_mode)
+            if new_mode == "ai_led" and ctx.get("next_step_engine"):
+                # Reconcile any activities completed in Student-Led mode and refresh recommendation
+                try:
+                    ctx["next_step_engine"].get_or_generate_recommendation(
+                        session.user_id, force_new=True, use_ai=False
+                    )
+                except Exception:
+                    pass
             st.toast("Learning mode updated." if lang == "en" else "تعلیمی طریقہ تبدیل کر دیا گیا۔")
             st.rerun()
+
+    # Dedicated AI-Led Learning Dashboard (Your Next Learning Activity, Journey, Guidance)
+    if current_mode == "ai_led" and session.role == "student" and ctx.get("next_step_engine"):
+        from components.ai_led_dashboard_panel import render_ai_led_dashboard_panel
+
+        render_ai_led_dashboard_panel(ctx, session, summary)
+        st.divider()
 
     # Genuine metrics (zero fabricated numbers)
     m1, m2, m3, m4 = st.columns(4)
