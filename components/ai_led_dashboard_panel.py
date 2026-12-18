@@ -214,12 +214,13 @@ def show_next_ai_step_popup(
     rec: dict[str, Any],
     completion_banner: str = "",
     lang: str = "en",
+    answer_highlights: list[str] | None = None,
 ) -> None:
-    """Open a clean modal popup letting the student click Next to launch the AI-recommended interface."""
+    """Open a clean modal popup letting the student review results and click Next to launch the AI-recommended interface."""
     engine = ctx["next_step_engine"]
     curriculum = ctx["curriculum"]
 
-    @st.dialog("🎯 " + ("AI ٹیوٹر کی اگلی تجویز" if lang == "ur" else "Next AI-Led Learning Step"))
+    @st.dialog("🎯 " + ("نتیجہ اور اگلی AI تجویز" if lang == "ur" else "Results & Next AI-Led Learning Step"))
     def _popup() -> None:
         cur_rec = st.session_state.get("_popup_ai_rec") or rec
         topic = curriculum.get_topic(cur_rec["topic_id"], include_unpublished=False)
@@ -242,6 +243,14 @@ def show_next_ai_step_popup(
         if completion_banner:
             st.success(completion_banner)
 
+        if answer_highlights:
+            with st.container(border=True):
+                st.markdown("**" + ("آپ کے جوابات کا خلاصہ" if lang == "ur" else "Your Answer Review") + "**")
+                for line in answer_highlights:
+                    st.markdown(f"- {line}")
+
+        st.markdown("---")
+        st.markdown("**" + ("اگلی تجویز کردہ سرگرمی" if lang == "ur" else "Recommended Next Activity") + "**")
         st.markdown(
             f'<div class="{rtl_cls}">'
             f'<div style="font-size:0.88rem;opacity:0.8;">{subj_title}</div>'

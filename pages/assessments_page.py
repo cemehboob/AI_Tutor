@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import uuid
 import streamlit as st
+import streamlit.components.v1 as components
 
 from database.repository import DuplicateSubmissionError, RepositoryError
 from services.i18n import is_rtl_subject, pick_lang, subject_content_lang, t
@@ -308,6 +309,15 @@ def render_assessments_page(ctx: dict) -> None:
                         st.session_state.pop("active_ai_led_recommendation", None)
                     nxt = eval_res.get("next_recommendation")
                     if nxt:
+                        highlights: list[str] = []
+                        for h_idx, ga in enumerate(summary.graded_answers, start=1):
+                            if not ga.is_advisory_only:
+                                icon = "✅" if ga.is_correct else "❌"
+                                exp = ga.explanation_ur if c_lang == "ur" else ga.explanation_en
+                                highlights.append(f"**Q{h_idx} {icon}** ({ga.objective_score}/{ga.max_score}) — {exp[:120]}")
+                            else:
+                                fb_txt = (ga.advisory_feedback or {}).get("feedback_text", "")
+                                highlights.append(f"**Q{h_idx} (Written)** — {fb_txt[:140]}")
                         st.session_state["_show_ai_next_popup"] = {
                             "rec": nxt,
                             "banner": (
@@ -315,6 +325,7 @@ def render_assessments_page(ctx: dict) -> None:
                                 if lang == "ur"
                                 else f"🎉 Quiz Completed! Score: {summary.objective_earned}/{summary.objective_possible} ({summary.objective_percentage}%)"
                             ),
+                            "highlights": highlights,
                         }
                 # Automatically clear any bookmark for this topic once practice/quiz is completed
                 try:
@@ -339,6 +350,7 @@ def render_assessments_page(ctx: dict) -> None:
                     f"(Detail: {exc})"
                 )
 
+        st.markdown('<div id="quiz-results-anchor"></div>', unsafe_allow_html=True)
         st.success(
             f"Objective Score (Deterministic): {summary.objective_earned} / {summary.objective_possible} ({summary.objective_percentage}%)"
         )
@@ -363,6 +375,23 @@ def render_assessments_page(ctx: dict) -> None:
                 st.caption(f"Model Explanation: {ga.explanation_ur if lang == 'ur' else ga.explanation_en}")
                 st.caption(fb.get("confidence_note", ""))
 
+        # Automatically scroll smoothly down to the graded results so the student sees their answers immediately
+        components.html(
+            """
+            <script>
+                setTimeout(function() {
+                    try {
+                        const anchor = window.parent.document.getElementById('quiz-results-anchor');
+                        if (anchor) {
+                            anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    } catch (e) {}
+                }, 120);
+            </script>
+            """,
+            height=0,
+        )
+
     # Open AI-Led Next-Step Modal Popup when a recommendation is ready
     popup_data = st.session_state.get("_show_ai_next_popup")
     if session and session.role == "student" and popup_data and ctx.get("next_step_engine"):
@@ -374,4 +403,5 @@ def render_assessments_page(ctx: dict) -> None:
             rec=popup_data["rec"],
             completion_banner=popup_data.get("banner", ""),
             lang=lang,
+            answer_highlights=popup_data.get("highlights"),
         )
