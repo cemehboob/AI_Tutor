@@ -425,7 +425,7 @@ def _render_sidebar(ctx: dict) -> None:
                     "EN",
                     key="lang_btn_en",
                     type="primary" if lang == "en" else "secondary",
-                    use_container_width=True,
+                    use_container_width=False,
                 ):
                     if lang != "en":
                         st.session_state["lang"] = "en"
@@ -435,7 +435,7 @@ def _render_sidebar(ctx: dict) -> None:
                     "اُردو",
                     key="lang_btn_ur",
                     type="primary" if lang == "ur" else "secondary",
-                    use_container_width=True,
+                    use_container_width=False,
                 ):
                     if lang != "ur":
                         st.session_state["lang"] = "ur"
@@ -463,7 +463,7 @@ def _render_sidebar(ctx: dict) -> None:
                             label,
                             key=f"font_btn_{level_key}",
                             type="primary" if current_font == level_key else "secondary",
-                            use_container_width=True,
+                            use_container_width=False,
                         ):
                             if current_font != level_key:
                                 st.session_state["font_level"] = level_key
