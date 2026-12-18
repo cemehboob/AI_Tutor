@@ -32,14 +32,19 @@ class SupabaseRepository:
     def __init__(self, settings: AppSettings, access_token: str = ""):
         self.settings = settings
         self._access_token = access_token
+        self._cached_client: Any = None
 
     def set_access_token(self, access_token: str) -> None:
-        self._access_token = access_token
+        if access_token != self._access_token:
+            self._access_token = access_token
+            self._cached_client = None
 
     def _client(self) -> Any:
         if not self._access_token:
             raise AuthorizationError("Authenticated Supabase session token is required.")
-        return create_user_supabase_client(self.settings, self._access_token)
+        if self._cached_client is None:
+            self._cached_client = create_user_supabase_client(self.settings, self._access_token)
+        return self._cached_client
 
     # --- Auth ---
     def signup(self, email: str, password: str, display_name: str, preferred_language: str = "en") -> AuthSession:

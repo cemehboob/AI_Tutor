@@ -680,7 +680,7 @@ class SurpriseTestService:
         return updated
 
     def evaluate_and_maybe_assign(
-        self, actor_user_id: str, now_utc: datetime | None = None
+        self, actor_user_id: str, now_utc: datetime | None = None, use_ai: bool = True
     ) -> dict[str, Any] | None:
         """Automatically assign a validated surprise test if student has sufficient covered learning."""
         now = now_utc or datetime.now(timezone.utc)
@@ -757,9 +757,9 @@ class SurpriseTestService:
         passage: dict[str, Any] | None = None
         ai_tokens = 0
 
-        # Try AI generation within configured retry limit
+        # Try AI generation within configured retry limit (skipped on synchronous page loads when use_ai=False)
         max_retries = max(0, int(config.get("max_generation_retries", 2)))
-        if self.provider_manager is not None and self.provider_manager.get_available_providers():
+        if use_ai and self.provider_manager is not None and self.provider_manager.get_available_providers():
             for attempt_idx in range(max_retries + 1):
                 ai_qs, ai_passage = self._generate_ai_surprise_questions(
                     actor_user_id=actor_user_id,

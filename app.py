@@ -252,16 +252,19 @@ def _build_services() -> dict:
         try:
             now_s = time.time()
             cache_key = f"_cached_surp_{session.user_id}"
+            eval_key = f"_last_surp_eval_{session.user_id}"
             cached_surp = st.session_state.get(cache_key)
             cur_page = st.session_state.get("current_page", "dashboard")
-            # Refresh immediately on Surprise Test / Profile pages or every 60s elsewhere
-            if cached_surp and cur_page not in ("surprise_test", "onboarding") and (now_s - float(cached_surp.get("ts", 0))) < 60.0:
+            # Refresh immediately on Surprise Test / Profile pages or every 120s elsewhere
+            if cached_surp and cur_page not in ("surprise_test", "onboarding") and (now_s - float(cached_surp.get("ts", 0))) < 120.0:
                 surprise_assignments = cached_surp.get("data") or []
             else:
-                last_eval = float(st.session_state.get(f"_last_surp_eval_{session.user_id}", 0.0))
-                if (now_s - last_eval) >= 60.0:
-                    surprise_svc.evaluate_and_maybe_assign(session.user_id)
-                    st.session_state[f"_last_surp_eval_{session.user_id}"] = now_s
+                last_eval = float(st.session_state.get(eval_key, 0.0))
+                if (now_s - last_eval) >= 120.0:
+                    # Set timestamp BEFORE calling so any DB/migration error never retries on every click
+                    st.session_state[eval_key] = now_s
+                    # use_ai=False keeps automatic page-load assignment instant (<5ms) without blocking on external LLMs
+                    surprise_svc.evaluate_and_maybe_assign(session.user_id, use_ai=False)
                 surprise_assignments = repo.list_surprise_assignments(session.user_id)
                 st.session_state[cache_key] = {"ts": now_s, "data": surprise_assignments}
         except Exception:
