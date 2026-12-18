@@ -70,7 +70,7 @@ def render_tutor_page(ctx: dict) -> None:
         else:
             default_subj = UNCLEAR_CONTEXT
 
-    col_subj, col_topic, col_tts = st.columns([1.2, 1.8, 0.9])
+    col_subj, col_topic, col_out_lang, col_tts = st.columns([1.2, 1.5, 1.0, 0.9], vertical_alignment="bottom")
     with col_subj:
         selected_subj_id = st.selectbox(
             "مضمون منتخب کریں" if lang == "ur" else "Select Subject",
@@ -114,9 +114,23 @@ def render_tutor_page(ctx: dict) -> None:
     if selected_subj_id != UNCLEAR_CONTEXT:
         st.session_state[f"tutor_topic_for_{selected_subj_id}"] = selected_tid
 
+    with col_out_lang:
+        default_ans_lang = st.session_state.get("tutor_answer_lang")
+        if default_ans_lang not in ("en", "ur"):
+            default_ans_lang = subject_content_lang(
+                None if selected_subj_id == UNCLEAR_CONTEXT else selected_subj_id, lang
+            )
+        answer_lang = st.selectbox(
+            "جواب اور پڑھنے کی زبان" if lang == "ur" else "Answer & Reading Language",
+            options=["en", "ur"],
+            index=1 if default_ans_lang == "ur" else 0,
+            format_func=lambda v: "English" if v == "en" else "اردو (Urdu)",
+            key="tutor_answer_lang",
+        )
+
     with col_tts:
         auto_tts = st.toggle(
-            "🔊 " + ("جواب بلند آواز میں سنیں (TTS)" if lang == "ur" else "Read Replies Aloud (TTS)"),
+            "🔊 " + ("جواب سنیں (TTS)" if lang == "ur" else "Read Aloud (TTS)"),
             value=st.session_state.get("tutor_auto_tts", True),
             key="tutor_auto_tts_toggle",
         )
@@ -184,17 +198,23 @@ def render_tutor_page(ctx: dict) -> None:
     for idx, msg in enumerate(history):
         role = "user" if msg["sender"] == "learner" else "assistant"
         with st.chat_message(role):
-            st.write(msg["content"])
+            msg_content = str(msg.get("content") or "")
+            # Detect Urdu script if language wasn't saved, ensuring TTS & RTL always match actual output language
+            has_urdu_script = any("\u0600" <= ch <= "\u06FF" for ch in msg_content)
+            msg_lang = "ur" if (msg.get("language") == "ur" or has_urdu_script) else "en"
+            if msg_lang == "ur":
+                st.markdown(f'<div class="rtl-urdu-block">{msg_content}</div>', unsafe_allow_html=True)
+            else:
+                st.write(msg_content)
             if role == "assistant":
-                msg_lang = msg.get("language") or lang
-                msg_key = f"tts_{idx}_{hashlib.md5(msg['content'].encode('utf-8')).hexdigest()[:8]}"
+                msg_key = f"tts_{idx}_{msg_lang}_{hashlib.md5(msg_content.encode('utf-8')).hexdigest()[:8]}"
                 if msg.get("provider_used"):
-                    st.caption(f"Source: {msg['provider_used']} ({msg.get('model_used') or 'curriculum'})")
+                    st.caption(f"Source: {msg['provider_used']} ({msg.get('model_used') or 'curriculum'}) | Output: {'اردو' if msg_lang == 'ur' else 'English'}")
                 if msg_key in tts_cache:
                     st.audio(tts_cache[msg_key], format="audio/mp3")
-                elif st.button("🔊 " + ("سنیں" if lang == "ur" else "Listen"), key=f"btn_{msg_key}"):
+                elif st.button("🔊 " + ("سنیں" if msg_lang == "ur" else "Listen"), key=f"btn_{msg_key}"):
                     try:
-                        tts_cache[msg_key] = synthesize_speech(msg["content"], language=msg_lang)
+                        tts_cache[msg_key] = synthesize_speech(msg_content, language=msg_lang)
                         st.audio(tts_cache[msg_key], format="audio/mp3")
                     except VoiceServiceError as exc:
                         st.warning(str(exc))
@@ -244,8 +264,8 @@ def render_tutor_page(ctx: dict) -> None:
         allow_ooc = True
         st.session_state.pop("pending_ooc_question", None)
     else:
-        default_subj_lang = subject_content_lang(subject_id, lang)
-        reply_lang = "ur" if (voice_prompt and voice_lang == "ur") else ("en" if (voice_prompt and voice_lang == "en") else default_subj_lang)
+        # Always honor the user's explicit Answer & Reading Language selection
+        reply_lang = answer_lang
 
     if prompt:
         with st.chat_message("user"):
@@ -280,13 +300,20 @@ def render_tutor_page(ctx: dict) -> None:
                     if reply_lang == "ur"
                     else "Free AI quota reached. Showing curriculum-grounded fallback below — all non-AI features remain usable."
                 )
-            st.write(reply.answer_text)
-            st.caption(f"Provider: {reply.provider} | Grounded topics: {', '.join(reply.retrieved_topic_ids) or 'none'}")
+            if reply_lang == "ur":
+                st.markdown(f'<div class="rtl-urdu-block">{reply.answer_text}</div>', unsafe_allow_html=True)
+            else:
+                st.write(reply.answer_text)
+            st.caption(
+                f"Provider: {reply.provider} | Output & Audio: {'اردو (Urdu)' if reply_lang == 'ur' else 'English'} | "
+                f"Grounded topics: {', '.join(reply.retrieved_topic_ids) or 'none'}"
+            )
 
             if auto_tts:
                 try:
+                    # Match TTS reading language strictly to the output language
                     audio_mp3 = synthesize_speech(reply.answer_text, language=reply_lang)
-                    new_key = f"tts_{len(history) + 1}_{hashlib.md5(reply.answer_text.encode('utf-8')).hexdigest()[:8]}"
+                    new_key = f"tts_{len(history) + 1}_{reply_lang}_{hashlib.md5(reply.answer_text.encode('utf-8')).hexdigest()[:8]}"
                     tts_cache[new_key] = audio_mp3
                     st.audio(audio_mp3, format="audio/mp3", autoplay=True)
                 except VoiceServiceError as exc:
