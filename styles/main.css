@@ -178,184 +178,92 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     margin: 0.75rem 0;
 }
 
-/* Pill-style EN / اُردو Language Toggle — single right-aligned pill tightly wrapping both buttons */
-section[data-testid="stSidebar"] .st-key-lang_pill_toggle,
-.st-key-lang_pill_toggle {
+/* Native st.segmented_control pill toggles in sidebar (Language & Text Size) */
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl,
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl {
     direction: ltr !important;
     display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 3px !important;
-    width: fit-content !important;
-    max-width: 100% !important;
-    margin-left: auto !important;
-    margin-right: 0 !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    background: #F4F7F8;
-    border: 1.5px solid var(--border-soft, #DCE5E1);
-    border-radius: 999px;
-    padding: 3px;
-    box-shadow: 0 1px 4px rgba(36, 52, 59, 0.06);
+    justify-content: flex-end !important;
+    width: 100% !important;
 }
 
-.st-key-lang_pill_toggle > [data-testid="stVerticalBlock"],
-.st-key-lang_pill_toggle [data-testid="stVerticalBlock"] {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: fit-content !important;
-    gap: 3px !important;
-}
-
-.st-key-lang_pill_toggle [data-testid="stElementContainer"],
-.st-key-lang_pill_toggle .element-container,
-.st-key-lang_pill_toggle .stButton {
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl [data-testid="stButtonGroup"],
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl [data-testid="stButtonGroup"] {
     display: inline-flex !important;
-    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
     width: fit-content !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-}
-
-section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button,
-.st-key-lang_pill_toggle .stButton > button {
+    gap: 2px !important;
+    background: #F4F7F8 !important;
+    border: 1.5px solid var(--border-soft, #DCE5E1) !important;
     border-radius: 999px !important;
+    padding: 3px !important;
+    box-shadow: 0 1px 4px rgba(36, 52, 59, 0.05) !important;
+}
+
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl [data-testid="stButtonGroup"] button {
+    border-radius: 999px !important;
+    min-width: 3.4rem !important;
+    width: 3.4rem !important;
+    height: 1.9rem !important;
+    min-height: 1.9rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 3.4rem !important;
-    min-width: 3.4rem !important;
-    height: 1.95rem !important;
-    min-height: 1.95rem !important;
-    padding: 0 !important;
     white-space: nowrap !important;
-    font-weight: 700 !important;
-    font-size: 0.84rem !important;
-    line-height: 1 !important;
-    transition: all 0.2s ease !important;
     box-shadow: none !important;
 }
 
-.st-key-lang_pill_toggle .stButton > button p {
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl [data-testid="stButtonGroup"] button {
+    border-radius: 999px !important;
+    min-width: 2.75rem !important;
+    width: 2.75rem !important;
+    height: 1.9rem !important;
+    min-height: 1.9rem !important;
+    padding: 0 !important;
     margin: 0 !important;
+    border: none !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
     line-height: 1 !important;
-    font-size: 0.84rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     white-space: nowrap !important;
+    box-shadow: none !important;
 }
 
-section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button[kind="primary"],
-.st-key-lang_pill_toggle .stButton > button[kind="primary"] {
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl [data-testid="stButtonGroup"] button[aria-checked="true"],
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl [data-testid="stButtonGroup"] button[aria-pressed="true"],
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl [data-testid="stButtonGroup"] button[kind="segmented_controlActive"],
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl [data-testid="stButtonGroup"] button[aria-checked="true"],
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl [data-testid="stButtonGroup"] button[aria-pressed="true"],
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl [data-testid="stButtonGroup"] button[kind="segmented_controlActive"] {
     background-color: var(--brand-primary, #3A6F70) !important;
-    border-color: var(--brand-primary, #3A6F70) !important;
     color: #FFFFFF !important;
     box-shadow: 0 1px 4px rgba(58, 111, 112, 0.28) !important;
 }
 
-section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button[kind="secondary"],
-.st-key-lang_pill_toggle .stButton > button[kind="secondary"] {
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl [data-testid="stButtonGroup"] button[aria-checked="false"],
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl [data-testid="stButtonGroup"] button[aria-pressed="false"],
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl [data-testid="stButtonGroup"] button[aria-checked="false"],
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl [data-testid="stButtonGroup"] button[aria-pressed="false"] {
     background-color: transparent !important;
-    border-color: transparent !important;
     color: var(--brand-primary, #3A6F70) !important;
 }
 
-section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button[kind="secondary"]:hover,
-.st-key-lang_pill_toggle .stButton > button[kind="secondary"]:hover {
-    background-color: rgba(79, 138, 139, 0.08) !important;
-}
-
-/* Compact 3-level Segmented Pill for Display Font Size (A | A+ | A++) — single right-aligned pill tightly wrapping all buttons */
-section[data-testid="stSidebar"] .st-key-font_pill_toggle,
-.st-key-font_pill_toggle {
-    direction: ltr !important;
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 2px !important;
-    width: fit-content !important;
-    max-width: 100% !important;
-    margin-left: auto !important;
-    margin-right: 0 !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    background: #F4F7F8;
-    border: 1.5px solid var(--border-soft, #DCE5E1);
-    border-radius: 999px;
-    padding: 3px;
-    box-shadow: 0 1px 4px rgba(36, 52, 59, 0.05);
-}
-
-.st-key-font_pill_toggle > [data-testid="stVerticalBlock"],
-.st-key-font_pill_toggle [data-testid="stVerticalBlock"] {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: fit-content !important;
-    gap: 2px !important;
-}
-
-.st-key-font_pill_toggle [data-testid="stElementContainer"],
-.st-key-font_pill_toggle .element-container,
-.st-key-font_pill_toggle .stButton {
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    width: fit-content !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-}
-
-section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button,
-.st-key-font_pill_toggle .stButton > button {
-    border-radius: 999px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 2.75rem !important;
-    min-width: 2.75rem !important;
-    height: 1.95rem !important;
-    min-height: 1.95rem !important;
-    padding: 0 !important;
-    white-space: nowrap !important;
-    font-weight: 700 !important;
-    font-size: 0.8rem !important;
-    line-height: 1 !important;
-    box-shadow: none !important;
-    transition: all 0.2s ease !important;
-}
-
-.st-key-font_pill_toggle .stButton > button p {
+section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl [data-testid="stButtonGroup"] button p,
+section[data-testid="stSidebar"] .st-key-font_segmented_ctrl [data-testid="stButtonGroup"] button p {
     margin: 0 !important;
     line-height: 1 !important;
-    font-size: 0.8rem !important;
     white-space: nowrap !important;
-}
-
-section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button[kind="primary"],
-.st-key-font_pill_toggle .stButton > button[kind="primary"] {
-    background-color: var(--brand-primary, #3A6F70) !important;
-    border-color: var(--brand-primary, #3A6F70) !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 1px 3px rgba(58, 111, 112, 0.25) !important;
-}
-
-section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button[kind="secondary"],
-.st-key-font_pill_toggle .stButton > button[kind="secondary"] {
-    background-color: transparent !important;
-    border-color: transparent !important;
-    color: var(--brand-primary, #3A6F70) !important;
-}
-
-section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button[kind="secondary"]:hover,
-.st-key-font_pill_toggle .stButton > button[kind="secondary"]:hover {
-    background-color: rgba(79, 138, 139, 0.08) !important;
 }
 
 /* Right-to-Left Urdu Script block (for Urdu, Pakistan Studies & Islamiat even in EN UI) */

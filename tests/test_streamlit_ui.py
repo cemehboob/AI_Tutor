@@ -16,9 +16,9 @@ def test_app_renders_welcome_and_switches_to_urdu_rtl(tmp_path, monkeypatch):
     at.run()
     assert not at.exception
 
-    # Switch to Urdu RTL via sidebar pill toggle button
-    ur_btn = [b for b in at.sidebar.button if b.key == "lang_btn_ur"][0]
-    ur_btn.click().run()
+    # Switch to Urdu RTL via sidebar segmented control
+    lang_ctrl = [c for c in at.sidebar.get("button_group") if c.key == "lang_segmented_ctrl"][0]
+    lang_ctrl.set_value("ur").run()
     assert not at.exception
     assert at.session_state["lang"] == "ur"
 

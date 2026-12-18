@@ -417,26 +417,26 @@ def _render_sidebar(ctx: dict) -> None:
         else:
             st.title(f"🎓 {t('app_title', lang)}")
 
-        # Pill-style Language Toggle (EN | اُردو) — no st.columns so each button hugs its exact text width
-        with st.container(key="lang_pill_toggle"):
-            if st.button(
-                "EN",
-                key="lang_btn_en",
-                type="primary" if lang == "en" else "secondary",
-                use_container_width=False,
-            ):
-                if lang != "en":
-                    st.session_state["lang"] = "en"
-                    st.rerun()
-            if st.button(
-                "اُردو",
-                key="lang_btn_ur",
-                type="primary" if lang == "ur" else "secondary",
-                use_container_width=False,
-            ):
-                if lang != "ur":
-                    st.session_state["lang"] = "ur"
-                    st.rerun()
+        # Inline Parallel Row: Language | [ EN | اُردو ] (native segmented_control — never stacks or stretches)
+        lg_lbl, lg_ctrl = st.columns([1.0, 1.8], vertical_alignment="center")
+        with lg_lbl:
+            st.markdown(
+                f'<div style="font-size:0.84rem;color:var(--text-main);font-weight:600;white-space:nowrap;">'
+                f'{"زبان" if lang == "ur" else "Language"}</div>',
+                unsafe_allow_html=True,
+            )
+        with lg_ctrl:
+            lang_choice = st.segmented_control(
+                "Language",
+                options=["en", "ur"],
+                default=lang,
+                format_func=lambda k: "EN" if k == "en" else "اُردو",
+                label_visibility="collapsed",
+                key="lang_segmented_ctrl",
+            )
+            if lang_choice and lang_choice != lang:
+                st.session_state["lang"] = lang_choice
+                st.rerun()
 
         # Inline Parallel Row: Text Size | [ A | A+ | A++ ]
         ts_lbl, ts_ctrl = st.columns([1.0, 2.1], vertical_alignment="center")
@@ -448,21 +448,17 @@ def _render_sidebar(ctx: dict) -> None:
             )
         with ts_ctrl:
             current_font = st.session_state.get("font_level", "normal")
-            with st.container(key="font_pill_toggle"):
-                for level_key, label in (
-                    ("normal", "A"),
-                    ("large", "A+"),
-                    ("xlarge", "A++"),
-                ):
-                    if st.button(
-                        label,
-                        key=f"font_btn_{level_key}",
-                        type="primary" if current_font == level_key else "secondary",
-                        use_container_width=False,
-                    ):
-                        if current_font != level_key:
-                            st.session_state["font_level"] = level_key
-                            st.rerun()
+            font_choice = st.segmented_control(
+                "Text Size",
+                options=["normal", "large", "xlarge"],
+                default=current_font,
+                format_func=lambda k: FONT_SCALES[k]["label"],
+                label_visibility="collapsed",
+                key="font_segmented_ctrl",
+            )
+            if font_choice and font_choice != current_font:
+                st.session_state["font_level"] = font_choice
+                st.rerun()
 
         # Inline Parallel Row: 🎨 Theme | [ Soft Sage v ]
         th_lbl, th_ctrl = st.columns([1.0, 2.1], vertical_alignment="center")
