@@ -24,30 +24,87 @@ def render_assessments_page(ctx: dict) -> None:
 
     st.header("📝 " + t("nav_assessments", lang))
 
-    allowed_subj_ids = {s["id"] for s in curriculum.list_subjects_for_user(session.user_id if session else None)}
-    topics = [
-        t_item
-        for t_item in curriculum.list_all_topics(include_unpublished=False)
-        if t_item["subject_id"] in allowed_subj_ids
-    ]
-    topic_options = {
-        t_item["id"]: f"[{t_item['subject_id'].upper()}] {pick_lang(t_item, 'title', subject_content_lang(t_item['subject_id'], lang))}"
-        for t_item in topics
-    }
-    selected_tid = st.session_state.get("selected_topic_id")
-    if selected_tid not in topic_options and topics:
-        selected_tid = topics[0]["id"]
+    subjects = curriculum.list_subjects_for_user(session.user_id if session else None)
+    if not subjects:
+        st.info("No subjects available.")
+        return
 
-    active_tid = st.selectbox(
-        "موضوع منتخب کریں" if lang == "ur" else "Select Topic for Practice / Quiz",
-        options=list(topic_options.keys()),
-        index=list(topic_options.keys()).index(selected_tid) if selected_tid in topic_options else 0,
-        format_func=lambda tid: topic_options[tid],
+    subj_ids = [s["id"] for s in subjects]
+    subj_labels = {
+        s["id"]: f"{s.get('icon', '📘')} {pick_lang(s, 'name', subject_content_lang(s['id'], lang))}"
+        for s in subjects
+    }
+
+    # Resolve pre-selected topic (from Dashboard bookmark, Learning Plan, or Subjects & Lessons)
+    pre_tid = st.session_state.get("selected_topic_id")
+    pre_topic = curriculum.get_topic(pre_tid, include_unpublished=False) if pre_tid else None
+    default_sid = (
+        pre_topic["subject_id"]
+        if (pre_topic and pre_topic["subject_id"] in subj_ids)
+        else (
+            st.session_state.get("selected_subject_id")
+            if st.session_state.get("selected_subject_id") in subj_ids
+            else subj_ids[0]
+        )
     )
+
+    col_s, col_c, col_t = st.columns([1.15, 1.35, 1.5])
+    with col_s:
+        subject_id = st.selectbox(
+            "1. مضمون منتخب کریں" if lang == "ur" else "1. Select Subject (searchable)",
+            options=subj_ids,
+            index=subj_ids.index(default_sid),
+            format_func=lambda sid: subj_labels[sid],
+            key="assess_subject_select",
+        )
+    st.session_state["selected_subject_id"] = subject_id
+
+    chapters = curriculum.get_chapters_for_subject(subject_id, include_unpublished=False)
+    chapters = [ch for ch in chapters if ch.get("topics")]
+    if not chapters:
+        st.info("No published chapters or topics found for this subject yet.")
+        return
+
+    c_lang_nav = subject_content_lang(subject_id, lang)
+    ch_ids = [ch["id"] for ch in chapters]
+    ch_map = {ch["id"]: ch for ch in chapters}
+    ch_labels = {ch["id"]: pick_lang(ch, "title", c_lang_nav) for ch in chapters}
+
+    default_cid = (
+        pre_topic["chapter_id"]
+        if (pre_topic and pre_topic["subject_id"] == subject_id and pre_topic.get("chapter_id") in ch_ids)
+        else ch_ids[0]
+    )
+
+    with col_c:
+        chapter_id = st.selectbox(
+            "2. باب منتخب کریں" if lang == "ur" else "2. Select Chapter (searchable)",
+            options=ch_ids,
+            index=ch_ids.index(default_cid),
+            format_func=lambda cid: ch_labels[cid],
+            key=f"assess_chapter_select_{subject_id}",
+        )
+
+    chapter_topics = ch_map[chapter_id].get("topics", [])
+    topic_ids = [t_item["id"] for t_item in chapter_topics]
+    topic_labels = {t_item["id"]: pick_lang(t_item, "title", c_lang_nav) for t_item in chapter_topics}
+    default_tid = pre_tid if pre_tid in topic_ids else topic_ids[0]
+
+    with col_t:
+        active_tid = st.selectbox(
+            "3. موضوع منتخب کریں" if lang == "ur" else "3. Select Topic (filtered by chapter)",
+            options=topic_ids,
+            index=topic_ids.index(default_tid),
+            format_func=lambda tid: topic_labels[tid],
+            key=f"assess_topic_select_{chapter_id}",
+        )
+
     st.session_state["selected_topic_id"] = active_tid
     topic = curriculum.get_topic(active_tid, include_unpublished=False)
     if not topic:
         return
+
+    st.caption(f"{subj_labels[subject_id]} › {ch_labels[chapter_id]} › **{topic_labels[active_tid]}**")
 
     questions = [{**q, "topic_id": topic["id"]} for q in topic.get("questions", [])]
     if not questions:
