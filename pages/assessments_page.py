@@ -107,6 +107,78 @@ def render_assessments_page(ctx: dict) -> None:
 
     st.caption(f"{subj_labels[subject_id]} › {ch_labels[chapter_id]} › **{topic_labels[active_tid]}**")
 
+    # Lesson-Completion Gate for Students: must complete the lesson OR confirm "I already know this lesson"
+    if session and session.role == "student":
+        confirmed_known: set[str] = st.session_state.setdefault("confirmed_known_lessons", set())
+        plan_svc = ctx.get("plan_service")
+        open_lesson_act = (
+            plan_svc.get_open_activity_for_topic(session.user_id, topic["subject_id"], topic["id"], ("lesson", "revision"))
+            if plan_svc
+            else None
+        )
+        # Check if student has already completed or studied this lesson (mastery / completion / confirmed)
+        has_lesson_done = (
+            topic["id"] in confirmed_known
+            or (
+                open_lesson_act is None
+                and any(
+                    h.get("topic_id") == topic["id"] and h.get("activity_type") in ("lesson_viewed", "quiz_completed")
+                    for h in repo.list_history(session.user_id, limit=80)
+                )
+            )
+        )
+        if not has_lesson_done:
+            with st.container(border=True):
+                st.warning(
+                    (
+                        f"📚 **سبق ابھی مکمل نہیں ہوا:** '{topic_labels[active_tid]}' کا کوئز یا مشق شروع کرنے سے پہلے براہِ کرم سبق مکمل کریں — یا نیچے تصدیق کریں کہ آپ یہ سبق پہلے سے جانتے ہیں۔"
+                    )
+                    if lang == "ur"
+                    else (
+                        f"📚 **Lesson Not Completed Yet:** Please complete the lesson **'{topic_labels[active_tid]}'** before taking its Practice & Quiz — "
+                        "or confirm below that you already know this lesson to unlock the quiz."
+                    )
+                )
+                g1, g2 = st.columns([1.1, 1.4])
+                if g1.button(
+                    "📖 " + ("پہلے سبق کھولیں" if lang == "ur" else "Open Lesson First"),
+                    key=f"gate_open_lesson_{active_tid}",
+                    use_container_width=True,
+                ):
+                    st.session_state["_lesson_nav_target_sid"] = topic["subject_id"]
+                    st.session_state["_lesson_nav_target_cid"] = topic.get("chapter_id")
+                    st.session_state["_lesson_nav_target_tid"] = topic["id"]
+                    st.session_state["current_page"] = "subjects"
+                    st.rerun()
+                if g2.button(
+                    "✔️ " + ("میں یہ سبق جانتا ہوں — کوئز کھولیں" if lang == "ur" else "I Already Know This Lesson — Unlock Practice & Quiz"),
+                    key=f"gate_know_lesson_{active_tid}",
+                    type="primary",
+                    use_container_width=True,
+                ):
+                    confirmed_known.add(topic["id"])
+                    if open_lesson_act:
+                        repo.update_plan_activity_status(session.user_id, open_lesson_act["id"], "completed")
+                    elif plan_svc:
+                        plan_svc.mark_matching_activity_completed(
+                            session.user_id, topic["subject_id"], topic["id"], ("lesson", "revision")
+                        )
+                    repo.record_history(
+                        session.user_id,
+                        topic["subject_id"],
+                        topic["id"],
+                        "lesson_viewed",
+                        "student_led",
+                        {"confirmed_already_known": True},
+                    )
+                    try:
+                        repo.remove_bookmark(session.user_id, topic["id"])
+                    except Exception:
+                        pass
+                    st.toast("Lesson marked known — Practice & Quiz unlocked!" if lang == "en" else "سبق مکمل نشان زد — کوئز کھل گیا!")
+                    st.rerun()
+            return
+
     questions = [{**q, "topic_id": topic["id"]} for q in topic.get("questions", [])]
     if not questions:
         st.info("No questions found for this topic.")

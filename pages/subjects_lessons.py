@@ -414,16 +414,76 @@ def render_subjects_lessons(ctx: dict) -> None:
     # Action bar + Previous/Next Topic within Chapter
     b1, b2, b3, b4, b5 = st.columns([1.3, 1.2, 1.3, 0.9, 0.9])
     if b1.button("📝 " + ("مشق اور کوئز" if c_lang == "ur" else "Practice & Quiz"), type="primary", use_container_width=True):
-        if session and plan_svc:
-            plan_svc.mark_matching_activity_completed(session.user_id, selected_sid, topic["id"], ("lesson", "revision"))
-        if session and is_bookmarked:
-            try:
-                repo.remove_bookmark(session.user_id, topic["id"])
-            except Exception:
-                pass
-        st.session_state["selected_topic_id"] = topic["id"]
-        st.session_state["current_page"] = "assessments"
-        st.rerun()
+        if session and session.role == "student" and active_plan_act is not None:
+            # Lesson is still open/uncompleted in plan: ask confirmation ("I already know this lesson") before opening quiz
+            st.session_state["_confirm_know_for_quiz"] = {
+                "subject_id": selected_sid,
+                "topic_id": topic["id"],
+                "topic_title": pick_lang(topic, "title", c_lang),
+                "plan_activity_id": active_plan_act["id"],
+            }
+            st.rerun()
+        else:
+            if session:
+                st.session_state.setdefault("confirmed_known_lessons", set()).add(topic["id"])
+                if plan_svc:
+                    plan_svc.mark_matching_activity_completed(session.user_id, selected_sid, topic["id"], ("lesson", "revision"))
+                if is_bookmarked:
+                    try:
+                        repo.remove_bookmark(session.user_id, topic["id"])
+                    except Exception:
+                        pass
+            st.session_state["selected_subject_id"] = selected_sid
+            st.session_state["selected_topic_id"] = topic["id"]
+            st.session_state["current_page"] = "assessments"
+            st.rerun()
+
+    # Confirmation dialog when student clicks Practice & Quiz before completing the lesson
+    know_quiz_req = st.session_state.get("_confirm_know_for_quiz")
+    if session and know_quiz_req and know_quiz_req.get("topic_id") == topic["id"]:
+        @st.dialog("📚 " + ("سبق کی تصدیق" if lang == "ur" else "Confirm Before Moving to Practice & Quiz"))
+        def _confirm_know_dialog() -> None:
+            kq = know_quiz_req
+            st.warning(
+                (
+                    f"آپ نے ابھی سبق **'{kq['topic_title']}'** مکمل نہیں کیا۔ "
+                    "کوئز اور مشق پر جانے کے لیے تصدیق کریں کہ آپ یہ سبق جانتے ہیں، یا پہلے سبق مکمل کریں۔"
+                )
+                if lang == "ur"
+                else (
+                    f"You have not completed the lesson **'{kq['topic_title']}'** yet. "
+                    "Please confirm that you already know this lesson to proceed to Practice & Quiz, or stay and finish reading first."
+                )
+            )
+            kc1, kc2 = st.columns([1.4, 1.0])
+            if kc1.button(
+                "✔️ " + ("میں یہ سبق جانتا ہوں — کوئز پر جائیں" if lang == "ur" else "I Already Know This Lesson — Go to Quiz"),
+                key=f"dlg_know_go_quiz_{kq['topic_id']}",
+                type="primary",
+                use_container_width=True,
+            ):
+                st.session_state.setdefault("confirmed_known_lessons", set()).add(kq["topic_id"])
+                if kq.get("plan_activity_id"):
+                    repo.update_plan_activity_status(session.user_id, kq["plan_activity_id"], "completed")
+                try:
+                    repo.remove_bookmark(session.user_id, kq["topic_id"])
+                except Exception:
+                    pass
+                st.session_state.pop("tracked_lesson_effort", None)
+                st.session_state.pop("_confirm_know_for_quiz", None)
+                st.session_state["selected_subject_id"] = kq["subject_id"]
+                st.session_state["selected_topic_id"] = kq["topic_id"]
+                st.session_state["current_page"] = "assessments"
+                st.rerun()
+            if kc2.button(
+                "📖 " + ("پہلے سبق پڑھیں" if lang == "ur" else "Stay & Finish Lesson"),
+                key=f"dlg_stay_lesson_{kq['topic_id']}",
+                use_container_width=True,
+            ):
+                st.session_state.pop("_confirm_know_for_quiz", None)
+                st.rerun()
+
+        _confirm_know_dialog()
     if b2.button("🤖 " + ("اے آئی استاد" if c_lang == "ur" else "Ask AI Tutor"), use_container_width=True):
         st.session_state["selected_topic_id"] = topic["id"]
         st.session_state["tutor_subject_id"] = topic["subject_id"]
