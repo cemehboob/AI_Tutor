@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import streamlit as st
 
+from services.chat_export_service import export_chat_as_pdf, export_chat_as_png, export_chat_as_text
 from services.i18n import pick_lang, subject_content_lang, t
 from services.voice_service import VoiceServiceError, synthesize_speech, transcribe_audio
 
@@ -192,6 +193,55 @@ def render_tutor_page(ctx: dict) -> None:
             history = sorted(history, key=lambda m: m.get("created_at", ""))
     else:
         history = st.session_state.setdefault("guest_tutor_chat", [])
+
+    # --- Clear Chat & Export (Text / PDF / Image) Toolbar ---
+    if history:
+        active_topic_label = topic_options.get(selected_tid, "AI Tutor Chat") if selected_tid in topic_options else "AI Tutor Chat"
+        export_title = f"AI Tutor — {active_topic_label}"
+        safe_slug = "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in (active_tid or "ai_tutor_chat")).strip("_") or "ai_tutor_chat"
+        tc1, tc2, tc3, tc4 = st.columns(4)
+        with tc1:
+            if st.button(
+                "🗑️ " + ("چیٹ صاف کریں" if lang == "ur" else "Clear Chat"),
+                use_container_width=True,
+                key=f"btn_clear_chat_{safe_slug}",
+            ):
+                if session:
+                    repo.clear_ai_messages(session.user_id, topic_id=active_tid)
+                else:
+                    st.session_state["guest_tutor_chat"] = []
+                st.session_state.pop("pending_ooc_question", None)
+                st.session_state.pop("pending_did_you_mean", None)
+                st.session_state["tutor_tts_cache"] = {}
+                st.toast("چیٹ صاف ہو گئی۔" if lang == "ur" else "Chat cleared.", icon="🗑️")
+                st.rerun()
+        with tc2:
+            st.download_button(
+                "📄 " + ("ٹیکسٹ ایکسپورٹ (.txt)" if lang == "ur" else "Export Text (.txt)"),
+                data=export_chat_as_text(history, title=export_title),
+                file_name=f"{safe_slug}_chat.txt",
+                mime="text/plain",
+                use_container_width=True,
+                key=f"dl_chat_txt_{safe_slug}_{len(history)}",
+            )
+        with tc3:
+            st.download_button(
+                "📑 " + ("پی ڈی ایف ایکسپورٹ (.pdf)" if lang == "ur" else "Export PDF (.pdf)"),
+                data=export_chat_as_pdf(history, title=export_title),
+                file_name=f"{safe_slug}_chat.pdf",
+                mime="application/pdf",
+                use_container_width=True,
+                key=f"dl_chat_pdf_{safe_slug}_{len(history)}",
+            )
+        with tc4:
+            st.download_button(
+                "🖼️ " + ("تصویر ایکسپورٹ (.png)" if lang == "ur" else "Export Image (.png)"),
+                data=export_chat_as_png(history, title=export_title),
+                file_name=f"{safe_slug}_chat.png",
+                mime="image/png",
+                use_container_width=True,
+                key=f"dl_chat_png_{safe_slug}_{len(history)}",
+            )
 
     tts_cache: dict[str, bytes] = st.session_state.setdefault("tutor_tts_cache", {})
 

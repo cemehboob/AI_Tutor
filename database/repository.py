@@ -1230,6 +1230,20 @@ class LocalSQLiteRepository:
                 ),
             )
 
+    def clear_ai_messages(self, actor_user_id: str, topic_id: str | None = None) -> int:
+        with self._connect() as conn:
+            if topic_id:
+                cur = conn.execute(
+                    "DELETE FROM ai_messages WHERE user_id = ? AND topic_id = ?",
+                    (actor_user_id, topic_id),
+                )
+            else:
+                cur = conn.execute(
+                    "DELETE FROM ai_messages WHERE user_id = ?",
+                    (actor_user_id,),
+                )
+            return int(cur.rowcount or 0)
+
     def list_ai_messages(
         self, actor_user_id: str, target_user_id: str | None = None, topic_id: str | None = None, limit: int = 30
     ) -> list[dict[str, Any]]:

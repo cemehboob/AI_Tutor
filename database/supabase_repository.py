@@ -848,6 +848,31 @@ class SupabaseRepository:
             .data
         ) or []
 
+    def clear_ai_messages(self, actor_user_id: str, topic_id: str | None = None) -> int:
+        c = self._client()
+        if topic_id:
+            convs = (
+                c.table("ai_conversations")
+                .select("id")
+                .eq("user_id", actor_user_id)
+                .eq("topic_id", topic_id)
+                .execute()
+                .data
+            ) or []
+            if not convs:
+                return 0
+            conv_ids = [cv["id"] for cv in convs]
+            res = (
+                c.table("ai_messages")
+                .delete()
+                .eq("user_id", actor_user_id)
+                .in_("conversation_id", conv_ids)
+                .execute()
+            )
+            return len(res.data or [])
+        res = c.table("ai_messages").delete().eq("user_id", actor_user_id).execute()
+        return len(res.data or [])
+
     def save_mentor_interaction(
         self,
         actor_user_id: str,
