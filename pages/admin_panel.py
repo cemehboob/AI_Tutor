@@ -46,7 +46,7 @@ def render_admin_panel(ctx: dict) -> None:
     if email_exec:
         st.success(email_exec)
 
-    tab_users, tab_nightly, tab_review, tab_ai, tab_surprise, tab_ai_led, tab_logs = st.tabs(
+    tab_users, tab_nightly, tab_review, tab_ai, tab_surprise, tab_ai_led, tab_home_charts, tab_logs = st.tabs(
         [
             "👥 Users, Activities & Tokens",
             "⏰ Nightly 00:00 Quiz Job",
@@ -54,6 +54,7 @@ def render_admin_panel(ctx: dict) -> None:
             "⚙️ AI Models & Budgets",
             "⚡ Surprise Tests",
             "🤖 AI-Led Policies",
+            "📊 Home Charts & Schedule",
             "📜 App & Audit Logs",
         ]
     )
@@ -811,7 +812,140 @@ def render_admin_panel(ctx: dict) -> None:
                 st.rerun()
 
     # =========================================================================
-    # TAB 7: APPLICATION LOGS & CURRICULUM AUDIT LOGS
+    # TAB 7: HOME PAGE OVERALL PROGRESS CHART & WEEKLY SCHEDULE
+    # =========================================================================
+    with tab_home_charts:
+        from components.charts import (
+            HOME_CHART_TYPES,
+            WEEKDAYS,
+            build_home_overall_progress_chart,
+            resolve_active_home_chart_type,
+        )
+
+        st.subheader("📊 Home Page Overall Progress Chart & Weekly Schedule")
+        st.caption(
+            "Configure the Overall Subject Progress graph displayed on the right side of the student Home page. "
+            "Set a fixed style or assign a different chart style for each day of the week."
+        )
+
+        hc_cfg = repo.get_home_chart_config()
+        active_today_type, today_day_key = resolve_active_home_chart_type(hc_cfg)
+        today_day_name = next((d[1] for d in WEEKDAYS if d[0] == today_day_key), today_day_key.title())
+        st.info(
+            f"📅 **Active Today ({today_day_name}):** {HOME_CHART_TYPES[active_today_type][0]} "
+            f"(Mode: `{'Weekly Day-wise Schedule' if hc_cfg.get('schedule_mode') == 'weekly' else 'Fixed Single Chart'}`)"
+        )
+
+        chart_keys = list(HOME_CHART_TYPES.keys())
+        with st.form("admin_home_chart_schedule_form"):
+            hc_enabled = st.checkbox(
+                "Show Overall Progress Chart on Student Home Page",
+                value=bool(hc_cfg.get("enabled", True)),
+            )
+            hc_mode = st.radio(
+                "Display Schedule Mode",
+                options=["weekly", "fixed"],
+                index=0 if hc_cfg.get("schedule_mode", "weekly") == "weekly" else 1,
+                format_func=lambda m: (
+                    "📅 Weekly Day-wise Schedule (Different chart per day)"
+                    if m == "weekly"
+                    else "📌 Fixed Single Chart Type (Same chart every day)"
+                ),
+                horizontal=True,
+            )
+            fixed_choice = st.selectbox(
+                "Fixed Chart Style (used when Fixed mode is selected)",
+                options=chart_keys,
+                index=chart_keys.index(hc_cfg.get("fixed_chart_type", "bar"))
+                if hc_cfg.get("fixed_chart_type", "bar") in chart_keys
+                else 0,
+                format_func=lambda k: HOME_CHART_TYPES[k][0],
+            )
+
+            st.markdown("##### 📅 Weekly Day-wise Chart Setup (Monday – Sunday)")
+            cur_weekly = hc_cfg.get("weekly_schedule") or {}
+            new_weekly: dict[str, str] = {}
+            w_col1, w_col2 = st.columns(2)
+            for idx_d, (d_key, d_en, _d_ur) in enumerate(WEEKDAYS):
+                target_col = w_col1 if idx_d < 4 else w_col2
+                cur_val = cur_weekly.get(d_key, "bar")
+                if cur_val not in chart_keys:
+                    cur_val = "bar"
+                with target_col:
+                    new_weekly[d_key] = st.selectbox(
+                        f"{d_en}",
+                        options=chart_keys,
+                        index=chart_keys.index(cur_val),
+                        format_func=lambda k: HOME_CHART_TYPES[k][0],
+                        key=f"admin_hc_day_{d_key}",
+                    )
+
+            btn_s1, btn_s2 = st.columns([1.5, 1])
+            save_hc = btn_s1.form_submit_button("💾 Save Home Chart Schedule", type="primary", use_container_width=True)
+            reset_hc = btn_s2.form_submit_button("🔄 Reset to 7-Day Diverse Rotation", use_container_width=True)
+
+            if save_hc:
+                repo.update_home_chart_config(
+                    session.user_id,
+                    session.role,
+                    {
+                        "enabled": hc_enabled,
+                        "schedule_mode": hc_mode,
+                        "fixed_chart_type": fixed_choice,
+                        "weekly_schedule": new_weekly,
+                    },
+                )
+                st.session_state.pop("_home_chart_cfg_cache", None)
+                st.success("Home page chart configuration saved!")
+                st.rerun()
+            if reset_hc:
+                repo.update_home_chart_config(
+                    session.user_id,
+                    session.role,
+                    {
+                        "enabled": True,
+                        "schedule_mode": "weekly",
+                        "fixed_chart_type": "bar",
+                        "weekly_schedule": {
+                            "monday": "bar",
+                            "tuesday": "radar",
+                            "wednesday": "column",
+                            "thursday": "donut",
+                            "friday": "polar_bar",
+                            "saturday": "lollipop",
+                            "sunday": "gauge",
+                        },
+                    },
+                )
+                st.session_state.pop("_home_chart_cfg_cache", None)
+                st.success("Reset to default 7-day diverse chart rotation!")
+                st.rerun()
+
+        st.divider()
+        st.markdown("##### 👁️ Live Preview of Home Page Progress Chart Styles")
+        preview_style = st.selectbox(
+            "Preview any chart style",
+            options=chart_keys,
+            index=chart_keys.index(active_today_type),
+            format_func=lambda k: HOME_CHART_TYPES[k][0],
+            key="admin_hc_preview_select",
+        )
+        sample_subjects = [
+            {"name": "Mathematics", "score": 82.0},
+            {"name": "English", "score": 74.0},
+            {"name": "General Science", "score": 68.0},
+            {"name": "Urdu", "score": 90.0},
+            {"name": "Pakistan Studies", "score": 60.0},
+        ]
+        st.plotly_chart(
+            build_home_overall_progress_chart(sample_subjects, chart_type=preview_style, lang="en"),
+            use_container_width=True,
+            key="admin_hc_live_preview",
+            config={"displaylogo": False},
+        )
+
+    # =========================================================================
+    # TAB 8: APPLICATION LOGS & CURRICULUM AUDIT LOGS
     # =========================================================================
     with tab_logs:
         col_l1, col_l2 = st.columns(2)

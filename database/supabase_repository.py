@@ -1308,6 +1308,73 @@ class SupabaseRepository:
         self.log_app_audit(actor_user_id, "update_nightly_job_config", "nightly_quiz_job", "allowed", {"mode": mode})
         return updated
 
+    def get_home_chart_config(self) -> dict[str, Any]:
+        default_cfg = {
+            "enabled": True,
+            "schedule_mode": "weekly",
+            "fixed_chart_type": "bar",
+            "weekly_schedule": {
+                "monday": "bar",
+                "tuesday": "radar",
+                "wednesday": "column",
+                "thursday": "donut",
+                "friday": "polar_bar",
+                "saturday": "lollipop",
+                "sunday": "gauge",
+            },
+        }
+        try:
+            c = self._client()
+            row = c.table("system_config").select("value_json").eq("key", "home_progress_chart_config").maybe_single().execute().data
+            if row and row.get("value_json"):
+                data = dict(row["value_json"])
+                merged = {**default_cfg, **data}
+                merged["weekly_schedule"] = {**default_cfg["weekly_schedule"], **(data.get("weekly_schedule") or {})}
+                return merged
+        except Exception:
+            pass
+        return default_cfg
+
+    def update_home_chart_config(
+        self,
+        actor_user_id: str | None,
+        actor_role: str,
+        config: dict[str, Any],
+    ) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        current = self.get_home_chart_config()
+        valid_types = {"bar", "column", "radar", "donut", "gauge", "polar_bar", "lollipop"}
+        sched_mode = config.get("schedule_mode", current["schedule_mode"])
+        if sched_mode not in ("weekly", "fixed"):
+            sched_mode = "weekly"
+        fixed_type = config.get("fixed_chart_type", current["fixed_chart_type"])
+        if fixed_type not in valid_types:
+            fixed_type = "bar"
+        weekly_in = config.get("weekly_schedule") or current["weekly_schedule"]
+        weekly_clean = {
+            day: (weekly_in.get(day) if weekly_in.get(day) in valid_types else current["weekly_schedule"].get(day, "bar"))
+            for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+        }
+        updated = {
+            "enabled": bool(config.get("enabled", current["enabled"])),
+            "schedule_mode": sched_mode,
+            "fixed_chart_type": fixed_type,
+            "weekly_schedule": weekly_clean,
+        }
+        c = self._client()
+        c.table("system_config").upsert(
+            {"key": "home_progress_chart_config", "value_json": updated, "updated_by": actor_user_id, "updated_at": _utc_now_iso()}
+        ).execute()
+        self.log_app_audit(
+            actor_user_id,
+            "update_home_chart_config",
+            "home_progress_chart_config",
+            "allowed",
+            {"schedule_mode": sched_mode, "enabled": updated["enabled"]},
+        )
+        return updated
+
     def list_subject_generation_policies(self) -> list[dict[str, Any]]:
         try:
             c = self._client()

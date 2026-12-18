@@ -1603,6 +1603,77 @@ class LocalSQLiteRepository:
         self.log_app_audit(actor_user_id, "update_nightly_job_config", "nightly_quiz_job", "allowed", {"mode": mode})
         return updated
 
+    def get_home_chart_config(self) -> dict[str, Any]:
+        default_cfg = {
+            "enabled": True,
+            "schedule_mode": "weekly",
+            "fixed_chart_type": "bar",
+            "weekly_schedule": {
+                "monday": "bar",
+                "tuesday": "radar",
+                "wednesday": "column",
+                "thursday": "donut",
+                "friday": "polar_bar",
+                "saturday": "lollipop",
+                "sunday": "gauge",
+            },
+        }
+        with self._connect() as conn:
+            row = conn.execute("SELECT value_json FROM system_config WHERE key = 'home_progress_chart_config'").fetchone()
+        if not row:
+            return default_cfg
+        try:
+            data = json.loads(row["value_json"])
+            merged = {**default_cfg, **data}
+            merged["weekly_schedule"] = {**default_cfg["weekly_schedule"], **(data.get("weekly_schedule") or {})}
+            return merged
+        except Exception:
+            return default_cfg
+
+    def update_home_chart_config(
+        self,
+        actor_user_id: str | None,
+        actor_role: str,
+        config: dict[str, Any],
+    ) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id or "system", "update_home_chart_config", "home_progress_chart_config")
+        current = self.get_home_chart_config()
+        valid_types = {"bar", "column", "radar", "donut", "gauge", "polar_bar", "lollipop"}
+        sched_mode = config.get("schedule_mode", current["schedule_mode"])
+        if sched_mode not in ("weekly", "fixed"):
+            sched_mode = "weekly"
+        fixed_type = config.get("fixed_chart_type", current["fixed_chart_type"])
+        if fixed_type not in valid_types:
+            fixed_type = "bar"
+        weekly_in = config.get("weekly_schedule") or current["weekly_schedule"]
+        weekly_clean = {
+            day: (weekly_in.get(day) if weekly_in.get(day) in valid_types else current["weekly_schedule"].get(day, "bar"))
+            for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+        }
+        updated = {
+            "enabled": bool(config.get("enabled", current["enabled"])),
+            "schedule_mode": sched_mode,
+            "fixed_chart_type": fixed_type,
+            "weekly_schedule": weekly_clean,
+        }
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO system_config (key, value_json, updated_by, updated_at)
+                VALUES ('home_progress_chart_config', ?, ?, ?)
+                ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json, updated_by=excluded.updated_by, updated_at=excluded.updated_at
+                """,
+                (json.dumps(updated), actor_user_id, _utc_now_iso()),
+            )
+        self.log_app_audit(
+            actor_user_id,
+            "update_home_chart_config",
+            "home_progress_chart_config",
+            "allowed",
+            {"schedule_mode": sched_mode, "enabled": updated["enabled"]},
+        )
+        return updated
+
     def list_subject_generation_policies(self) -> list[dict[str, Any]]:
         with self._connect() as conn:
             rows = conn.execute("SELECT * FROM subject_generation_policies").fetchall()

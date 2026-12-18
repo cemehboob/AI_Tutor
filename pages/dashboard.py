@@ -3,8 +3,15 @@
 from __future__ import annotations
 
 import json
+import time
 import streamlit as st
 
+from components.charts import (
+    HOME_CHART_TYPES,
+    WEEKDAYS,
+    build_home_overall_progress_chart,
+    resolve_active_home_chart_type,
+)
 from services.i18n import pick_lang, subject_content_lang, t
 
 
@@ -24,15 +31,98 @@ def render_dashboard(ctx: dict) -> None:
     current_mode = bundle["student_profile"].get("current_learning_mode", "ai_led")
     summary = progress_svc.get_dashboard_summary(session.user_id)
 
-    st.markdown(
-        f"""
-        <div class="aitutor-hero">
-            <h1>{"خوش آمدید، " + session.display_name if lang == "ur" else f"Welcome back, {session.display_name}"}</h1>
-            <p>{t(current_mode, lang)}</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    # Load admin-configured Home Progress Chart settings (cached 120s to keep clicks snappy)
+    _now_ts = time.time()
+    _hc_cache = st.session_state.get("_home_chart_cfg_cache")
+    if _hc_cache and (_now_ts - _hc_cache[0]) < 120:
+        home_chart_cfg = _hc_cache[1]
+    else:
+        try:
+            home_chart_cfg = repo.get_home_chart_config()
+        except Exception:
+            home_chart_cfg = {"enabled": True, "schedule_mode": "weekly", "fixed_chart_type": "bar", "weekly_schedule": {}}
+        st.session_state["_home_chart_cfg_cache"] = (_now_ts, home_chart_cfg)
+
+    show_home_chart = bool(home_chart_cfg.get("enabled", True))
+
+    if show_home_chart:
+        # Compute real subject-wise overall progress across all subjects selected by the learner
+        curriculum = ctx["curriculum"]
+        user_subjects = [
+            s
+            for s in curriculum.list_subjects_for_user(session.user_id)
+            if s.get("content_readiness") == "populated"
+        ]
+        mastery_by_subj: dict[str, list[float]] = {}
+        for m in summary.get("mastery_rows", []):
+            sid = m.get("subject_id")
+            if sid:
+                mastery_by_subj.setdefault(sid, []).append(float(m.get("mastery_score", 0.0)))
+
+        subject_scores: list[dict] = []
+        for s in user_subjects:
+            sid = s["id"]
+            s_scores = mastery_by_subj.get(sid, [])
+            avg_s = round(sum(s_scores) / len(s_scores), 1) if s_scores else 0.0
+            subject_scores.append(
+                {
+                    "subject_id": sid,
+                    "name": pick_lang(s, "name", subject_content_lang(sid, lang)),
+                    "score": avg_s,
+                }
+            )
+
+        active_ctype, day_key = resolve_active_home_chart_type(home_chart_cfg)
+        day_lbl = next((d[2] if lang == "ur" else d[1] for d in WEEKDAYS if d[0] == day_key), day_key.title())
+        ctype_lbl = HOME_CHART_TYPES.get(active_ctype, ("Progress Chart", "پیشرفت چارٹ"))[1 if lang == "ur" else 0]
+        overall_pct = (
+            round(sum(x["score"] for x in subject_scores) / len(subject_scores), 1)
+            if subject_scores
+            else 0.0
+        )
+
+        hero_col, chart_col = st.columns([1.05, 1.35], vertical_alignment="center")
+        with hero_col:
+            st.markdown(
+                f"""
+                <div class="aitutor-hero" style="min-height:225px;display:flex;flex-direction:column;justify-content:center;">
+                    <h1 style="margin-bottom:0.35rem;">{"خوش آمدید، " + session.display_name if lang == "ur" else f"Welcome back, {session.display_name}"}</h1>
+                    <p style="margin-bottom:0.65rem;">{t(current_mode, lang)}</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                        <span style="background:#3A6F70;color:#FFFFFF;padding:4px 10px;border-radius:999px;font-size:0.82rem;font-weight:600;">
+                            {"مجموعی پیشرفت" if lang == "ur" else "Overall Progress"}: {overall_pct:.0f}%
+                        </span>
+                        <span style="background:#FFFFFF;color:#3A6F70;border:1px solid #B9D4D1;padding:4px 10px;border-radius:999px;font-size:0.78rem;">
+                            📅 {day_lbl} · {ctype_lbl}
+                        </span>
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with chart_col:
+            with st.container(border=True):
+                home_fig = build_home_overall_progress_chart(subject_scores, chart_type=active_ctype, lang=lang)
+                st.plotly_chart(
+                    home_fig,
+                    use_container_width=True,
+                    key="home_overall_progress_chart",
+                    config={
+                        "displaylogo": False,
+                        "displayModeBar": "hover",
+                        "toImageButtonOptions": {"format": "png", "filename": "overall_progress", "scale": 2},
+                    },
+                )
+    else:
+        st.markdown(
+            f"""
+            <div class="aitutor-hero">
+                <h1>{"خوش آمدید، " + session.display_name if lang == "ur" else f"Welcome back, {session.display_name}"}</h1>
+                <p>{t(current_mode, lang)}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     # AI Surprise Test Button — Student-only, hidden until first assignment, then permanently visible
     surp_assignments = ctx.get("surprise_assignments") or []
