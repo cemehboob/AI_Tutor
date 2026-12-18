@@ -418,7 +418,7 @@ def _render_sidebar(ctx: dict) -> None:
             st.title(f"🎓 {t('app_title', lang)}")
 
         # Inline Parallel Row: Language | [ EN | اُردو ] (native segmented_control — never stacks or stretches)
-        lg_lbl, lg_ctrl = st.columns([1.0, 1.8], vertical_alignment="center")
+        lg_lbl, lg_ctrl = st.columns([1.0, 2.1], vertical_alignment="center")
         with lg_lbl:
             st.markdown(
                 f'<div style="font-size:0.84rem;color:var(--text-main);font-weight:600;white-space:nowrap;">'

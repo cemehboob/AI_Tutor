@@ -183,7 +183,7 @@ section[data-testid="stSidebar"] .st-key-lang_segmented_ctrl,
 section[data-testid="stSidebar"] .st-key-font_segmented_ctrl {
     direction: ltr !important;
     display: flex !important;
-    justify-content: flex-end !important;
+    justify-content: flex-start !important;
     width: 100% !important;
 }
 
