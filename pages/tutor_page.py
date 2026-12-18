@@ -219,10 +219,33 @@ def render_tutor_page(ctx: dict) -> None:
                     except VoiceServiceError as exc:
                         st.warning(str(exc))
 
+    # If there is a pending "Did you mean <topic>?" confirmation, show quick action buttons
+    pending_dym = st.session_state.get("pending_did_you_mean")
+    dym_action: str | None = None
+    if pending_dym:
+        dym_title = pending_dym.get("topic_title") or "this topic"
+        d1, d2, d3 = st.columns([1.8, 1.5, 0.7])
+        if d1.button(
+            f"✅ " + (f"جی ہاں، میرا مطلب {dym_title} ہے" if lang == "ur" else f"Yes, I meant {dym_title}"),
+            type="primary",
+            use_container_width=True,
+            key="btn_confirm_dym_topic",
+        ):
+            dym_action = "meant_topic"
+        if d2.button(
+            "💬 " + ("نہیں، میرا اصل سوال حل کریں" if lang == "ur" else "No, answer my exact question"),
+            use_container_width=True,
+            key="btn_confirm_dym_exact",
+        ):
+            dym_action = "exact_question"
+        if d3.button("❌ " + ("منسوخ" if lang == "ur" else "Cancel"), use_container_width=True, key="btn_cancel_dym"):
+            st.session_state.pop("pending_did_you_mean", None)
+            st.rerun()
+
     # If there is a pending out-of-context question awaiting learner confirmation, show quick buttons
     pending_ooc = st.session_state.get("pending_ooc_question")
     ooc_confirmed = False
-    if pending_ooc:
+    if pending_ooc and not pending_dym:
         c_ooc1, c_ooc2 = st.columns([2, 1])
         if c_ooc1.button(
             "✅ " + ("جی ہاں، اس غیر متعلقہ سوال کا جواب دیں" if lang == "ur" else "Yes, please answer this out-of-context question anyway"),
@@ -253,7 +276,22 @@ def render_tutor_page(ctx: dict) -> None:
     # Also detect affirmative text/voice confirmation ("yes", "answer", "جی ہاں", "ہاں", "جواب دیں")
     AFFIRMATIVES = {"yes", "y", "yes please", "please answer", "answer", "answer it", "need answer", "haan", "han", "ji", "ji haan", "جی", "جی ہاں", "ہاں", "جواب دیں"}
     allow_ooc = False
-    if ooc_confirmed and pending_ooc:
+    if dym_action == "meant_topic" and pending_dym:
+        dym_title = pending_dym.get("topic_title") or "this lesson"
+        reply_lang = pending_dym["language"]
+        prompt = f"Please explain {dym_title} clearly with a simple example." if reply_lang == "en" else f"براہِ کرم {dym_title} کو آسان مثال کے ساتھ سمجھائیں۔"
+        st.session_state.pop("pending_did_you_mean", None)
+    elif dym_action == "exact_question" and pending_dym:
+        prompt = pending_dym["question"]
+        reply_lang = pending_dym["language"]
+        allow_ooc = True
+        st.session_state.pop("pending_did_you_mean", None)
+    elif prompt and pending_dym and prompt.strip().lower() in AFFIRMATIVES:
+        dym_title = pending_dym.get("topic_title") or "this lesson"
+        reply_lang = pending_dym["language"]
+        prompt = f"Please explain {dym_title} clearly with a simple example." if reply_lang == "en" else f"براہِ کرم {dym_title} کو آسان مثال کے ساتھ سمجھائیں۔"
+        st.session_state.pop("pending_did_you_mean", None)
+    elif ooc_confirmed and pending_ooc:
         prompt = pending_ooc["question"]
         reply_lang = pending_ooc["language"]
         allow_ooc = True
@@ -288,10 +326,19 @@ def render_tutor_page(ctx: dict) -> None:
             open_context=context_unclear,
         )
 
-        if reply.is_out_of_context:
+        if reply.is_did_you_mean:
+            st.session_state["pending_did_you_mean"] = {
+                "question": prompt,
+                "language": reply_lang,
+                "topic_title": reply.suggested_topic_title,
+            }
+            st.session_state.pop("pending_ooc_question", None)
+        elif reply.is_out_of_context:
             st.session_state["pending_ooc_question"] = {"question": prompt, "language": reply_lang}
+            st.session_state.pop("pending_did_you_mean", None)
         else:
             st.session_state.pop("pending_ooc_question", None)
+            st.session_state.pop("pending_did_you_mean", None)
 
         with st.chat_message("assistant"):
             if reply.quota_exhausted:
@@ -344,5 +391,5 @@ def render_tutor_page(ctx: dict) -> None:
                     "model_used": reply.model,
                 }
             )
-        if reply.is_out_of_context:
+        if reply.is_out_of_context or reply.is_did_you_mean:
             st.rerun()
