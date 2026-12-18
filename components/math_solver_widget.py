@@ -374,7 +374,7 @@ def render_math_solver_frame(settings: AppSettings, lang: str = "en") -> None:
                     st.session_state["math_solver_last_solution"] = solve_math_question(ex_full)
                     st.rerun()
 
-        # Validate & Solve button + Back to Top button directly underneath (aligned right)
+        # Validate & Solve button + instant native Back to Top button directly underneath (aligned right)
         _, btn_col = st.columns([2.4, 1.2])
         solve_clicked = btn_col.button(
             "✨ " + ("سوال کی تصدیق اور حل کریں" if is_ur else "Validate & Solve Question"),
@@ -382,13 +382,15 @@ def render_math_solver_frame(settings: AppSettings, lang: str = "en") -> None:
             use_container_width=True,
             key="msolver_solve_btn",
         )
-        if btn_col.button(
-            "⬆️ " + ("اوپر جائیں" if is_ur else "Back to Top"),
-            use_container_width=True,
-            key="msolver_back_to_top_btn",
-        ):
-            st.session_state["scroll_to_page_top"] = True
-            st.rerun()
+        top_lbl = "⬆️ " + ("اوپر جائیں" if is_ur else "Back to Top")
+        btn_col.markdown(
+            f'<a href="#aitutor-page-top-anchor" target="_self" '
+            f'style="display:flex;align-items:center;justify-content:center;width:100%;min-height:2.5rem;'
+            f'padding:0.35rem 0.75rem;border-radius:10px;border:1px solid var(--border-soft,#DCE5E1);'
+            f'background:var(--surface,#FFFFFF);color:var(--text-main,#24343B);font-weight:600;'
+            f'font-size:0.92rem;text-decoration:none;box-sizing:border-box;">{top_lbl}</a>',
+            unsafe_allow_html=True,
+        )
 
         if solve_clicked or "math_solver_last_solution" not in st.session_state:
             st.session_state["math_solver_last_solution"] = solve_math_question(question_text)
@@ -413,26 +415,13 @@ def render_math_solver_frame(settings: AppSettings, lang: str = "en") -> None:
         if sol.sim_type != "none":
             _render_interactive_simulation(sol, lang=lang)
 
-        # Bottom Back to Top button below the solution & simulation
+        # Bottom instant native Back to Top button below the solution & simulation
         _, btm_col = st.columns([2.4, 1.2])
-        if btm_col.button(
-            "⬆️ " + ("اوپر جائیں" if is_ur else "Back to Top"),
-            use_container_width=True,
-            key="msolver_bottom_top_btn",
-        ):
-            st.session_state["scroll_to_page_top"] = True
-            st.rerun()
-
-    if st.session_state.pop("scroll_to_page_top", False):
-        components.html(
-            """
-            <script>
-                try {
-                    const mainEl = window.parent.document.querySelector('section[data-testid="stMain"]');
-                    if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
-                    window.parent.scrollTo({ top: 0, behavior: 'smooth' });
-                } catch (e) {}
-            </script>
-            """,
-            height=0,
+        btm_col.markdown(
+            f'<a href="#aitutor-page-top-anchor" target="_self" '
+            f'style="display:flex;align-items:center;justify-content:center;width:100%;min-height:2.5rem;'
+            f'padding:0.35rem 0.75rem;border-radius:10px;border:1px solid var(--border-soft,#DCE5E1);'
+            f'background:var(--surface,#FFFFFF);color:var(--text-main,#24343B);font-weight:600;'
+            f'font-size:0.92rem;text-decoration:none;box-sizing:border-box;">{top_lbl}</a>',
+            unsafe_allow_html=True,
         )

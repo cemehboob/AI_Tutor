@@ -975,6 +975,7 @@ def main() -> None:
         st.session_state["lang"],
         st.session_state.get("theme", "sage"),
     )
+    st.markdown('<div id="aitutor-page-top-anchor" style="position:relative;top:-60px;"></div>', unsafe_allow_html=True)
     ctx = _build_services()
 
     # Execute verified one-click Admin Email Approval automatically once Admin is signed in

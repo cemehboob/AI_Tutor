@@ -455,8 +455,9 @@ def render_subjects_lessons(ctx: dict) -> None:
                     "Please confirm that you already know this lesson to proceed to Practice & Quiz, or stay and finish reading first."
                 )
             )
-            if st.button(
-                "✔️ " + ("میں یہ سبق جانتا ہوں — کوئز پر جائیں" if lang == "ur" else "I Already Know This Lesson — Go to Practice & Quiz"),
+            kc1, kc2 = st.columns([1.4, 1.0])
+            if kc1.button(
+                "✔️ " + ("میں یہ سبق جانتا ہوں — کوئز پر جائیں" if lang == "ur" else "I Already Know This Lesson — Go to Quiz"),
                 key=f"dlg_know_go_quiz_{kq['topic_id']}",
                 type="primary",
                 use_container_width=True,
@@ -474,8 +475,8 @@ def render_subjects_lessons(ctx: dict) -> None:
                 st.session_state["selected_topic_id"] = kq["topic_id"]
                 st.session_state["current_page"] = "assessments"
                 st.rerun()
-            if st.button(
-                "✖️ " + ("منسوخ — سبق پر رہیں (مکمل نہیں)" if lang == "ur" else "Cancel — Stay on Lesson (Do Not Complete)"),
+            if kc2.button(
+                "📖 " + ("پہلے سبق پڑھیں" if lang == "ur" else "Stay & Finish Lesson"),
                 key=f"dlg_stay_lesson_{kq['topic_id']}",
                 use_container_width=True,
             ):
@@ -638,14 +639,6 @@ def render_subjects_lessons(ctx: dict) -> None:
                     st.session_state["_lesson_nav_target_tid"] = qp["next_tid"]
                 st.rerun()
 
-            if st.button(
-                "✖️ " + ("منسوخ — سبق پر رہیں (مکمل نہیں)" if lang == "ur" else "Cancel — Stay on Lesson (Do Not Complete)"),
-                key=f"dlg_cancel_stay_{qp['topic_id']}",
-                use_container_width=True,
-            ):
-                st.session_state.pop("_lesson_quiz_prompt", None)
-                st.rerun()
-
         _lesson_complete_prompt()
 
     st.divider()
@@ -661,21 +654,12 @@ def render_subjects_lessons(ctx: dict) -> None:
         render_math_solver_frame(settings=ctx["settings"], lang=lang)
     else:
         _, top_col = st.columns([2.6, 1.0])
-        if top_col.button("⬆️ " + ("اوپر جائیں" if lang == "ur" else "Back to Top"), key="lesson_bottom_top_btn", use_container_width=True):
-            st.session_state["scroll_to_lesson_top"] = True
-            st.rerun()
-        if st.session_state.pop("scroll_to_lesson_top", False):
-            import streamlit.components.v1 as components
-
-            components.html(
-                """
-                <script>
-                    try {
-                        const mainEl = window.parent.document.querySelector('section[data-testid="stMain"]');
-                        if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
-                        window.parent.scrollTo({ top: 0, behavior: 'smooth' });
-                    } catch (e) {}
-                </script>
-                """,
-                height=0,
-            )
+        top_lbl = "⬆️ " + ("اوپر جائیں" if lang == "ur" else "Back to Top")
+        top_col.markdown(
+            f'<a href="#aitutor-page-top-anchor" target="_self" '
+            f'style="display:flex;align-items:center;justify-content:center;width:100%;min-height:2.5rem;'
+            f'padding:0.35rem 0.75rem;border-radius:10px;border:1px solid var(--border-soft,#DCE5E1);'
+            f'background:var(--surface,#FFFFFF);color:var(--text-main,#24343B);font-weight:600;'
+            f'font-size:0.92rem;text-decoration:none;box-sizing:border-box;">{top_lbl}</a>',
+            unsafe_allow_html=True,
+        )

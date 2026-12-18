@@ -13,6 +13,10 @@
     --border-soft: #DCE5E1;
 }
 
+html, section[data-testid="stMain"] {
+    scroll-behavior: smooth;
+}
+
 .stApp {
     background-color: var(--bg-soft);
     color: var(--text-main);
