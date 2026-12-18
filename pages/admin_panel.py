@@ -123,9 +123,23 @@ def render_admin_panel(ctx: dict) -> None:
                 ),
                 key="admin_nightly_mode_radio",
             )
-            if new_mode != current_mode:
-                repo.update_nightly_job_config(session.user_id, session.role, mode=new_mode)
-                st.success(f"Nightly job mode updated to '{new_mode}'.")
+            cur_q_per_subj = int(job_cfg.get("questions_per_subject", 2))
+            new_q_per_subj = st.number_input(
+                "Target Batches per Subject per Run (system retries/rotates topics to fulfill counter without duplicates)",
+                min_value=1,
+                max_value=10,
+                value=cur_q_per_subj,
+                step=1,
+                key="admin_nightly_q_per_subj",
+            )
+            if new_mode != current_mode or int(new_q_per_subj) != cur_q_per_subj:
+                repo.update_nightly_job_config(
+                    session.user_id,
+                    session.role,
+                    mode=new_mode,
+                    questions_per_subject=int(new_q_per_subj),
+                )
+                st.success(f"Generator settings updated (mode='{new_mode}', target={int(new_q_per_subj)}/subject).")
                 st.rerun()
             st.caption(f"Last Run: `{job_cfg.get('last_run_at') or 'Never'}`")
 

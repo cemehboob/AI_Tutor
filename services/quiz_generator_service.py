@@ -69,19 +69,33 @@ class QuizGeneratorService:
         batch_type: str,
         existing_prompts: set[str],
         actor_user_id: str | None,
+        avoid_examples: list[str] | None = None,
+        retry_idx: int = 0,
     ) -> dict[str, Any] | None:
-        """Attempt to generate one original bilingual MCQ using free-tier AI."""
+        """Attempt to generate one original bilingual MCQ using free-tier AI, aware of already-generated questions."""
         if self.provider_manager is None or not self.provider_manager.get_available_providers():
             return None
 
+        avoid_list = (avoid_examples or [])[:15]
+        avoid_block = (
+            "ALREADY GENERATED QUESTIONS (NEVER repeat or paraphrase any of these):\n"
+            + "\n".join(f"- {p}" for p in avoid_list)
+            + "\n\n"
+            if avoid_list
+            else ""
+        )
+        angles = ["conceptual understanding", "real-world application", "error-spotting", "comparison/reasoning"]
+        angle = angles[retry_idx % len(angles)]
+
         sys_prompt = (
-            "You create ONE original bilingual (English and Urdu) multiple-choice question grounded strictly in the provided lesson.\n"
+            "You create ONE brand-new, original bilingual (English and Urdu) multiple-choice question grounded strictly in the provided lesson.\n"
             "Return STRICT JSON with keys: prompt_en, prompt_ur, options (array of 4 objects with keys 'key' A/B/C/D, 'en', 'ur'), "
             "correct_answer ('A'|'B'|'C'|'D'), explanation_en, explanation_ur.\n"
-            "Do NOT repeat any existing question."
+            "NEVER repeat or slightly reword any already-generated question."
         )
         user_prompt = (
-            f"Batch type: {batch_type}\n"
+            f"{avoid_block}"
+            f"Batch type: {batch_type} | Focus angle: {angle} | Variation seed: {uuid.uuid4().hex[:8]}\n"
             f"Topic: {topic['title_en']} ({topic['title_ur']})\n"
             f"Lesson Explanation (EN): {topic.get('explanation_en', '')[:500]}\n"
             f"Lesson Explanation (UR): {topic.get('explanation_ur', '')[:500]}\n"
@@ -146,40 +160,57 @@ class QuizGeneratorService:
         candidates: list[dict[str, Any]] = []
 
         if batch_type == "practice" and objectives:
-            obj = objectives[0]
-            candidates.append(
-                {
-                    "question_type": "mcq",
-                    "prompt_en": f"Which learning goal is covered in the lesson '{topic['title_en']}'?",
-                    "prompt_ur": f"سبق '{topic['title_ur']}' میں کون سا تعلیمی مقصد شامل ہے؟",
-                    "options": [
-                        {"key": "A", "en": obj["en"], "ur": obj["ur"]},
-                        {"key": "B", "en": "Memorizing unrelated dates without understanding", "ur": "سمجھے بغیر غیر متعلقہ تاریخیں رٹنا"},
-                        {"key": "C", "en": "Skipping all foundational examples", "ur": "تمام بنیادی مثالیں چھوڑ دینا"},
-                        {"key": "D", "en": "Guessing answers without reading", "ur": "پڑھے بغیر اندازے سے جواب دینا"},
-                    ],
-                    "correct_answer": "A",
-                    "explanation_en": f"The core objective of '{topic['title_en']}' is: {obj['en']}",
-                    "explanation_ur": f"سبق '{topic['title_ur']}' کا بنیادی مقصد ہے: {obj['ur']}",
-                }
-            )
+            for obj in objectives:
+                candidates.append(
+                    {
+                        "question_type": "mcq",
+                        "prompt_en": f"Which learning goal is covered in the lesson '{topic['title_en']}'? ({obj['en'][:42]})",
+                        "prompt_ur": f"سبق '{topic['title_ur']}' میں کون سا تعلیمی مقصد شامل ہے؟",
+                        "options": [
+                            {"key": "A", "en": obj["en"], "ur": obj["ur"]},
+                            {"key": "B", "en": "Memorizing unrelated dates without understanding", "ur": "سمجھے بغیر غیر متعلقہ تاریخیں رٹنا"},
+                            {"key": "C", "en": "Skipping all foundational examples", "ur": "تمام بنیادی مثالیں چھوڑ دینا"},
+                            {"key": "D", "en": "Guessing answers without reading", "ur": "پڑھے بغیر اندازے سے جواب دینا"},
+                        ],
+                        "correct_answer": "A",
+                        "explanation_en": f"The core objective of '{topic['title_en']}' is: {obj['en']}",
+                        "explanation_ur": f"سبق '{topic['title_ur']}' کا بنیادی مقصد ہے: {obj['ur']}",
+                    }
+                )
 
         if batch_type == "quiz" and examples:
-            ex = examples[0]
-            candidates.append(
-                {
-                    "question_type": "true_false",
-                    "prompt_en": f"True or False: The worked example '{ex['title_en']}' demonstrates a concept from '{topic['title_en']}'.",
-                    "prompt_ur": f"درست یا غلط: مثال '{ex['title_ur']}' سبق '{topic['title_ur']}' کے تصور کی وضاحت کرتی ہے۔",
-                    "options": [
-                        {"key": "TRUE", "en": "True", "ur": "درست"},
-                        {"key": "FALSE", "en": "False", "ur": "غلط"},
-                    ],
-                    "correct_answer": "TRUE",
-                    "explanation_en": ex.get("content_en", ""),
-                    "explanation_ur": ex.get("content_ur", ""),
-                }
-            )
+            for ex in examples:
+                candidates.append(
+                    {
+                        "question_type": "true_false",
+                        "prompt_en": f"True or False: The worked example '{ex['title_en']}' demonstrates a concept from '{topic['title_en']}'.",
+                        "prompt_ur": f"درست یا غلط: مثال '{ex['title_ur']}' سبق '{topic['title_ur']}' کے تصور کی وضاحت کرتی ہے۔",
+                        "options": [
+                            {"key": "TRUE", "en": "True", "ur": "درست"},
+                            {"key": "FALSE", "en": "False", "ur": "غلط"},
+                        ],
+                        "correct_answer": "TRUE",
+                        "explanation_en": ex.get("content_en", ""),
+                        "explanation_ur": ex.get("content_ur", ""),
+                    }
+                )
+
+        candidates.append(
+            {
+                "question_type": "mcq",
+                "prompt_en": f"How should a learner apply '{topic['title_en']}' during {batch_type}?",
+                "prompt_ur": f"طالب علم '{topic['title_ur']}' کو {'مشق' if batch_type == 'practice' else 'کوئز'} میں کیسے لاگو کرے؟",
+                "options": [
+                    {"key": "A", "en": f"Connect the rules of {topic['title_en']} to step-by-step problem solving", "ur": f"{topic['title_ur']} کے اصولوں کو مرحلہ وار حل سے جوڑنا"},
+                    {"key": "B", "en": "Avoid checking steps or worked examples", "ur": "مثالوں اور مراحل کو جانچے بغیر چھوڑ دینا"},
+                    {"key": "C", "en": "Ignore the lesson objectives completely", "ur": "سبق کے مقاصد کو نظر انداز کرنا"},
+                    {"key": "D", "en": "Pick options randomly without reading", "ur": "پڑھے بغیر بے ترتیب جواب چننا"},
+                ],
+                "correct_answer": "A",
+                "explanation_en": topic.get("explanation_en", "")[:220],
+                "explanation_ur": topic.get("explanation_ur", "")[:220],
+            }
+        )
 
         candidates.append(
             {
@@ -233,6 +264,7 @@ class QuizGeneratorService:
         existing_prompts, existing_daily_batches = self._collect_existing_signatures()
         today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         day_idx = datetime.now(timezone.utc).timetuple().tm_yday
+        target_per_subject = max(1, min(10, int(job_cfg.get("questions_per_subject", 2))))
 
         policies = {p["subject_id"]: p for p in self.repo.list_subject_generation_policies()}
         subjects = self.curriculum_service.list_subjects()
@@ -254,35 +286,64 @@ class QuizGeneratorService:
 
             status = "in_review" if pol.get("require_admin_approval", True) else "published"
 
-            # Assign distinct topics for practice vs quiz; when force_new_topics=True (manual UI click),
-            # advance to the next unused topic for today while still strictly preventing any duplicates.
-            for offset_base, batch_type in ((0, "practice"), (1, "quiz")):
+            # Check how many batches were already generated for this subject today
+            today_subject_batches = sum(
+                1 for (b_sid, _b_tid, _b_type, b_day) in existing_daily_batches
+                if b_sid == sid and b_day == today_iso
+            )
+            if not force_new_topics and today_subject_batches >= target_per_subject:
+                skipped_duplicates += target_per_subject
+                continue
+
+            needed_for_subject = target_per_subject if force_new_topics else max(0, target_per_subject - today_subject_batches)
+            created_for_subject = 0
+            # Alternate practice and quiz slots to fulfill the admin's configured counter
+            slot_types = ["practice" if i % 2 == 0 else "quiz" for i in range(needed_for_subject)]
+
+            for slot_idx, batch_type in enumerate(slot_types):
+                item = None
                 chosen_topic = None
-                if force_new_topics:
-                    for step in range(len(topics)):
-                        cand_topic = topics[(day_idx + offset_base + step) % len(topics)]
-                        cand_key = (sid, cand_topic["id"], batch_type, today_iso)
-                        if cand_key not in existing_daily_batches:
+                # Iterate across all topics in the subject until a genuinely unique, non-duplicate item is created
+                for step in range(len(topics)):
+                    cand_topic = topics[(day_idx + slot_idx + step) % len(topics)]
+                    cand_key = (sid, cand_topic["id"], batch_type, today_iso)
+                    if cand_key in existing_daily_batches:
+                        continue
+
+                    avoid_examples = [
+                        str(q.get("prompt_en", ""))
+                        for q in cand_topic.get("questions", [])
+                        if q.get("prompt_en")
+                    ]
+                    # Try AI generation up to 2 attempts with explicit awareness of already-generated questions
+                    for ai_try in range(2):
+                        cand_item = self._try_ai_generate_question(
+                            cand_topic,
+                            batch_type,
+                            existing_prompts,
+                            actor_user_id,
+                            avoid_examples=avoid_examples,
+                            retry_idx=ai_try,
+                        )
+                        if cand_item is not None:
+                            item = cand_item
                             chosen_topic = cand_topic
                             break
-                else:
-                    cand_topic = topics[(day_idx + (offset_base if len(topics) > 1 else 0)) % len(topics)]
-                    cand_key = (sid, cand_topic["id"], batch_type, today_iso)
-                    if cand_key not in existing_daily_batches:
-                        chosen_topic = cand_topic
+                    if item is None:
+                        cand_item = self._build_unique_deterministic_question(
+                            cand_topic, batch_type, existing_prompts
+                        )
+                        if cand_item is not None:
+                            item = cand_item
+                            chosen_topic = cand_topic
+                    if item is not None:
+                        break
 
-                if chosen_topic is None:
+                if item is None or chosen_topic is None:
                     skipped_duplicates += 1
                     continue
 
                 daily_key = (sid, chosen_topic["id"], batch_type, today_iso)
-                item = self._try_ai_generate_question(chosen_topic, batch_type, existing_prompts, actor_user_id)
-                if item is None:
-                    item = self._build_unique_deterministic_question(chosen_topic, batch_type, existing_prompts)
-                if item is None:
-                    skipped_duplicates += 1
-                    continue
-
                 existing_prompts.add(_normalize_prompt(item["prompt_en"]))
                 existing_daily_batches.add(daily_key)
 
@@ -297,6 +358,7 @@ class QuizGeneratorService:
                     questions=[item],
                 )
                 batches.append(batch)
+                created_for_subject += 1
                 if status == "in_review":
                     created_in_review += 1
                 else:

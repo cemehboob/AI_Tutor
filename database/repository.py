@@ -1423,7 +1423,12 @@ class LocalSQLiteRepository:
         return json.loads(row["value_json"])
 
     def update_nightly_job_config(
-        self, actor_user_id: str | None, actor_role: str, mode: str, last_run_at: str | None = None
+        self,
+        actor_user_id: str | None,
+        actor_role: str,
+        mode: str,
+        last_run_at: str | None = None,
+        questions_per_subject: int | None = None,
     ) -> dict[str, Any]:
         self._require_admin(actor_role, actor_user_id or "system", "update_nightly_job_config", "nightly_quiz_job")
         if mode not in ("automatic", "manual"):
@@ -1432,6 +1437,11 @@ class LocalSQLiteRepository:
         updated = {
             **current,
             "mode": mode,
+            "questions_per_subject": (
+                max(1, min(10, int(questions_per_subject)))
+                if questions_per_subject is not None
+                else int(current.get("questions_per_subject", 2))
+            ),
             "last_run_at": last_run_at if last_run_at is not None else current.get("last_run_at"),
         }
         with self._connect() as conn:

@@ -1212,12 +1212,26 @@ class SupabaseRepository:
         return {"mode": "automatic", "run_hour_utc": 0, "questions_per_subject": 2, "last_run_at": None}
 
     def update_nightly_job_config(
-        self, actor_user_id: str | None, actor_role: str, mode: str, last_run_at: str | None = None
+        self,
+        actor_user_id: str | None,
+        actor_role: str,
+        mode: str,
+        last_run_at: str | None = None,
+        questions_per_subject: int | None = None,
     ) -> dict[str, Any]:
         if actor_role != "admin":
             raise AuthorizationError("Administrator role is required.")
         current = self.get_nightly_job_config()
-        updated = {**current, "mode": mode, "last_run_at": last_run_at if last_run_at is not None else current.get("last_run_at")}
+        updated = {
+            **current,
+            "mode": mode,
+            "questions_per_subject": (
+                max(1, min(10, int(questions_per_subject)))
+                if questions_per_subject is not None
+                else int(current.get("questions_per_subject", 2))
+            ),
+            "last_run_at": last_run_at if last_run_at is not None else current.get("last_run_at"),
+        }
         c = self._client()
         c.table("system_config").upsert(
             {"key": "nightly_quiz_job", "value_json": updated, "updated_by": actor_user_id, "updated_at": _utc_now_iso()}
