@@ -212,7 +212,7 @@ def render_simulation_studio(
         attach_tts_audio_to_spec(spec, cache=tts_cache)
 
     sim_html = build_simulation_html(spec)
-    components.html(sim_html, height=745, scrolling=False)
+    components.html(sim_html, height=675, scrolling=False)
 
     # Download Offline Simulation (HTML)
     st.download_button(

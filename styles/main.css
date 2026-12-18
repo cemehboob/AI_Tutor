@@ -49,18 +49,38 @@ section[data-testid="stSidebar"] .stSelectbox {
 }
 
 .block-container {
-    padding-top: 2.5rem;
-    padding-bottom: 3rem;
-    max-width: 1120px;
+    padding-top: 1.15rem !important;
+    padding-bottom: 1.5rem !important;
+    max-width: 1140px;
+}
+
+/* Compact, balanced main-area spacing so learners see more content without excessive scrolling */
+section[data-testid="stMain"] [data-testid="stVerticalBlock"] {
+    gap: 0.55rem !important;
+}
+
+section[data-testid="stMain"] hr {
+    margin: 0.5rem 0 !important;
+}
+
+section[data-testid="stMain"] h1,
+section[data-testid="stMain"] h2,
+section[data-testid="stMain"] h3 {
+    margin-top: 0.15rem !important;
+    margin-bottom: 0.25rem !important;
+}
+
+section[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {
+    padding: 0.75rem 0.95rem !important;
 }
 
 .aitutor-hero {
     background: var(--hero-bg, linear-gradient(135deg, #E3F0EE 0%, #EEF6F1 55%, #F6EFE6 100%));
     color: var(--hero-text, #1F3A3D);
     border: 1px solid var(--hero-border, #CFE3E0);
-    padding: 1.5rem 1.75rem;
-    border-radius: 16px;
-    margin-bottom: 1.25rem;
+    padding: 1.0rem 1.35rem;
+    border-radius: 14px;
+    margin-bottom: 0.55rem;
     box-shadow: 0 2px 8px rgba(79, 138, 139, 0.08);
 }
 
@@ -71,23 +91,23 @@ section[data-testid="stSidebar"] .stSelectbox {
 
 .aitutor-hero p {
     color: var(--text-muted, #466366) !important;
-    margin-top: 0.35rem;
+    margin-top: 0.25rem;
 }
 
 .aitutor-card {
     background: var(--surface);
     border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    padding: 1.15rem 1.3rem;
-    margin-bottom: 0.9rem;
+    border-radius: 12px;
+    padding: 0.85rem 1.05rem;
+    margin-bottom: 0.45rem;
     box-shadow: 0 2px 6px rgba(36, 52, 59, 0.04);
 }
 
 div[data-testid="stForm"] {
     background: var(--surface);
     border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    padding: 1.25rem;
+    border-radius: 12px;
+    padding: 0.9rem 1.05rem;
 }
 
 .stButton > button[kind="primary"],
