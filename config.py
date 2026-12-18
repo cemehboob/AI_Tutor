@@ -56,6 +56,18 @@ class AppSettings:
     ai_max_tokens_per_request: int
     ai_request_timeout_seconds: int
     ai_allow_paid_fallback: bool = False  # Always False by policy
+    # Free SMTP & Admin One-Click Email Approval settings (optional)
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: str = ""
+    smtp_from_email: str = ""
+    admin_notification_email: str = ""
+    admin_approval_secret: str = ""
+    app_base_url: str = "https://ai-tutor2.streamlit.app"
+
+    def is_smtp_configured(self) -> bool:
+        return bool(self.smtp_host and self.smtp_username and self.smtp_password and self.admin_notification_email)
 
     def is_supabase_configured(self) -> bool:
         return bool(
@@ -95,6 +107,14 @@ def load_settings() -> AppSettings:
         ai_max_tokens_per_request=_get_int("AI_MAX_TOKENS_PER_REQUEST", 800),
         ai_request_timeout_seconds=_get_int("AI_REQUEST_TIMEOUT_SECONDS", 20),
         ai_allow_paid_fallback=False,
+        smtp_host=_get_secret("SMTP_HOST", ""),
+        smtp_port=_get_int("SMTP_PORT", 587),
+        smtp_username=_get_secret("SMTP_USERNAME", ""),
+        smtp_password=_get_secret("SMTP_PASSWORD", ""),
+        smtp_from_email=_get_secret("SMTP_FROM_EMAIL", _get_secret("SMTP_USERNAME", "")),
+        admin_notification_email=_get_secret("ADMIN_NOTIFICATION_EMAIL", ""),
+        admin_approval_secret=_get_secret("ADMIN_APPROVAL_SECRET", ""),
+        app_base_url=_get_secret("APP_BASE_URL", "https://ai-tutor2.streamlit.app").rstrip("/"),
     )
 
 
@@ -104,7 +124,14 @@ def redact_secrets(text: str, secrets_to_mask: list[str] | None = None) -> str:
         return text
     masked = text
     candidates = list(secrets_to_mask or [])
-    for env_key in ("GROQ_API_KEY", "GEMINI_API_KEY", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"):
+    for env_key in (
+        "GROQ_API_KEY",
+        "GEMINI_API_KEY",
+        "SUPABASE_ANON_KEY",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SMTP_PASSWORD",
+        "ADMIN_APPROVAL_SECRET",
+    ):
         val = os.getenv(env_key)
         if val and len(val) > 6:
             candidates.append(val)

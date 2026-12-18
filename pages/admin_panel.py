@@ -28,20 +28,29 @@ def render_admin_panel(ctx: dict) -> None:
 
     st.header("🛡️ " + t("nav_admin", lang))
 
-    # Top aggregate KPI strip
+    # Top aggregate KPI strip (including live Need Approval counter)
     stats = repo.get_admin_aggregate_analytics(session.user_id, session.role)
-    k1, k2, k3, k4, k5 = st.columns(5)
+    pending_batches = repo.list_generated_quiz_batches(status="in_review", limit=50)
+    need_approval_count = len(pending_batches)
+
+    k1, k2, k3, k4, k5, k6 = st.columns(6)
     k1.metric("Students", stats.get("total_students", 0))
     k2.metric("Onboarded", stats.get("onboarded_students", 0))
     k3.metric("Assessments", stats.get("total_assessments_taken", 0))
     k4.metric("AI Requests", stats.get("total_ai_requests", 0))
     k5.metric("Quota Events", stats.get("ai_quota_events", 0))
+    k6.metric("Need Approval", need_approval_count)
+
+    # Display one-click email approval confirmation if just executed
+    email_exec = st.session_state.pop("email_approval_executed_msg", None)
+    if email_exec:
+        st.success(email_exec)
 
     tab_users, tab_nightly, tab_review, tab_ai, tab_surprise, tab_logs = st.tabs(
         [
             "👥 Users, Activities & Tokens",
             "⏰ Nightly 00:00 Quiz Job",
-            "✅ Approval Queue & Curriculum",
+            f"✅ Approval Queue ({need_approval_count}) & Curriculum",
             "⚙️ AI Models & Budgets",
             "⚡ Surprise Tests",
             "📜 App & Audit Logs",
@@ -145,6 +154,8 @@ def render_admin_panel(ctx: dict) -> None:
 
         with col_j2:
             if st.button("▶️ Run Generator Now (Manual)", type="primary", use_container_width=True):
+                from services.admin_email_approval_service import send_approval_email
+
                 gen = QuizGeneratorService(
                     repo=repo,
                     curriculum_service=curriculum,
@@ -153,6 +164,9 @@ def render_admin_panel(ctx: dict) -> None:
                 res = gen.run_generation_job(
                     session.user_id, session.role, trigger_mode="manual", force_new_topics=True
                 )
+                in_rev_batches = [b for b in res.get("batches", []) if b.get("status") == "in_review"]
+                if in_rev_batches:
+                    res["email_status"] = send_approval_email(ctx["settings"], in_rev_batches)
                 st.session_state["last_gen_job_summary"] = res
                 st.rerun()
 
@@ -165,6 +179,12 @@ def render_admin_panel(ctx: dict) -> None:
                 f"Generation complete: **{in_rev}** batch(es) sent to Approval Queue, "
                 f"**{auto_pub}** batch(es) auto-published, and **{skp}** duplicate(s) skipped."
             )
+            email_st = last_gen.get("email_status")
+            if email_st:
+                if email_st.get("sent"):
+                    st.info(f"📧 {email_st['reason']}")
+                else:
+                    st.caption(f"📧 Email Notification: {email_st.get('reason')}")
             if in_rev == 0 and auto_pub > 0:
                 st.info(
                     "Note: Batches were auto-published because 'Require Admin Approval' is unchecked for those subjects below. "
@@ -244,8 +264,18 @@ def render_admin_panel(ctx: dict) -> None:
     # TAB 3: QUIZ APPROVAL QUEUE & CURRICULUM PUBLISHING
     # =========================================================================
     with tab_review:
-        st.subheader("Pending Quiz & Practice Approval Queue")
-        pending_batches = repo.list_generated_quiz_batches(status="in_review", limit=50)
+        rq1, rq2 = st.columns([2.4, 1.2], vertical_alignment="center")
+        with rq1:
+            st.subheader(f"Pending Quiz & Practice Approval Queue ({need_approval_count})")
+        with rq2:
+            if pending_batches and st.button("📧 Email Pending to Admin", key="send_pending_email_btn", use_container_width=True):
+                from services.admin_email_approval_service import send_approval_email
+
+                eres = send_approval_email(ctx["settings"], pending_batches)
+                if eres.get("sent"):
+                    st.success(eres["reason"])
+                else:
+                    st.warning(eres["reason"])
         if not pending_batches:
             st.info("No generated quizzes or practice tests are waiting for admin approval.")
         else:

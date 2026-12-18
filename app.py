@@ -699,12 +699,68 @@ def main() -> None:
             st.session_state["recovery_token_hash"] = str(q_token_hash)
         st.session_state["current_page"] = "reset_password"
 
+    # Automatically detect HMAC-signed one-click Admin Email Approval link (?approve_batches=...&sig=...)
+    q_approve = st.query_params.get("approve_batches")
+    q_sig = st.query_params.get("sig")
+    if q_approve and q_sig:
+        from services.admin_email_approval_service import _effective_secret, verify_signed_approval_token
+
+        try:
+            verified = verify_signed_approval_token(
+                str(q_approve), str(q_sig), _effective_secret(load_settings())
+            )
+            st.session_state["pending_email_approval"] = verified
+        except ValueError as exc:
+            st.session_state["email_approval_error"] = str(exc)
+        try:
+            st.query_params.clear()
+        except Exception:
+            pass
+
     _inject_styles(
         st.session_state["lang"],
         st.session_state.get("theme", "sage"),
         st.session_state.get("font_level", "normal"),
     )
     ctx = _build_services()
+
+    # Execute verified one-click Admin Email Approval automatically once Admin is signed in
+    pending_email_app = st.session_state.get("pending_email_approval")
+    session = st.session_state.get("auth_session")
+    if pending_email_app:
+        if session and session.role == "admin":
+            bids = pending_email_app["batch_ids"]
+            dec = pending_email_app["decision"]
+            processed = 0
+            for bid in bids:
+                try:
+                    ctx["repo"].review_generated_quiz_batch(session.user_id, session.role, bid, dec)
+                    processed += 1
+                except Exception:
+                    pass
+            ctx["repo"].log_app_audit(
+                session.user_id,
+                "email_one_click_review",
+                "generated_quiz_batches",
+                "allowed",
+                {"decision": dec, "count": processed, "batch_ids": bids},
+            )
+            st.session_state.pop("pending_email_approval", None)
+            action_lbl = "approved & published" if dec == "published" else "rejected"
+            st.session_state["email_approval_executed_msg"] = (
+                f"✅ One-Click Email Approval Complete: {processed} batch(es) {action_lbl}!"
+            )
+            st.session_state["current_page"] = "admin"
+        else:
+            st.info(
+                f"📧 **Verified Email Approval Link ({len(pending_email_app['batch_ids'])} batch(es)):** "
+                "Please sign in with your Administrator account to automatically complete approval."
+            )
+            st.session_state["current_page"] = "welcome"
+
+    email_err = st.session_state.pop("email_approval_error", None)
+    if email_err:
+        st.error(f"Email Approval Link Error: {email_err}")
     _render_sidebar(ctx)
     _render_top_timer_and_surprise_banner(ctx)
 
