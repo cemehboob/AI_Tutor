@@ -223,6 +223,8 @@ def render_admin_panel(ctx: dict) -> None:
             st.info("No generated quizzes or practice tests are waiting for admin approval.")
         else:
             # Bulk Selection & Bulk Approve/Reject Controls
+            if st.session_state.pop("_reset_sel_all_batches", False):
+                st.session_state["sel_all_pending_batches"] = False
             for b in pending_batches:
                 if f"sel_batch_{b['id']}" not in st.session_state:
                     st.session_state[f"sel_batch_{b['id']}"] = False
@@ -253,7 +255,7 @@ def render_admin_panel(ctx: dict) -> None:
                 for bid in selected_batch_ids:
                     repo.review_generated_quiz_batch(session.user_id, session.role, bid, "published")
                     st.session_state.pop(f"sel_batch_{bid}", None)
-                st.session_state["sel_all_pending_batches"] = False
+                st.session_state["_reset_sel_all_batches"] = True
                 st.success(f"Approved & published {len(selected_batch_ids)} batch(es)!")
                 st.rerun()
             if bc3.button(
@@ -265,7 +267,7 @@ def render_admin_panel(ctx: dict) -> None:
                 for bid in selected_batch_ids:
                     repo.review_generated_quiz_batch(session.user_id, session.role, bid, "rejected")
                     st.session_state.pop(f"sel_batch_{bid}", None)
-                st.session_state["sel_all_pending_batches"] = False
+                st.session_state["_reset_sel_all_batches"] = True
                 st.warning(f"Rejected {len(selected_batch_ids)} batch(es).")
                 st.rerun()
 
