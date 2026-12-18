@@ -508,17 +508,15 @@ def _render_sidebar(ctx: dict) -> None:
         elif is_guest:
             st.markdown("👀 **Guest Mode**")
 
-        help_item = ("help_tutor", "💬 " + ("ٹیوٹر (ایپ مدد)" if lang == "ur" else "Tutor (App Help)"))
         nav_items: list[tuple[str, str]] = []
         if not session and not is_guest:
-            nav_items = [("welcome", "🏠 " + t("nav_welcome", lang)), help_item]
+            nav_items = [("welcome", "🏠 " + t("nav_welcome", lang))]
         elif is_guest:
             nav_items = [
                 ("subjects", "📚 " + t("nav_subjects", lang)),
                 ("assessments", "📝 " + t("nav_assessments", lang)),
                 ("tutor", "🤖 " + t("nav_tutor", lang)),
                 ("progress_map", "🗺️ " + t("nav_knowledge_map", lang)),
-                help_item,
                 ("welcome", "🔑 " + t("login", lang) + " / " + t("signup", lang)),
             ]
         else:
@@ -541,7 +539,6 @@ def _render_sidebar(ctx: dict) -> None:
                 ("tutor", "🤖 " + t("nav_tutor", lang)),
                 ("progress_map", "📊 " + t("nav_knowledge_map", lang)),
                 ("mentor", "🌱 " + t("nav_mentor", lang)),
-                help_item,
             ])
             if session.role == "admin":
                 nav_items.append(("admin", "🛡️ " + t("nav_admin", lang)))
@@ -596,6 +593,38 @@ def _render_sidebar(ctx: dict) -> None:
         st.divider()
         mode_label = ctx["settings"].effective_storage_mode()
         st.caption(f"Storage: `{mode_label}` | Free-Only AI Policy")
+
+
+def _render_floating_help_tutor_widget() -> None:
+    """Render the standalone floating bottom-right 'Tutor / Ask Tutor' help chatbot pill."""
+    current_page = st.session_state.get("current_page", "welcome")
+    if current_page == "help_tutor":
+        return
+
+    lang = st.session_state.get("lang", "en")
+    icon_uri = _load_icon_data_uri()
+    if icon_uri:
+        st.markdown(
+            f"""
+            <style>
+            .st-key-floating_help_tutor_btn .stButton > button::before {{
+                background-image: url("{icon_uri}") !important;
+                background-size: 32px 32px !important;
+                background-repeat: no-repeat !important;
+                background-position: center !important;
+            }}
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    btn_label = "ٹیوٹر ✨  \nٹیوٹر سے پوچھیں" if lang == "ur" else "Tutor ✨  \nAsk Tutor"
+    tooltip = "ایپ ہیلپ چیٹ بوٹ کھولیں" if lang == "ur" else "Open AI Tutor App Help Chatbot"
+    with st.container(key="floating_help_tutor_btn"):
+        if st.button(btn_label, key="floating_help_tutor_open", help=tooltip):
+            st.session_state["help_tutor_return_page"] = current_page
+            st.session_state["current_page"] = "help_tutor"
+            st.rerun()
 
 
 def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
@@ -939,6 +968,7 @@ def main() -> None:
         st.error(f"Email Approval Link Error: {email_err}")
     _render_sidebar(ctx)
     _render_top_timer_and_surprise_banner(ctx)
+    _render_floating_help_tutor_widget()
 
     page = st.session_state.get("current_page", "welcome")
     routes = {

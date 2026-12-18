@@ -26,10 +26,18 @@ def render_help_tutor_page(ctx: dict) -> None:
     doc_index = _get_cached_doc_index()
     bot = TutorHelpChatbotService(doc_index=doc_index, provider_manager=provider_manager)
 
-    h1, h2 = st.columns([3.3, 1.0])
+    h1, h2, h3 = st.columns([2.8, 0.9, 0.9], vertical_alignment="center")
     with h1:
         st.header("💬 " + ("ٹیوٹر — ایپلی کیشن ہیلپ چیٹ بوٹ" if is_ur else "Tutor — AI Tutor App Help Chatbot"))
     with h2:
+        if st.button("← " + ("واپس" if is_ur else "Back"), use_container_width=True, key="help_tutor_back"):
+            default_page = "dashboard" if session else ("subjects" if st.session_state.get("is_guest") else "welcome")
+            return_page = st.session_state.pop("help_tutor_return_page", default_page)
+            if return_page == "help_tutor":
+                return_page = default_page
+            st.session_state["current_page"] = return_page
+            st.rerun()
+    with h3:
         if st.button("🗑️ " + ("چیٹ صاف کریں" if is_ur else "Clear Chat"), use_container_width=True, key="help_tutor_clear"):
             st.session_state["help_tutor_messages"] = []
             st.rerun()
