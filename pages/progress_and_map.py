@@ -1,16 +1,25 @@
-"""Progress Dashboard (Plotly) & Knowledge and Skills Map (Visual + Accessible Text)."""
+"""Progress Dashboard (Plotly) & Knowledge and Skills Map (Visual + Accessible Text + PNG/JPG Export)."""
 
 from __future__ import annotations
 
 import streamlit as st
 
 from components.charts import (
-    build_assessment_trend_chart,
-    build_improvement_graph,
-    build_knowledge_map_chart,
-    build_mastery_bar_chart,
+    build_improvement_chart_variant,
+    build_knowledge_map_variant,
+    build_mastery_chart_variant,
+)
+from services.chart_export_service import (
+    export_improvement_graph_image,
+    export_knowledge_map_image,
+    export_mastery_progress_image,
 )
 from services.i18n import pick_lang, subject_content_lang, t
+
+_PLOTLY_IMG_CONFIG = {
+    "displaylogo": False,
+    "toImageButtonOptions": {"format": "png", "filename": "ai_tutor_progress_chart", "scale": 2},
+}
 
 
 def render_progress_and_map(ctx: dict) -> None:
@@ -18,6 +27,7 @@ def render_progress_and_map(ctx: dict) -> None:
     session = st.session_state.get("auth_session")
     curriculum = ctx["curriculum"]
     progress_svc = ctx["progress_service"]
+    repo = ctx["repo"]
 
     st.header("📊 " + ("پیشرفت اور علم و مہارتوں کا نقشہ" if lang == "ur" else "Progress, History & Knowledge Map"))
 
@@ -38,7 +48,7 @@ def render_progress_and_map(ctx: dict) -> None:
             s["id"]: f"{s.get('icon', '📘')} {pick_lang(s, 'name', subject_content_lang(s['id'], lang))}"
             for s in populated
         }
-        c_sel1, c_sel2 = st.columns([1.4, 1.4])
+        c_sel1, c_sel2, c_sel3 = st.columns([1.2, 1.2, 1.1])
         with c_sel1:
             selected_sid = st.selectbox(
                 "مضمون منتخب کریں" if lang == "ur" else "Select Subject for Knowledge Map",
@@ -52,7 +62,7 @@ def render_progress_and_map(ctx: dict) -> None:
 
         # Mark the first pending/in-progress topic from the learner's active plan as 'current' if not yet started
         if session:
-            active_plan = ctx["repo"].get_learning_plan(session.user_id, selected_sid)
+            active_plan = repo.get_learning_plan(session.user_id, selected_sid)
             if active_plan and active_plan.get("status") in ("proposed", "approved", "edited"):
                 plan_next_tid = next(
                     (a["topic_id"] for a in active_plan.get("activities", []) if a.get("status") in ("pending", "in_progress")),
@@ -78,6 +88,21 @@ def render_progress_and_map(ctx: dict) -> None:
                 key="kmap_chapter_filter",
             )
 
+        kmap_chart_options = {
+            "map": "🗺️ " + ("پیشرفت کا نقشہ (Map)" if lang == "ur" else "Progression Map"),
+            "bar": "📊 " + ("افقی بار چارٹ (Bar)" if lang == "ur" else "Horizontal Bar Chart"),
+            "column": "📈 " + ("کالم چارٹ (Column)" if lang == "ur" else "Vertical Column Chart"),
+            "radar": "🕸️ " + ("ریڈار چارٹ (Radar)" if lang == "ur" else "Radar / Spider Chart"),
+            "donut": "🍩 " + ("ڈونٹ چارٹ (Donut)" if lang == "ur" else "Status Donut Chart"),
+        }
+        with c_sel3:
+            kmap_style = st.selectbox(
+                "چارٹ کی قسم" if lang == "ur" else "Chart Type",
+                options=list(kmap_chart_options.keys()),
+                format_func=lambda k: kmap_chart_options[k],
+                key="kmap_chart_style",
+            )
+
         filtered_nodes = (
             map_data["nodes"]
             if chosen_ch == all_opt
@@ -90,8 +115,34 @@ def render_progress_and_map(ctx: dict) -> None:
         if not filtered_nodes:
             st.info("No published topics available for this subject.")
         else:
-            fig = build_knowledge_map_chart(display_map, lang=c_lang)
-            st.plotly_chart(fig, use_container_width=True, key="kmap_progression_chart")
+            fig = build_knowledge_map_variant(display_map, chart_type=kmap_style, lang=c_lang)
+            st.plotly_chart(fig, use_container_width=True, key="kmap_progression_chart", config=_PLOTLY_IMG_CONFIG)
+
+            # Export Knowledge Map chart as PNG or JPG
+            subj_plain = subj_map.get(selected_sid, selected_sid)
+            ex1, ex2, _ex_sp = st.columns([1, 1, 2])
+            with ex1:
+                st.download_button(
+                    "🖼️ " + ("PNG تصویر محفوظ کریں" if lang == "ur" else "Export Chart as PNG"),
+                    data=export_knowledge_map_image(
+                        display_map, chart_type=kmap_style, lang=c_lang, fmt="PNG", subject_name=subj_plain
+                    ),
+                    file_name=f"knowledge_map_{selected_sid}_{kmap_style}.png",
+                    mime="image/png",
+                    use_container_width=True,
+                    key=f"dl_kmap_png_{selected_sid}_{kmap_style}",
+                )
+            with ex2:
+                st.download_button(
+                    "📷 " + ("JPG تصویر محفوظ کریں" if lang == "ur" else "Export Chart as JPG"),
+                    data=export_knowledge_map_image(
+                        display_map, chart_type=kmap_style, lang=c_lang, fmt="JPG", subject_name=subj_plain
+                    ),
+                    file_name=f"knowledge_map_{selected_sid}_{kmap_style}.jpg",
+                    mime="image/jpeg",
+                    use_container_width=True,
+                    key=f"dl_kmap_jpg_{selected_sid}_{kmap_style}",
+                )
 
             st.subheader("♿ " + ("قابلِ رسائی فہرست (Accessible Topic List)" if lang == "ur" else "Accessible Topic & Prerequisite List"))
             for node in filtered_nodes:
@@ -132,10 +183,51 @@ def render_progress_and_map(ctx: dict) -> None:
         titles = {t_item["id"]: pick_lang(t_item, "title", lang) for t_item in all_topics}
 
         if summary["mastery_rows"]:
+            m_chart_options = {
+                "bar": "📊 " + ("افقی بار چارٹ (Horizontal Bar)" if lang == "ur" else "Horizontal Bar Chart"),
+                "column": "📈 " + ("کالم چارٹ (Column)" if lang == "ur" else "Vertical Column Chart"),
+                "radar": "🕸️ " + ("ریڈار چارٹ (Radar)" if lang == "ur" else "Radar / Spider Chart"),
+                "donut": "🍩 " + ("ڈونٹ چارٹ (Donut)" if lang == "ur" else "Status Donut Chart"),
+                "lollipop": "🎯 " + ("لالی پاپ چارٹ (Milestones)" if lang == "ur" else "Milestone Lollipop Chart"),
+            }
+            mc_sel, mc_png, mc_jpg = st.columns([1.8, 1, 1])
+            with mc_sel:
+                mastery_style = st.selectbox(
+                    "مہارت چارٹ کی قسم منتخب کریں" if lang == "ur" else "Topic Mastery Chart Style",
+                    options=list(m_chart_options.keys()),
+                    format_func=lambda k: m_chart_options[k],
+                    key="prog_mastery_chart_style",
+                )
+            with mc_png:
+                st.write("")
+                st.download_button(
+                    "🖼️ " + ("PNG محفوظ کریں" if lang == "ur" else "Export PNG"),
+                    data=export_mastery_progress_image(
+                        summary["mastery_rows"], titles, chart_type=mastery_style, lang=lang, fmt="PNG"
+                    ),
+                    file_name=f"topic_mastery_{mastery_style}.png",
+                    mime="image/png",
+                    use_container_width=True,
+                    key=f"dl_mastery_png_{mastery_style}",
+                )
+            with mc_jpg:
+                st.write("")
+                st.download_button(
+                    "📷 " + ("JPG محفوظ کریں" if lang == "ur" else "Export JPG"),
+                    data=export_mastery_progress_image(
+                        summary["mastery_rows"], titles, chart_type=mastery_style, lang=lang, fmt="JPG"
+                    ),
+                    file_name=f"topic_mastery_{mastery_style}.jpg",
+                    mime="image/jpeg",
+                    use_container_width=True,
+                    key=f"dl_mastery_jpg_{mastery_style}",
+                )
+
             st.plotly_chart(
-                build_mastery_bar_chart(summary["mastery_rows"], titles, lang=lang),
+                build_mastery_chart_variant(summary["mastery_rows"], titles, chart_type=mastery_style, lang=lang),
                 use_container_width=True,
                 key="prog_mastery_bar",
+                config=_PLOTLY_IMG_CONFIG,
             )
         else:
             st.info(
@@ -170,10 +262,49 @@ def render_progress_and_map(ctx: dict) -> None:
             st.caption("Surprise test results combine with lessons, practice, and formal assessments — a single surprise test never independently declares or revokes mastery.")
 
         if summary["attempts"]:
+            imp_options = {
+                "area": "📈 " + ("ایریا اور لائن رجحان (Area & Line)" if lang == "ur" else "Area & Line Trend"),
+                "bar": "📊 " + ("بار چارٹ (Bar Chart)" if lang == "ur" else "Assessment Bar Chart"),
+                "moving_avg": "🎯 " + ("اسکیٹر + اوسط رجحان (Moving Avg)" if lang == "ur" else "Scatter + Moving Average"),
+            }
+            ic_sel, ic_png, ic_jpg = st.columns([1.8, 1, 1])
+            with ic_sel:
+                imp_style = st.selectbox(
+                    "کارکردگی گراف کی قسم منتخب کریں" if lang == "ur" else "Improvement Graph Style",
+                    options=list(imp_options.keys()),
+                    format_func=lambda k: imp_options[k],
+                    key="prog_imp_chart_style",
+                )
+            with ic_png:
+                st.write("")
+                st.download_button(
+                    "🖼️ " + ("PNG محفوظ کریں" if lang == "ur" else "Export PNG"),
+                    data=export_improvement_graph_image(
+                        summary["attempts"], chart_type=imp_style, lang=lang, fmt="PNG"
+                    ),
+                    file_name=f"improvement_graph_{imp_style}.png",
+                    mime="image/png",
+                    use_container_width=True,
+                    key=f"dl_imp_png_{imp_style}",
+                )
+            with ic_jpg:
+                st.write("")
+                st.download_button(
+                    "📷 " + ("JPG محفوظ کریں" if lang == "ur" else "Export JPG"),
+                    data=export_improvement_graph_image(
+                        summary["attempts"], chart_type=imp_style, lang=lang, fmt="JPG"
+                    ),
+                    file_name=f"improvement_graph_{imp_style}.jpg",
+                    mime="image/jpeg",
+                    use_container_width=True,
+                    key=f"dl_imp_jpg_{imp_style}",
+                )
+
             st.plotly_chart(
-                build_improvement_graph(summary["attempts"], lang=lang),
+                build_improvement_chart_variant(summary["attempts"], chart_type=imp_style, lang=lang),
                 use_container_width=True,
                 key="prog_improvement_graph",
+                config=_PLOTLY_IMG_CONFIG,
             )
             st.subheader("🗂️ " + ("گزشتہ جائزے" if lang == "ur" else "Assessment Attempt History"))
             for a in summary["attempts"]:

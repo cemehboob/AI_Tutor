@@ -262,3 +262,353 @@ def build_knowledge_map_chart(map_data: dict[str, Any], lang: str = "en") -> go.
         paper_bgcolor="#FFFFFF",
     )
     return fig
+
+
+def build_knowledge_map_variant(
+    map_data: dict[str, Any],
+    chart_type: str = "map",
+    lang: str = "en",
+) -> go.Figure:
+    """Render Knowledge & Skills Map in multiple visual styles: map, bar, column, radar, donut."""
+    if chart_type == "map":
+        return build_knowledge_map_chart(map_data, lang=lang)
+
+    nodes = map_data.get("nodes", [])
+    labels = [(n["title_ur"] if lang == "ur" else n["title_en"]) for n in nodes]
+    scores = [float(n.get("mastery_score", 0.0)) for n in nodes]
+    colors = [STATUS_COLORS.get(n.get("status", "not_started"), "#A3B1B8") for n in nodes]
+
+    if chart_type == "bar":
+        fig = go.Figure(
+            go.Bar(
+                x=scores,
+                y=labels,
+                orientation="h",
+                marker_color=colors,
+                text=[f"{s:.0f}%" for s in scores],
+                textposition="outside",
+            )
+        )
+        fig.update_layout(
+            title="موضوع کے لحاظ سے مہارت (بار چارٹ)" if lang == "ur" else "Topic Mastery Progress (Horizontal Bar)",
+            xaxis=dict(range=[0, 112], title="Mastery (%)"),
+            yaxis=dict(autorange="reversed"),
+            height=max(300, 44 * len(labels) + 90),
+            margin=dict(l=20, r=30, t=55, b=40),
+            plot_bgcolor="#FFFFFF",
+            paper_bgcolor="#FFFFFF",
+        )
+        return fig
+
+    if chart_type == "column":
+        fig = go.Figure(
+            go.Bar(
+                x=labels,
+                y=scores,
+                marker_color=colors,
+                text=[f"{s:.0f}%" for s in scores],
+                textposition="outside",
+            )
+        )
+        fig.update_layout(
+            title="موضوع کے لحاظ سے مہارت (کالم چارٹ)" if lang == "ur" else "Topic Mastery Progress (Column Chart)",
+            yaxis=dict(range=[0, 114], title="Mastery (%)"),
+            xaxis=dict(tickangle=-25),
+            height=390,
+            margin=dict(l=20, r=20, t=55, b=80),
+            plot_bgcolor="#FFFFFF",
+            paper_bgcolor="#FFFFFF",
+        )
+        return fig
+
+    if chart_type == "radar":
+        r_labels = labels[:12]
+        r_scores = scores[:12]
+        if len(r_labels) >= 3:
+            r_labels_closed = r_labels + [r_labels[0]]
+            r_scores_closed = r_scores + [r_scores[0]]
+        else:
+            r_labels_closed = r_labels
+            r_scores_closed = r_scores
+        fig = go.Figure(
+            go.Scatterpolar(
+                r=r_scores_closed,
+                theta=r_labels_closed,
+                fill="toself",
+                fillcolor="rgba(79, 138, 139, 0.24)",
+                line=dict(color="#3A6F70", width=2.5),
+                marker=dict(size=8, color="#3A6F70"),
+                name="Mastery %",
+            )
+        )
+        fig.update_layout(
+            title="مہارت کا ریڈار چارٹ" if lang == "ur" else "Skills Mastery Radar Chart",
+            polar=dict(radialaxis=dict(visible=True, range=[0, 100], ticksuffix="%")),
+            showlegend=False,
+            height=430,
+            margin=dict(l=40, r=40, t=60, b=40),
+            paper_bgcolor="#FFFFFF",
+        )
+        return fig
+
+    # Donut breakdown by mastery status
+    status_labels = {
+        "mastered": "Mastered" if lang == "en" else "مہارت حاصل",
+        "developing": "Developing" if lang == "en" else "بہتری کی طرف",
+        "current": "Current / In Plan" if lang == "en" else "جاری",
+        "needs_revision": "Needs Revision" if lang == "en" else "دہرائی کی ضرورت",
+        "not_started": "Not Started" if lang == "en" else "شروع نہیں کیا",
+    }
+    counts: dict[str, int] = {}
+    for n in nodes:
+        st = n.get("status", "not_started")
+        counts[st] = counts.get(st, 0) + 1
+    pie_labels, pie_vals, pie_colors = [], [], []
+    for st_key in ("mastered", "developing", "current", "needs_revision", "not_started"):
+        if counts.get(st_key, 0) > 0:
+            pie_labels.append(status_labels[st_key])
+            pie_vals.append(counts[st_key])
+            pie_colors.append(STATUS_COLORS[st_key])
+    fig = go.Figure(
+        go.Pie(
+            labels=pie_labels,
+            values=pie_vals,
+            hole=0.52,
+            marker=dict(colors=pie_colors, line=dict(color="#FFFFFF", width=2)),
+            textinfo="label+percent",
+        )
+    )
+    fig.update_layout(
+        title="موضوعات کی حیثیت (ڈونٹ چارٹ)" if lang == "ur" else "Topic Progress Status Breakdown (Donut)",
+        height=390,
+        margin=dict(l=20, r=20, t=55, b=25),
+        paper_bgcolor="#FFFFFF",
+    )
+    return fig
+
+
+def build_mastery_chart_variant(
+    mastery_rows: list[dict[str, Any]],
+    topic_titles: dict[str, str],
+    chart_type: str = "bar",
+    lang: str = "en",
+) -> go.Figure:
+    """Render Topic Mastery Progress in multiple styles: bar, column, radar, donut, lollipop."""
+    if chart_type == "bar":
+        return build_mastery_bar_chart(mastery_rows, topic_titles, lang=lang)
+
+    labels = [topic_titles.get(m["topic_id"], m["topic_id"]) for m in mastery_rows]
+    scores = [float(m["mastery_score"]) for m in mastery_rows]
+    colors = [STATUS_COLORS.get(m["status"], "#64748B") for m in mastery_rows]
+
+    if chart_type == "column":
+        fig = go.Figure(
+            go.Bar(
+                x=labels,
+                y=scores,
+                marker_color=colors,
+                text=[f"{s:.0f}%" for s in scores],
+                textposition="outside",
+            )
+        )
+        fig.update_layout(
+            title="موضوع کے لحاظ سے مہارت (کالم)" if lang == "ur" else "Evidence-Based Topic Mastery (Column Chart)",
+            yaxis=dict(range=[0, 114], title="Mastery (%)"),
+            xaxis=dict(tickangle=-25),
+            height=360,
+            margin=dict(l=20, r=20, t=50, b=80),
+            plot_bgcolor="#FFFFFF",
+        )
+        return fig
+
+    if chart_type == "radar":
+        r_labels = labels[:12]
+        r_scores = scores[:12]
+        if len(r_labels) >= 3:
+            r_labels_c = r_labels + [r_labels[0]]
+            r_scores_c = r_scores + [r_scores[0]]
+        else:
+            r_labels_c, r_scores_c = r_labels, r_scores
+        fig = go.Figure(
+            go.Scatterpolar(
+                r=r_scores_c,
+                theta=r_labels_c,
+                fill="toself",
+                fillcolor="rgba(82, 164, 117, 0.24)",
+                line=dict(color="#3A6F70", width=2.5),
+                marker=dict(size=8, color="#3A6F70"),
+            )
+        )
+        fig.update_layout(
+            title="مہارت کا ریڈار چارٹ" if lang == "ur" else "Topic Mastery Radar Chart",
+            polar=dict(radialaxis=dict(visible=True, range=[0, 100], ticksuffix="%")),
+            height=410,
+            margin=dict(l=40, r=40, t=55, b=35),
+        )
+        return fig
+
+    if chart_type == "donut":
+        status_labels = {
+            "mastered": "Mastered" if lang == "en" else "مہارت حاصل",
+            "developing": "Developing" if lang == "en" else "بہتری کی طرف",
+            "needs_revision": "Needs Revision" if lang == "en" else "دہرائی کی ضرورت",
+            "current": "Current" if lang == "en" else "جاری",
+            "not_started": "Not Started" if lang == "en" else "شروع نہیں کیا",
+        }
+        counts: dict[str, int] = {}
+        for m in mastery_rows:
+            st = m.get("status", "not_started")
+            counts[st] = counts.get(st, 0) + 1
+        p_lbls = [status_labels.get(k, k) for k in counts]
+        p_vals = list(counts.values())
+        p_cols = [STATUS_COLORS.get(k, "#A3B1B8") for k in counts]
+        fig = go.Figure(
+            go.Pie(
+                labels=p_lbls,
+                values=p_vals,
+                hole=0.52,
+                marker=dict(colors=p_cols, line=dict(color="#FFFFFF", width=2)),
+                textinfo="label+percent",
+            )
+        )
+        fig.update_layout(
+            title="مہارت کی تقسیم (ڈونٹ چارٹ)" if lang == "ur" else "Mastery Status Distribution (Donut Chart)",
+            height=360,
+            margin=dict(l=20, r=20, t=50, b=20),
+        )
+        return fig
+
+    # Lollipop / Milestone chart
+    fig = go.Figure()
+    for lbl, sc, col in zip(labels, scores, colors):
+        fig.add_trace(
+            go.Scatter(
+                x=[0, sc],
+                y=[lbl, lbl],
+                mode="lines",
+                line=dict(color=col, width=4),
+                showlegend=False,
+                hoverinfo="skip",
+            )
+        )
+    fig.add_trace(
+        go.Scatter(
+            x=scores,
+            y=labels,
+            mode="markers+text",
+            marker=dict(size=16, color=colors, line=dict(color="#FFFFFF", width=2)),
+            text=[f" {s:.0f}%" for s in scores],
+            textposition="middle right",
+            showlegend=False,
+        )
+    )
+    fig.update_layout(
+        title="موضوع کے لحاظ سے مہارت (لالی پاپ چارٹ)" if lang == "ur" else "Topic Mastery Milestones (Lollipop Chart)",
+        xaxis=dict(range=[0, 114], title="Mastery (%)"),
+        yaxis=dict(autorange="reversed"),
+        height=max(280, 48 * len(labels) + 90),
+        margin=dict(l=20, r=30, t=50, b=40),
+        plot_bgcolor="#FFFFFF",
+    )
+    return fig
+
+
+def build_improvement_chart_variant(
+    attempts: list[dict[str, Any]],
+    chart_type: str = "area",
+    lang: str = "en",
+) -> go.Figure:
+    """Render Student Performance & Improvement in multiple styles: area, bar, moving_avg."""
+    ordered = [a for a in reversed(attempts) if float(a.get("objective_possible", 0)) > 0]
+    x_vals = [f"#{i + 1} ({a['assessment_type']})" for i, a in enumerate(ordered)]
+    y_vals = [float(a["objective_percentage"]) for a in ordered]
+    colors = ["#D99B52" if a.get("assessment_type") == "test" else "#4F8A8B" for a in ordered]
+    symbols = ["star" if a.get("assessment_type") == "test" else "circle" for a in ordered]
+
+    if chart_type == "bar":
+        fig = go.Figure(
+            go.Bar(
+                x=x_vals,
+                y=y_vals,
+                marker_color=colors,
+                text=[f"{v:.0f}%" for v in y_vals],
+                textposition="outside",
+            )
+        )
+        fig.update_layout(
+            title="جائزہ اسکور (بار چارٹ)" if lang == "ur" else "Assessment Performance (Bar Chart)",
+            yaxis=dict(range=[0, 114], title="%"),
+            xaxis=dict(title="Attempt Timeline" if lang == "en" else "جائزوں کی ترتیب"),
+            height=330,
+            margin=dict(l=20, r=20, t=55, b=45),
+            plot_bgcolor="#FFFFFF",
+        )
+        return fig
+
+    if chart_type == "moving_avg":
+        avg_vals = [
+            round(sum(y_vals[max(0, i - 2) : i + 1]) / len(y_vals[max(0, i - 2) : i + 1]), 1)
+            for i in range(len(y_vals))
+        ]
+        fig = go.Figure()
+        fig.add_trace(
+            go.Scatter(
+                x=x_vals,
+                y=y_vals,
+                mode="markers+text",
+                text=[f"{v:.0f}%" for v in y_vals],
+                textposition="top center",
+                marker=dict(size=12, color=colors, symbol=symbols, line=dict(width=1.5, color="#FFFFFF")),
+                name="Attempt Score",
+            )
+        )
+        fig.add_trace(
+            go.Scatter(
+                x=x_vals,
+                y=avg_vals,
+                mode="lines",
+                line=dict(color="#52A475", width=3, dash="dash"),
+                name="3-Attempt Trend",
+            )
+        )
+        fig.update_layout(
+            title="کارکردگی اور اوسط رجحان" if lang == "ur" else "Score Trajectory & Moving-Average Trend",
+            yaxis=dict(range=[0, 114], title="%"),
+            xaxis=dict(title="Attempt Timeline" if lang == "en" else "جائزوں کی ترتیب"),
+            height=330,
+            margin=dict(l=20, r=20, t=55, b=45),
+            plot_bgcolor="#FFFFFF",
+            legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1),
+        )
+        return fig
+
+    # Default: smooth Area & Line Trend
+    fig = go.Figure()
+    fig.add_trace(
+        go.Scatter(
+            x=x_vals,
+            y=y_vals,
+            mode="lines+markers+text",
+            fill="tozeroy",
+            fillcolor="rgba(79, 138, 139, 0.16)",
+            text=[f"{v:.0f}%" for v in y_vals],
+            textposition="top center",
+            line=dict(color="#4F8A8B", width=3),
+            marker=dict(size=12, color=colors, symbol=symbols, line=dict(width=1.5, color="#FFFFFF")),
+            name="Score (%)",
+        )
+    )
+    fig.update_layout(
+        title=(
+            "طالب علم کی کارکردگی اور بہتری کا گراف (⭐ = اچانک ٹیسٹ)"
+            if lang == "ur"
+            else "Student Performance & Improvement Graph (⭐ = AI Surprise Test)"
+        ),
+        yaxis=dict(range=[0, 114], title="%"),
+        xaxis=dict(title="Attempt Timeline" if lang == "en" else "جائزوں کی ترتیب"),
+        height=330,
+        margin=dict(l=20, r=20, t=55, b=45),
+        plot_bgcolor="#FFFFFF",
+        showlegend=False,
+    )
+    return fig
