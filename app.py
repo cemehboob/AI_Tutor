@@ -518,10 +518,22 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
         user_timers: dict[str, dict] = st.session_state.setdefault("user_study_timers", {})
         u_timer = user_timers.get(session.user_id)
         if not u_timer or u_timer.get("active_date") != user_local_date:
+            new_sid = str(uuid.uuid4())
+            # Fetch prior study seconds ONCE when the local-day timer starts (never changes mid-session)
+            try:
+                fetched_prior = repo.get_today_study_seconds(
+                    session.user_id,
+                    exclude_session_id=new_sid,
+                    since_utc_iso=day_start_utc_iso,
+                )
+            except Exception:
+                fetched_prior = 0
             u_timer = {
-                "session_id": str(uuid.uuid4()),
+                "session_id": new_sid,
                 "active_date": user_local_date,
                 "start_ms": int(time.time() * 1000),
+                "prior_seconds": int(fetched_prior),
+                "last_synced_s": 0.0,
             }
             user_timers[session.user_id] = u_timer
             st.session_state["surprise_prompt_dismissed"] = False
@@ -534,22 +546,31 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
 
         active_sid = u_timer["session_id"]
         start_ms = int(u_timer["start_ms"])
-        current_elapsed_sec = max(0, int((time.time() * 1000 - start_ms) / 1000))
+        now_s = time.time()
+        current_elapsed_sec = max(0, int((now_s * 1000 - start_ms) / 1000))
 
-        # Persist current session elapsed time on every interaction so logout/refresh never loses study time
-        if current_elapsed_sec > 0:
-            repo.upsert_study_session(session.user_id, active_sid, current_elapsed_sec)
+        # Persist current session elapsed time every 30s (plus immediately on logout) to avoid DB lag on every click
+        if current_elapsed_sec > 0 and (now_s - float(u_timer.get("last_synced_s", 0.0))) >= 30.0:
+            try:
+                repo.upsert_study_session(session.user_id, active_sid, current_elapsed_sec)
+                u_timer["last_synced_s"] = now_s
+            except Exception:
+                pass
 
-        prior_today_seconds = repo.get_today_study_seconds(
-            session.user_id,
-            exclude_session_id=active_sid,
-            since_utc_iso=day_start_utc_iso,
-        )
-        try:
-            bundle = repo.get_profile_bundle(session.user_id, session.user_id)
-            daily_goal_minutes = int(bundle.get("preferences", {}).get("daily_study_minutes") or 30)
-        except Exception:
-            daily_goal_minutes = 30
+        prior_today_seconds = int(u_timer.get("prior_seconds", 0))
+
+        # Cache daily study goal minutes in session (60s TTL) instead of 3 DB queries per click
+        goal_cache_key = f"_cached_goal_min_{session.user_id}"
+        cached_goal = st.session_state.get(goal_cache_key)
+        if cached_goal and (now_s - float(cached_goal.get("ts", 0.0))) < 60.0:
+            daily_goal_minutes = int(cached_goal.get("val", 30))
+        else:
+            try:
+                bundle = repo.get_profile_bundle(session.user_id, session.user_id)
+                daily_goal_minutes = int(bundle.get("preferences", {}).get("daily_study_minutes") or 30)
+            except Exception:
+                daily_goal_minutes = 30
+            st.session_state[goal_cache_key] = {"ts": now_s, "val": daily_goal_minutes}
     else:
         start_ms = int(st.session_state.get("session_start_epoch_ms", int(time.time() * 1000)))
 
@@ -671,12 +692,33 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
                 st.session_state["current_page"] = "surprise_test"
                 st.rerun()
 
-    # Supportive, non-punitive Surprise Test assignment & expiry reminders (student-only)
-    if session and session.role == "student" and len(surp_list) >= 1 and page not in ("welcome", "reset_password", "onboarding", "admin", "surprise_test"):
-        surp_svc = ctx["surprise_service"]
-        reminders = surp_svc.get_active_reminders(session.user_id)
-        if reminders and not st.session_state.get("surprise_reminder_dismissed", False):
-            top_rem = reminders[0]
+    # Supportive, non-punitive Surprise Test assignment & expiry reminders (computed locally from cached list — 0 extra DB calls)
+    if (
+        session
+        and session.role == "student"
+        and pending_cnt > 0
+        and page not in ("welcome", "reset_password", "onboarding", "admin", "surprise_test")
+        and not st.session_state.get("surprise_reminder_dismissed", False)
+    ):
+        now_utc = datetime.now(timezone.utc)
+        top_rem = None
+        for a in surp_list:
+            if a.get("status") != "pending":
+                continue
+            exp_dt = SurpriseTestService._parse_utc(a.get("expires_at"))
+            asg_dt = SurpriseTestService._parse_utc(a.get("assigned_at"))
+            if not exp_dt or not asg_dt or exp_dt <= now_utc:
+                continue
+            hours_left = (exp_dt - now_utc).total_seconds() / 3600.0
+            hours_since = (now_utc - asg_dt).total_seconds() / 3600.0
+            kind = "final_reminder" if hours_left <= 6 else ("first_reminder" if hours_since >= 24 else "new_assignment")
+            top_rem = {
+                "subject_id": a["subject_id"],
+                "kind": kind,
+                "remaining_text": SurpriseTestService.format_remaining_time(a.get("expires_at"), now_utc),
+            }
+            break
+        if top_rem:
             if top_rem["kind"] == "final_reminder":
                 st.info(
                     f"⏰ **Reminder:** Your AI Surprise Test ({top_rem['subject_id'].upper()}) closes in **{top_rem['remaining_text']}**. Complete it whenever you have a few quiet minutes!"

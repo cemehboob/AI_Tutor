@@ -230,11 +230,15 @@ class SupabaseRepository:
     def get_profile_bundle(self, actor_user_id: str, target_user_id: str) -> dict[str, Any]:
         if actor_user_id != target_user_id:
             raise AuthorizationError("Cross-user profile access is prohibited.")
+        if not hasattr(self, "_req_profile_cache"):
+            self._req_profile_cache: dict[str, dict[str, Any]] = {}
+        if target_user_id in self._req_profile_cache:
+            return self._req_profile_cache[target_user_id]
         c = self._client()
         p = (c.table("profiles").select("*").eq("id", target_user_id).maybe_single().execute().data) or {}
         sp = (c.table("student_profiles").select("*").eq("user_id", target_user_id).maybe_single().execute().data) or {}
         lp = (c.table("learning_preferences").select("*").eq("user_id", target_user_id).maybe_single().execute().data) or {}
-        return {
+        bundle = {
             "profile": p,
             "student_profile": sp,
             "preferences": {
@@ -242,6 +246,8 @@ class SupabaseRepository:
                 "subjects_of_interest": lp.get("subjects_of_interest") or [],
             },
         }
+        self._req_profile_cache[target_user_id] = bundle
+        return bundle
 
     def update_profile_and_onboarding(
         self, actor_user_id: str, target_user_id: str, data: dict[str, Any]
@@ -1562,12 +1568,17 @@ class SupabaseRepository:
             "quiet_hours": {},
         }
 
+    _surprise_cfg_cache: dict[str, Any] = {"ts": 0.0, "data": None}
+
     def get_surprise_test_config(self) -> dict[str, Any]:
+        now_ts = time.time()
+        if self._surprise_cfg_cache.get("data") is not None and (now_ts - float(self._surprise_cfg_cache.get("ts", 0.0))) < 60.0:
+            return dict(self._surprise_cfg_cache["data"])
         try:
             c = self._client()
             row = c.table("surprise_test_config").select("*").eq("id", "default").maybe_single().execute().data
             if row:
-                return {
+                cfg = {
                     "id": row.get("id", "default"),
                     "enabled": bool(row.get("enabled", True)),
                     "eligible_age_ranges": row.get("eligible_age_ranges_json") or ["6-9", "10-13", "14-17", "18-24", "25+"],
@@ -1590,6 +1601,9 @@ class SupabaseRepository:
                     "updated_by": row.get("updated_by"),
                     "updated_at": row.get("updated_at"),
                 }
+                self._surprise_cfg_cache["ts"] = now_ts
+                self._surprise_cfg_cache["data"] = cfg
+                return dict(cfg)
         except Exception:
             pass
         return self._default_surprise_config()
@@ -1626,6 +1640,7 @@ class SupabaseRepository:
         }
         c = self._client()
         c.table("surprise_test_config").upsert(payload).execute()
+        self._surprise_cfg_cache["ts"] = 0.0
         self.log_app_audit(actor_user_id, "update_surprise_test_config", "surprise_test_config", "allowed", updates)
         return self.get_surprise_test_config()
 

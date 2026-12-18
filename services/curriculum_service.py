@@ -12,16 +12,25 @@ from curriculum.validator import SEED_DIR, load_subjects_catalog
 from database.repository import LocalSQLiteRepository
 
 
+_SEED_CACHE: dict[str, tuple[dict[str, Any], dict[str, dict[str, Any]], list[dict[str, Any]]]] = {}
+
+
 class CurriculumService:
     """Provides published curriculum to learners and full workflow access to admins."""
 
     def __init__(self, repo: LocalSQLiteRepository | None = None, seed_dir: Path = SEED_DIR):
         self.repo = repo
         self.seed_dir = seed_dir
-        self._catalog = load_subjects_catalog(seed_dir)
-        self._base_subject_data: dict[str, dict[str, Any]] = {}
-        self._diagnostic_bank: list[dict[str, Any]] = []
-        self._load_seed_files()
+        cache_key = str(seed_dir.resolve())
+        cached = _SEED_CACHE.get(cache_key)
+        if cached is not None:
+            self._catalog, self._base_subject_data, self._diagnostic_bank = cached
+        else:
+            self._catalog = load_subjects_catalog(seed_dir)
+            self._base_subject_data: dict[str, dict[str, Any]] = {}
+            self._diagnostic_bank: list[dict[str, Any]] = []
+            self._load_seed_files()
+            _SEED_CACHE[cache_key] = (self._catalog, self._base_subject_data, self._diagnostic_bank)
 
     def _load_seed_files(self) -> None:
         for subj in self._catalog.get("subjects", []):
