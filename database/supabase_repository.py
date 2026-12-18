@@ -579,13 +579,19 @@ class SupabaseRepository:
         notes: str = "",
     ) -> None:
         c = self._client()
+        safe_source_id: str | None = None
+        if source_id:
+            try:
+                safe_source_id = str(uuid.UUID(str(source_id)))
+            except ValueError:
+                safe_source_id = None
         c.table("mastery_evidence").insert(
             {
                 "id": str(uuid.uuid4()),
                 "user_id": actor_user_id,
                 "topic_id": topic_id,
                 "source_type": source_type,
-                "source_id": source_id,
+                "source_id": safe_source_id,
                 "difficulty": difficulty,
                 "score_ratio": max(0.0, min(1.0, float(score_ratio))),
                 "weight": float(weight),

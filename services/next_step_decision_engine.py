@@ -418,6 +418,7 @@ class NextStepDecisionEngine:
         strengths: list[str] | None = None,
         recommendation_id: str | None = None,
         use_ai_next: bool = False,
+        record_mastery: bool = True,
     ) -> dict[str, Any]:
         """Idempotently evaluate a completed activity, update mastery, and trigger the next recommendation."""
         policy = self.policy_service.get_policy()
@@ -473,25 +474,27 @@ class NextStepDecisionEngine:
                 pass
 
         # Update MasteryService using application-controlled rules (never overrides single-attempt guard)
-        if pct is not None:
-            src = "quiz" if "quiz" in activity_type or "assessment" in activity_type or "mastery" in activity_type else "practice"
-            self.mastery.record_evidence_and_recompute(
-                actor_user_id=actor_user_id,
-                topic_id=topic_id,
-                source_type=src,
-                source_id=event_id,
-                score_ratio=pct / 100.0,
-                notes=f"AI-Led {activity_type} evaluation",
-            )
-        else:
-            self.mastery.record_evidence_and_recompute(
-                actor_user_id=actor_user_id,
-                topic_id=topic_id,
-                source_type="lesson",
-                source_id=event_id,
-                score_ratio=0.75,
-                notes=f"AI-Led {activity_type} completion",
-            )
+        if record_mastery:
+            comp_uuid = comp_record.get("id")
+            if pct is not None:
+                src = "quiz" if "quiz" in activity_type or "assessment" in activity_type or "mastery" in activity_type else "practice"
+                self.mastery.record_evidence_and_recompute(
+                    actor_user_id=actor_user_id,
+                    topic_id=topic_id,
+                    source_type=src,
+                    source_id=comp_uuid,
+                    score_ratio=pct / 100.0,
+                    notes=f"AI-Led {activity_type} evaluation",
+                )
+            else:
+                self.mastery.record_evidence_and_recompute(
+                    actor_user_id=actor_user_id,
+                    topic_id=topic_id,
+                    source_type="lesson",
+                    source_id=comp_uuid,
+                    score_ratio=0.75,
+                    notes=f"AI-Led {activity_type} completion",
+                )
 
         # Trigger Next-Step Decision Engine for the next activity
         next_rec = self.get_or_generate_recommendation(

@@ -302,6 +302,7 @@ def render_assessments_page(ctx: dict) -> None:
                         mistakes=mistakes,
                         recommendation_id=rec_id,
                         use_ai_next=False,
+                        record_mastery=False,
                     )
                     if rec_id:
                         st.session_state.pop("active_ai_led_recommendation", None)
