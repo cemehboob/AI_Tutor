@@ -374,7 +374,7 @@ def render_math_solver_frame(settings: AppSettings, lang: str = "en") -> None:
                     st.session_state["math_solver_last_solution"] = solve_math_question(ex_full)
                     st.rerun()
 
-        # Validate & Solve button aligned right
+        # Validate & Solve button + Back to Top button directly underneath (aligned right)
         _, btn_col = st.columns([2.4, 1.2])
         solve_clicked = btn_col.button(
             "✨ " + ("سوال کی تصدیق اور حل کریں" if is_ur else "Validate & Solve Question"),
@@ -382,6 +382,13 @@ def render_math_solver_frame(settings: AppSettings, lang: str = "en") -> None:
             use_container_width=True,
             key="msolver_solve_btn",
         )
+        if btn_col.button(
+            "⬆️ " + ("اوپر جائیں" if is_ur else "Back to Top"),
+            use_container_width=True,
+            key="msolver_back_to_top_btn",
+        ):
+            st.session_state["scroll_to_page_top"] = True
+            st.rerun()
 
         if solve_clicked or "math_solver_last_solution" not in st.session_state:
             st.session_state["math_solver_last_solution"] = solve_math_question(question_text)
@@ -405,3 +412,27 @@ def render_math_solver_frame(settings: AppSettings, lang: str = "en") -> None:
         # Interactive Simulation
         if sol.sim_type != "none":
             _render_interactive_simulation(sol, lang=lang)
+
+        # Bottom Back to Top button below the solution & simulation
+        _, btm_col = st.columns([2.4, 1.2])
+        if btm_col.button(
+            "⬆️ " + ("اوپر جائیں" if is_ur else "Back to Top"),
+            use_container_width=True,
+            key="msolver_bottom_top_btn",
+        ):
+            st.session_state["scroll_to_page_top"] = True
+            st.rerun()
+
+    if st.session_state.pop("scroll_to_page_top", False):
+        components.html(
+            """
+            <script>
+                try {
+                    const mainEl = window.parent.document.querySelector('section[data-testid="stMain"]');
+                    if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.parent.scrollTo({ top: 0, behavior: 'smooth' });
+                } catch (e) {}
+            </script>
+            """,
+            height=0,
+        )

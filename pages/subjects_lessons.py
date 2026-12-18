@@ -652,3 +652,23 @@ def render_subjects_lessons(ctx: dict) -> None:
     if selected_sid == "math":
         st.divider()
         render_math_solver_frame(settings=ctx["settings"], lang=lang)
+    else:
+        _, top_col = st.columns([2.6, 1.0])
+        if top_col.button("⬆️ " + ("اوپر جائیں" if lang == "ur" else "Back to Top"), key="lesson_bottom_top_btn", use_container_width=True):
+            st.session_state["scroll_to_lesson_top"] = True
+            st.rerun()
+        if st.session_state.pop("scroll_to_lesson_top", False):
+            import streamlit.components.v1 as components
+
+            components.html(
+                """
+                <script>
+                    try {
+                        const mainEl = window.parent.document.querySelector('section[data-testid="stMain"]');
+                        if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+                        window.parent.scrollTo({ top: 0, behavior: 'smooth' });
+                    } catch (e) {}
+                </script>
+                """,
+                height=0,
+            )
