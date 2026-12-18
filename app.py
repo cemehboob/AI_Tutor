@@ -776,21 +776,47 @@ def _render_floating_help_tutor_widget(ctx: dict) -> None:
         """
     )
 
+    import inspect
+
+    popover_params = inspect.signature(st.popover).parameters
+    supports_popover_state = "key" in popover_params and "on_change" in popover_params
+
+    def _minimize_help_tutor_popover() -> None:
+        st.session_state["help_tutor_popover_open"] = False
+
     trigger_label = "ٹیوٹر ✨  \nٹیوٹر سے پوچھیں" if is_ur else "Tutor ✨  \nAsk Tutor"
-    with st.popover(trigger_label, use_container_width=False):
-        h_title, h_full, h_clear = st.columns([2.2, 0.8, 0.7], vertical_alignment="center")
+    popover_kwargs: dict = {"use_container_width": False}
+    if supports_popover_state:
+        popover_kwargs["key"] = "help_tutor_popover_open"
+        popover_kwargs["on_change"] = "rerun"
+
+    with st.popover(trigger_label, **popover_kwargs):
+        h_title, h_full, h_clear, h_min = st.columns([2.05, 0.65, 0.65, 0.65], vertical_alignment="center")
         with h_title:
             st.markdown(
                 f"**💬 {'ٹیوٹر (ایپ مدد)' if is_ur else 'Tutor — App Help'}**"
             )
         with h_full:
             if st.button("⛶", key="pop_help_fullscreen", help="Open full screen" if not is_ur else "مکمل اسکرین"):
+                st.session_state["help_tutor_popover_open"] = False
                 st.session_state["help_tutor_return_page"] = current_page
                 st.session_state["current_page"] = "help_tutor"
                 st.rerun()
         with h_clear:
             if st.button("🗑️", key="pop_help_clear", help="Clear chat" if not is_ur else "چیٹ صاف کریں"):
                 st.session_state["help_tutor_messages"] = []
+                st.rerun()
+        with h_min:
+            min_help = "کم سے کم کریں (بند کریں)" if is_ur else "Minimize chat"
+            if supports_popover_state:
+                st.button(
+                    "—",
+                    key="pop_help_minimize",
+                    help=min_help,
+                    on_click=_minimize_help_tutor_popover,
+                )
+            elif st.button("—", key="pop_help_minimize", help=min_help):
+                st.session_state["help_tutor_popover_open"] = False
                 st.rerun()
 
         doc_index = _get_cached_doc_index()
