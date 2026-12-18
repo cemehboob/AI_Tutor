@@ -141,21 +141,34 @@ def render_admin_panel(ctx: dict) -> None:
                 step=1,
                 key="admin_nightly_q_per_subj",
             )
-            if new_mode != current_mode or int(new_q_per_subj) != cur_q_per_subj:
+            cur_email_en = bool(job_cfg.get("email_approval_enabled", False))
+            new_email_en = st.checkbox(
+                "📧 Enable Email to Admin for Approval of Generated Quizzes & Practice Tests",
+                value=cur_email_en,
+                key="admin_nightly_email_approval_toggle",
+                help="When enabled, an email with all pending questions, options, answers, and a one-click Approve link is sent to ADMIN_NOTIFICATION_EMAIL after generation.",
+            )
+            if (
+                new_mode != current_mode
+                or int(new_q_per_subj) != cur_q_per_subj
+                or new_email_en != cur_email_en
+            ):
                 repo.update_nightly_job_config(
                     session.user_id,
                     session.role,
                     mode=new_mode,
                     questions_per_subject=int(new_q_per_subj),
+                    email_approval_enabled=new_email_en,
                 )
-                st.success(f"Generator settings updated (mode='{new_mode}', target={int(new_q_per_subj)}/subject).")
+                st.success(
+                    f"Generator settings updated (mode='{new_mode}', target={int(new_q_per_subj)}/subject, "
+                    f"approval email={'Enabled' if new_email_en else 'Disabled'})."
+                )
                 st.rerun()
             st.caption(f"Last Run: `{job_cfg.get('last_run_at') or 'Never'}`")
 
         with col_j2:
             if st.button("▶️ Run Generator Now (Manual)", type="primary", use_container_width=True):
-                from services.admin_email_approval_service import send_approval_email
-
                 gen = QuizGeneratorService(
                     repo=repo,
                     curriculum_service=curriculum,
@@ -165,8 +178,15 @@ def render_admin_panel(ctx: dict) -> None:
                     session.user_id, session.role, trigger_mode="manual", force_new_topics=True
                 )
                 in_rev_batches = [b for b in res.get("batches", []) if b.get("status") == "in_review"]
-                if in_rev_batches:
+                if in_rev_batches and cur_email_en:
+                    from services.admin_email_approval_service import send_approval_email
+
                     res["email_status"] = send_approval_email(ctx["settings"], in_rev_batches)
+                elif in_rev_batches and not cur_email_en:
+                    res["email_status"] = {
+                        "sent": False,
+                        "reason": "Admin approval email is currently disabled (enable the checkbox on the left to send automatically).",
+                    }
                 st.session_state["last_gen_job_summary"] = res
                 st.rerun()
 

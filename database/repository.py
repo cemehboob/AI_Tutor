@@ -1419,8 +1419,16 @@ class LocalSQLiteRepository:
         with self._connect() as conn:
             row = conn.execute("SELECT value_json FROM system_config WHERE key = 'nightly_quiz_job'").fetchone()
         if not row:
-            return {"mode": "automatic", "run_hour_utc": 0, "questions_per_subject": 2, "last_run_at": None}
-        return json.loads(row["value_json"])
+            return {
+                "mode": "automatic",
+                "run_hour_utc": 0,
+                "questions_per_subject": 2,
+                "email_approval_enabled": False,
+                "last_run_at": None,
+            }
+        data = json.loads(row["value_json"])
+        data.setdefault("email_approval_enabled", False)
+        return data
 
     def update_nightly_job_config(
         self,
@@ -1429,6 +1437,7 @@ class LocalSQLiteRepository:
         mode: str,
         last_run_at: str | None = None,
         questions_per_subject: int | None = None,
+        email_approval_enabled: bool | None = None,
     ) -> dict[str, Any]:
         self._require_admin(actor_role, actor_user_id or "system", "update_nightly_job_config", "nightly_quiz_job")
         if mode not in ("automatic", "manual"):
@@ -1441,6 +1450,11 @@ class LocalSQLiteRepository:
                 max(1, min(10, int(questions_per_subject)))
                 if questions_per_subject is not None
                 else int(current.get("questions_per_subject", 2))
+            ),
+            "email_approval_enabled": (
+                bool(email_approval_enabled)
+                if email_approval_enabled is not None
+                else bool(current.get("email_approval_enabled", False))
             ),
             "last_run_at": last_run_at if last_run_at is not None else current.get("last_run_at"),
         }

@@ -916,13 +916,22 @@ class SupabaseRepository:
             return 0
 
     # --- Curriculum & Admin Governance ---
+    _curriculum_overrides_cache: dict[str, Any] = {"ts": 0.0, "data": {}}
+
     def list_curriculum_overrides(self) -> dict[str, dict[str, Any]]:
+        import time as _t
+
+        now_ts = _t.time()
+        # Cache overrides for 60 seconds to avoid a heavy Supabase JSONB fetch on every UI click
+        if now_ts - float(self._curriculum_overrides_cache.get("ts", 0.0)) < 60.0:
+            return dict(self._curriculum_overrides_cache.get("data") or {})
         try:
             c = self._client()
             rows = (
                 c.table("curriculum_versions")
                 .select("topic_id, version_number, status, snapshot_json")
                 .order("version_number", desc=True)
+                .limit(100)
                 .execute()
                 .data
             ) or []
@@ -936,7 +945,9 @@ class SupabaseRepository:
                         "status": r.get("status", snap.get("status", "published")),
                         "curriculum_version": int(r.get("version_number", snap.get("curriculum_version", 1))),
                     }
-            return overrides
+            self._curriculum_overrides_cache["ts"] = now_ts
+            self._curriculum_overrides_cache["data"] = overrides
+            return dict(overrides)
         except Exception:
             return {}
 
@@ -1068,6 +1079,8 @@ class SupabaseRepository:
             "allowed",
             {"status": status, "version": next_ver, "summary": change_summary},
         )
+        # Invalidate cached overrides so the edit is reflected immediately
+        self._curriculum_overrides_cache["ts"] = 0.0
         return updated
 
     def list_curriculum_audit_logs(self, actor_user_id: str, actor_role: str, limit: int = 30) -> list[dict[str, Any]]:
@@ -1206,10 +1219,18 @@ class SupabaseRepository:
             c = self._client()
             row = c.table("system_config").select("value_json").eq("key", "nightly_quiz_job").maybe_single().execute().data
             if row and row.get("value_json"):
-                return row["value_json"]
+                data = dict(row["value_json"])
+                data.setdefault("email_approval_enabled", False)
+                return data
         except Exception:
             pass
-        return {"mode": "automatic", "run_hour_utc": 0, "questions_per_subject": 2, "last_run_at": None}
+        return {
+            "mode": "automatic",
+            "run_hour_utc": 0,
+            "questions_per_subject": 2,
+            "email_approval_enabled": False,
+            "last_run_at": None,
+        }
 
     def update_nightly_job_config(
         self,
@@ -1218,6 +1239,7 @@ class SupabaseRepository:
         mode: str,
         last_run_at: str | None = None,
         questions_per_subject: int | None = None,
+        email_approval_enabled: bool | None = None,
     ) -> dict[str, Any]:
         if actor_role != "admin":
             raise AuthorizationError("Administrator role is required.")
@@ -1229,6 +1251,11 @@ class SupabaseRepository:
                 max(1, min(10, int(questions_per_subject)))
                 if questions_per_subject is not None
                 else int(current.get("questions_per_subject", 2))
+            ),
+            "email_approval_enabled": (
+                bool(email_approval_enabled)
+                if email_approval_enabled is not None
+                else bool(current.get("email_approval_enabled", False))
             ),
             "last_run_at": last_run_at if last_run_at is not None else current.get("last_run_at"),
         }

@@ -227,11 +227,11 @@ def send_approval_email(settings: AppSettings, batches: list[dict[str, Any]]) ->
 
     try:
         if int(settings.smtp_port) == 465:
-            with smtplib.SMTP_SSL(settings.smtp_host, int(settings.smtp_port), timeout=15) as server:
+            with smtplib.SMTP_SSL(settings.smtp_host, int(settings.smtp_port), timeout=6) as server:
                 server.login(settings.smtp_username, settings.smtp_password)
                 server.sendmail(msg["From"], [settings.admin_notification_email], msg.as_string())
         else:
-            with smtplib.SMTP(settings.smtp_host, int(settings.smtp_port), timeout=15) as server:
+            with smtplib.SMTP(settings.smtp_host, int(settings.smtp_port), timeout=6) as server:
                 server.ehlo()
                 server.starttls()
                 server.login(settings.smtp_username, settings.smtp_password)

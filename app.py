@@ -190,13 +190,19 @@ def _build_services() -> dict:
     plan_svc = LearningPlanService(repo=repo, curriculum_service=curriculum)
     progress_svc = ProgressService(repo=repo, curriculum_service=curriculum)
 
-    # Apply any admin-updated free-tier model IDs / priorities from DB when authenticated
+    # Apply any admin-updated free-tier model IDs / priorities from DB (cached 60s in session to keep UI fast)
     groq_model = settings.groq_model
     gemini_model = settings.gemini_model
     priority = settings.ai_provider_priority
     if session:
         try:
-            db_cfgs = repo.get_provider_configs()
+            now_s = time.time()
+            cached_pcfg = st.session_state.get("_cached_provider_cfgs")
+            if cached_pcfg and (now_s - float(cached_pcfg.get("ts", 0))) < 60.0:
+                db_cfgs = cached_pcfg.get("data") or []
+            else:
+                db_cfgs = repo.get_provider_configs()
+                st.session_state["_cached_provider_cfgs"] = {"ts": now_s, "data": db_cfgs}
             if db_cfgs:
                 cfg_map = {c["provider_name"]: c for c in db_cfgs}
                 if "groq" in cfg_map and cfg_map["groq"].get("free_model_id"):
@@ -244,8 +250,20 @@ def _build_services() -> dict:
     surprise_assignments: list[dict] = []
     if session and session.role == "student":
         try:
-            surprise_svc.evaluate_and_maybe_assign(session.user_id)
-            surprise_assignments = repo.list_surprise_assignments(session.user_id)
+            now_s = time.time()
+            cache_key = f"_cached_surp_{session.user_id}"
+            cached_surp = st.session_state.get(cache_key)
+            cur_page = st.session_state.get("current_page", "dashboard")
+            # Refresh immediately on Surprise Test / Profile pages or every 60s elsewhere
+            if cached_surp and cur_page not in ("surprise_test", "onboarding") and (now_s - float(cached_surp.get("ts", 0))) < 60.0:
+                surprise_assignments = cached_surp.get("data") or []
+            else:
+                last_eval = float(st.session_state.get(f"_last_surp_eval_{session.user_id}", 0.0))
+                if (now_s - last_eval) >= 60.0:
+                    surprise_svc.evaluate_and_maybe_assign(session.user_id)
+                    st.session_state[f"_last_surp_eval_{session.user_id}"] = now_s
+                surprise_assignments = repo.list_surprise_assignments(session.user_id)
+                st.session_state[cache_key] = {"ts": now_s, "data": surprise_assignments}
         except Exception:
             surprise_assignments = []
 
