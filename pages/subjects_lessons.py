@@ -83,9 +83,27 @@ def render_subjects_lessons(ctx: dict) -> None:
         for s in subjects
     }
 
+    # Apply any deferred Prev/Next/Post-Completion navigation BEFORE selectboxes are instantiated
+    nav_sid = st.session_state.pop("_lesson_nav_target_sid", None)
+    nav_cid = st.session_state.pop("_lesson_nav_target_cid", None)
+    nav_tid = st.session_state.pop("_lesson_nav_target_tid", None)
+    if nav_sid:
+        st.session_state["selected_subject_id"] = nav_sid
+        st.session_state["lesson_subject_select"] = nav_sid
+    if nav_cid:
+        st.session_state["selected_chapter_id"] = nav_cid
+        st.session_state["lesson_chapter_select"] = nav_cid
+    if nav_tid:
+        st.session_state["selected_topic_id"] = nav_tid
+        st.session_state["lesson_topic_select"] = nav_tid
+
+    # Ensure widget state stays synchronized with selected_subject_id / selected_chapter_id / selected_topic_id
     current_sid = st.session_state.get("selected_subject_id")
     if current_sid not in subj_ids:
         current_sid = subj_ids[0]
+        st.session_state["selected_subject_id"] = current_sid
+    if st.session_state.get("lesson_subject_select") not in subj_ids:
+        st.session_state["lesson_subject_select"] = current_sid
 
     # --- Cascading Searchable Dropdowns: 1. Subject -> 2. Chapter -> 3. Topic ---
     col_s, col_c, col_t = st.columns([1.15, 1.25, 1.4])
@@ -137,6 +155,9 @@ def render_subjects_lessons(ctx: dict) -> None:
     current_cid = st.session_state.get("selected_chapter_id")
     if current_cid not in chapter_ids:
         current_cid = chapter_ids[0]
+        st.session_state["selected_chapter_id"] = current_cid
+    if st.session_state.get("lesson_chapter_select") not in chapter_ids:
+        st.session_state["lesson_chapter_select"] = current_cid
 
     with col_c:
         selected_cid = st.selectbox(
@@ -162,6 +183,9 @@ def render_subjects_lessons(ctx: dict) -> None:
     current_tid = st.session_state.get("selected_topic_id")
     if current_tid not in topic_ids:
         current_tid = topic_ids[0]
+        st.session_state["selected_topic_id"] = current_tid
+    if st.session_state.get("lesson_topic_select") not in topic_ids:
+        st.session_state["lesson_topic_select"] = current_tid
 
     with col_t:
         selected_tid = st.selectbox(
@@ -295,14 +319,13 @@ def render_subjects_lessons(ctx: dict) -> None:
                 explicit_complete=True,
             )
             if ev.verdict == "genuine_effort":
-                repo.update_plan_activity_status(session.user_id, active_plan_act["id"], "completed")
-                try:
-                    repo.remove_bookmark(session.user_id, topic["id"])
-                except Exception:
-                    pass
-                st.session_state.pop("tracked_lesson_effort", None)
-                st.session_state.pop(f"effort_warn_{active_plan_act['id']}", None)
-                st.toast("✅ Lesson completed & bookmark cleared!" if lang == "en" else "✅ سبق مکمل ہو گیا اور بک مارک ہٹا دیا گیا!")
+                st.session_state["_lesson_quiz_prompt"] = {
+                    "subject_id": selected_sid,
+                    "chapter_id": selected_cid,
+                    "topic_id": topic["id"],
+                    "topic_title": pick_lang(topic, "title", c_lang),
+                    "plan_activity_id": active_plan_act["id"],
+                }
                 st.rerun()
             else:
                 st.session_state[f"effort_warn_{active_plan_act['id']}"] = elapsed_now
@@ -320,14 +343,13 @@ def render_subjects_lessons(ctx: dict) -> None:
                 key=f"force_complete_{active_plan_act['id']}",
                 use_container_width=True,
             ):
-                repo.update_plan_activity_status(session.user_id, active_plan_act["id"], "completed")
-                try:
-                    repo.remove_bookmark(session.user_id, topic["id"])
-                except Exception:
-                    pass
-                st.session_state.pop("tracked_lesson_effort", None)
-                st.session_state.pop(f"effort_warn_{active_plan_act['id']}", None)
-                st.toast("✅ Marked as Completed & bookmark cleared!" if lang == "en" else "✅ مکمل نشان زد کر دیا گیا اور بک مارک ہٹا دیا گیا!")
+                st.session_state["_lesson_quiz_prompt"] = {
+                    "subject_id": selected_sid,
+                    "chapter_id": selected_cid,
+                    "topic_id": topic["id"],
+                    "topic_title": pick_lang(topic, "title", c_lang),
+                    "plan_activity_id": active_plan_act["id"],
+                }
                 st.rerun()
 
     # Smart Bookmark Prompt: if lesson is bookmarked and completion is unclear, ask user whether to Keep or Clear
@@ -401,12 +423,136 @@ def render_subjects_lessons(ctx: dict) -> None:
                 st.toast("Lesson bookmarked!" if lang == "en" else "سبق محفوظ کر لیا گیا!")
             st.rerun()
 
-    if b4.button("← Prev", disabled=(topic_idx == 0), use_container_width=True):
-        st.session_state["selected_topic_id"] = topic_ids[topic_idx - 1]
-        st.rerun()
-    if b5.button("Next →", disabled=(topic_idx >= len(topic_ids) - 1), use_container_width=True):
-        st.session_state["selected_topic_id"] = topic_ids[topic_idx + 1]
-        st.rerun()
+    # Compute previous and next topic across chapters of this subject
+    ch_idx = chapter_ids.index(selected_cid)
+    prev_target: tuple[str, str] | None = None
+    next_target: tuple[str, str] | None = None
+    if topic_idx > 0:
+        prev_target = (selected_cid, topic_ids[topic_idx - 1])
+    elif ch_idx > 0:
+        prev_ch = chapter_map[chapter_ids[ch_idx - 1]]
+        if prev_ch.get("topics"):
+            prev_target = (prev_ch["id"], prev_ch["topics"][-1]["id"])
+
+    if topic_idx < len(topic_ids) - 1:
+        next_target = (selected_cid, topic_ids[topic_idx + 1])
+    elif ch_idx < len(chapter_ids) - 1:
+        next_ch = chapter_map[chapter_ids[ch_idx + 1]]
+        if next_ch.get("topics"):
+            next_target = (next_ch["id"], next_ch["topics"][0]["id"])
+
+    if b4.button("← Prev", disabled=(prev_target is None), use_container_width=True):
+        if prev_target:
+            st.session_state["_lesson_nav_target_cid"] = prev_target[0]
+            st.session_state["_lesson_nav_target_tid"] = prev_target[1]
+            st.rerun()
+    if b5.button("Next →", disabled=(next_target is None and not session), use_container_width=True):
+        if session:
+            # Prompt user to take quiz/practice test for this topic, or skip & move to next task
+            st.session_state["_lesson_quiz_prompt"] = {
+                "subject_id": selected_sid,
+                "chapter_id": selected_cid,
+                "topic_id": topic["id"],
+                "topic_title": pick_lang(topic, "title", c_lang),
+                "plan_activity_id": active_plan_act["id"] if active_plan_act else None,
+                "next_cid": next_target[0] if next_target else None,
+                "next_tid": next_target[1] if next_target else None,
+            }
+            st.rerun()
+        elif next_target:
+            st.session_state["_lesson_nav_target_cid"] = next_target[0]
+            st.session_state["_lesson_nav_target_tid"] = next_target[1]
+            st.rerun()
+
+    # Post-lesson Quiz/Practice Prompt Modal Dialog
+    quiz_prompt = st.session_state.get("_lesson_quiz_prompt")
+    if session and quiz_prompt and quiz_prompt.get("topic_id") == topic["id"]:
+        @st.dialog("📝 " + ("سبق مکمل! کوئز یا مشق کریں؟" if lang == "ur" else "Lesson Complete — Take Practice / Quiz?"))
+        def _lesson_complete_prompt() -> None:
+            qp = quiz_prompt
+            st.markdown(
+                (
+                    f"آپ نے **{qp['topic_title']}** کا مطالعہ مکمل کیا۔ کیا آپ آگے بڑھنے سے پہلے اس موضوع کا مختصر کوئز / مشق کرنا چاہتے ہیں؟"
+                    if lang == "ur"
+                    else f"You finished reading **{qp['topic_title']}**. Would you like to take a quick Practice Test / Quiz on this topic before moving on?"
+                )
+            )
+            c_q1, c_q2 = st.columns([1.2, 1.3])
+            if c_q1.button(
+                "📝 " + ("کوئز / مشق شروع کریں" if lang == "ur" else "Take Practice / Quiz"),
+                key=f"dlg_take_quiz_{qp['topic_id']}",
+                type="primary",
+                use_container_width=True,
+            ):
+                if qp.get("plan_activity_id"):
+                    repo.update_plan_activity_status(session.user_id, qp["plan_activity_id"], "completed")
+                elif plan_svc:
+                    plan_svc.mark_matching_activity_completed(session.user_id, qp["subject_id"], qp["topic_id"], ("lesson", "revision"))
+                try:
+                    repo.remove_bookmark(session.user_id, qp["topic_id"])
+                except Exception:
+                    pass
+                st.session_state.pop("tracked_lesson_effort", None)
+                st.session_state.pop("_lesson_quiz_prompt", None)
+                st.session_state["selected_subject_id"] = qp["subject_id"]
+                st.session_state["selected_topic_id"] = qp["topic_id"]
+                st.session_state["current_page"] = "assessments"
+                st.rerun()
+
+            if c_q2.button(
+                "⏭️ " + ("چھوڑیں اور اگلے سبق پر جائیں" if lang == "ur" else "Skip Quiz & Move to Next Task"),
+                key=f"dlg_skip_quiz_{qp['topic_id']}",
+                use_container_width=True,
+            ):
+                if qp.get("plan_activity_id"):
+                    repo.update_plan_activity_status(session.user_id, qp["plan_activity_id"], "completed")
+                elif plan_svc:
+                    plan_svc.mark_matching_activity_completed(session.user_id, qp["subject_id"], qp["topic_id"], ("lesson", "revision"))
+                try:
+                    repo.remove_bookmark(session.user_id, qp["topic_id"])
+                except Exception:
+                    pass
+                st.session_state.pop("tracked_lesson_effort", None)
+                st.session_state.pop("_lesson_quiz_prompt", None)
+
+                # If AI-Led engine is active for student, evaluate completion and advance to next recommended task
+                moved_by_ai = False
+                if ctx.get("next_step_engine") and session.role == "student":
+                    try:
+                        active_rec = st.session_state.get("active_ai_led_recommendation") or {}
+                        rec_id = active_rec.get("id") if active_rec.get("topic_id") == qp["topic_id"] else None
+                        ev_res = ctx["next_step_engine"].complete_and_evaluate_activity(
+                            actor_user_id=session.user_id,
+                            event_id=f"lesson:{qp['topic_id']}:{int(time.time())}",
+                            subject_id=qp["subject_id"],
+                            topic_id=qp["topic_id"],
+                            activity_type="start_lesson",
+                            recommendation_id=rec_id,
+                            use_ai_next=False,
+                        )
+                        if rec_id:
+                            st.session_state.pop("active_ai_led_recommendation", None)
+                        nxt = ev_res.get("next_recommendation")
+                        if nxt and nxt.get("topic_id") and nxt["topic_id"] != qp["topic_id"]:
+                            st.session_state["active_ai_led_recommendation"] = nxt
+                            st.session_state["_lesson_nav_target_sid"] = nxt["subject_id"]
+                            if nxt.get("chapter_id"):
+                                st.session_state["_lesson_nav_target_cid"] = nxt["chapter_id"]
+                            st.session_state["_lesson_nav_target_tid"] = nxt["topic_id"]
+                            st.session_state["selected_subject_id"] = nxt["subject_id"]
+                            st.session_state["selected_topic_id"] = nxt["topic_id"]
+                            if nxt.get("target_page") and nxt["target_page"] != "subjects":
+                                st.session_state["current_page"] = nxt["target_page"]
+                            moved_by_ai = True
+                    except Exception:
+                        pass
+
+                if not moved_by_ai and qp.get("next_tid"):
+                    st.session_state["_lesson_nav_target_cid"] = qp.get("next_cid")
+                    st.session_state["_lesson_nav_target_tid"] = qp["next_tid"]
+                st.rerun()
+
+        _lesson_complete_prompt()
 
     st.divider()
     render_interactive_graphical_demo(
