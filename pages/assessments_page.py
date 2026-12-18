@@ -128,55 +128,93 @@ def render_assessments_page(ctx: dict) -> None:
             )
         )
         if not has_lesson_done:
-            with st.container(border=True):
+            topic_title_disp = topic_labels[active_tid]
+            subj_title_disp = subj_labels[subject_id]
+            ch_title_disp = ch_labels[chapter_id]
+            objs_preview = [
+                (o["ur"] if lang == "ur" else o["en"]) for o in (topic.get("objectives") or [])[:2]
+            ]
+
+            def _go_to_lesson() -> None:
+                st.session_state["_lesson_nav_target_sid"] = topic["subject_id"]
+                st.session_state["_lesson_nav_target_cid"] = topic.get("chapter_id")
+                st.session_state["_lesson_nav_target_tid"] = topic["id"]
+                st.session_state["current_page"] = "subjects"
+                st.rerun()
+
+            def _mark_known_and_unlock() -> None:
+                confirmed_known.add(topic["id"])
+                if open_lesson_act:
+                    repo.update_plan_activity_status(session.user_id, open_lesson_act["id"], "completed")
+                elif plan_svc:
+                    plan_svc.mark_matching_activity_completed(
+                        session.user_id, topic["subject_id"], topic["id"], ("lesson", "revision")
+                    )
+                repo.record_history(
+                    session.user_id,
+                    topic["subject_id"],
+                    topic["id"],
+                    "lesson_viewed",
+                    "student_led",
+                    {"confirmed_already_known": True},
+                )
+                try:
+                    repo.remove_bookmark(session.user_id, topic["id"])
+                except Exception:
+                    pass
+                st.toast("Lesson marked known — Practice & Quiz unlocked!" if lang == "en" else "سبق مکمل نشان زد — کوئز کھل گیا!")
+                st.rerun()
+
+            @st.dialog("📚 " + ("پہلے سبق مکمل کریں" if lang == "ur" else "Complete Lesson Before Practice & Quiz"))
+            def _force_lesson_popup() -> None:
                 st.warning(
                     (
-                        f"📚 **سبق ابھی مکمل نہیں ہوا:** '{topic_labels[active_tid]}' کا کوئز یا مشق شروع کرنے سے پہلے براہِ کرم سبق مکمل کریں — یا نیچے تصدیق کریں کہ آپ یہ سبق پہلے سے جانتے ہیں۔"
+                        f"آپ نے ابھی **{topic_title_disp}** ({subj_title_disp} › {ch_title_disp}) کا سبق مکمل نہیں کیا۔ "
+                        "کوئز اور مشق شروع کرنے سے پہلے براہِ کرم سبق کے صفحے پر جائیں اور سبق پڑھیں۔"
                     )
                     if lang == "ur"
                     else (
-                        f"📚 **Lesson Not Completed Yet:** Please complete the lesson **'{topic_labels[active_tid]}'** before taking its Practice & Quiz — "
-                        "or confirm below that you already know this lesson to unlock the quiz."
+                        f"You have not completed the lesson **{topic_title_disp}** ({subj_title_disp} › {ch_title_disp}) yet. "
+                        "Please go to the Lesson page first so you can learn the concept before taking its Practice & Quiz."
                     )
                 )
-                g1, g2 = st.columns([1.1, 1.4])
-                if g1.button(
-                    "📖 " + ("پہلے سبق کھولیں" if lang == "ur" else "Open Lesson First"),
-                    key=f"gate_open_lesson_{active_tid}",
-                    use_container_width=True,
-                ):
-                    st.session_state["_lesson_nav_target_sid"] = topic["subject_id"]
-                    st.session_state["_lesson_nav_target_cid"] = topic.get("chapter_id")
-                    st.session_state["_lesson_nav_target_tid"] = topic["id"]
-                    st.session_state["current_page"] = "subjects"
-                    st.rerun()
-                if g2.button(
-                    "✔️ " + ("میں یہ سبق جانتا ہوں — کوئز کھولیں" if lang == "ur" else "I Already Know This Lesson — Unlock Practice & Quiz"),
-                    key=f"gate_know_lesson_{active_tid}",
+                if objs_preview:
+                    st.markdown("**" + ("اس سبق میں آپ سیکھیں گے:" if lang == "ur" else "What this lesson covers:") + "**")
+                    for ob in objs_preview:
+                        st.markdown(f"- ✅ {ob}")
+                if st.button(
+                    "📖 " + (f"سبق کے صفحے پر جائیں — {topic_title_disp}" if lang == "ur" else f"Go to Lesson Page — {topic_title_disp}"),
+                    key=f"dlg_force_lesson_{active_tid}",
                     type="primary",
                     use_container_width=True,
                 ):
-                    confirmed_known.add(topic["id"])
-                    if open_lesson_act:
-                        repo.update_plan_activity_status(session.user_id, open_lesson_act["id"], "completed")
-                    elif plan_svc:
-                        plan_svc.mark_matching_activity_completed(
-                            session.user_id, topic["subject_id"], topic["id"], ("lesson", "revision")
-                        )
-                    repo.record_history(
-                        session.user_id,
-                        topic["subject_id"],
-                        topic["id"],
-                        "lesson_viewed",
-                        "student_led",
-                        {"confirmed_already_known": True},
+                    _go_to_lesson()
+                if st.button(
+                    "✔️ " + ("میں یہ سبق پہلے سے جانتا ہوں — کوئز کھولیں" if lang == "ur" else "I Already Know This Lesson — Unlock Practice & Quiz"),
+                    key=f"dlg_force_know_{active_tid}",
+                    use_container_width=True,
+                ):
+                    _mark_known_and_unlock()
+
+            _force_lesson_popup()
+
+            # Fallback inline card if user dismisses the popup via X
+            with st.container(border=True):
+                st.info(
+                    f"📚 **{topic_title_disp}** — "
+                    + (
+                        "کوئز کھولنے کے لیے پہلے سبق مکمل کریں۔"
+                        if lang == "ur"
+                        else "Complete this lesson first to unlock Practice & Quiz."
                     )
-                    try:
-                        repo.remove_bookmark(session.user_id, topic["id"])
-                    except Exception:
-                        pass
-                    st.toast("Lesson marked known — Practice & Quiz unlocked!" if lang == "en" else "سبق مکمل نشان زد — کوئز کھل گیا!")
-                    st.rerun()
+                )
+                if st.button(
+                    "📖 " + ("سبق کے صفحے پر جائیں" if lang == "ur" else f"Go to Lesson Page — {topic_title_disp}"),
+                    key=f"gate_open_lesson_{active_tid}",
+                    type="primary",
+                    use_container_width=True,
+                ):
+                    _go_to_lesson()
             return
 
     questions = [{**q, "topic_id": topic["id"]} for q in topic.get("questions", [])]
