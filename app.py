@@ -595,35 +595,275 @@ def _render_sidebar(ctx: dict) -> None:
         st.caption(f"Storage: `{mode_label}` | Free-Only AI Policy")
 
 
-def _render_floating_help_tutor_widget() -> None:
-    """Render the standalone floating bottom-right 'Tutor / Ask Tutor' help chatbot pill."""
+def _render_floating_help_tutor_widget(ctx: dict) -> None:
+    """Render a standalone floating bottom-right 'Tutor / Ask Tutor' chat popover widget.
+
+    Uses native `st.popover` + `st.html` CSS injection (zero extra pip packages,
+    reliable on Streamlit Cloud, no Markdown mangling, and never overlaps st.chat_input
+    because it is hidden on the full-screen `help_tutor` page).
+    """
     current_page = st.session_state.get("current_page", "welcome")
     if current_page == "help_tutor":
         return
 
-    lang = st.session_state.get("lang", "en")
-    icon_uri = _load_icon_data_uri()
-    if icon_uri:
-        st.markdown(
-            f"""
-            <style>
-            .st-key-floating_help_tutor_btn .stButton > button::before {{
-                background-image: url("{icon_uri}") !important;
-                background-size: 32px 32px !important;
-                background-repeat: no-repeat !important;
-                background-position: center !important;
-            }}
-            </style>
-            """,
-            unsafe_allow_html=True,
-        )
+    from pages.help_tutor_page import _get_cached_doc_index
+    from services.doc_rag_service import TutorHelpChatbotService
 
-    btn_label = "ٹیوٹر ✨  \nٹیوٹر سے پوچھیں" if lang == "ur" else "Tutor ✨  \nAsk Tutor"
-    tooltip = "ایپ ہیلپ چیٹ بوٹ کھولیں" if lang == "ur" else "Open AI Tutor App Help Chatbot"
-    with st.container(key="floating_help_tutor_btn"):
-        if st.button(btn_label, key="floating_help_tutor_open", help=tooltip):
-            st.session_state["help_tutor_return_page"] = current_page
-            st.session_state["current_page"] = "help_tutor"
+    lang = st.session_state.get("lang", "en")
+    is_ur = lang == "ur"
+    session = st.session_state.get("auth_session")
+    user_id = session.user_id if session else "guest_help_tutor"
+    icon_uri = _load_icon_data_uri()
+
+    avatar_bg_css = (
+        f'background-image: url("{icon_uri}") !important;'
+        "background-size: 32px 32px !important;"
+        "background-repeat: no-repeat !important;"
+        "background-position: center !important;"
+        if icon_uri
+        else ""
+    )
+
+    # Inject via st.html() so Streamlit never passes <style> through the Markdown parser
+    st.html(
+        f"""
+        <style>
+        /* Pin the st.popover wrapper to bottom-right like a floating chat widget */
+        div[data-testid="stPopover"],
+        div.stPopover {{
+            position: fixed !important;
+            bottom: 22px !important;
+            right: 24px !important;
+            left: auto !important;
+            top: auto !important;
+            z-index: 9995 !important;
+            width: auto !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            direction: ltr !important;
+        }}
+
+        /* Pill trigger styled after the floating avatar widget */
+        div[data-testid="stPopover"] > button,
+        div.stPopover > button {{
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 10px !important;
+            width: auto !important;
+            min-width: 152px !important;
+            min-height: 54px !important;
+            padding: 6px 20px 6px 7px !important;
+            border-radius: 999px !important;
+            background: #FFFFFF !important;
+            border: 2px solid #F1C962 !important;
+            box-shadow: 0 8px 24px rgba(36, 52, 59, 0.18), 0 0 0 2px rgba(241, 201, 98, 0.25) !important;
+            color: #1F2937 !important;
+            text-align: left !important;
+            cursor: pointer !important;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+        }}
+
+        div[data-testid="stPopover"] > button:hover,
+        div.stPopover > button:hover {{
+            transform: translateY(-2px) scale(1.02) !important;
+            border-color: #EAB308 !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 12px 28px rgba(36, 52, 59, 0.24), 0 0 0 4px rgba(241, 201, 98, 0.32) !important;
+        }}
+
+        /* Hide default popover chevron icon on trigger button only (keep body icons visible) */
+        div[data-testid="stPopover"] > button svg,
+        div.stPopover > button svg {{
+            display: none !important;
+        }}
+
+        /* Circular avatar badge */
+        div[data-testid="stPopover"] > button::before,
+        div.stPopover > button::before {{
+            content: "" !important;
+            flex-shrink: 0 !important;
+            display: inline-block !important;
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 50% !important;
+            background-color: var(--brand-soft-bg, #EAF3F2) !important;
+            border: 1.5px solid #DCE5E1 !important;
+            {avatar_bg_css}
+        }}
+
+        /* Green online status indicator dot on bottom-right corner of avatar */
+        div[data-testid="stPopover"] > button::after,
+        div.stPopover > button::after {{
+            content: "" !important;
+            position: absolute !important;
+            left: 36px !important;
+            bottom: 7px !important;
+            width: 11px !important;
+            height: 11px !important;
+            border-radius: 50% !important;
+            background: #22C55E !important;
+            border: 2px solid #FFFFFF !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+        }}
+
+        /* Two-line typography inside the pill trigger */
+        div[data-testid="stPopover"] > button [data-testid="stMarkdownContainer"],
+        div.stPopover > button [data-testid="stMarkdownContainer"] {{
+            text-align: left !important;
+            line-height: 1.2 !important;
+        }}
+
+        div[data-testid="stPopover"] > button [data-testid="stMarkdownContainer"] p,
+        div.stPopover > button [data-testid="stMarkdownContainer"] p {{
+            margin: 0 !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            color: #B45309 !important;
+            line-height: 1.25 !important;
+            direction: ltr !important;
+            text-align: left !important;
+        }}
+
+        div[data-testid="stPopover"] > button [data-testid="stMarkdownContainer"] p::first-line,
+        div.stPopover > button [data-testid="stMarkdownContainer"] p::first-line {{
+            font-size: 0.94rem !important;
+            font-weight: 800 !important;
+            color: #111827 !important;
+        }}
+
+        /* Floating chat popover panel window */
+        div[data-testid="stPopoverBody"] {{
+            width: min(390px, 92vw) !important;
+            max-width: min(390px, 92vw) !important;
+            border-radius: 18px !important;
+            border: 1px solid #DCE5E1 !important;
+            box-shadow: 0 18px 44px rgba(36, 52, 59, 0.22) !important;
+            padding: 0.85rem 0.95rem !important;
+            background: #FFFFFF !important;
+        }}
+
+        @media (max-width: 768px) {{
+            div[data-testid="stPopover"],
+            div.stPopover {{
+                bottom: 14px !important;
+                right: 14px !important;
+            }}
+            div[data-testid="stPopover"] > button,
+            div.stPopover > button {{
+                min-width: 136px !important;
+                min-height: 48px !important;
+                padding: 5px 15px 5px 6px !important;
+                gap: 8px !important;
+            }}
+            div[data-testid="stPopover"] > button::before,
+            div.stPopover > button::before {{
+                width: 34px !important;
+                height: 34px !important;
+                background-size: 26px 26px !important;
+            }}
+            div[data-testid="stPopover"] > button::after,
+            div.stPopover > button::after {{
+                left: 30px !important;
+                bottom: 6px !important;
+                width: 10px !important;
+                height: 10px !important;
+            }}
+        }}
+        </style>
+        """
+    )
+
+    trigger_label = "ٹیوٹر ✨  \nٹیوٹر سے پوچھیں" if is_ur else "Tutor ✨  \nAsk Tutor"
+    with st.popover(trigger_label, use_container_width=False):
+        h_title, h_full, h_clear = st.columns([2.2, 0.8, 0.7], vertical_alignment="center")
+        with h_title:
+            st.markdown(
+                f"**💬 {'ٹیوٹر (ایپ مدد)' if is_ur else 'Tutor — App Help'}**"
+            )
+        with h_full:
+            if st.button("⛶", key="pop_help_fullscreen", help="Open full screen" if not is_ur else "مکمل اسکرین"):
+                st.session_state["help_tutor_return_page"] = current_page
+                st.session_state["current_page"] = "help_tutor"
+                st.rerun()
+        with h_clear:
+            if st.button("🗑️", key="pop_help_clear", help="Clear chat" if not is_ur else "چیٹ صاف کریں"):
+                st.session_state["help_tutor_messages"] = []
+                st.rerun()
+
+        doc_index = _get_cached_doc_index()
+        bot = TutorHelpChatbotService(doc_index=doc_index, provider_manager=ctx.get("provider_manager"))
+        messages: list[dict] = st.session_state.setdefault("help_tutor_messages", [])
+
+        chat_box = st.container(height=290)
+        clicked_starter: str | None = None
+        with chat_box:
+            if not messages:
+                welcome_msg = (
+                    "السلام علیکم! میں **ٹیوٹر (Tutor)** ہوں — آپ کا ایپ ہیلپ اسسٹنٹ۔ مجھ سے ایپ کے کسی بھی فیچر کے بارے میں پوچھیں!"
+                    if is_ur
+                    else "Hi! I am **Tutor**, your AI Tutor App Assistant. Ask me how to use any feature!"
+                )
+                with st.chat_message("assistant"):
+                    st.write(welcome_msg)
+                starters = (
+                    [
+                        "سیمولیشن اسٹوڈیو کیسے استعمال کریں؟",
+                        "میتھس سولور کیسے کام کرتا ہے؟",
+                    ]
+                    if is_ur
+                    else [
+                        "How do I use the Simulation Studio?",
+                        "How does the Math Solver work?",
+                    ]
+                )
+                for idx, q_txt in enumerate(starters):
+                    if st.button(q_txt, key=f"pop_starter_{idx}", use_container_width=True):
+                        clicked_starter = q_txt
+            else:
+                for m in messages:
+                    with st.chat_message(m["role"]):
+                        st.write(m["content"])
+                        if m["role"] == "assistant" and m.get("sources"):
+                            with st.expander(
+                                "📚 " + ("حوالہ جات" if is_ur else f"Sources ({len(m['sources'])})"),
+                                expanded=False,
+                            ):
+                                for s in m["sources"]:
+                                    st.caption(f"• `{s['doc_file']}` › *{s['section']}* ({s['score']:.2f})")
+
+        with st.form(key="floating_help_tutor_form", clear_on_submit=True):
+            i_col, s_col = st.columns([3.4, 1.0], vertical_alignment="bottom")
+            with i_col:
+                typed_q = st.text_input(
+                    "Question",
+                    placeholder="سوال لکھیں..." if is_ur else "Ask Tutor...",
+                    label_visibility="collapsed",
+                )
+            with s_col:
+                submitted = st.form_submit_button("➤", use_container_width=True)
+
+        user_q = clicked_starter or (typed_q.strip() if submitted and typed_q and typed_q.strip() else None)
+        if user_q:
+            messages.append({"role": "user", "content": user_q})
+            with st.spinner("Searching docs..." if not is_ur else "تلاش جاری ہے..."):
+                reply = bot.ask(user_id=user_id, question=user_q, language=lang, top_k=4)
+            src_payload = [
+                {"doc_file": h.chunk.doc_file, "section": h.chunk.section, "score": h.score}
+                for h in reply.sources
+            ]
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": reply.answer_text,
+                    "sources": src_payload,
+                    "provider": reply.provider,
+                    "model": reply.model,
+                    "index_backend": reply.index_backend,
+                }
+            )
             st.rerun()
 
 
@@ -968,7 +1208,7 @@ def main() -> None:
         st.error(f"Email Approval Link Error: {email_err}")
     _render_sidebar(ctx)
     _render_top_timer_and_surprise_banner(ctx)
-    _render_floating_help_tutor_widget()
+    _render_floating_help_tutor_widget(ctx)
 
     page = st.session_state.get("current_page", "welcome")
     routes = {
