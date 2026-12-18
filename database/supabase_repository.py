@@ -917,7 +917,28 @@ class SupabaseRepository:
 
     # --- Curriculum & Admin Governance ---
     def list_curriculum_overrides(self) -> dict[str, dict[str, Any]]:
-        return {}
+        try:
+            c = self._client()
+            rows = (
+                c.table("curriculum_versions")
+                .select("topic_id, version_number, status, snapshot_json")
+                .order("version_number", desc=True)
+                .execute()
+                .data
+            ) or []
+            overrides: dict[str, dict[str, Any]] = {}
+            for r in rows:
+                tid = r.get("topic_id")
+                snap = r.get("snapshot_json")
+                if tid and tid not in overrides and isinstance(snap, dict):
+                    overrides[tid] = {
+                        **snap,
+                        "status": r.get("status", snap.get("status", "published")),
+                        "curriculum_version": int(r.get("version_number", snap.get("curriculum_version", 1))),
+                    }
+            return overrides
+        except Exception:
+            return {}
 
     def save_curriculum_topic_override(
         self,
@@ -933,17 +954,86 @@ class SupabaseRepository:
             raise AuthorizationError("Administrator role is required.")
         c = self._client()
         tid = topic_data["id"]
-        next_ver = int(topic_data.get("curriculum_version", 1)) + 1
+        now = _utc_now_iso()
+
+        # 1. Ensure parent subject, chapter, and topic rows exist in Postgres (prevents FK 23503 errors)
+        edu_level = str(topic_data.get("education_level_id") or "primary")
+        try:
+            c.table("education_levels").upsert(
+                {"id": edu_level, "name_en": edu_level.title(), "name_ur": edu_level.title()},
+                on_conflict="id",
+            ).execute()
+        except Exception:
+            pass
+        try:
+            c.table("subjects").upsert(
+                {
+                    "id": subject_id,
+                    "name_en": subject_id.replace("_", " ").title(),
+                    "name_ur": subject_id.replace("_", " ").title(),
+                    "description_en": "",
+                    "description_ur": "",
+                },
+                on_conflict="id",
+            ).execute()
+        except Exception:
+            pass
+        try:
+            c.table("chapters").upsert(
+                {
+                    "id": chapter_id,
+                    "subject_id": subject_id,
+                    "education_level_id": edu_level,
+                    "title_en": chapter_id.replace("_", " ").title(),
+                    "title_ur": chapter_id.replace("_", " ").title(),
+                },
+                on_conflict="id",
+            ).execute()
+        except Exception:
+            pass
+
+        # 2. Compute collision-safe next version_number from DB (prevents UNIQUE 23505 errors)
+        existing_max = 0
+        try:
+            ver_rows = (
+                c.table("curriculum_versions")
+                .select("version_number")
+                .eq("topic_id", tid)
+                .order("version_number", desc=True)
+                .limit(1)
+                .execute()
+                .data
+            ) or []
+            if ver_rows:
+                existing_max = int(ver_rows[0].get("version_number") or 0)
+        except Exception:
+            pass
+        next_ver = max(existing_max, int(topic_data.get("curriculum_version", 1))) + 1
         updated = {**topic_data, "status": status, "curriculum_version": next_ver}
-        c.table("topics").update(
+
+        # 3. Upsert topic row so it always exists before inserting curriculum_versions
+        difficulty = str(updated.get("difficulty") or "beginner")
+        if difficulty not in ("beginner", "intermediate", "advanced"):
+            difficulty = "beginner"
+        est_min = max(5, min(120, int(updated.get("estimated_minutes") or 20)))
+        c.table("topics").upsert(
             {
+                "id": tid,
+                "chapter_id": chapter_id,
+                "subject_id": subject_id,
+                "education_level_id": edu_level,
                 "title_en": updated["title_en"],
                 "title_ur": updated["title_ur"],
+                "difficulty": difficulty,
+                "estimated_minutes": est_min,
                 "status": status,
                 "curriculum_version": next_ver,
-                "updated_at": _utc_now_iso(),
-            }
-        ).eq("id", tid).execute()
+                "updated_at": now,
+            },
+            on_conflict="id",
+        ).execute()
+
+        # 4. Insert version snapshot
         c.table("curriculum_versions").insert(
             {
                 "id": str(uuid.uuid4()),
@@ -953,18 +1043,31 @@ class SupabaseRepository:
                 "snapshot_json": updated,
                 "change_summary": change_summary,
                 "authored_by": actor_user_id,
+                "published_at": now if status == "published" else None,
             }
         ).execute()
-        c.table("curriculum_audit_logs").insert(
-            {
-                "id": str(uuid.uuid4()),
-                "actor_id": actor_user_id,
-                "entity_type": "topic",
-                "entity_id": tid,
-                "action": "publish" if status == "published" else ("archive" if status == "archived" else "update"),
-                "after_json": updated,
-            }
-        ).execute()
+
+        # 5. Insert curriculum audit log
+        try:
+            c.table("curriculum_audit_logs").insert(
+                {
+                    "id": str(uuid.uuid4()),
+                    "actor_id": actor_user_id,
+                    "entity_type": "topic",
+                    "entity_id": tid,
+                    "action": "publish" if status == "published" else ("archive" if status == "archived" else "update"),
+                    "after_json": updated,
+                }
+            ).execute()
+        except Exception:
+            pass
+        self.log_app_audit(
+            actor_user_id,
+            "curriculum_topic_update",
+            tid,
+            "allowed",
+            {"status": status, "version": next_ver, "summary": change_summary},
+        )
         return updated
 
     def list_curriculum_audit_logs(self, actor_user_id: str, actor_role: str, limit: int = 30) -> list[dict[str, Any]]:

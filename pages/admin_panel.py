@@ -154,21 +154,55 @@ def render_admin_panel(ctx: dict) -> None:
         policies_map = {p["subject_id"]: p for p in repo.list_subject_generation_policies()}
         subjects = curriculum.list_subjects()
 
+        # Initialize per-subject checkbox states from DB on first load
+        for subj in subjects:
+            sid = subj["id"]
+            pol = policies_map.get(sid, {"auto_generate_enabled": True, "require_admin_approval": True})
+            if f"pol_gen_{sid}" not in st.session_state:
+                st.session_state[f"pol_gen_{sid}"] = bool(pol.get("auto_generate_enabled", True))
+            if f"pol_app_{sid}" not in st.session_state:
+                st.session_state[f"pol_app_{sid}"] = bool(pol.get("require_admin_approval", True))
+
+        def _toggle_all_gen() -> None:
+            val = bool(st.session_state.get("pol_select_all_gen", True))
+            for s_item in subjects:
+                st.session_state[f"pol_gen_{s_item['id']}"] = val
+
+        def _toggle_all_app() -> None:
+            val = bool(st.session_state.get("pol_select_all_app", True))
+            for s_item in subjects:
+                st.session_state[f"pol_app_{s_item['id']}"] = val
+
+        all_gen_checked = all(bool(st.session_state.get(f"pol_gen_{s['id']}", True)) for s in subjects) if subjects else False
+        all_app_checked = all(bool(st.session_state.get(f"pol_app_{s['id']}", True)) for s in subjects) if subjects else False
+
+        hdr_name, hdr_gen, hdr_app = st.columns([2, 1.3, 1.7])
+        hdr_name.markdown("**Subject**")
+        hdr_gen.checkbox(
+            "Select All Generation",
+            value=all_gen_checked,
+            key="pol_select_all_gen",
+            on_change=_toggle_all_gen,
+        )
+        hdr_app.checkbox(
+            "Select All Require Approval",
+            value=all_app_checked,
+            key="pol_select_all_app",
+            on_change=_toggle_all_app,
+        )
+
         with st.form("subject_policies_form"):
             updated_policies: list[tuple[str, bool, bool]] = []
             for subj in subjects:
                 sid = subj["id"]
-                pol = policies_map.get(sid, {"auto_generate_enabled": True, "require_admin_approval": True})
                 c_name, c_gen, c_app = st.columns([2, 1.3, 1.7])
                 c_name.write(f"**{subj.get('icon', '📘')} {pick_lang(subj, 'name', lang)}**")
                 en_gen = c_gen.checkbox(
                     "Enable Generation",
-                    value=bool(pol.get("auto_generate_enabled", True)),
                     key=f"pol_gen_{sid}",
                 )
                 req_app = c_app.checkbox(
                     "Require Admin Approval (unchecked = Auto-Publish)",
-                    value=bool(pol.get("require_admin_approval", True)),
                     key=f"pol_app_{sid}",
                 )
                 updated_policies.append((sid, en_gen, req_app))
@@ -184,46 +218,99 @@ def render_admin_panel(ctx: dict) -> None:
     # =========================================================================
     with tab_review:
         st.subheader("Pending Quiz & Practice Approval Queue")
-        pending_batches = repo.list_generated_quiz_batches(status="in_review", limit=30)
+        pending_batches = repo.list_generated_quiz_batches(status="in_review", limit=50)
         if not pending_batches:
             st.info("No generated quizzes or practice tests are waiting for admin approval.")
         else:
+            # Bulk Selection & Bulk Approve/Reject Controls
             for b in pending_batches:
-                with st.expander(
-                    f"📝 [{b['subject_id'].upper()}] {b['batch_type'].title()} for `{b['topic_id']}` "
-                    f"({len(b.get('questions', []))} items | {str(b.get('created_at', ''))[:16]})",
-                    expanded=True,
-                ):
-                    for q_idx, q in enumerate(b.get("questions", []), start=1):
-                        st.markdown(f"**Q{q_idx} (EN):** {q.get('prompt_en', '')}")
-                        st.markdown(f"**Q{q_idx} (UR):** {q.get('prompt_ur', '')}")
-                        correct_key = str(q.get("correct_answer") or "").strip().upper()
-                        correct_label = correct_key
-                        opts = q.get("options", [])
-                        if opts:
-                            for o in opts:
-                                o_key = str(o.get("key", "")).strip().upper()
-                                is_right = o_key == correct_key
-                                mark = "✅" if is_right else "•"
-                                if is_right:
-                                    correct_label = f"{o_key} — {o.get('en', '')} / {o.get('ur', '')}"
-                                st.write(f"  {mark} **{o_key}:** {o.get('en', '')} | {o.get('ur', '')}")
-                        st.success(f"**Correct Answer:** {correct_label}")
-                        if q.get("explanation_en") or q.get("explanation_ur"):
-                            st.caption(
-                                f"**Explanation (EN):** {q.get('explanation_en', '')}  \n"
-                                f"**وضاحت (UR):** {q.get('explanation_ur', '')}"
-                            )
-                        st.divider()
-                    b1, b2 = st.columns(2)
-                    if b1.button("✅ Approve & Publish", key=f"pub_batch_{b['id']}", type="primary", use_container_width=True):
-                        repo.review_generated_quiz_batch(session.user_id, session.role, b["id"], "published")
-                        st.success("Batch published!")
-                        st.rerun()
-                    if b2.button("❌ Reject", key=f"rej_batch_{b['id']}", use_container_width=True):
-                        repo.review_generated_quiz_batch(session.user_id, session.role, b["id"], "rejected")
-                        st.warning("Batch rejected.")
-                        st.rerun()
+                if f"sel_batch_{b['id']}" not in st.session_state:
+                    st.session_state[f"sel_batch_{b['id']}"] = False
+
+            def _toggle_all_batches() -> None:
+                val = bool(st.session_state.get("sel_all_pending_batches", False))
+                for b_item in pending_batches:
+                    st.session_state[f"sel_batch_{b_item['id']}"] = val
+
+            all_batches_sel = all(bool(st.session_state.get(f"sel_batch_{b['id']}", False)) for b in pending_batches)
+            bc1, bc2, bc3 = st.columns([1.4, 1.4, 1.2], vertical_alignment="center")
+            bc1.checkbox(
+                f"Select All Pending ({len(pending_batches)})",
+                value=all_batches_sel,
+                key="sel_all_pending_batches",
+                on_change=_toggle_all_batches,
+            )
+            selected_batch_ids = [
+                b["id"] for b in pending_batches if bool(st.session_state.get(f"sel_batch_{b['id']}", False))
+            ]
+            if bc2.button(
+                f"✅ Bulk Approve & Publish ({len(selected_batch_ids)})",
+                key="bulk_approve_batches_btn",
+                type="primary",
+                disabled=len(selected_batch_ids) == 0,
+                use_container_width=True,
+            ):
+                for bid in selected_batch_ids:
+                    repo.review_generated_quiz_batch(session.user_id, session.role, bid, "published")
+                    st.session_state.pop(f"sel_batch_{bid}", None)
+                st.session_state["sel_all_pending_batches"] = False
+                st.success(f"Approved & published {len(selected_batch_ids)} batch(es)!")
+                st.rerun()
+            if bc3.button(
+                f"❌ Bulk Reject ({len(selected_batch_ids)})",
+                key="bulk_reject_batches_btn",
+                disabled=len(selected_batch_ids) == 0,
+                use_container_width=True,
+            ):
+                for bid in selected_batch_ids:
+                    repo.review_generated_quiz_batch(session.user_id, session.role, bid, "rejected")
+                    st.session_state.pop(f"sel_batch_{bid}", None)
+                st.session_state["sel_all_pending_batches"] = False
+                st.warning(f"Rejected {len(selected_batch_ids)} batch(es).")
+                st.rerun()
+
+            for b in pending_batches:
+                row_chk, row_exp = st.columns([0.12, 1.88], vertical_alignment="top")
+                with row_chk:
+                    st.checkbox("Select", key=f"sel_batch_{b['id']}", label_visibility="collapsed")
+                with row_exp:
+                    with st.expander(
+                        f"📝 [{b['subject_id'].upper()}] {b['batch_type'].title()} for `{b['topic_id']}` "
+                        f"({len(b.get('questions', []))} items | {str(b.get('created_at', ''))[:16]})",
+                        expanded=False,
+                    ):
+                        for q_idx, q in enumerate(b.get("questions", []), start=1):
+                            st.markdown(f"**Q{q_idx} (EN):** {q.get('prompt_en', '')}")
+                            st.markdown(f"**Q{q_idx} (UR):** {q.get('prompt_ur', '')}")
+                            correct_key = str(q.get("correct_answer") or "").strip().upper()
+                            correct_label = correct_key
+                            opts = q.get("options", [])
+                            if opts:
+                                for o in opts:
+                                    o_key = str(o.get("key", "")).strip().upper()
+                                    is_right = o_key == correct_key
+                                    mark = "✅" if is_right else "•"
+                                    if is_right:
+                                        correct_label = f"{o_key} — {o.get('en', '')} / {o.get('ur', '')}"
+                                    st.write(f"  {mark} **{o_key}:** {o.get('en', '')} | {o.get('ur', '')}")
+                            st.success(f"**Correct Answer:** {correct_label}")
+                            if q.get("explanation_en") or q.get("explanation_ur"):
+                                st.caption(
+                                    f"**Explanation (EN):** {q.get('explanation_en', '')}  \n"
+                                    f"**وضاحت (UR):** {q.get('explanation_ur', '')}"
+                                )
+                            st.divider()
+                        b1, b2 = st.columns(2)
+                        if b1.button("✅ Approve & Publish", key=f"pub_batch_{b['id']}", type="primary", use_container_width=True):
+                            repo.review_generated_quiz_batch(session.user_id, session.role, b["id"], "published")
+                            st.session_state.pop(f"sel_batch_{b['id']}", None)
+                            st.success("Batch published!")
+                            st.rerun()
+                        if b2.button("❌ Reject", key=f"rej_batch_{b['id']}", use_container_width=True):
+                            repo.review_generated_quiz_batch(session.user_id, session.role, b["id"], "rejected")
+                            st.session_state.pop(f"sel_batch_{b['id']}", None)
+                            st.warning("Batch rejected.")
+                            st.rerun()
 
         st.divider()
         st.subheader("Curriculum Topic Editor & Publication Workflow")
@@ -262,6 +349,8 @@ def render_admin_panel(ctx: dict) -> None:
                     st.rerun()
                 except AuthorizationError as exc:
                     st.error(str(exc))
+                except Exception as exc:
+                    st.error(f"Could not save curriculum topic update: {exc}")
 
     # =========================================================================
     # TAB 4: AI MODEL CONFIGURATION, GLOBAL FREE-TIER BUDGETS & DIAGNOSTIC LIMIT
