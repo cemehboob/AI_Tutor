@@ -142,29 +142,6 @@ def render_assessments_page(ctx: dict) -> None:
                 st.session_state["current_page"] = "subjects"
                 st.rerun()
 
-            def _mark_known_and_unlock() -> None:
-                confirmed_known.add(topic["id"])
-                if open_lesson_act:
-                    repo.update_plan_activity_status(session.user_id, open_lesson_act["id"], "completed")
-                elif plan_svc:
-                    plan_svc.mark_matching_activity_completed(
-                        session.user_id, topic["subject_id"], topic["id"], ("lesson", "revision")
-                    )
-                repo.record_history(
-                    session.user_id,
-                    topic["subject_id"],
-                    topic["id"],
-                    "lesson_viewed",
-                    "student_led",
-                    {"confirmed_already_known": True},
-                )
-                try:
-                    repo.remove_bookmark(session.user_id, topic["id"])
-                except Exception:
-                    pass
-                st.toast("Lesson marked known — Practice & Quiz unlocked!" if lang == "en" else "سبق مکمل نشان زد — کوئز کھل گیا!")
-                st.rerun()
-
             @st.dialog("📚 " + ("پہلے سبق مکمل کریں" if lang == "ur" else "Complete Lesson Before Practice & Quiz"))
             def _force_lesson_popup() -> None:
                 st.warning(
@@ -189,12 +166,6 @@ def render_assessments_page(ctx: dict) -> None:
                     use_container_width=True,
                 ):
                     _go_to_lesson()
-                if st.button(
-                    "✔️ " + ("میں یہ سبق پہلے سے جانتا ہوں — کوئز کھولیں" if lang == "ur" else "I Already Know This Lesson — Unlock Practice & Quiz"),
-                    key=f"dlg_force_know_{active_tid}",
-                    use_container_width=True,
-                ):
-                    _mark_known_and_unlock()
 
             _force_lesson_popup()
 
