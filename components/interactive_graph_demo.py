@@ -73,6 +73,7 @@ def render_interactive_graphical_demo(
     topic: dict[str, Any],
     subject: dict[str, Any],
     ui_lang: str = "en",
+    compact: bool = False,
 ) -> bool:
     """Render the Interactive Graphical Demonstration card if applicable. Returns True if shown."""
     sid = subject.get("id") or topic.get("subject_id", "")
@@ -82,11 +83,26 @@ def render_interactive_graphical_demo(
         return False
 
     is_ur = ui_lang == "ur"
+    exp_key = f"igd_expanded_{tid}"
+    is_expanded = bool(st.session_state.get(exp_key, False))
+    chart_h = 215 if (compact and not is_expanded) else 300
 
     with st.container(border=True):
-        st.subheader(
-            "📊 " + ("انٹرایکٹو گرافیکل مظاہرہ" if is_ur else "Interactive Graphical Demonstration")
-        )
+        hc1, hc2 = st.columns([3.0, 1.0], vertical_alignment="center")
+        with hc1:
+            hdr_tag = "#### " if (compact and not is_expanded) else "### "
+            st.markdown(
+                hdr_tag + "📊 " + ("انٹرایکٹو گرافیکل مظاہرہ" if is_ur else "Interactive Graphical Demonstration")
+            )
+        with hc2:
+            btn_lbl = (
+                ("↙ چھوٹا" if is_ur else "↙ Compact")
+                if is_expanded
+                else ("🔍 بڑا" if is_ur else "🔍 Expand")
+            )
+            if st.button(btn_lbl, key=f"igd_toggle_size_{tid}", use_container_width=True):
+                st.session_state[exp_key] = not is_expanded
+                st.rerun()
 
         if demo_type == "fractions":
             c1, c2 = st.columns(2)
@@ -122,7 +138,12 @@ def render_interactive_graphical_demo(
                     )
                 ]
             )
-            fig.update_layout(height=300, margin=dict(l=20, r=20, t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
+            fig.update_layout(
+                height=chart_h,
+                margin=dict(l=10, r=10, t=8, b=8),
+                paper_bgcolor="rgba(0,0,0,0)",
+                legend=dict(orientation="h", yanchor="bottom", y=-0.18, xanchor="center", x=0.5) if (compact and not is_expanded) else {},
+            )
             st.plotly_chart(fig, use_container_width=True, key=f"igd_chart_frac_{tid}")
 
         elif demo_type == "percentages":
@@ -142,7 +163,7 @@ def render_interactive_graphical_demo(
                     )
                 ]
             )
-            fig.update_layout(height=290, margin=dict(l=20, r=20, t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
+            fig.update_layout(height=chart_h, margin=dict(l=20, r=20, t=10, b=10), paper_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig, use_container_width=True, key=f"igd_chart_pct_{tid}")
 
         elif demo_type == "multiplication":
@@ -211,7 +232,7 @@ def render_interactive_graphical_demo(
                 )
             )
             fig.add_annotation(x=l_val / 2, y=w_val / 2, text=f"<b>Area = {area}</b><br>P = {perim}", showarrow=False, font=dict(size=14, color="#117063"))
-            fig.update_layout(height=280, yaxis=dict(scaleanchor="x"), margin=dict(l=20, r=20, t=10, b=20), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
+            fig.update_layout(height=chart_h, yaxis=dict(scaleanchor="x"), margin=dict(l=20, r=20, t=10, b=20), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig, use_container_width=True, key=f"igd_chart_geo_{tid}")
 
         elif demo_type == "algebra":
@@ -225,7 +246,7 @@ def render_interactive_graphical_demo(
             fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", name=f"y = {m:.1f}x + {b:.1f}", line=dict(color="#117063", width=3)))
             fig.add_hline(y=0, line_color="#94a3b8", line_width=1)
             fig.add_vline(x=0, line_color="#94a3b8", line_width=1)
-            fig.update_layout(height=280, margin=dict(l=20, r=20, t=10, b=20), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
+            fig.update_layout(height=chart_h, margin=dict(l=20, r=20, t=10, b=20), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig, use_container_width=True, key=f"igd_chart_alg_{tid}")
 
         elif demo_type == "statistics":

@@ -6,7 +6,7 @@ import json
 import time
 import streamlit as st
 
-from components.interactive_graph_demo import render_interactive_graphical_demo
+from components.interactive_graph_demo import get_graphical_demo_type, render_interactive_graphical_demo
 from components.math_solver_widget import render_math_solver_frame
 from components.simulation_studio import render_simulation_studio
 from services.effort_service import evaluate_lesson_effort
@@ -210,36 +210,60 @@ def render_subjects_lessons(ctx: dict) -> None:
         return
 
     topic_idx = topic_ids.index(selected_tid)
+    has_graph_demo = get_graphical_demo_type(selected_sid, topic) is not None
+    graph_expanded = bool(st.session_state.get(f"igd_expanded_{topic['id']}", False))
 
-    st.markdown(
-        f'<div class="{rtl_cls}">'
-        f'<small style="color:var(--text-muted);">{active_subj.get("icon", "📘")} {pick_lang(active_subj, "name", c_lang)} › {chapter_labels[selected_cid]} ({topic_idx + 1}/{len(topic_ids)})</small>'
-        f'<h2 style="margin-top:0.2rem;">{pick_lang(topic, "title", c_lang)}</h2>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
-    st.caption(
-        f"Difficulty: {topic['difficulty']} | Est. {topic['estimated_minutes']} min | Version v{topic.get('curriculum_version', 1)}"
-    )
+    def _render_lesson_header_and_explanation() -> None:
+        st.markdown(
+            f'<div class="{rtl_cls}">'
+            f'<small style="color:var(--text-muted);">{active_subj.get("icon", "📘")} {pick_lang(active_subj, "name", c_lang)} › {chapter_labels[selected_cid]} ({topic_idx + 1}/{len(topic_ids)})</small>'
+            f'<h2 style="margin-top:0.2rem;">{pick_lang(topic, "title", c_lang)}</h2>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        st.caption(
+            f"Difficulty: {topic['difficulty']} | Est. {topic['estimated_minutes']} min | Version v{topic.get('curriculum_version', 1)}"
+        )
 
-    # Objectives
-    st.markdown(
-        f'<div class="{rtl_cls}"><strong>{"تعلیمی مقاصد" if c_lang == "ur" else "Learning Objectives"}</strong></div>',
-        unsafe_allow_html=True,
-    )
-    for obj in topic.get("objectives", []):
-        obj_txt = obj["ur"] if c_lang == "ur" else obj["en"]
-        st.markdown(f'<div class="{rtl_cls}">✅ {obj_txt}</div>', unsafe_allow_html=True)
+        # Objectives
+        st.markdown(
+            f'<div class="{rtl_cls}"><strong>{"تعلیمی مقاصد" if c_lang == "ur" else "Learning Objectives"}</strong></div>',
+            unsafe_allow_html=True,
+        )
+        for obj in topic.get("objectives", []):
+            obj_txt = obj["ur"] if c_lang == "ur" else obj["en"]
+            st.markdown(f'<div class="{rtl_cls}">✅ {obj_txt}</div>', unsafe_allow_html=True)
 
-    # Explanation
-    st.markdown(
-        f'<div class="{rtl_cls}" style="margin-top:0.6rem;"><strong>{"وضاحت" if c_lang == "ur" else "Explanation"}</strong></div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        f'<div class="aitutor-card{rtl_cls}">{pick_lang(topic, "explanation", c_lang)}</div>',
-        unsafe_allow_html=True,
-    )
+        # Explanation
+        st.markdown(
+            f'<div class="{rtl_cls}" style="margin-top:0.45rem;"><strong>{"وضاحت" if c_lang == "ur" else "Explanation"}</strong></div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            f'<div class="aitutor-card{rtl_cls}">{pick_lang(topic, "explanation", c_lang)}</div>',
+            unsafe_allow_html=True,
+        )
+
+    if has_graph_demo and not graph_expanded:
+        col_lesson_txt, col_lesson_graph = st.columns([1.15, 1.0], vertical_alignment="top")
+        with col_lesson_txt:
+            _render_lesson_header_and_explanation()
+        with col_lesson_graph:
+            render_interactive_graphical_demo(
+                topic=topic,
+                subject=active_subj,
+                ui_lang=lang,
+                compact=True,
+            )
+    else:
+        _render_lesson_header_and_explanation()
+        if has_graph_demo:
+            render_interactive_graphical_demo(
+                topic=topic,
+                subject=active_subj,
+                ui_lang=lang,
+                compact=False,
+            )
 
     # Worked Examples
     st.markdown(
@@ -555,11 +579,6 @@ def render_subjects_lessons(ctx: dict) -> None:
         _lesson_complete_prompt()
 
     st.divider()
-    render_interactive_graphical_demo(
-        topic=topic,
-        subject=active_subj,
-        ui_lang=lang,
-    )
     render_simulation_studio(
         topic=topic,
         subject=active_subj,
