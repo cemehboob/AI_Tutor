@@ -352,9 +352,79 @@ class LocalSQLiteRepository:
                     updated_by TEXT,
                     updated_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS surprise_test_config (
+                    id TEXT PRIMARY KEY,
+                    enabled INTEGER NOT NULL DEFAULT 1,
+                    eligible_age_ranges_json TEXT NOT NULL DEFAULT '["6-9","10-13","14-17","18-24","25+"]',
+                    eligible_subject_ids_json TEXT NOT NULL DEFAULT '[]',
+                    min_learning_activities INTEGER NOT NULL DEFAULT 1,
+                    generation_frequency_hours INTEGER NOT NULL DEFAULT 48,
+                    questions_per_test INTEGER NOT NULL DEFAULT 5,
+                    duration_minutes INTEGER NOT NULL DEFAULT 12,
+                    difficulty_distribution_json TEXT NOT NULL DEFAULT '{"beginner":0.4,"intermediate":0.4,"advanced":0.2}',
+                    max_pending_tests INTEGER NOT NULL DEFAULT 2,
+                    min_interval_hours INTEGER NOT NULL DEFAULT 48,
+                    availability_hours INTEGER NOT NULL DEFAULT 48,
+                    first_reminder_hours INTEGER NOT NULL DEFAULT 24,
+                    final_reminder_hours INTEGER NOT NULL DEFAULT 6,
+                    max_generation_tokens INTEGER NOT NULL DEFAULT 1200,
+                    max_evaluation_tokens INTEGER NOT NULL DEFAULT 600,
+                    allow_reassignment INTEGER NOT NULL DEFAULT 1,
+                    max_generation_retries INTEGER NOT NULL DEFAULT 2,
+                    quiet_hours_json TEXT NOT NULL DEFAULT '{}',
+                    updated_by TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS surprise_test_assignments (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    subject_id TEXT NOT NULL,
+                    topic_ids_json TEXT NOT NULL DEFAULT '[]',
+                    test_format TEXT NOT NULL DEFAULT 'mcq',
+                    difficulty TEXT NOT NULL DEFAULT 'adaptive',
+                    language TEXT NOT NULL DEFAULT 'en',
+                    curriculum_version TEXT NOT NULL DEFAULT 'v1',
+                    questions_json TEXT NOT NULL DEFAULT '[]',
+                    passage_json TEXT,
+                    question_count INTEGER NOT NULL DEFAULT 5,
+                    duration_minutes INTEGER NOT NULL DEFAULT 12,
+                    status TEXT NOT NULL DEFAULT 'pending',
+                    assigned_at TEXT NOT NULL,
+                    available_from TEXT NOT NULL,
+                    expires_at TEXT NOT NULL,
+                    started_at TEXT,
+                    submitted_at TEXT,
+                    expiry_reason TEXT,
+                    status_history_json TEXT NOT NULL DEFAULT '[]',
+                    draft_answers_json TEXT NOT NULL DEFAULT '{}',
+                    answers_json TEXT NOT NULL DEFAULT '{}',
+                    submission_token TEXT UNIQUE,
+                    marks_obtained REAL,
+                    max_marks REAL,
+                    percentage_score REAL,
+                    correct_count INTEGER,
+                    incorrect_count INTEGER,
+                    unanswered_count INTEGER,
+                    scoring_method TEXT NOT NULL DEFAULT 'deterministic',
+                    rubric_version TEXT NOT NULL DEFAULT 'v1',
+                    result_summary_json TEXT NOT NULL DEFAULT '{}',
+                    ai_tokens_used INTEGER NOT NULL DEFAULT 0,
+                    reassigned_from_id TEXT,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_sta_user_status ON surprise_test_assignments (user_id, status);
+                CREATE INDEX IF NOT EXISTS idx_sta_user_assigned ON surprise_test_assignments (user_id, assigned_at DESC);
                 """
             )
             now = _utc_now_iso()
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO surprise_test_config (id, updated_at)
+                VALUES ('default', ?)
+                """,
+                (now,),
+            )
             conn.execute(
                 """
                 INSERT OR IGNORE INTO system_config (key, value_json, updated_at)
@@ -1650,6 +1720,386 @@ class LocalSQLiteRepository:
                 (now, plan["id"], actor_user_id),
             )
         return True
+
+    # --- Surprise Test Intelligence Configuration & Assignments ---
+    def _require_ownership(self, actor_user_id: str, owner_user_id: str, resource: str) -> None:
+        if actor_user_id != owner_user_id:
+            self.log_app_audit(actor_user_id, "ownership_denied", resource, "denied", {"owner_id": owner_user_id})
+            raise AuthorizationError("Cross-user access to private learner records is forbidden.")
+
+    @staticmethod
+    def _default_surprise_config() -> dict[str, Any]:
+        return {
+            "id": "default",
+            "enabled": True,
+            "eligible_age_ranges": ["6-9", "10-13", "14-17", "18-24", "25+"],
+            "eligible_subject_ids": [],
+            "min_learning_activities": 1,
+            "generation_frequency_hours": 48,
+            "questions_per_test": 5,
+            "duration_minutes": 12,
+            "difficulty_distribution": {"beginner": 0.4, "intermediate": 0.4, "advanced": 0.2},
+            "max_pending_tests": 2,
+            "min_interval_hours": 48,
+            "availability_hours": 48,
+            "first_reminder_hours": 24,
+            "final_reminder_hours": 6,
+            "max_generation_tokens": 1200,
+            "max_evaluation_tokens": 600,
+            "allow_reassignment": True,
+            "max_generation_retries": 2,
+            "quiet_hours": {},
+        }
+
+    def get_surprise_test_config(self) -> dict[str, Any]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM surprise_test_config WHERE id = 'default'").fetchone()
+        if not row:
+            return self._default_surprise_config()
+        r = dict(row)
+        return {
+            "id": r["id"],
+            "enabled": bool(r["enabled"]),
+            "eligible_age_ranges": json.loads(r.get("eligible_age_ranges_json") or '["6-9","10-13","14-17","18-24","25+"]'),
+            "eligible_subject_ids": json.loads(r.get("eligible_subject_ids_json") or "[]"),
+            "min_learning_activities": int(r["min_learning_activities"]),
+            "generation_frequency_hours": int(r["generation_frequency_hours"]),
+            "questions_per_test": int(r["questions_per_test"]),
+            "duration_minutes": int(r["duration_minutes"]),
+            "difficulty_distribution": json.loads(r.get("difficulty_distribution_json") or '{"beginner":0.4,"intermediate":0.4,"advanced":0.2}'),
+            "max_pending_tests": int(r["max_pending_tests"]),
+            "min_interval_hours": int(r["min_interval_hours"]),
+            "availability_hours": int(r["availability_hours"]),
+            "first_reminder_hours": int(r["first_reminder_hours"]),
+            "final_reminder_hours": int(r["final_reminder_hours"]),
+            "max_generation_tokens": int(r["max_generation_tokens"]),
+            "max_evaluation_tokens": int(r["max_evaluation_tokens"]),
+            "allow_reassignment": bool(r["allow_reassignment"]),
+            "max_generation_retries": int(r["max_generation_retries"]),
+            "quiet_hours": json.loads(r.get("quiet_hours_json") or "{}"),
+            "updated_by": r.get("updated_by"),
+            "updated_at": r.get("updated_at"),
+        }
+
+    def update_surprise_test_config(
+        self, actor_user_id: str, actor_role: str, updates: dict[str, Any]
+    ) -> dict[str, Any]:
+        self._require_admin(actor_role, actor_user_id, "update_surprise_test_config", "surprise_test_config")
+        current = self.get_surprise_test_config()
+        merged = {**current, **updates}
+        now = _utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO surprise_test_config (
+                    id, enabled, eligible_age_ranges_json, eligible_subject_ids_json,
+                    min_learning_activities, generation_frequency_hours, questions_per_test,
+                    duration_minutes, difficulty_distribution_json, max_pending_tests,
+                    min_interval_hours, availability_hours, first_reminder_hours,
+                    final_reminder_hours, max_generation_tokens, max_evaluation_tokens,
+                    allow_reassignment, max_generation_retries, quiet_hours_json,
+                    updated_by, updated_at
+                ) VALUES ('default', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    enabled=excluded.enabled,
+                    eligible_age_ranges_json=excluded.eligible_age_ranges_json,
+                    eligible_subject_ids_json=excluded.eligible_subject_ids_json,
+                    min_learning_activities=excluded.min_learning_activities,
+                    generation_frequency_hours=excluded.generation_frequency_hours,
+                    questions_per_test=excluded.questions_per_test,
+                    duration_minutes=excluded.duration_minutes,
+                    difficulty_distribution_json=excluded.difficulty_distribution_json,
+                    max_pending_tests=excluded.max_pending_tests,
+                    min_interval_hours=excluded.min_interval_hours,
+                    availability_hours=excluded.availability_hours,
+                    first_reminder_hours=excluded.first_reminder_hours,
+                    final_reminder_hours=excluded.final_reminder_hours,
+                    max_generation_tokens=excluded.max_generation_tokens,
+                    max_evaluation_tokens=excluded.max_evaluation_tokens,
+                    allow_reassignment=excluded.allow_reassignment,
+                    max_generation_retries=excluded.max_generation_retries,
+                    quiet_hours_json=excluded.quiet_hours_json,
+                    updated_by=excluded.updated_by,
+                    updated_at=excluded.updated_at
+                """,
+                (
+                    1 if merged.get("enabled", True) else 0,
+                    json.dumps(merged.get("eligible_age_ranges", ["6-9", "10-13", "14-17", "18-24", "25+"])),
+                    json.dumps(merged.get("eligible_subject_ids", [])),
+                    max(0, int(merged.get("min_learning_activities", 1))),
+                    max(1, int(merged.get("generation_frequency_hours", 48))),
+                    max(1, min(20, int(merged.get("questions_per_test", 5)))),
+                    max(3, min(60, int(merged.get("duration_minutes", 12)))),
+                    json.dumps(merged.get("difficulty_distribution", {"beginner": 0.4, "intermediate": 0.4, "advanced": 0.2})),
+                    max(1, min(10, int(merged.get("max_pending_tests", 2)))),
+                    max(1, int(merged.get("min_interval_hours", 48))),
+                    max(1, int(merged.get("availability_hours", 48))),
+                    max(1, int(merged.get("first_reminder_hours", 24))),
+                    max(1, int(merged.get("final_reminder_hours", 6))),
+                    max(100, int(merged.get("max_generation_tokens", 1200))),
+                    max(100, int(merged.get("max_evaluation_tokens", 600))),
+                    1 if merged.get("allow_reassignment", True) else 0,
+                    max(0, min(5, int(merged.get("max_generation_retries", 2)))),
+                    json.dumps(merged.get("quiet_hours", {})),
+                    actor_user_id,
+                    now,
+                ),
+            )
+        self.log_app_audit(actor_user_id, "update_surprise_test_config", "surprise_test_config", "allowed", updates)
+        return self.get_surprise_test_config()
+
+    @staticmethod
+    def _deserialize_surprise_assignment(row: Any) -> dict[str, Any]:
+        r = dict(row)
+        return {
+            "id": r["id"],
+            "user_id": r["user_id"],
+            "subject_id": r["subject_id"],
+            "topic_ids": json.loads(r.get("topic_ids_json") or "[]"),
+            "test_format": r["test_format"],
+            "difficulty": r["difficulty"],
+            "language": r["language"],
+            "curriculum_version": r.get("curriculum_version") or "v1",
+            "questions": json.loads(r.get("questions_json") or "[]"),
+            "passage": json.loads(r["passage_json"]) if r.get("passage_json") else None,
+            "question_count": int(r.get("question_count") or 0),
+            "duration_minutes": int(r.get("duration_minutes") or 12),
+            "status": r["status"],
+            "assigned_at": r["assigned_at"],
+            "available_from": r["available_from"],
+            "expires_at": r["expires_at"],
+            "started_at": r.get("started_at"),
+            "submitted_at": r.get("submitted_at"),
+            "expiry_reason": r.get("expiry_reason"),
+            "status_history": json.loads(r.get("status_history_json") or "[]"),
+            "draft_answers": json.loads(r.get("draft_answers_json") or "{}"),
+            "answers": json.loads(r.get("answers_json") or "{}"),
+            "submission_token": r.get("submission_token"),
+            "marks_obtained": r.get("marks_obtained"),
+            "max_marks": r.get("max_marks"),
+            "percentage_score": r.get("percentage_score"),
+            "correct_count": r.get("correct_count"),
+            "incorrect_count": r.get("incorrect_count"),
+            "unanswered_count": r.get("unanswered_count"),
+            "scoring_method": r.get("scoring_method") or "deterministic",
+            "rubric_version": r.get("rubric_version") or "v1",
+            "result_summary": json.loads(r.get("result_summary_json") or "{}"),
+            "ai_tokens_used": int(r.get("ai_tokens_used") or 0),
+            "reassigned_from_id": r.get("reassigned_from_id"),
+            "created_at": r["created_at"],
+            "updated_at": r["updated_at"],
+        }
+
+    def create_surprise_assignment(
+        self, actor_user_id: str, assignment: dict[str, Any]
+    ) -> dict[str, Any]:
+        target_user_id = assignment.get("user_id") or actor_user_id
+        if target_user_id != actor_user_id:
+            self._require_ownership(actor_user_id, target_user_id, "create_surprise_assignment")
+        assignment_id = assignment.get("id") or str(uuid.uuid4())
+        now = _utc_now_iso()
+        assigned_at = assignment.get("assigned_at") or now
+        available_from = assignment.get("available_from") or assigned_at
+        expires_at = assignment["expires_at"]
+        questions = assignment.get("questions") or []
+        status = assignment.get("status") or "pending"
+        history = assignment.get("status_history") or [
+            {"from": None, "to": status, "at": assigned_at, "reason": "assigned_by_ai_tutor"}
+        ]
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO surprise_test_assignments (
+                    id, user_id, subject_id, topic_ids_json, test_format, difficulty, language,
+                    curriculum_version, questions_json, passage_json, question_count, duration_minutes,
+                    status, assigned_at, available_from, expires_at, status_history_json,
+                    ai_tokens_used, reassigned_from_id, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    assignment_id,
+                    target_user_id,
+                    assignment["subject_id"],
+                    json.dumps(assignment.get("topic_ids") or []),
+                    assignment.get("test_format") or "mcq",
+                    assignment.get("difficulty") or "adaptive",
+                    assignment.get("language") or "en",
+                    assignment.get("curriculum_version") or "v1",
+                    json.dumps(questions),
+                    json.dumps(assignment["passage"]) if assignment.get("passage") else None,
+                    int(assignment.get("question_count") or len(questions)),
+                    int(assignment.get("duration_minutes") or 12),
+                    status,
+                    assigned_at,
+                    available_from,
+                    expires_at,
+                    json.dumps(history),
+                    int(assignment.get("ai_tokens_used") or 0),
+                    assignment.get("reassigned_from_id"),
+                    now,
+                    now,
+                ),
+            )
+            row = conn.execute("SELECT * FROM surprise_test_assignments WHERE id = ?", (assignment_id,)).fetchone()
+        return self._deserialize_surprise_assignment(row)
+
+    def list_surprise_assignments(
+        self,
+        actor_user_id: str,
+        target_user_id: str | None = None,
+        status: str | None = None,
+        actor_role: str = "student",
+    ) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if uid != actor_user_id:
+            self._require_ownership(actor_user_id, uid, "list_surprise_assignments")
+        with self._connect() as conn:
+            if status:
+                rows = conn.execute(
+                    """
+                    SELECT * FROM surprise_test_assignments
+                    WHERE user_id = ? AND status = ?
+                    ORDER BY assigned_at DESC
+                    """,
+                    (uid, status),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    """
+                    SELECT * FROM surprise_test_assignments
+                    WHERE user_id = ?
+                    ORDER BY assigned_at DESC
+                    """,
+                    (uid,),
+                ).fetchall()
+        return [self._deserialize_surprise_assignment(r) for r in rows]
+
+    def get_surprise_assignment(
+        self, actor_user_id: str, assignment_id: str, actor_role: str = "student"
+    ) -> dict[str, Any] | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM surprise_test_assignments WHERE id = ?", (assignment_id,)
+            ).fetchone()
+        if not row:
+            return None
+        if row["user_id"] != actor_user_id and actor_role != "admin":
+            self._require_ownership(actor_user_id, row["user_id"], f"surprise_assignment:{assignment_id}")
+        return self._deserialize_surprise_assignment(row)
+
+    def update_surprise_assignment(
+        self,
+        actor_user_id: str,
+        assignment_id: str,
+        updates: dict[str, Any],
+        actor_role: str = "student",
+    ) -> dict[str, Any]:
+        existing = self.get_surprise_assignment(actor_user_id, assignment_id, actor_role=actor_role)
+        if not existing:
+            raise RepositoryError("Surprise test assignment not found.")
+        if existing["user_id"] != actor_user_id and actor_role != "admin":
+            self._require_ownership(actor_user_id, existing["user_id"], f"update_surprise_assignment:{assignment_id}")
+
+        col_map = {
+            "status": ("status", lambda v: v),
+            "started_at": ("started_at", lambda v: v),
+            "submitted_at": ("submitted_at", lambda v: v),
+            "expiry_reason": ("expiry_reason", lambda v: v),
+            "status_history": ("status_history_json", json.dumps),
+            "draft_answers": ("draft_answers_json", json.dumps),
+            "answers": ("answers_json", json.dumps),
+            "submission_token": ("submission_token", lambda v: v),
+            "marks_obtained": ("marks_obtained", lambda v: v),
+            "max_marks": ("max_marks", lambda v: v),
+            "percentage_score": ("percentage_score", lambda v: v),
+            "correct_count": ("correct_count", lambda v: v),
+            "incorrect_count": ("incorrect_count", lambda v: v),
+            "unanswered_count": ("unanswered_count", lambda v: v),
+            "scoring_method": ("scoring_method", lambda v: v),
+            "rubric_version": ("rubric_version", lambda v: v),
+            "result_summary": ("result_summary_json", json.dumps),
+            "ai_tokens_used": ("ai_tokens_used", lambda v: int(v)),
+            "expires_at": ("expires_at", lambda v: v),
+        }
+        set_clauses: list[str] = []
+        values: list[Any] = []
+        for k, v in updates.items():
+            if k in col_map:
+                col_name, serializer = col_map[k]
+                set_clauses.append(f"{col_name} = ?")
+                values.append(serializer(v) if v is not None else None)
+        set_clauses.append("updated_at = ?")
+        values.append(_utc_now_iso())
+        values.append(assignment_id)
+
+        try:
+            with self._connect() as conn:
+                conn.execute(
+                    f"UPDATE surprise_test_assignments SET {', '.join(set_clauses)} WHERE id = ?",
+                    tuple(values),
+                )
+                row = conn.execute("SELECT * FROM surprise_test_assignments WHERE id = ?", (assignment_id,)).fetchone()
+        except sqlite3.IntegrityError as exc:
+            if "submission_token" in str(exc).lower() or "unique" in str(exc).lower():
+                raise DuplicateSubmissionError("This surprise test submission has already been recorded.") from exc
+            raise RepositoryError(str(exc)) from exc
+        return self._deserialize_surprise_assignment(row)
+
+    def get_admin_surprise_test_analytics(
+        self, actor_user_id: str, actor_role: str
+    ) -> dict[str, Any]:
+        """Returns aggregate-only Surprise Test metrics — never exposes private student responses."""
+        self._require_admin(actor_role, actor_user_id, "read_surprise_test_analytics", "surprise_test_assignments")
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT subject_id, status, marks_obtained, max_marks, ai_tokens_used
+                FROM surprise_test_assignments
+                """
+            ).fetchall()
+        total_assigned = len(rows)
+        counts = {"pending": 0, "in_progress": 0, "attempted": 0, "skipped": 0, "expired": 0, "cancelled": 0, "interrupted": 0}
+        total_tokens = 0
+        by_subject: dict[str, dict[str, Any]] = {}
+        for r in rows:
+            st = r["status"]
+            if st in counts:
+                counts[st] += 1
+            total_tokens += int(r["ai_tokens_used"] or 0)
+            sid = r["subject_id"]
+            if sid not in by_subject:
+                by_subject[sid] = {"subject_id": sid, "assigned": 0, "attempted": 0, "skipped": 0, "marks_obtained": 0.0, "max_marks": 0.0}
+            by_subject[sid]["assigned"] += 1
+            if st == "attempted":
+                by_subject[sid]["attempted"] += 1
+                by_subject[sid]["marks_obtained"] += float(r["marks_obtained"] or 0.0)
+                by_subject[sid]["max_marks"] += float(r["max_marks"] or 0.0)
+            elif st == "skipped":
+                by_subject[sid]["skipped"] += 1
+
+        subject_summary = []
+        for sid, sdata in sorted(by_subject.items()):
+            avg_pct = round((sdata["marks_obtained"] / sdata["max_marks"]) * 100.0, 1) if sdata["max_marks"] > 0 else None
+            subject_summary.append({
+                "subject_id": sid,
+                "assigned": sdata["assigned"],
+                "attempted": sdata["attempted"],
+                "skipped": sdata["skipped"],
+                "avg_score_pct": avg_pct,
+            })
+
+        return {
+            "total_assigned": total_assigned,
+            "total_attempted": counts["attempted"],
+            "total_skipped": counts["skipped"],
+            "total_pending": counts["pending"],
+            "total_in_progress": counts["in_progress"],
+            "total_expired": counts["expired"],
+            "total_cancelled": counts["cancelled"],
+            "total_interrupted": counts["interrupted"],
+            "total_ai_tokens": total_tokens,
+            "by_subject": subject_summary,
+        }
 
 
 def get_repository(settings: AppSettings, access_token: str = "") -> Any:

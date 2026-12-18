@@ -156,3 +156,16 @@ def render_onboarding(ctx: dict) -> None:
             st.session_state["current_page"] = "diagnostic" if learning_mode == "ai_led" else "dashboard"
             st.success("Preferences saved!" if pref_lang == "en" else "ترجیحات محفوظ ہو گئیں!")
             st.rerun()
+
+    # Section 8: Student Profile — Surprise Test Performance (Student-only)
+    if session.role == "student":
+        st.divider()
+        from components.surprise_performance_panel import render_surprise_performance_panel
+
+        surp_assignments = ctx.get("surprise_assignments")
+        if surp_assignments is None:
+            try:
+                surp_assignments = repo.list_surprise_assignments(session.user_id)
+            except Exception:
+                surp_assignments = []
+        render_surprise_performance_panel(ctx, surp_assignments, key_prefix="prof_surp")

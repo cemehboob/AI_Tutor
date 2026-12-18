@@ -34,6 +34,37 @@ def render_dashboard(ctx: dict) -> None:
         unsafe_allow_html=True,
     )
 
+    # AI Surprise Test Button — Student-only, hidden until first assignment, then permanently visible
+    surp_assignments = ctx.get("surprise_assignments") or []
+    if session.role == "student" and len(surp_assignments) >= 1:
+        pending_cnt = sum(1 for a in surp_assignments if a.get("status") in ("pending", "in_progress"))
+        st_col1, st_col2 = st.columns([2.2, 1.4], vertical_alignment="center")
+        with st_col1:
+            if pending_cnt > 0:
+                st.success(
+                    f"🔔 **{'نیا سرپرائز ٹیسٹ دستیاب ہے!' if lang == 'ur' else 'New AI Surprise Test Available!'}** "
+                    + (f"آپ کے {pending_cnt} ٹیسٹ زیر التواء ہیں۔" if lang == "ur" else f"You have {pending_cnt} pending test(s) ready to take.")
+                )
+            else:
+                st.caption(
+                    "آپ اپنے مکمل شدہ سرپرائز ٹیسٹ کی تاریخ اور کارکردگی رپورٹ کسی بھی وقت دیکھ سکتے ہیں۔"
+                    if lang == "ur"
+                    else "All caught up! View your Surprise Test history and performance insights anytime."
+                )
+        with st_col2:
+            dash_btn_label = (
+                f"⚡ {'اے آئی سرپرائز ٹیسٹ' if lang == 'ur' else 'AI Surprise Test'}"
+                + (f" — {pending_cnt} Pending" if pending_cnt > 0 else " — View Reports")
+            )
+            if st.button(
+                dash_btn_label,
+                key="dash_surprise_test_btn",
+                type="primary" if pending_cnt > 0 else "secondary",
+                use_container_width=True,
+            ):
+                st.session_state["current_page"] = "surprise_test"
+                st.rerun()
+
     # Mode Switcher (preserves all history)
     col_m1, col_m2 = st.columns([2, 1])
     with col_m1:

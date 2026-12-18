@@ -37,12 +37,13 @@ def render_admin_panel(ctx: dict) -> None:
     k4.metric("AI Requests", stats.get("total_ai_requests", 0))
     k5.metric("Quota Events", stats.get("ai_quota_events", 0))
 
-    tab_users, tab_nightly, tab_review, tab_ai, tab_logs = st.tabs(
+    tab_users, tab_nightly, tab_review, tab_ai, tab_surprise, tab_logs = st.tabs(
         [
             "👥 Users, Activities & Tokens",
             "⏰ Nightly 00:00 Quiz Job",
             "✅ Approval Queue & Curriculum",
             "⚙️ AI Models & Budgets",
+            "⚡ Surprise Tests",
             "📜 App & Audit Logs",
         ]
     )
@@ -387,7 +388,142 @@ def render_admin_panel(ctx: dict) -> None:
                                 )
 
     # =========================================================================
-    # TAB 5: APPLICATION LOGS & CURRICULUM AUDIT LOGS
+    # TAB 5: SURPRISE TEST CONFIGURATION, AGGREGATE ANALYTICS & AUDITED OVERRIDES
+    # =========================================================================
+    with tab_surprise:
+        st.subheader("⚡ Surprise Test Configuration & Governance")
+        st.caption(
+            "Configure automatic surprise test generation, 48-hour default availability, reminders, and zero-cost AI token limits. "
+            "All changes and overrides are recorded in the audit log."
+        )
+
+        # Aggregate-only KPI strip (no private student responses exposed)
+        st_stats = repo.get_admin_surprise_test_analytics(session.user_id, session.role)
+        sk1, sk2, sk3, sk4, sk5, sk6 = st.columns(6)
+        sk1.metric("Assigned", st_stats.get("total_assigned", 0))
+        sk2.metric("Attempted", st_stats.get("total_attempted", 0))
+        sk3.metric("Skipped", st_stats.get("total_skipped", 0))
+        sk4.metric("Pending", st_stats.get("total_pending", 0))
+        sk5.metric("Interrupted", st_stats.get("total_interrupted", 0))
+        sk6.metric("AI Tokens", st_stats.get("total_ai_tokens", 0))
+
+        by_subj = st_stats.get("by_subject") or []
+        if by_subj:
+            st.markdown("#### 📊 Subject-Wise Aggregate Performance")
+            st.dataframe(by_subj, use_container_width=True, hide_index=True)
+
+        st.divider()
+        cfg = repo.get_surprise_test_config()
+        all_subjects = curriculum.list_subjects()
+        all_subject_ids = [s["id"] for s in all_subjects]
+        age_options = ["6-9", "10-13", "14-17", "18-24", "25+"]
+
+        with st.form("admin_surprise_test_config_form"):
+            st.markdown("#### ⚙️ Policy Settings")
+            c1, c2, c3 = st.columns(3)
+            enabled = c1.checkbox("Enable Surprise Tests", value=bool(cfg.get("enabled", True)))
+            allow_reassign = c2.checkbox("Allow Admin Reassignment", value=bool(cfg.get("allow_reassignment", True)))
+            min_activities = c3.number_input(
+                "Min Covered Topics Required", min_value=1, max_value=20, value=int(cfg.get("min_learning_activities", 1))
+            )
+
+            c4, c5, c6 = st.columns(3)
+            avail_hours = c4.number_input(
+                "Availability Window (hours, default 48)", min_value=1, max_value=336, value=int(cfg.get("availability_hours", 48))
+            )
+            min_interval_hours = c5.number_input(
+                "Min Interval Between Tests (hours)", min_value=1, max_value=336, value=int(cfg.get("min_interval_hours", 48))
+            )
+            max_pending = c6.number_input(
+                "Max Pending Tests per Student", min_value=1, max_value=5, value=int(cfg.get("max_pending_tests", 2))
+            )
+
+            c7, c8, c9 = st.columns(3)
+            q_per_test = c7.number_input(
+                "Questions per Test", min_value=1, max_value=15, value=int(cfg.get("questions_per_test", 5))
+            )
+            duration_min = c8.number_input(
+                "Test Duration (minutes)", min_value=5, max_value=60, value=int(cfg.get("duration_minutes", 12))
+            )
+            gen_freq_h = c9.number_input(
+                "Generation Frequency (hours)", min_value=1, max_value=336, value=int(cfg.get("generation_frequency_hours", 48))
+            )
+
+            c10, c11, c12 = st.columns(3)
+            first_rem_h = c10.number_input(
+                "First Reminder (hours after assign)", min_value=1, max_value=168, value=int(cfg.get("first_reminder_hours", 24))
+            )
+            final_rem_h = c11.number_input(
+                "Final Reminder (hours before expiry)", min_value=1, max_value=48, value=int(cfg.get("final_reminder_hours", 6))
+            )
+            max_retries = c12.number_input(
+                "Max AI Generation Retries", min_value=0, max_value=5, value=int(cfg.get("max_generation_retries", 2))
+            )
+
+            c13, c14 = st.columns(2)
+            max_gen_tok = c13.number_input(
+                "Max AI Generation Tokens", min_value=200, max_value=4000, step=100, value=int(cfg.get("max_generation_tokens", 1200))
+            )
+            max_eval_tok = c14.number_input(
+                "Max AI Evaluation Tokens", min_value=100, max_value=2000, step=100, value=int(cfg.get("max_evaluation_tokens", 600))
+            )
+
+            eligible_ages = st.multiselect(
+                "Eligible Age Ranges",
+                options=age_options,
+                default=[a for a in (cfg.get("eligible_age_ranges") or age_options) if a in age_options],
+            )
+            eligible_subjs = st.multiselect(
+                "Eligible Subjects (leave empty for all subjects)",
+                options=all_subject_ids,
+                default=[s for s in (cfg.get("eligible_subject_ids") or []) if s in all_subject_ids],
+            )
+
+            if st.form_submit_button("💾 Save Surprise Test Configuration", type="primary"):
+                repo.update_surprise_test_config(
+                    session.user_id,
+                    session.role,
+                    {
+                        "enabled": enabled,
+                        "allow_reassignment": allow_reassign,
+                        "min_learning_activities": int(min_activities),
+                        "availability_hours": int(avail_hours),
+                        "min_interval_hours": int(min_interval_hours),
+                        "max_pending_tests": int(max_pending),
+                        "questions_per_test": int(q_per_test),
+                        "duration_minutes": int(duration_min),
+                        "generation_frequency_hours": int(gen_freq_h),
+                        "first_reminder_hours": int(first_rem_h),
+                        "final_reminder_hours": int(final_rem_h),
+                        "max_generation_retries": int(max_retries),
+                        "max_generation_tokens": int(max_gen_tok),
+                        "max_evaluation_tokens": int(max_eval_tok),
+                        "eligible_age_ranges": eligible_ages or age_options,
+                        "eligible_subject_ids": eligible_subjs,
+                    },
+                )
+                st.success("Surprise Test Configuration saved and audited!")
+                st.rerun()
+
+        st.divider()
+        st.markdown("#### 🛡️ Audited Assignment Override (Cancel / Reassign)")
+        with st.form("admin_surprise_override_form"):
+            oc1, oc2 = st.columns([1.6, 1])
+            target_aid = oc1.text_input("Assignment ID", placeholder="Paste assignment UUID")
+            override_action = oc2.selectbox("Action", options=["reassign", "cancel"])
+            override_reason = st.text_input("Audit Reason (required)", placeholder="e.g., Verified connectivity outage during attempt")
+            if st.form_submit_button("Execute Audited Override"):
+                try:
+                    surp_svc = ctx["surprise_service"]
+                    surp_svc.admin_override_assignment(
+                        session.user_id, session.role, target_aid.strip(), override_action, override_reason.strip()
+                    )
+                    st.success(f"Override '{override_action}' completed and logged to audit trail.")
+                except Exception as exc:
+                    st.error(str(exc))
+
+    # =========================================================================
+    # TAB 6: APPLICATION LOGS & CURRICULUM AUDIT LOGS
     # =========================================================================
     with tab_logs:
         col_l1, col_l2 = st.columns(2)

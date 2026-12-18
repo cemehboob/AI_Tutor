@@ -239,12 +239,23 @@ def _build_services() -> dict:
     )
     orchestrator = AIOrchestrator(provider_manager=provider_manager, rag_service=rag)
     mentor_svc = MentorService(repo=repo, curriculum_service=curriculum, provider_manager=provider_manager)
+    surprise_svc = SurpriseTestService(repo=repo, curriculum_service=curriculum, provider_manager=provider_manager)
+
+    surprise_assignments: list[dict] = []
+    if session and session.role == "student":
+        try:
+            surprise_svc.evaluate_and_maybe_assign(session.user_id)
+            surprise_assignments = repo.list_surprise_assignments(session.user_id)
+        except Exception:
+            surprise_assignments = []
 
     return {
         "settings": settings,
+        "language": st.session_state.get("lang", "en"),
         "icon_uri": _load_icon_data_uri(),
         "repo": repo,
         "curriculum": curriculum,
+        "curriculum_service": curriculum,
         "rag": rag,
         "mastery_service": mastery_svc,
         "plan_service": plan_svc,
@@ -252,6 +263,8 @@ def _build_services() -> dict:
         "provider_manager": provider_manager,
         "ai_orchestrator": orchestrator,
         "mentor_service": mentor_svc,
+        "surprise_service": surprise_svc,
+        "surprise_assignments": surprise_assignments,
     }
 
 
@@ -374,7 +387,6 @@ def _render_sidebar(ctx: dict) -> None:
             nav_items = [
                 ("subjects", "📚 " + t("nav_subjects", lang)),
                 ("assessments", "📝 " + t("nav_assessments", lang)),
-                ("surprise_test", "⚡ " + ("اچانک ٹیسٹ" if lang == "ur" else "AI Surprise Test")),
                 ("tutor", "🤖 " + t("nav_tutor", lang)),
                 ("progress_map", "🗺️ " + t("nav_knowledge_map", lang)),
                 help_item,
@@ -387,12 +399,21 @@ def _render_sidebar(ctx: dict) -> None:
                 ("diagnostic", "🧭 " + t("nav_diagnostic", lang)),
                 ("subjects", "📚 " + t("nav_subjects", lang)),
                 ("assessments", "📝 " + t("nav_assessments", lang)),
-                ("surprise_test", "⚡ " + ("اچانک ٹیسٹ" if lang == "ur" else "AI Surprise Test")),
+            ]
+            # Surprise Tests nav item: Student-only, hidden until first successful assignment, then permanently visible
+            surp_list = ctx.get("surprise_assignments") or []
+            if session.role == "student" and len(surp_list) >= 1:
+                pending_cnt = sum(1 for a in surp_list if a.get("status") in ("pending", "in_progress"))
+                surp_lbl = ("⚡ اچانک ٹیسٹ" if lang == "ur" else "⚡ Surprise Tests")
+                if pending_cnt > 0:
+                    surp_lbl += f" ({pending_cnt})"
+                nav_items.append(("surprise_test", surp_lbl))
+            nav_items.extend([
                 ("tutor", "🤖 " + t("nav_tutor", lang)),
                 ("progress_map", "📊 " + t("nav_knowledge_map", lang)),
                 ("mentor", "🌱 " + t("nav_mentor", lang)),
                 help_item,
-            ]
+            ])
             if session.role == "admin":
                 nav_items.append(("admin", "🛡️ " + t("nav_admin", lang)))
 
@@ -464,6 +485,7 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
     if session:
         # Resolve THIS user's own local timezone and local calendar date
         raw_tz = getattr(getattr(st, "context", None), "timezone", None) or "UTC"
+        st.session_state["user_timezone"] = str(raw_tz)
         try:
             user_tz = ZoneInfo(str(raw_tz))
         except (ZoneInfoNotFoundError, Exception):
@@ -612,79 +634,55 @@ def _render_top_timer_and_surprise_banner(ctx: dict) -> None:
             """,
             height=48,
         )
+    surp_list = ctx.get("surprise_assignments") or []
+    pending_cnt = sum(1 for a in surp_list if a.get("status") in ("pending", "in_progress"))
+    show_surprise_btn = bool(session and session.role == "student" and len(surp_list) >= 1 and page != "surprise_test")
+
     with btn_col:
-        if session and page != "surprise_test":
+        if show_surprise_btn:
+            btn_lbl = (
+                f"⚡ {'اچانک ٹیسٹ' if lang == 'ur' else 'AI Surprise Test'}"
+                + (f" — {pending_cnt} Pending" if pending_cnt > 0 else "")
+            )
             if st.button(
-                "⚡ " + ("اچانک ٹیسٹ لیں" if lang == "ur" else "AI Surprise Test"),
+                btn_lbl,
                 key="top_btn_surprise_test",
-                type="secondary",
+                type="primary" if pending_cnt > 0 else "secondary",
                 use_container_width=True,
             ):
                 st.session_state["current_page"] = "surprise_test"
                 st.rerun()
 
-    # Consecutive missed AI Surprise Test tracking & escalation
-    if session and session.role == "student" and page not in ("welcome", "reset_password", "onboarding", "admin"):
-        surp_svc = SurpriseTestService(repo=repo, curriculum_service=ctx["curriculum"])
-        missed_count = surp_svc.count_consecutive_missed(session.user_id)
-
-        # Stage 3: Missed > 3 times (ignored the 3-miss warning) -> auto-launch without asking until attempted!
-        if missed_count >= 4:
-            if page != "surprise_test":
-                st.session_state["current_page"] = "surprise_test"
-                st.rerun()
-            st.error(
-                "🚨 **لازمی اے آئی اچانک ٹیسٹ:** آپ متعدد اچانک ٹیسٹ چھوڑ چکے ہیں۔ آگے بڑھنے سے پہلے براہِ کرم یہ ٹیسٹ مکمل کریں۔"
-                if lang == "ur"
-                else "🚨 **Mandatory AI Surprise Test Launched:** You have missed multiple AI Surprise Tests. Please attempt and submit this test to continue."
-            )
-            return
-
-        # Stage 2: Missed 3 consecutive times -> persistent top warning urging student to take it ASAP
-        if missed_count == 3 and page != "surprise_test":
-            st.warning(
-                "⚠️ **انتباہ:** آپ مسلسل **3** اے آئی اچانک ٹیسٹ چھوڑ چکے ہیں! براہِ کرم جلد از جلد اپنا اے آئی اچانک ٹیسٹ مکمل کریں۔"
-                if lang == "ur"
-                else "⚠️ **Warning:** You have missed **3 consecutive** AI Surprise Tests! Please complete an AI Surprise Test as quickly as you can."
-            )
-            w1, w2 = st.columns([1.3, 1])
-            if w1.button("⚡ " + ("ابھی اچانک ٹیسٹ دیں" if lang == "ur" else "Take AI Surprise Test Now"), key="warn_start_surprise", type="primary", use_container_width=True):
-                st.session_state["current_page"] = "surprise_test"
-                st.rerun()
-            if w2.button("⏭️ " + ("پھر بھی چھوڑیں" if lang == "ur" else "Skip Again"), key="warn_skip_surprise", use_container_width=True):
-                surp_svc.record_missed_surprise_test(session.user_id)
-                st.session_state["current_page"] = "surprise_test"
-                st.rerun()
-            return
-
-        # Stage 1: Normal prompt once <= 20% of daily study time remains (>= 80% elapsed)
-        total_today_sec = prior_today_seconds + max(0, int((time.time() * 1000 - start_ms) / 1000))
-        time_ratio = (total_today_sec / goal_seconds) if goal_seconds > 0 else 0.0
-        if (
-            page != "surprise_test"
-            and not st.session_state.get("surprise_prompt_dismissed", False)
-            and time_ratio >= 0.80
-        ):
-            if time_ratio >= 1.0:
-                prompt_msg = (
-                    "⚡ **اے آئی اچانک ٹیسٹ کے لیے تیار ہو جائیں!** آپ کے آج کے مطالعے کا وقت مکمل ہو گیا ہے۔"
-                    if lang == "ur"
-                    else "⚡ **Be Ready for Your AI Surprise Test!** Your daily study session time is completed."
+    # Supportive, non-punitive Surprise Test assignment & expiry reminders (student-only)
+    if session and session.role == "student" and len(surp_list) >= 1 and page not in ("welcome", "reset_password", "onboarding", "admin", "surprise_test"):
+        surp_svc = ctx["surprise_service"]
+        reminders = surp_svc.get_active_reminders(session.user_id)
+        if reminders and not st.session_state.get("surprise_reminder_dismissed", False):
+            top_rem = reminders[0]
+            if top_rem["kind"] == "final_reminder":
+                st.info(
+                    f"⏰ **Reminder:** Your AI Surprise Test ({top_rem['subject_id'].upper()}) closes in **{top_rem['remaining_text']}**. Complete it whenever you have a few quiet minutes!"
+                    if lang != "ur"
+                    else f"⏰ **یاد دہانی:** آپ کا سرپرائز ٹیسٹ ({top_rem['subject_id'].upper()}) **{top_rem['remaining_text']}** میں بند ہو جائے گا۔ جب وقت ملے مکمل کر لیں!"
+                )
+            elif top_rem["kind"] == "first_reminder":
+                st.info(
+                    f"🔔 **Friendly Reminder:** You have {pending_cnt} pending AI Surprise Test(s) ({top_rem['remaining_text']} left)."
+                    if lang != "ur"
+                    else f"🔔 **یاد دہانی:** آپ کے {pending_cnt} سرپرائز ٹیسٹ زیر التواء ہیں ({top_rem['remaining_text']} باقی)۔"
                 )
             else:
-                prompt_msg = (
-                    "⚡ **اے آئی اچانک ٹیسٹ کے لیے تیار ہو جائیں!** آپ کے آج کے مطالعے کا 20% وقت باقی ہے۔"
-                    if lang == "ur"
-                    else "⚡ **Be Ready for Your AI Surprise Test!** Only 20% of your daily study time is left."
+                st.info(
+                    f"✨ **New AI Surprise Test Assigned!** Based on your recent lessons ({top_rem['remaining_text']} available)."
+                    if lang != "ur"
+                    else f"✨ **نیا سرپرائز ٹیسٹ تفویض کیا گیا ہے!** آپ کے حالیہ اسباق کی بنیاد پر ({top_rem['remaining_text']} باقی)۔"
                 )
-            st.info(prompt_msg)
-            p1, p2 = st.columns([1.2, 1])
-            if p1.button("✅ " + ("ٹیسٹ شروع کریں" if lang == "ur" else "Start Surprise Test"), key="prompt_start_surprise", type="primary", use_container_width=True):
+            r1, r2 = st.columns([1.2, 1])
+            if r1.button("⚡ " + ("سرپرائز ٹیسٹ کھولیں" if lang == "ur" else "Open Surprise Tests"), key="rem_open_surprise", type="primary", use_container_width=True):
                 st.session_state["current_page"] = "surprise_test"
                 st.rerun()
-            if p2.button("⏭️ " + ("بعد میں" if lang == "ur" else "Maybe Later"), key="prompt_dismiss_surprise", use_container_width=True):
-                surp_svc.record_missed_surprise_test(session.user_id)
-                st.session_state["surprise_prompt_dismissed"] = True
+            if r2.button("✓ " + ("بعد میں دیکھوں گا" if lang == "ur" else "Dismiss for Now"), key="rem_dismiss_surprise", use_container_width=True):
+                st.session_state["surprise_reminder_dismissed"] = True
                 st.rerun()
 
 

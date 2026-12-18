@@ -1392,3 +1392,283 @@ class SupabaseRepository:
             {"status": "skipped", "updated_at": now}
         ).eq("plan_id", plan["id"]).eq("user_id", actor_user_id).in_("status", ["pending", "in_progress"]).execute()
         return True
+
+    # --- Surprise Test Intelligence Configuration & Assignments ---
+    @staticmethod
+    def _default_surprise_config() -> dict[str, Any]:
+        return {
+            "id": "default",
+            "enabled": True,
+            "eligible_age_ranges": ["6-9", "10-13", "14-17", "18-24", "25+"],
+            "eligible_subject_ids": [],
+            "min_learning_activities": 1,
+            "generation_frequency_hours": 48,
+            "questions_per_test": 5,
+            "duration_minutes": 12,
+            "difficulty_distribution": {"beginner": 0.4, "intermediate": 0.4, "advanced": 0.2},
+            "max_pending_tests": 2,
+            "min_interval_hours": 48,
+            "availability_hours": 48,
+            "first_reminder_hours": 24,
+            "final_reminder_hours": 6,
+            "max_generation_tokens": 1200,
+            "max_evaluation_tokens": 600,
+            "allow_reassignment": True,
+            "max_generation_retries": 2,
+            "quiet_hours": {},
+        }
+
+    def get_surprise_test_config(self) -> dict[str, Any]:
+        try:
+            c = self._client()
+            row = c.table("surprise_test_config").select("*").eq("id", "default").maybe_single().execute().data
+            if row:
+                return {
+                    "id": row.get("id", "default"),
+                    "enabled": bool(row.get("enabled", True)),
+                    "eligible_age_ranges": row.get("eligible_age_ranges_json") or ["6-9", "10-13", "14-17", "18-24", "25+"],
+                    "eligible_subject_ids": row.get("eligible_subject_ids_json") or [],
+                    "min_learning_activities": int(row.get("min_learning_activities", 1)),
+                    "generation_frequency_hours": int(row.get("generation_frequency_hours", 48)),
+                    "questions_per_test": int(row.get("questions_per_test", 5)),
+                    "duration_minutes": int(row.get("duration_minutes", 12)),
+                    "difficulty_distribution": row.get("difficulty_distribution_json") or {"beginner": 0.4, "intermediate": 0.4, "advanced": 0.2},
+                    "max_pending_tests": int(row.get("max_pending_tests", 2)),
+                    "min_interval_hours": int(row.get("min_interval_hours", 48)),
+                    "availability_hours": int(row.get("availability_hours", 48)),
+                    "first_reminder_hours": int(row.get("first_reminder_hours", 24)),
+                    "final_reminder_hours": int(row.get("final_reminder_hours", 6)),
+                    "max_generation_tokens": int(row.get("max_generation_tokens", 1200)),
+                    "max_evaluation_tokens": int(row.get("max_evaluation_tokens", 600)),
+                    "allow_reassignment": bool(row.get("allow_reassignment", True)),
+                    "max_generation_retries": int(row.get("max_generation_retries", 2)),
+                    "quiet_hours": row.get("quiet_hours_json") or {},
+                    "updated_by": row.get("updated_by"),
+                    "updated_at": row.get("updated_at"),
+                }
+        except Exception:
+            pass
+        return self._default_surprise_config()
+
+    def update_surprise_test_config(
+        self, actor_user_id: str, actor_role: str, updates: dict[str, Any]
+    ) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        current = self.get_surprise_test_config()
+        merged = {**current, **updates}
+        payload = {
+            "id": "default",
+            "enabled": bool(merged.get("enabled", True)),
+            "eligible_age_ranges_json": merged.get("eligible_age_ranges", ["6-9", "10-13", "14-17", "18-24", "25+"]),
+            "eligible_subject_ids_json": merged.get("eligible_subject_ids", []),
+            "min_learning_activities": max(0, int(merged.get("min_learning_activities", 1))),
+            "generation_frequency_hours": max(1, int(merged.get("generation_frequency_hours", 48))),
+            "questions_per_test": max(1, min(20, int(merged.get("questions_per_test", 5)))),
+            "duration_minutes": max(3, min(60, int(merged.get("duration_minutes", 12)))),
+            "difficulty_distribution_json": merged.get("difficulty_distribution", {"beginner": 0.4, "intermediate": 0.4, "advanced": 0.2}),
+            "max_pending_tests": max(1, min(10, int(merged.get("max_pending_tests", 2)))),
+            "min_interval_hours": max(1, int(merged.get("min_interval_hours", 48))),
+            "availability_hours": max(1, int(merged.get("availability_hours", 48))),
+            "first_reminder_hours": max(1, int(merged.get("first_reminder_hours", 24))),
+            "final_reminder_hours": max(1, int(merged.get("final_reminder_hours", 6))),
+            "max_generation_tokens": max(100, int(merged.get("max_generation_tokens", 1200))),
+            "max_evaluation_tokens": max(100, int(merged.get("max_evaluation_tokens", 600))),
+            "allow_reassignment": bool(merged.get("allow_reassignment", True)),
+            "max_generation_retries": max(0, min(5, int(merged.get("max_generation_retries", 2)))),
+            "quiet_hours_json": merged.get("quiet_hours", {}),
+            "updated_by": actor_user_id,
+            "updated_at": _utc_now_iso(),
+        }
+        c = self._client()
+        c.table("surprise_test_config").upsert(payload).execute()
+        self.log_app_audit(actor_user_id, "update_surprise_test_config", "surprise_test_config", "allowed", updates)
+        return self.get_surprise_test_config()
+
+    @staticmethod
+    def _normalize_surprise_row(r: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "id": r["id"],
+            "user_id": r["user_id"],
+            "subject_id": r["subject_id"],
+            "topic_ids": r.get("topic_ids_json") or [],
+            "test_format": r.get("test_format") or "mcq",
+            "difficulty": r.get("difficulty") or "adaptive",
+            "language": r.get("language") or "en",
+            "curriculum_version": r.get("curriculum_version") or "v1",
+            "questions": r.get("questions_json") or [],
+            "passage": r.get("passage_json"),
+            "question_count": int(r.get("question_count") or 0),
+            "duration_minutes": int(r.get("duration_minutes") or 12),
+            "status": r.get("status") or "pending",
+            "assigned_at": r.get("assigned_at"),
+            "available_from": r.get("available_from"),
+            "expires_at": r.get("expires_at"),
+            "started_at": r.get("started_at"),
+            "submitted_at": r.get("submitted_at"),
+            "expiry_reason": r.get("expiry_reason"),
+            "status_history": r.get("status_history_json") or [],
+            "draft_answers": r.get("draft_answers_json") or {},
+            "answers": r.get("answers_json") or {},
+            "submission_token": r.get("submission_token"),
+            "marks_obtained": r.get("marks_obtained"),
+            "max_marks": r.get("max_marks"),
+            "percentage_score": r.get("percentage_score"),
+            "correct_count": r.get("correct_count"),
+            "incorrect_count": r.get("incorrect_count"),
+            "unanswered_count": r.get("unanswered_count"),
+            "scoring_method": r.get("scoring_method") or "deterministic",
+            "rubric_version": r.get("rubric_version") or "v1",
+            "result_summary": r.get("result_summary_json") or {},
+            "ai_tokens_used": int(r.get("ai_tokens_used") or 0),
+            "reassigned_from_id": r.get("reassigned_from_id"),
+            "created_at": r.get("created_at"),
+            "updated_at": r.get("updated_at"),
+        }
+
+    def create_surprise_assignment(
+        self, actor_user_id: str, assignment: dict[str, Any]
+    ) -> dict[str, Any]:
+        target_user_id = assignment.get("user_id") or actor_user_id
+        if target_user_id != actor_user_id:
+            raise AuthorizationError("Cross-user surprise assignment creation is forbidden.")
+        assignment_id = assignment.get("id") or str(uuid.uuid4())
+        now = _utc_now_iso()
+        assigned_at = assignment.get("assigned_at") or now
+        questions = assignment.get("questions") or []
+        status = assignment.get("status") or "pending"
+        history = assignment.get("status_history") or [
+            {"from": None, "to": status, "at": assigned_at, "reason": "assigned_by_ai_tutor"}
+        ]
+        payload = {
+            "id": assignment_id,
+            "user_id": target_user_id,
+            "subject_id": assignment["subject_id"],
+            "topic_ids_json": assignment.get("topic_ids") or [],
+            "test_format": assignment.get("test_format") or "mcq",
+            "difficulty": assignment.get("difficulty") or "adaptive",
+            "language": assignment.get("language") or "en",
+            "curriculum_version": assignment.get("curriculum_version") or "v1",
+            "questions_json": questions,
+            "passage_json": assignment.get("passage"),
+            "question_count": int(assignment.get("question_count") or len(questions)),
+            "duration_minutes": int(assignment.get("duration_minutes") or 12),
+            "status": status,
+            "assigned_at": assigned_at,
+            "available_from": assignment.get("available_from") or assigned_at,
+            "expires_at": assignment["expires_at"],
+            "status_history_json": history,
+            "ai_tokens_used": int(assignment.get("ai_tokens_used") or 0),
+            "reassigned_from_id": assignment.get("reassigned_from_id"),
+            "created_at": now,
+            "updated_at": now,
+        }
+        c = self._client()
+        res = c.table("surprise_test_assignments").insert(payload).execute()
+        row = res.data[0] if res.data else payload
+        return self._normalize_surprise_row(row)
+
+    def list_surprise_assignments(
+        self,
+        actor_user_id: str,
+        target_user_id: str | None = None,
+        status: str | None = None,
+        actor_role: str = "student",
+    ) -> list[dict[str, Any]]:
+        uid = target_user_id or actor_user_id
+        if uid != actor_user_id:
+            raise AuthorizationError("Cross-user surprise assignment access is forbidden.")
+        try:
+            c = self._client()
+            q = c.table("surprise_test_assignments").select("*").eq("user_id", uid)
+            if status:
+                q = q.eq("status", status)
+            rows = q.order("assigned_at", desc=True).execute().data or []
+            return [self._normalize_surprise_row(r) for r in rows]
+        except Exception:
+            return []
+
+    def get_surprise_assignment(
+        self, actor_user_id: str, assignment_id: str, actor_role: str = "student"
+    ) -> dict[str, Any] | None:
+        try:
+            c = self._client()
+            row = c.table("surprise_test_assignments").select("*").eq("id", assignment_id).maybe_single().execute().data
+        except Exception:
+            return None
+        if not row:
+            return None
+        if row["user_id"] != actor_user_id and actor_role != "admin":
+            raise AuthorizationError("Cross-user surprise assignment access is forbidden.")
+        return self._normalize_surprise_row(row)
+
+    def update_surprise_assignment(
+        self,
+        actor_user_id: str,
+        assignment_id: str,
+        updates: dict[str, Any],
+        actor_role: str = "student",
+    ) -> dict[str, Any]:
+        existing = self.get_surprise_assignment(actor_user_id, assignment_id, actor_role=actor_role)
+        if not existing:
+            raise RepositoryError("Surprise test assignment not found.")
+        if existing["user_id"] != actor_user_id and actor_role != "admin":
+            raise AuthorizationError("Cross-user surprise assignment update is forbidden.")
+
+        key_map = {
+            "status": "status",
+            "started_at": "started_at",
+            "submitted_at": "submitted_at",
+            "expiry_reason": "expiry_reason",
+            "status_history": "status_history_json",
+            "draft_answers": "draft_answers_json",
+            "answers": "answers_json",
+            "submission_token": "submission_token",
+            "marks_obtained": "marks_obtained",
+            "max_marks": "max_marks",
+            "percentage_score": "percentage_score",
+            "correct_count": "correct_count",
+            "incorrect_count": "incorrect_count",
+            "unanswered_count": "unanswered_count",
+            "scoring_method": "scoring_method",
+            "rubric_version": "rubric_version",
+            "result_summary": "result_summary_json",
+            "ai_tokens_used": "ai_tokens_used",
+            "expires_at": "expires_at",
+        }
+        payload = {key_map[k]: v for k, v in updates.items() if k in key_map}
+        payload["updated_at"] = _utc_now_iso()
+        c = self._client()
+        try:
+            res = c.table("surprise_test_assignments").update(payload).eq("id", assignment_id).execute()
+            row = res.data[0] if res.data else {**existing, **updates}
+            return self._normalize_surprise_row(row) if "questions_json" in row else row
+        except Exception as exc:
+            if "submission_token" in str(exc).lower() or "duplicate" in str(exc).lower() or "23505" in str(exc):
+                raise DuplicateSubmissionError("This surprise test submission has already been recorded.") from exc
+            raise RepositoryError(str(exc)) from exc
+
+    def get_admin_surprise_test_analytics(
+        self, actor_user_id: str, actor_role: str
+    ) -> dict[str, Any]:
+        if actor_role != "admin":
+            raise AuthorizationError("Administrator role is required.")
+        try:
+            c = self._client()
+            res = c.rpc("get_admin_surprise_test_analytics", {}).execute()
+            if res.data:
+                return res.data
+        except Exception:
+            pass
+        return {
+            "total_assigned": 0,
+            "total_attempted": 0,
+            "total_skipped": 0,
+            "total_pending": 0,
+            "total_in_progress": 0,
+            "total_expired": 0,
+            "total_cancelled": 0,
+            "total_interrupted": 0,
+            "total_ai_tokens": 0,
+            "by_subject": [],
+        }

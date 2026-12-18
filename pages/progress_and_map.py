@@ -132,7 +132,11 @@ def render_progress_and_map(ctx: dict) -> None:
         titles = {t_item["id"]: pick_lang(t_item, "title", lang) for t_item in all_topics}
 
         if summary["mastery_rows"]:
-            st.plotly_chart(build_mastery_bar_chart(summary["mastery_rows"], titles, lang=lang), use_container_width=True)
+            st.plotly_chart(
+                build_mastery_bar_chart(summary["mastery_rows"], titles, lang=lang),
+                use_container_width=True,
+                key="prog_mastery_bar",
+            )
         else:
             st.info(
                 "ابھی مہارت کا کوئی ریکارڈ نہیں۔ چارٹ دیکھنے کے لیے کم از کم ایک کوئز یا تشخیصی جائزہ مکمل کریں۔"
@@ -140,8 +144,37 @@ def render_progress_and_map(ctx: dict) -> None:
                 else "No mastery evidence recorded yet. Complete a diagnostic or topic quiz to see your real progress chart."
             )
 
+        # Evidence Source Breakdown (Lessons, Practice, Formal Assessments, Surprise Tests)
+        try:
+            ev_rows = repo.list_mastery_evidence(session.user_id)
+        except Exception:
+            ev_rows = []
+        if ev_rows:
+            src_counts = {"lesson": 0, "practice": 0, "formal": 0, "surprise_test": 0}
+            for ev in ev_rows:
+                st_type = str(ev.get("source_type") or "")
+                if st_type == "lesson":
+                    src_counts["lesson"] += 1
+                elif st_type == "practice":
+                    src_counts["practice"] += 1
+                elif st_type == "test":
+                    src_counts["surprise_test"] += 1
+                else:
+                    src_counts["formal"] += 1
+            st.markdown("#### 🧾 " + ("مہارت کے شواہد کا ماخذ" if lang == "ur" else "Mastery Evidence by Source"))
+            ec1, ec2, ec3, ec4 = st.columns(4)
+            ec1.metric("Completed Lessons", src_counts["lesson"])
+            ec2.metric("Practice Activities", src_counts["practice"])
+            ec3.metric("Formal Assessments", src_counts["formal"])
+            ec4.metric("Surprise Tests", src_counts["surprise_test"])
+            st.caption("Surprise test results combine with lessons, practice, and formal assessments — a single surprise test never independently declares or revokes mastery.")
+
         if summary["attempts"]:
-            st.plotly_chart(build_improvement_graph(summary["attempts"], lang=lang), use_container_width=True)
+            st.plotly_chart(
+                build_improvement_graph(summary["attempts"], lang=lang),
+                use_container_width=True,
+                key="prog_improvement_graph",
+            )
             st.subheader("🗂️ " + ("گزشتہ جائزے" if lang == "ur" else "Assessment Attempt History"))
             for a in summary["attempts"]:
                 st.write(
