@@ -46,16 +46,42 @@ def render_admin_panel(ctx: dict) -> None:
     if email_exec:
         st.success(email_exec)
 
+    # Wrap admin tabs onto multiple rows so ALL tabs (incl. Home Charts) are always visible, never hidden off-screen
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stTabs"] div[data-baseweb="tab-list"],
+        div[data-testid="stTabs"] [role="tablist"] {
+            flex-wrap: wrap !important;
+            overflow: visible !important;
+            row-gap: 4px;
+        }
+        div[data-testid="stTabs"] [role="tablist"] button[role="tab"] {
+            flex: 0 0 auto !important;
+            padding: 6px 12px !important;
+        }
+        div[data-testid="stTabs"] div[data-baseweb="tab-highlight"],
+        div[data-testid="stTabs"] div[data-baseweb="tab-border"] {
+            display: none !important;
+        }
+        div[data-testid="stTabs"] [role="tablist"] button[aria-selected="true"] {
+            border-bottom: 3px solid #3A6F70 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
     tab_users, tab_nightly, tab_review, tab_ai, tab_surprise, tab_ai_led, tab_home_charts, tab_logs = st.tabs(
         [
-            "👥 Users, Activities & Tokens",
-            "⏰ Nightly 00:00 Quiz Job",
-            f"✅ Approval Queue ({need_approval_count}) & Curriculum",
-            "⚙️ AI Models & Budgets",
+            "👥 Users & Tokens",
+            "⏰ Nightly Quiz Job",
+            f"✅ Approvals ({need_approval_count}) & Curriculum",
+            "⚙️ AI Models",
             "⚡ Surprise Tests",
             "🤖 AI-Led Policies",
             "📊 Home Charts & Schedule",
-            "📜 App & Audit Logs",
+            "📜 Logs",
         ]
     )
 
