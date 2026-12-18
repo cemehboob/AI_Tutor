@@ -314,10 +314,10 @@ def render_assessments_page(ctx: dict) -> None:
                             if not ga.is_advisory_only:
                                 icon = "✅" if ga.is_correct else "❌"
                                 exp = ga.explanation_ur if c_lang == "ur" else ga.explanation_en
-                                highlights.append(f"**Q{h_idx} {icon}** ({ga.objective_score}/{ga.max_score}) — {exp[:120]}")
+                                highlights.append(f"**Q{h_idx} {icon}** ({ga.objective_score}/{ga.max_score}) — {exp}")
                             else:
                                 fb_txt = (ga.advisory_feedback or {}).get("feedback_text", "")
-                                highlights.append(f"**Q{h_idx} (Written)** — {fb_txt[:140]}")
+                                highlights.append(f"**Q{h_idx} (Written)** — {fb_txt}")
                         st.session_state["_show_ai_next_popup"] = {
                             "rec": nxt,
                             "banner": (
