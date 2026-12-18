@@ -296,9 +296,13 @@ def render_subjects_lessons(ctx: dict) -> None:
             )
             if ev.verdict == "genuine_effort":
                 repo.update_plan_activity_status(session.user_id, active_plan_act["id"], "completed")
+                try:
+                    repo.remove_bookmark(session.user_id, topic["id"])
+                except Exception:
+                    pass
                 st.session_state.pop("tracked_lesson_effort", None)
                 st.session_state.pop(f"effort_warn_{active_plan_act['id']}", None)
-                st.toast("✅ Learning Plan task marked as Completed!" if lang == "en" else "✅ تعلیمی منصوبے کا سبق مکمل ہو گیا!")
+                st.toast("✅ Lesson completed & bookmark cleared!" if lang == "en" else "✅ سبق مکمل ہو گیا اور بک مارک ہٹا دیا گیا!")
                 st.rerun()
             else:
                 st.session_state[f"effort_warn_{active_plan_act['id']}"] = elapsed_now
@@ -317,16 +321,57 @@ def render_subjects_lessons(ctx: dict) -> None:
                 use_container_width=True,
             ):
                 repo.update_plan_activity_status(session.user_id, active_plan_act["id"], "completed")
+                try:
+                    repo.remove_bookmark(session.user_id, topic["id"])
+                except Exception:
+                    pass
                 st.session_state.pop("tracked_lesson_effort", None)
                 st.session_state.pop(f"effort_warn_{active_plan_act['id']}", None)
-                st.toast("✅ Marked as Completed!" if lang == "en" else "✅ مکمل نشان زد کر دیا گیا!")
+                st.toast("✅ Marked as Completed & bookmark cleared!" if lang == "en" else "✅ مکمل نشان زد کر دیا گیا اور بک مارک ہٹا دیا گیا!")
                 st.rerun()
+
+    # Smart Bookmark Prompt: if lesson is bookmarked and completion is unclear, ask user whether to Keep or Clear
+    is_bookmarked = False
+    if session:
+        bookmarks = {b["topic_id"] for b in repo.list_bookmarks(session.user_id)}
+        is_bookmarked = topic["id"] in bookmarks
+        if is_bookmarked and not st.session_state.get(f"bm_kept_{topic['id']}", False):
+            with st.container(border=True):
+                bm_p1, bm_p2, bm_p3 = st.columns([2.4, 1.1, 1.0], vertical_alignment="center")
+                bm_p1.markdown(
+                    "🔖 **آپ نے یہ سبق بک مارک کیا ہوا ہے۔** کیا آپ اسے پڑھ چکے ہیں؟"
+                    if lang == "ur"
+                    else "🔖 **This lesson is bookmarked.** Are you done reading it, or would you like to keep the bookmark?"
+                )
+                if bm_p2.button(
+                    "✅ " + ("مکمل — بک مارک ہٹائیں" if lang == "ur" else "Done — Clear Bookmark"),
+                    key=f"bm_ask_clear_{topic['id']}",
+                    type="primary",
+                    use_container_width=True,
+                ):
+                    repo.remove_bookmark(session.user_id, topic["id"])
+                    st.session_state.pop(f"bm_kept_{topic['id']}", None)
+                    st.toast("Bookmark cleared!" if lang == "en" else "بک مارک ہٹا دیا گیا!")
+                    st.rerun()
+                if bm_p3.button(
+                    "🔖 " + ("محفوظ رکھیں" if lang == "ur" else "Keep Bookmark"),
+                    key=f"bm_ask_keep_{topic['id']}",
+                    use_container_width=True,
+                ):
+                    st.session_state[f"bm_kept_{topic['id']}"] = True
+                    st.toast("Bookmark kept for later." if lang == "en" else "بک مارک محفوظ رکھا گیا۔")
+                    st.rerun()
 
     # Action bar + Previous/Next Topic within Chapter
     b1, b2, b3, b4, b5 = st.columns([1.3, 1.2, 1.3, 0.9, 0.9])
     if b1.button("📝 " + ("مشق اور کوئز" if c_lang == "ur" else "Practice & Quiz"), type="primary", use_container_width=True):
         if session and plan_svc:
             plan_svc.mark_matching_activity_completed(session.user_id, selected_sid, topic["id"], ("lesson", "revision"))
+        if session and is_bookmarked:
+            try:
+                repo.remove_bookmark(session.user_id, topic["id"])
+            except Exception:
+                pass
         st.session_state["selected_topic_id"] = topic["id"]
         st.session_state["current_page"] = "assessments"
         st.rerun()
@@ -337,22 +382,22 @@ def render_subjects_lessons(ctx: dict) -> None:
         st.session_state["current_page"] = "tutor"
         st.rerun()
     if session:
-        bookmarks = {b["topic_id"] for b in repo.list_bookmarks(session.user_id)}
-        is_bookmarked = topic["id"] in bookmarks
         bm_label = (
-            ("🔖 محفوظ شدہ" if c_lang == "ur" else "🔖 Bookmarked")
+            ("🗑️ بک مارک ہٹائیں" if c_lang == "ur" else "🗑️ Clear Bookmark")
             if is_bookmarked
             else ("🔖 محفوظ کریں" if c_lang == "ur" else "🔖 Bookmark")
         )
         if b3.button(bm_label, use_container_width=True):
             if is_bookmarked:
                 repo.remove_bookmark(session.user_id, topic["id"])
+                st.session_state.pop(f"bm_kept_{topic['id']}", None)
                 st.toast("Bookmark removed." if lang == "en" else "بک مارک ہٹا دیا گیا۔")
             else:
                 note_payload = json.dumps(
                     {"section": "lesson", "subject_id": selected_sid, "topic_id": topic["id"]}
                 )
                 repo.upsert_bookmark(session.user_id, topic["id"], note=note_payload)
+                st.session_state[f"bm_kept_{topic['id']}"] = True
                 st.toast("Lesson bookmarked!" if lang == "en" else "سبق محفوظ کر لیا گیا!")
             st.rerun()
 

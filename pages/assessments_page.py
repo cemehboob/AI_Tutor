@@ -311,6 +311,18 @@ def render_assessments_page(ctx: dict) -> None:
                         st.info(
                             f"🎯 **{'اگلی AI تجویز' if lang == 'ur' else 'Next AI-Led Recommendation Ready'}:** {nxt_reason}"
                         )
+                # Automatically clear any bookmark for this topic once practice/quiz is completed
+                try:
+                    existing_bms = {b["topic_id"] for b in repo.list_bookmarks(session.user_id)}
+                    if topic["id"] in existing_bms:
+                        repo.remove_bookmark(session.user_id, topic["id"])
+                        st.info(
+                            "🔖 مشق/کوئز مکمل ہونے پر آپ کا محفوظ شدہ بک مارک خودکار طور پر ہٹا دیا گیا ہے۔"
+                            if lang == "ur"
+                            else "🔖 Bookmark cleared automatically because you completed this practice/quiz!"
+                        )
+                except Exception:
+                    pass
                 st.session_state[token_key] = str(uuid.uuid4())
             except DuplicateSubmissionError:
                 st.warning("Duplicate submission prevented — this attempt was already saved.")
