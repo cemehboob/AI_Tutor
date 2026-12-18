@@ -179,87 +179,115 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 /* Pill-style EN / اُردو Language Toggle */
+section[data-testid="stSidebar"] .st-key-lang_pill_toggle,
 .st-key-lang_pill_toggle {
     direction: ltr !important;
     background: #F4F7F8;
     border: 1.5px solid var(--border-soft, #DCE5E1);
     border-radius: 999px;
-    padding: 3px 4px;
-    box-shadow: 0 1px 5px rgba(36, 52, 59, 0.06);
+    padding: 2px 3px;
+    box-shadow: 0 1px 4px rgba(36, 52, 59, 0.06);
     margin-top: 0;
     margin-bottom: 0;
 }
 
 .st-key-lang_pill_toggle [data-testid="stHorizontalBlock"] {
-    gap: 6px !important;
+    gap: 3px !important;
     align-items: center;
 }
 
+section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button,
 .st-key-lang_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    min-height: 2.5rem !important;
-    padding: 0.15rem 0.5rem !important;
+    min-height: 1.75rem !important;
+    height: 1.75rem !important;
+    padding: 0 0.55rem !important;
     font-weight: 700 !important;
-    font-size: 0.9rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.15 !important;
     transition: all 0.2s ease !important;
     box-shadow: none !important;
 }
 
+.st-key-lang_pill_toggle .stButton > button p {
+    margin: 0 !important;
+    line-height: 1.15 !important;
+    font-size: 0.82rem !important;
+}
+
+section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button[kind="primary"],
 .st-key-lang_pill_toggle .stButton > button[kind="primary"] {
     background-color: var(--brand-primary, #3A6F70) !important;
     border-color: var(--brand-primary, #3A6F70) !important;
     color: #FFFFFF !important;
-    box-shadow: 0 2px 5px rgba(58, 111, 112, 0.28) !important;
+    box-shadow: 0 1px 4px rgba(58, 111, 112, 0.28) !important;
 }
 
+section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button[kind="secondary"],
 .st-key-lang_pill_toggle .stButton > button[kind="secondary"] {
     background-color: transparent !important;
     border-color: transparent !important;
     color: var(--brand-primary, #3A6F70) !important;
 }
 
+section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button[kind="secondary"]:hover,
 .st-key-lang_pill_toggle .stButton > button[kind="secondary"]:hover {
     background-color: rgba(79, 138, 139, 0.08) !important;
 }
 
 /* Compact 3-level Segmented Pill for Display Font Size (A | A+ | A++) */
+section[data-testid="stSidebar"] .st-key-font_pill_toggle,
 .st-key-font_pill_toggle {
     direction: ltr !important;
     background: #F4F7F8;
     border: 1.5px solid var(--border-soft, #DCE5E1);
     border-radius: 999px;
-    padding: 2px 3px;
+    padding: 2px;
     box-shadow: 0 1px 4px rgba(36, 52, 59, 0.05);
     margin-top: 0;
     margin-bottom: 0;
 }
 
 .st-key-font_pill_toggle [data-testid="stHorizontalBlock"] {
-    gap: 6px !important;
+    gap: 2px !important;
     align-items: center;
 }
 
+section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button,
 .st-key-font_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    min-height: 2.5rem !important;
-    padding: 0.1rem 0.35rem !important;
-    font-weight: 600 !important;
-    font-size: 0.84rem !important;
+    min-height: 1.6rem !important;
+    height: 1.6rem !important;
+    padding: 0 0.25rem !important;
+    font-weight: 700 !important;
+    font-size: 0.78rem !important;
+    line-height: 1.1 !important;
     box-shadow: none !important;
+    transition: all 0.2s ease !important;
 }
 
+.st-key-font_pill_toggle .stButton > button p {
+    margin: 0 !important;
+    line-height: 1.1 !important;
+    font-size: 0.78rem !important;
+}
+
+section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button[kind="primary"],
 .st-key-font_pill_toggle .stButton > button[kind="primary"] {
     background-color: var(--brand-primary, #3A6F70) !important;
     border-color: var(--brand-primary, #3A6F70) !important;
     color: #FFFFFF !important;
+    box-shadow: 0 1px 3px rgba(58, 111, 112, 0.25) !important;
 }
 
+section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button[kind="secondary"],
 .st-key-font_pill_toggle .stButton > button[kind="secondary"] {
     background-color: transparent !important;
     border-color: transparent !important;
     color: var(--brand-primary, #3A6F70) !important;
 }
 
+section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button[kind="secondary"]:hover,
 .st-key-font_pill_toggle .stButton > button[kind="secondary"]:hover {
     background-color: rgba(79, 138, 139, 0.08) !important;
 }
