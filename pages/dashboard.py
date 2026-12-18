@@ -72,37 +72,62 @@ def render_dashboard(ctx: dict) -> None:
                 }
             )
 
-        active_ctype, day_key = resolve_active_home_chart_type(home_chart_cfg)
-        day_lbl = next((d[2] if lang == "ur" else d[1] for d in WEEKDAYS if d[0] == day_key), day_key.title())
-        ctype_lbl = HOME_CHART_TYPES.get(active_ctype, ("Progress Chart", "پیشرفت چارٹ"))[1 if lang == "ur" else 0]
+        active_ctype, _day_key = resolve_active_home_chart_type(home_chart_cfg)
         overall_pct = (
             round(sum(x["score"] for x in subject_scores) / len(subject_scores), 1)
             if subject_scores
             else 0.0
         )
 
-        hero_col, chart_col = st.columns([1.05, 1.35], vertical_alignment="center")
-        with hero_col:
-            st.markdown(
-                f"""
-                <div class="aitutor-hero" style="min-height:225px;display:flex;flex-direction:column;justify-content:center;">
-                    <h1 style="margin-bottom:0.35rem;">{"خوش آمدید، " + session.display_name if lang == "ur" else f"Welcome back, {session.display_name}"}</h1>
-                    <p style="margin-bottom:0.65rem;">{t(current_mode, lang)}</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                        <span style="background:#3A6F70;color:#FFFFFF;padding:4px 10px;border-radius:999px;font-size:0.82rem;font-weight:600;">
+        # One unified hero frame (welcome + graph). Frame height follows the graph height.
+        st.markdown(
+            """
+            <style>
+            .st-key-home_hero_frame {
+                background: var(--hero-bg, linear-gradient(135deg, #E3F0EE 0%, #EEF6F1 55%, #F6EFE6 100%));
+                border: 1px solid var(--hero-border, #CFE3E0);
+                border-radius: 14px;
+                padding: 0.6rem 1.1rem 0.3rem 1.35rem;
+                margin-bottom: 0.55rem;
+                box-shadow: 0 2px 8px rgba(79, 138, 139, 0.08);
+            }
+            .st-key-home_hero_frame .home-hero-text h1 {
+                color: var(--hero-text, #1F3A3D);
+                margin: 0 0 0.3rem 0;
+                padding: 0;
+                line-height: 1.15;
+            }
+            .st-key-home_hero_frame .home-hero-text p {
+                color: #5A6B72;
+                margin: 0 0 0.7rem 0;
+            }
+            .st-key-home_hero_frame [data-testid="stPlotlyChart"] {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        with st.container(key="home_hero_frame"):
+            hero_col, chart_col = st.columns([1.0, 1.35], vertical_alignment="center")
+            with hero_col:
+                st.markdown(
+                    f"""
+                    <div class="home-hero-text">
+                        <h1>{"خوش آمدید، " + session.display_name if lang == "ur" else f"Welcome back, {session.display_name}"}</h1>
+                        <p>{t(current_mode, lang)}</p>
+                        <span style="background:#3A6F70;color:#FFFFFF;padding:5px 12px;border-radius:999px;font-size:0.85rem;font-weight:600;display:inline-block;">
                             {"مجموعی پیشرفت" if lang == "ur" else "Overall Progress"}: {overall_pct:.0f}%
                         </span>
-                        <span style="background:#FFFFFF;color:#3A6F70;border:1px solid #B9D4D1;padding:4px 10px;border-radius:999px;font-size:0.78rem;">
-                            📅 {day_lbl} · {ctype_lbl}
-                        </span>
                     </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        with chart_col:
-            with st.container(border=True):
+                    """,
+                    unsafe_allow_html=True,
+                )
+            with chart_col:
                 home_fig = build_home_overall_progress_chart(subject_scores, chart_type=active_ctype, lang=lang)
+                home_fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(
                     home_fig,
                     use_container_width=True,
