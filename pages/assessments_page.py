@@ -308,10 +308,14 @@ def render_assessments_page(ctx: dict) -> None:
                         st.session_state.pop("active_ai_led_recommendation", None)
                     nxt = eval_res.get("next_recommendation")
                     if nxt:
-                        nxt_reason = nxt.get("reason_ur") if lang == "ur" else nxt.get("reason_en")
-                        st.info(
-                            f"🎯 **{'اگلی AI تجویز' if lang == 'ur' else 'Next AI-Led Recommendation Ready'}:** {nxt_reason}"
-                        )
+                        st.session_state["_show_ai_next_popup"] = {
+                            "rec": nxt,
+                            "banner": (
+                                f"🎉 اسکور: {summary.objective_earned}/{summary.objective_possible} ({summary.objective_percentage}%)"
+                                if lang == "ur"
+                                else f"🎉 Quiz Completed! Score: {summary.objective_earned}/{summary.objective_possible} ({summary.objective_percentage}%)"
+                            ),
+                        }
                 # Automatically clear any bookmark for this topic once practice/quiz is completed
                 try:
                     existing_bms = {b["topic_id"] for b in repo.list_bookmarks(session.user_id)}
@@ -358,3 +362,16 @@ def render_assessments_page(ctx: dict) -> None:
                     st.write("**Suggestions:** " + "; ".join(fb["improvements"]))
                 st.caption(f"Model Explanation: {ga.explanation_ur if lang == 'ur' else ga.explanation_en}")
                 st.caption(fb.get("confidence_note", ""))
+
+    # Open AI-Led Next-Step Modal Popup when a recommendation is ready
+    popup_data = st.session_state.get("_show_ai_next_popup")
+    if session and session.role == "student" and popup_data and ctx.get("next_step_engine"):
+        from components.ai_led_dashboard_panel import show_next_ai_step_popup
+
+        show_next_ai_step_popup(
+            ctx=ctx,
+            session=session,
+            rec=popup_data["rec"],
+            completion_banner=popup_data.get("banner", ""),
+            lang=lang,
+        )

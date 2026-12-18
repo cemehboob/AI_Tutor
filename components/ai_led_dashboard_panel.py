@@ -206,3 +206,82 @@ def render_ai_led_dashboard_panel(
                 summ_txt = c.get("evaluation_summary_ur") if lang == "ur" else c.get("evaluation_summary_en")
                 score_part = f" ({c['percentage_score']}%)" if c.get("percentage_score") is not None else ""
                 st.markdown(f"- `{str(c.get('created_at', ''))[:16]}` | **{c['subject_id'].upper()}** — {summ_txt}{score_part}")
+
+
+def show_next_ai_step_popup(
+    ctx: dict[str, Any],
+    session: Any,
+    rec: dict[str, Any],
+    completion_banner: str = "",
+    lang: str = "en",
+) -> None:
+    """Open a clean modal popup letting the student click Next to launch the AI-recommended interface."""
+    engine = ctx["next_step_engine"]
+    curriculum = ctx["curriculum"]
+
+    @st.dialog("🎯 " + ("AI ٹیوٹر کی اگلی تجویز" if lang == "ur" else "Next AI-Led Learning Step"))
+    def _popup() -> None:
+        cur_rec = st.session_state.get("_popup_ai_rec") or rec
+        topic = curriculum.get_topic(cur_rec["topic_id"], include_unpublished=False)
+        subj = curriculum.get_subject(cur_rec["subject_id"])
+        c_lang = subject_content_lang(cur_rec["subject_id"], lang)
+        rtl_cls = "rtl-urdu-block" if is_rtl_subject(cur_rec["subject_id"], lang) else ""
+
+        subj_title = (
+            f"{subj.get('icon', '📘')} {pick_lang(subj, 'name', c_lang)}"
+            if subj
+            else cur_rec["subject_id"].upper()
+        )
+        topic_title = pick_lang(topic, "title", c_lang) if topic else cur_rec["topic_id"]
+        act_en, act_ur = ACTIVITY_TYPE_LABELS.get(
+            cur_rec["activity_type"], (cur_rec["activity_type"].replace("_", " ").title(), cur_rec["activity_type"])
+        )
+        act_label = act_ur if lang == "ur" else act_en
+        reason_txt = cur_rec.get("reason_ur") if lang == "ur" else cur_rec.get("reason_en")
+
+        if completion_banner:
+            st.success(completion_banner)
+
+        st.markdown(
+            f'<div class="{rtl_cls}">'
+            f'<div style="font-size:0.88rem;opacity:0.8;">{subj_title}</div>'
+            f'<h4 style="margin:0.2rem 0 0.4rem 0;">{topic_title}</h4>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        st.caption(
+            f"**{'سرگرمی' if lang == 'ur' else 'Activity'}:** {act_label} · "
+            f"**{'سطح' if lang == 'ur' else 'Difficulty'}:** {cur_rec.get('difficulty', 'beginner').title()} · "
+            f"**{'وقت' if lang == 'ur' else 'Est.'}:** ~{cur_rec.get('estimated_minutes', 15)} min"
+        )
+        if reason_txt:
+            st.info(f"💡 {reason_txt}")
+
+        p1, p2 = st.columns([1.5, 1.0])
+        if p1.button(
+            "▶️ " + ("اگلا — شروع کریں" if lang == "ur" else "Next — Open Activity"),
+            key=f"popup_next_open_{cur_rec['id']}",
+            type="primary",
+            use_container_width=True,
+        ):
+            engine.handle_student_action(session.user_id, cur_rec["id"], "accept")
+            st.session_state["active_ai_led_recommendation"] = cur_rec
+            st.session_state["selected_subject_id"] = cur_rec["subject_id"]
+            st.session_state["selected_topic_id"] = cur_rec["topic_id"]
+            st.session_state.pop("_popup_ai_rec", None)
+            st.session_state.pop("_show_ai_next_popup", None)
+            target_pg = cur_rec.get("target_page", "subjects")
+            st.session_state["current_page"] = target_pg
+            st.rerun()
+
+        if p2.button(
+            "✖️ " + ("یہیں رکیں" if lang == "ur" else "Stay Here"),
+            key=f"popup_stay_{cur_rec['id']}",
+            use_container_width=True,
+        ):
+            st.session_state.pop("_popup_ai_rec", None)
+            st.session_state.pop("_show_ai_next_popup", None)
+            st.rerun()
+
+    st.session_state["_popup_ai_rec"] = rec
+    _popup()
