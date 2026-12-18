@@ -68,9 +68,31 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
         return
     st.session_state["diag_selected_subjects"] = selected_subject_ids
 
+    # Evaluate diagnostic retake eligibility upfront so buttons remain visible but disabled when exhausted
+    elig = plan_svc.check_diagnostic_eligibility(session.user_id)
+    window_labels = {
+        1: ("1 day", "1 دن"),
+        7: ("1 week (7 days)", "1 ہفتہ (7 دن)"),
+        15: ("15 days", "15 دن"),
+        30: ("1 month (30 days)", "1 مہینہ (30 دن)"),
+    }
+    w_en, w_ur = window_labels.get(elig["window_days"], (f"{elig['window_days']} days", f"{elig['window_days']} دن"))
+
     # Controlled two-step navigation so submitting auto-opens the Personalized Learning Plan view
     if "diag_active_view" not in st.session_state:
-        st.session_state["diag_active_view"] = "diagnostic"
+        st.session_state["diag_active_view"] = "diagnostic" if elig["allowed"] else "plan"
+    elif not elig["allowed"] and st.session_state["diag_active_view"] == "diagnostic":
+        st.session_state["diag_active_view"] = "plan"
+
+    diag_disabled_help = (
+        None
+        if elig["allowed"]
+        else (
+            f"تشخیصی جائزے کی حد پوری ہو چکی ہے ({elig['used']}/{elig['max_attempts']} فی {w_ur})۔ دوبارہ کوشش: {elig['next_allowed_at']}"
+            if lang == "ur"
+            else f"Diagnostic quota exhausted ({elig['used']}/{elig['max_attempts']} per {w_en}). Try again after {elig['next_allowed_at']}."
+        )
+    )
 
     view_col1, view_col2 = st.columns(2)
     diag_label = "📝 " + ("1. تشخیصی جائزہ" if lang == "ur" else "1. Diagnostic Assessment")
@@ -80,6 +102,8 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
         diag_label,
         type="primary" if st.session_state["diag_active_view"] == "diagnostic" else "secondary",
         use_container_width=True,
+        disabled=not elig["allowed"],
+        help=diag_disabled_help,
         key="btn_view_diagnostic",
     ):
         st.session_state["diag_active_view"] = "diagnostic"
@@ -93,6 +117,21 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
     ):
         st.session_state["diag_active_view"] = "plan"
         st.rerun()
+
+    if not elig["allowed"]:
+        st.warning(
+            (
+                f"آپ تشخیصی جائزے کی مقررہ حد پوری کر چکے ہیں "
+                f"({elig['used']}/{elig['max_attempts']} فی {w_ur})۔ "
+                f"براہِ کرم ایڈمن کے مقرر کردہ وقت کے بعد دوبارہ کوشش کریں: **{elig['next_allowed_at']}**۔"
+            )
+            if lang == "ur"
+            else (
+                f"You have already exhausted the diagnostic assessment limit "
+                f"({elig['used']}/{elig['max_attempts']} allowed per {w_en}). "
+                f"Please try again after **{elig['next_allowed_at']}** (as configured by the administrator)."
+            )
+        )
 
     st.divider()
 
@@ -116,29 +155,7 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
     # VIEW 1: AGE-ADAPTIVE MULTI-SUBJECT DIAGNOSTIC ASSESSMENT
     # =========================================================================
     if st.session_state["diag_active_view"] == "diagnostic":
-        elig = plan_svc.check_diagnostic_eligibility(session.user_id)
-        window_labels = {
-            1: ("1 day", "1 دن"),
-            7: ("1 week (7 days)", "1 ہفتہ (7 دن)"),
-            15: ("15 days", "15 دن"),
-            30: ("1 month (30 days)", "1 مہینہ (30 دن)"),
-        }
-        w_en, w_ur = window_labels.get(elig["window_days"], (f"{elig['window_days']} days", f"{elig['window_days']} دن"))
-
         if not elig["allowed"]:
-            st.error(
-                (
-                    f"آپ تشخیصی جائزے کی مقررہ حد پوری کر چکے ہیں "
-                    f"({elig['used']}/{elig['max_attempts']} فی {w_ur})۔ "
-                    f"براہِ کرم ایڈمن کے مقرر کردہ وقت کے بعد دوبارہ کوشش کریں: **{elig['next_allowed_at']}**۔"
-                )
-                if lang == "ur"
-                else (
-                    f"You have already exhausted the diagnostic assessment limit "
-                    f"({elig['used']}/{elig['max_attempts']} allowed per {w_en}). "
-                    f"Please try again after **{elig['next_allowed_at']}** (as configured by the administrator)."
-                )
-            )
             if st.button("📋 " + ("اپنا تعلیمی منصوبہ دیکھیں" if lang == "ur" else "View Your Learning Plan"), type="primary"):
                 st.session_state["diag_active_view"] = "plan"
                 st.rerun()
@@ -338,7 +355,12 @@ def render_diagnostic_and_plan(ctx: dict) -> None:
             else "No learning plan exists yet for your selected subjects. Take the diagnostic assessment or generate plans now."
         )
         c_gen1, c_gen2 = st.columns(2)
-        if c_gen1.button("📝 " + ("تشخیصی جائزہ لیں" if lang == "ur" else "Take Diagnostic First"), use_container_width=True):
+        if c_gen1.button(
+            "📝 " + ("تشخیصی جائزہ لیں" if lang == "ur" else "Take Diagnostic First"),
+            use_container_width=True,
+            disabled=not elig["allowed"],
+            help=diag_disabled_help,
+        ):
             st.session_state["diag_active_view"] = "diagnostic"
             st.rerun()
         if c_gen2.button("✨ " + ("تمام مضامین کا منصوبہ بنائیں" if lang == "ur" else "Generate Plans for All Selected Subjects"), type="primary", use_container_width=True):

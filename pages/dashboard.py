@@ -148,13 +148,28 @@ def render_dashboard(ctx: dict) -> None:
             """,
             unsafe_allow_html=True,
         )
+        diag_elig = ctx["plan_service"].check_diagnostic_eligibility(session.user_id)
+        diag_help = (
+            None
+            if diag_elig["allowed"]
+            else (
+                f"تشخیصی جائزے کی حد پوری ہو چکی ہے ({diag_elig['used']}/{diag_elig['max_attempts']})۔ دوبارہ کوشش: {diag_elig['next_allowed_at']}"
+                if lang == "ur"
+                else f"Diagnostic quota exhausted ({diag_elig['used']}/{diag_elig['max_attempts']}). Try again after {diag_elig['next_allowed_at']}."
+            )
+        )
         c1, c2, c3 = st.columns(3)
         if c1.button("📖 " + ("سبق کھولیں" if lang == "ur" else "Open Lesson"), type="primary", use_container_width=True):
             st.session_state["selected_subject_id"] = topic["subject_id"]
             st.session_state["selected_topic_id"] = topic["id"]
             st.session_state["current_page"] = "subjects"
             st.rerun()
-        if c2.button("📝 " + ("تشخیصی جائزہ" if lang == "ur" else "Take Diagnostic"), use_container_width=True):
+        if c2.button(
+            "📝 " + ("تشخیصی جائزہ" if lang == "ur" else "Take Diagnostic"),
+            use_container_width=True,
+            disabled=not diag_elig["allowed"],
+            help=diag_help,
+        ):
             st.session_state["current_page"] = "diagnostic"
             st.rerun()
         if c3.button("🗺️ " + ("مہارتوں کا نقشہ" if lang == "ur" else "Knowledge Map"), use_container_width=True):
