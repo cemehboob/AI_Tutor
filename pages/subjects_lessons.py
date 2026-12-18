@@ -455,9 +455,8 @@ def render_subjects_lessons(ctx: dict) -> None:
                     "Please confirm that you already know this lesson to proceed to Practice & Quiz, or stay and finish reading first."
                 )
             )
-            kc1, kc2 = st.columns([1.4, 1.0])
-            if kc1.button(
-                "✔️ " + ("میں یہ سبق جانتا ہوں — کوئز پر جائیں" if lang == "ur" else "I Already Know This Lesson — Go to Quiz"),
+            if st.button(
+                "✔️ " + ("میں یہ سبق جانتا ہوں — کوئز پر جائیں" if lang == "ur" else "I Already Know This Lesson — Go to Practice & Quiz"),
                 key=f"dlg_know_go_quiz_{kq['topic_id']}",
                 type="primary",
                 use_container_width=True,
@@ -475,8 +474,8 @@ def render_subjects_lessons(ctx: dict) -> None:
                 st.session_state["selected_topic_id"] = kq["topic_id"]
                 st.session_state["current_page"] = "assessments"
                 st.rerun()
-            if kc2.button(
-                "📖 " + ("پہلے سبق پڑھیں" if lang == "ur" else "Stay & Finish Lesson"),
+            if st.button(
+                "✖️ " + ("منسوخ — سبق پر رہیں (مکمل نہیں)" if lang == "ur" else "Cancel — Stay on Lesson (Do Not Complete)"),
                 key=f"dlg_stay_lesson_{kq['topic_id']}",
                 use_container_width=True,
             ):
@@ -637,6 +636,14 @@ def render_subjects_lessons(ctx: dict) -> None:
                 if not moved_by_ai and qp.get("next_tid"):
                     st.session_state["_lesson_nav_target_cid"] = qp.get("next_cid")
                     st.session_state["_lesson_nav_target_tid"] = qp["next_tid"]
+                st.rerun()
+
+            if st.button(
+                "✖️ " + ("منسوخ — سبق پر رہیں (مکمل نہیں)" if lang == "ur" else "Cancel — Stay on Lesson (Do Not Complete)"),
+                key=f"dlg_cancel_stay_{qp['topic_id']}",
+                use_container_width=True,
+            ):
+                st.session_state.pop("_lesson_quiz_prompt", None)
                 st.rerun()
 
         _lesson_complete_prompt()
