@@ -417,29 +417,26 @@ def _render_sidebar(ctx: dict) -> None:
         else:
             st.title(f"🎓 {t('app_title', lang)}")
 
-        # Pill-style Language Toggle (EN | اُردو)
+        # Pill-style Language Toggle (EN | اُردو) — no st.columns so each button hugs its exact text width
         with st.container(key="lang_pill_toggle"):
-            lcol1, lcol2 = st.columns(2)
-            with lcol1:
-                if st.button(
-                    "EN",
-                    key="lang_btn_en",
-                    type="primary" if lang == "en" else "secondary",
-                    use_container_width=False,
-                ):
-                    if lang != "en":
-                        st.session_state["lang"] = "en"
-                        st.rerun()
-            with lcol2:
-                if st.button(
-                    "اُردو",
-                    key="lang_btn_ur",
-                    type="primary" if lang == "ur" else "secondary",
-                    use_container_width=False,
-                ):
-                    if lang != "ur":
-                        st.session_state["lang"] = "ur"
-                        st.rerun()
+            if st.button(
+                "EN",
+                key="lang_btn_en",
+                type="primary" if lang == "en" else "secondary",
+                use_container_width=False,
+            ):
+                if lang != "en":
+                    st.session_state["lang"] = "en"
+                    st.rerun()
+            if st.button(
+                "اُردو",
+                key="lang_btn_ur",
+                type="primary" if lang == "ur" else "secondary",
+                use_container_width=False,
+            ):
+                if lang != "ur":
+                    st.session_state["lang"] = "ur"
+                    st.rerun()
 
         # Inline Parallel Row: Text Size | [ A | A+ | A++ ]
         ts_lbl, ts_ctrl = st.columns([1.0, 2.1], vertical_alignment="center")
@@ -452,22 +449,20 @@ def _render_sidebar(ctx: dict) -> None:
         with ts_ctrl:
             current_font = st.session_state.get("font_level", "normal")
             with st.container(key="font_pill_toggle"):
-                fcol1, fcol2, fcol3 = st.columns(3)
-                for col, level_key, label in (
-                    (fcol1, "normal", "A"),
-                    (fcol2, "large", "A+"),
-                    (fcol3, "xlarge", "A++"),
+                for level_key, label in (
+                    ("normal", "A"),
+                    ("large", "A+"),
+                    ("xlarge", "A++"),
                 ):
-                    with col:
-                        if st.button(
-                            label,
-                            key=f"font_btn_{level_key}",
-                            type="primary" if current_font == level_key else "secondary",
-                            use_container_width=False,
-                        ):
-                            if current_font != level_key:
-                                st.session_state["font_level"] = level_key
-                                st.rerun()
+                    if st.button(
+                        label,
+                        key=f"font_btn_{level_key}",
+                        type="primary" if current_font == level_key else "secondary",
+                        use_container_width=False,
+                    ):
+                        if current_font != level_key:
+                            st.session_state["font_level"] = level_key
+                            st.rerun()
 
         # Inline Parallel Row: 🎨 Theme | [ Soft Sage v ]
         th_lbl, th_ctrl = st.columns([1.0, 2.1], vertical_alignment="center")

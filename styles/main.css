@@ -178,44 +178,54 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     margin: 0.75rem 0;
 }
 
-/* Pill-style EN / اُردو Language Toggle — shrink-wrapped to text width */
+/* Pill-style EN / اُردو Language Toggle — single right-aligned pill tightly wrapping both buttons */
 section[data-testid="stSidebar"] .st-key-lang_pill_toggle,
 .st-key-lang_pill_toggle {
     direction: ltr !important;
-    display: inline-flex !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
     width: fit-content !important;
     max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
     background: #F4F7F8;
     border: 1.5px solid var(--border-soft, #DCE5E1);
     border-radius: 999px;
     padding: 3px;
     box-shadow: 0 1px 4px rgba(36, 52, 59, 0.06);
-    margin-top: 0;
-    margin-bottom: 0;
 }
 
-.st-key-lang_pill_toggle [data-testid="stHorizontalBlock"] {
-    display: inline-flex !important;
+.st-key-lang_pill_toggle > [data-testid="stVerticalBlock"],
+.st-key-lang_pill_toggle [data-testid="stVerticalBlock"] {
+    display: flex !important;
+    flex-direction: row !important;
     flex-wrap: nowrap !important;
-    width: auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
     gap: 3px !important;
-    align-items: center;
 }
 
-.st-key-lang_pill_toggle [data-testid="stColumn"] {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: 0 !important;
-}
-
+.st-key-lang_pill_toggle [data-testid="stElementContainer"],
+.st-key-lang_pill_toggle .element-container,
 .st-key-lang_pill_toggle .stButton {
-    width: auto !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    margin: 0 !important;
 }
 
 section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button,
 .st-key-lang_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    width: auto !important;
+    width: fit-content !important;
     min-width: 0 !important;
     min-height: 1.9rem !important;
     height: 1.9rem !important;
@@ -255,44 +265,54 @@ section[data-testid="stSidebar"] .st-key-lang_pill_toggle .stButton > button[kin
     background-color: rgba(79, 138, 139, 0.08) !important;
 }
 
-/* Compact 3-level Segmented Pill for Display Font Size (A | A+ | A++) — shrink-wrapped to text width */
+/* Compact 3-level Segmented Pill for Display Font Size (A | A+ | A++) — single right-aligned pill tightly wrapping all buttons */
 section[data-testid="stSidebar"] .st-key-font_pill_toggle,
 .st-key-font_pill_toggle {
     direction: ltr !important;
-    display: inline-flex !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
     width: fit-content !important;
     max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
     background: #F4F7F8;
     border: 1.5px solid var(--border-soft, #DCE5E1);
     border-radius: 999px;
     padding: 3px;
     box-shadow: 0 1px 4px rgba(36, 52, 59, 0.05);
-    margin-top: 0;
-    margin-bottom: 0;
 }
 
-.st-key-font_pill_toggle [data-testid="stHorizontalBlock"] {
-    display: inline-flex !important;
+.st-key-font_pill_toggle > [data-testid="stVerticalBlock"],
+.st-key-font_pill_toggle [data-testid="stVerticalBlock"] {
+    display: flex !important;
+    flex-direction: row !important;
     flex-wrap: nowrap !important;
-    width: auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
     gap: 2px !important;
-    align-items: center;
 }
 
-.st-key-font_pill_toggle [data-testid="stColumn"] {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: 0 !important;
-}
-
+.st-key-font_pill_toggle [data-testid="stElementContainer"],
+.st-key-font_pill_toggle .element-container,
 .st-key-font_pill_toggle .stButton {
-    width: auto !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    margin: 0 !important;
 }
 
 section[data-testid="stSidebar"] .st-key-font_pill_toggle .stButton > button,
 .st-key-font_pill_toggle .stButton > button {
     border-radius: 999px !important;
-    width: auto !important;
+    width: fit-content !important;
     min-width: 0 !important;
     min-height: 1.75rem !important;
     height: 1.75rem !important;
