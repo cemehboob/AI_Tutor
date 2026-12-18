@@ -158,6 +158,186 @@ def _inject_styles(lang: str, theme_key: str = "sage", font_level: str = "normal
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
+def _inject_busy_logo_overlay(lang: str, theme_key: str = "sage") -> None:
+    """Install a centered AI Tutor logo 0%->100% busy overlay that activates whenever Streamlit is processing."""
+    theme = SOFT_THEMES.get(theme_key, SOFT_THEMES["sage"])
+    icon_uri = _load_icon_data_uri()
+    busy_label = "AI ٹیوٹر کام کر رہا ہے..." if lang == "ur" else "AI Tutor is working..."
+    primary_color = theme["primary"]
+
+    components.html(
+        f"""
+        <script>
+        (function() {{
+            const doc = window.parent.document;
+            const win = window.parent;
+            if (!doc || !doc.body) return;
+
+            let overlay = doc.getElementById('aitutor-busy-overlay');
+            if (!overlay) {{
+                const style = doc.createElement('style');
+                style.id = 'aitutor-busy-style';
+                style.textContent = `
+                    #aitutor-busy-overlay {{
+                        position: fixed;
+                        inset: 0;
+                        z-index: 999999;
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                        background: rgba(247, 249, 247, 0.58);
+                        backdrop-filter: blur(3px);
+                        -webkit-backdrop-filter: blur(3px);
+                        transition: opacity 0.18s ease;
+                    }}
+                    #aitutor-busy-card {{
+                        background: rgba(255, 255, 255, 0.96);
+                        border: 1px solid #DCE5E1;
+                        border-radius: 18px;
+                        padding: 22px 28px;
+                        box-shadow: 0 12px 32px rgba(36, 52, 59, 0.16);
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        gap: 10px;
+                        min-width: 190px;
+                    }}
+                    .aitutor-ring-wrap {{
+                        position: relative;
+                        width: 96px;
+                        height: 96px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }}
+                    .aitutor-ring-wrap svg {{
+                        position: absolute;
+                        inset: 0;
+                        transform: rotate(-90deg);
+                    }}
+                    .aitutor-ring-logo {{
+                        width: 54px;
+                        height: 54px;
+                        border-radius: 13px;
+                        object-fit: cover;
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+                    }}
+                    #aitutor-busy-pct {{
+                        font-family: system-ui, -apple-system, sans-serif;
+                        font-size: 16px;
+                        font-weight: 800;
+                        font-variant-numeric: tabular-nums;
+                        color: #24343B;
+                    }}
+                    #aitutor-busy-txt {{
+                        font-family: system-ui, -apple-system, sans-serif;
+                        font-size: 13px;
+                        font-weight: 600;
+                        color: #5A6B72;
+                    }}
+                `;
+                doc.head.appendChild(style);
+
+                overlay = doc.createElement('div');
+                overlay.id = 'aitutor-busy-overlay';
+                overlay.innerHTML = `
+                    <div id="aitutor-busy-card">
+                        <div class="aitutor-ring-wrap">
+                            <svg width="96" height="96" viewBox="0 0 96 96">
+                                <circle cx="48" cy="48" r="42" fill="none" stroke="#E2E8F0" stroke-width="6"></circle>
+                                <circle id="aitutor-busy-arc" cx="48" cy="48" r="42" fill="none" stroke="{primary_color}"
+                                        stroke-width="6" stroke-linecap="round"
+                                        stroke-dasharray="263.89" stroke-dashoffset="263.89"
+                                        style="transition: stroke-dashoffset 0.14s linear;"></circle>
+                            </svg>
+                            <img class="aitutor-ring-logo" src="{icon_uri}" alt="AI Tutor" />
+                        </div>
+                        <div id="aitutor-busy-pct">0%</div>
+                        <div id="aitutor-busy-txt">{busy_label}</div>
+                    </div>
+                `;
+                doc.body.appendChild(overlay);
+            }} else {{
+                const arc = doc.getElementById('aitutor-busy-arc');
+                const txt = doc.getElementById('aitutor-busy-txt');
+                if (arc) arc.setAttribute('stroke', '{primary_color}');
+                if (txt) txt.textContent = '{busy_label}';
+            }}
+
+            if (win.__aitutorBusyInstalled) return;
+            win.__aitutorBusyInstalled = true;
+
+            const CIRC = 263.89;
+            let pct = 0;
+            let active = false;
+            let showTimer = null;
+            let tickTimer = null;
+            let hideTimer = null;
+
+            function renderPct(val) {{
+                const arc = doc.getElementById('aitutor-busy-arc');
+                const pctEl = doc.getElementById('aitutor-busy-pct');
+                if (arc) arc.style.strokeDashoffset = String(CIRC * (1 - val / 100));
+                if (pctEl) pctEl.textContent = Math.round(val) + '%';
+            }}
+
+            function startBusy() {{
+                if (active) return;
+                active = true;
+                clearTimeout(hideTimer);
+                clearTimeout(showTimer);
+                // Short 140ms debounce prevents flicker on instant UI toggles
+                showTimer = setTimeout(() => {{
+                    if (!active) return;
+                    const ov = doc.getElementById('aitutor-busy-overlay');
+                    if (!ov) return;
+                    pct = 5;
+                    renderPct(pct);
+                    ov.style.display = 'flex';
+                    ov.style.opacity = '1';
+                    clearInterval(tickTimer);
+                    tickTimer = setInterval(() => {{
+                        if (!active) return;
+                        // Smooth ease from 0 -> 95% while backend is working
+                        const step = pct < 50 ? 6 : (pct < 80 ? 3 : 1);
+                        pct = Math.min(95, pct + step);
+                        renderPct(pct);
+                    }}, 120);
+                }}, 140);
+            }}
+
+            function stopBusy() {{
+                if (!active) return;
+                active = false;
+                clearTimeout(showTimer);
+                clearInterval(tickTimer);
+                const ov = doc.getElementById('aitutor-busy-overlay');
+                if (!ov || ov.style.display === 'none') return;
+                renderPct(100);
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(() => {{
+                    ov.style.opacity = '0';
+                    setTimeout(() => {{ ov.style.display = 'none'; }}, 180);
+                }}, 140);
+            }}
+
+            function checkStatus() {{
+                const stWidget = doc.querySelector('[data-testid="stStatusWidget"]');
+                const isRunning = !!(stWidget && stWidget.offsetParent !== null && (stWidget.innerText || '').toLowerCase().includes('running'));
+                if (isRunning) startBusy();
+                else stopBusy();
+            }}
+
+            const observer = new MutationObserver(checkStatus);
+            observer.observe(doc.body, {{ childList: true, subtree: true, attributes: true }});
+            setInterval(checkStatus, 220);
+        }})();
+        </script>
+        """,
+        height=0,
+    )
+
+
 def _init_session_state() -> None:
     defaults = {
         "lang": "en",
@@ -792,6 +972,10 @@ def main() -> None:
         st.session_state["lang"],
         st.session_state.get("theme", "sage"),
         st.session_state.get("font_level", "normal"),
+    )
+    _inject_busy_logo_overlay(
+        st.session_state["lang"],
+        st.session_state.get("theme", "sage"),
     )
     ctx = _build_services()
 
