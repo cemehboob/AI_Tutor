@@ -56,22 +56,35 @@ section[data-testid="stSidebar"] .stSelectbox {
 
 /* Compact, balanced main-area spacing so learners see more content without excessive scrolling */
 section[data-testid="stMain"] [data-testid="stVerticalBlock"] {
-    gap: 0.55rem !important;
+    gap: 0.35rem !important;
 }
 
-section[data-testid="stMain"] hr {
-    margin: 0.5rem 0 !important;
+section[data-testid="stMain"] hr,
+section[data-testid="stMain"] [data-testid="stMarkdownContainer"] hr {
+    margin: 0.2rem 0 !important;
+}
+
+section[data-testid="stMain"] [data-testid="stMarkdownContainer"] p {
+    margin-bottom: 0.25rem !important;
 }
 
 section[data-testid="stMain"] h1,
 section[data-testid="stMain"] h2,
-section[data-testid="stMain"] h3 {
-    margin-top: 0.15rem !important;
-    margin-bottom: 0.25rem !important;
+section[data-testid="stMain"] h3,
+section[data-testid="stMain"] h4 {
+    margin-top: 0.08rem !important;
+    margin-bottom: 0.15rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
 }
 
 section[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {
-    padding: 0.75rem 0.95rem !important;
+    padding: 0.55rem 0.85rem !important;
+}
+
+section[data-testid="stMain"] .stSelectbox,
+section[data-testid="stMain"] .stSlider {
+    margin-bottom: 0 !important;
 }
 
 .aitutor-hero {

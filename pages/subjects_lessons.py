@@ -22,7 +22,19 @@ def render_subjects_lessons(ctx: dict) -> None:
     if not session:
         st.info(t("guest_banner", lang))
 
-    st.header("📚 " + t("nav_subjects", lang))
+    hdr_c1, hdr_c2 = st.columns([2.6, 1.2], vertical_alignment="center")
+    with hdr_c1:
+        st.header("📚 " + t("nav_subjects", lang))
+    with hdr_c2:
+        if st.session_state.get("selected_subject_id") == "math":
+            if st.button(
+                "🧮 " + ("ریاضی سوال حل کنندہ" if lang == "ur" else "Mathematics Question Solver"),
+                key="btn_jump_math_solver",
+                type="secondary",
+                use_container_width=True,
+            ):
+                st.session_state["scroll_to_math_solver"] = True
+                st.rerun()
 
     # Show resumed bookmark or top pending plan confirmation
     resumed = st.session_state.pop("resumed_bookmark", None)
@@ -116,15 +128,6 @@ def render_subjects_lessons(ctx: dict) -> None:
             format_func=lambda sid: subj_labels[sid],
             key="lesson_subject_select",
         )
-        if selected_sid == "math":
-            if st.button(
-                "🧮 " + ("ریاضی سوال حل کنندہ" if lang == "ur" else "Mathematics Question Solver"),
-                key="btn_jump_math_solver",
-                type="secondary",
-                use_container_width=True,
-            ):
-                st.session_state["scroll_to_math_solver"] = True
-                st.rerun()
 
     if selected_sid != st.session_state.get("selected_subject_id"):
         st.session_state["selected_subject_id"] = selected_sid
